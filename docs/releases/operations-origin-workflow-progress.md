@@ -629,3 +629,10 @@ Versiones de los diez componentes sin cambios contrastadas directamente mediante
 ### Estado de salida
 
 F0–F9 parciales; F10 bloqueada. Matriz E01–E36: 36 NOT_RUN; 12 categorías NOT_RUN; 7 componentes NOT_RUN; scopeAccepted=false; tagAuditComplete=false; productionDeploymentAuthorized=false. Manifiesto candidato 1.147.0 continúa sin publicar y no se cambia estado a validado. No PR, merge, staging, master, main ni producción. No declarar release completado. El bloqueo de F10 no se resuelve simplemente aprobando producción: primero completar las dependencias técnicas y el alcance aceptado.
+
+
+## FASE 10 — PR hacia develop y correcciones CI (2026-11-28)
+
+PRs borrador coordinados: Auth #85, Config #47, Storage #22, Pricing #401, Operations #93, Web #1219, System #979. Primera ejecución CI comprobada: Auth, Config, Storage y Pricing todos los workflows observados exitosos. Operations build falló por cuatro MSTEST0037 en OperationsRealtimeHardeningTests.cs (run 46177141917). Web CI falló por aserción antigua de reconexión (run 46177146872); typecheck falló por generic de DhDataTable para OperationalDocumentRow (run 46177146864). System gate de versión/QA devolvió OPERATIONS_ORIGIN_QA_BLOCKED: 59 pending checks (run 46177149168); E01–E36 pendientes. No se deshabilitó ningún gate.
+
+Correcciones en ramas intermedias: Operations 41fa5ad48881d53a0847673877bbb00bfe53573e (aserciones recomendadas MSTest); Web 042168b227618845ecfe4f304c936f60091a5c5a (tipo de fila compatible con DH), 5178508e63e9507f3a3e83d15a3d8b7741552754 (regresión de reconexión comprueba reconciliador); System af901c96b480ee2082c350024e1827a73c8ad8db (SHAs candidatos en manifiesto). Conserva versiones del mismo release no publicado. Nueva CI pendiente de confirmación. No merge parcial, no cambio de develop/master/main, ni despliegue. Aceptación y QA integral siguen bloqueantes; las pruebas de CI individuales no sustituyen los escenarios de aceptación.
