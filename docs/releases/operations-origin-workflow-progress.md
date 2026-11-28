@@ -63,7 +63,7 @@ PRs abiertos que requieren reconciliación: Operations #49/#50, Pricing #355/#35
 | 1 Modelo/permisos | Parcial | Candidato de navegación v2 y autorización de etapa, 8 commits; falta compilación, pruebas, modelo de tramos y activación UI |
 | 2 Costos/Pricing | Parcial | Motor decimal, proyección Origen v2 de solo lectura, idempotencia Pricing, pruebas fuente y contrato TS; persistencia, UI y envío real pendientes |
 | 3 Origen | Parcial | Matriz de perfiles, cálculo temporal, GET autorizado y guardado parcial; 6 pruebas Web correctas; formularios completos, persistencia y .NET pendientes |
-| 4 Documentación | Pendiente | Depende de F1/F3 |
+| 4 Documentación | Parcial | Registro protegido, Storage por etapa, scopes, consulta Web y 3 pruebas Node; migración, seguridad E2E, carga/revisión UI e histórico pendientes |
 | 5 Transiciones | Pendiente | Depende de F1–4 |
 | 6 DCSA | Pendiente | Depende de F0/F1/F3 y homologación |
 | 7 Tránsito/Destino | Pendiente | Depende de fases anteriores |
@@ -208,3 +208,61 @@ HEADs comparados: Operations 8f4f2db42c8e7b09f4aafaf29dfefaea7a3ea0b1 (16 ahead,
 ### Criterios pendientes / salida
 
 F3 parcial: matriz completa de campos interactivos en UI y persistencia, herencia segura de QUO/apertura con procedencia, selector WHS, validación de identidad real de consolidado, múltiples shippers con DhMultipleSelect y CRM limitado, consignatario/notify, contenedores/marchamos y fechas por equipo, adjuntos sin duplicación, autoguardado con debounce, protección de campos nuevos en actualización comercial, i18n/responsive/temas y pruebas de comportamiento backend. GCF sin semántica aprobada; Aéreo pendiente de aprobación de negocio. F0–F3 no validadas, F4–F10 pendientes. Siguiente fase no habilitada para integración hasta criterios dependientes; trabajo independiente permitido por orden del responsable. No PR, merge ni despliegue.
+
+
+## FASE 4 — ejecución parcial (2026-11-28)
+
+Se reabrió el adjunto completo DHOLE_Operations_Coordinacion_Origen_Codex(1).md (738 líneas; SHA-256 9f695bcbb7d39441ac07f0e31635d3071f073431a2f5658b298013f98a8182d3) y se cotejó la sección F4. F0–F3 siguen parciales; se avanzó en trabajo independiente por instrucción expresa, sin habilitar integración del release.
+
+### Commits F4 (todos sobre feature/operations-origin-workflow)
+
+| Repo | SHA | Cambio |
+|---|---|---|
+| Operations | ef5669e5cfd95528b00c4f04c6ab931475200739 | OwnerStageId, AccessClass y Version aditivos |
+| Operations | 2c04f25a8227ec452893fbff60cf888991cd295a | Mapeo FK, índice y concurrencia EF |
+| Operations | 8baac40f6060c27790eaa785b55eddc488067747 | Migración aditiva 202611280004_OperationsDocumentOwnership sin backfill especulativo |
+| Operations | 095b3ab82b4ed0001f8db7a25ca8731972f294bc | Política inicial de tipos y propietarios |
+| Operations | ccb18fdfeb46f29594e9c533019419abe20d3419 | Registro v2, autorización delegada y verificación de metadatos Storage |
+| Operations | 00258e25cb358cf013c25ed248fc6cac3576c368 | Mapeo endpoints y cliente HTTP |
+| Operations | 789cacfa68b99a08203d821da548aee264474a69 | Revisión por etapa con versión, auditoría y Outbox |
+| Operations | 29de49b051fca60aa5f4e0538da4e759e7c32a8c | Pestaña transversal legacy cuando feature habilitada |
+| Operations | 037f1794a4f661d7d68cc13788064c71c41480e6 | Niega extracción legacy de registros con propietario protegido |
+| Operations | 350fa333c119422d128f85d12018bad18620bf11 | MSTest de clasificación y límites de etapa |
+| Storage | 2391e7da56d02d2597159b227e7ba5bb0fa3b403 | Política de namespace reservado y referencia exacta |
+| Storage | 31b95c0e1fc7e950c16f0f34146897ff6ac4993a | Aislamiento de endpoints genéricos |
+| Storage | 0a408d467622630ce059958fdbf84a70f1f75196 | Endpoints de carga PDF, metadatos y descarga protegida |
+| Storage | 43b1f9609627859d9f2c9069a2d550bc492ea9a4 | Mapeo y cliente HTTP sin redirección |
+| Storage | 89c66a5e68960944edee527215f8d6bc3bb55543 | MSTest de namespace y pertenencia |
+| Auth | 31bea4cbf744231f06b5350ef6165b5f8a0b027d | Scopes de carga/edición/validación/eliminación separados |
+| Auth | 9d3e59e892e3cd05913961797d8db92d4c778bf6 | Prueba catálogo (45 scopes Operations) |
+| Web | a9e15fe779c64eb72da43df09d8bbea3bf15ce70 | DTO de registro v2 |
+| Web | 6737a0f31dae26e4d1d7f06d1e3bed497e44ba83 | Utilidad única de filas por versión/departamento |
+| Web | 6daa11a39e0d72ab8b3fa9c9a7471e58e6e72f2b | Tres pruebas de comportamiento Node |
+| Web | 854202af0fc11a384265dd9120f2df5c28c7f784 | Descarga autenticada por referencia de etapa, reutiliza blob |
+| Web | 143d3a99e14a84af67cd4410bb85bb1b01906b4b | Vista compartida en Documentación y Origen con componentes DH |
+| Web | 352cf5ba7281334a5c16fb9737d2a4a33dadca28 | Incluye pruebas en suite test:operations:ux del prebuild |
+
+Storage: nueva rama intermedia creada desde develop eab36c5fb852616007be78762d1f214aba09d0c2, previa lectura de AGENTS.md. HEADs verificados por compare contra develop: Operations 350fa333c119422d128f85d12018bad18620bf11 (26 ahead, 0 behind), Storage 89c66a5e68960944edee527215f8d6bc3bb55543 (5/0), Auth 9d3e59e892e3cd05913961797d8db92d4c778bf6 (4/0), Web 352cf5ba7281334a5c16fb9737d2a4a33dadca28 (14/0), Pricing bc2d3adecba6d2ea4dfe7d59b8cf6bb4f3fc46cf (3/0), Config idéntico a develop. System antes de este registro 6b4ae1c2e6838e55708f0a9088e53d9cb2cf4dc1 (4/0). Total 23 commits de código/pruebas F4 más registro actual. No merges ni despliegues.
+
+### Diseño y decisiones
+
+- Extensión aditiva del registro OperationsDocument existente. OwnerStageId nullable y AccessClass nullable sin backfill de históricos; Version token de concurrencia. No se elimina tabla ni evidencia. La etapa actual sirve como identidad provisional del tramo; el modelo multitramos/país de F1/F7 aún no está resuelto. Se debe ensayar migración y relación cruzada caso/etapa, incluidos registros históricos; rollback destructivo bloqueado por diseño.
+- Allowlist inicial HBL, MBL, BOOKING, SHIPPING_ORDER; clasificación OPERATIONAL explícita y propietario de etapa del mismo caso. No se clasifican automáticamente documentos comerciales/financieros, facturas, documentos desconocidos ni Aéreos pendientes. La clasificación por tipo no es un análisis del contenido: falta política aprobada para documentos con información comercial embebida y tratamiento de facturas/PO.
+- Nuevo GET y POST /api/operations/cases/{id}/documents/v2; POST /api/operations/cases/{id}/documents/v2/{documentId}/review. Read-access y upload-access bajo /api/operations/document-stages/{stageId}. Lectura del registro se limita al caso visible con owner válido y clase operativa; carga y review requieren scopes y acceso efectivo a etapa activa, no permiso solo por departamento remitido. Review usa versión esperada, registra decisión/motivo mediante auditoría y evento. No se implementan todavía reemplazo, borrado ni edición documental general.
+- Storage usa nuevo namespace exacto DholeOperationsService / OperationsCaseStageDocument / stageId; rutas /api/v1/storage/operations-documents/{stageId}/files (POST), /files/{fileId}/registration y /files/{fileId}/content (GET). Cliente delegado con JWT actual, URL de backend configurada, sin redirecciones y decisión 204 de Operations; ante error deniega. Verifica referencia exacta de archivo, versión inicial y etapa. Protege ese namespace contra carga genérica y acceso genérico de metadata/inventario/descarga/versión/delete, incluyendo usuarios con scope genérico. Protegido por feature flag OperationsDocuments:Enabled en ambos servicios (false si ausente); OperationsDocuments:StorageBaseUrl en Operations y OperationsDocuments:OperationsBaseUrl en Storage. No se configuraron/activaron flags ni URLs en entornos. Gateway revisado en develop: prefijos Storage y Operations existentes; routing y auth reales pendientes de prueba, sin cambio de Gateway.
+- Carga inicial limitada a PDF, firma y MIME/extensión, límites de tamaño de Storage. No equivale a sanitización/antimalware ni validación de contenido. Registro Operations obtiene nombre, MIME y checksum desde Storage, no desde el usuario; verifica coincidencia ID, checksum hexadecimal de 64 caracteres y tamaño. Registra actor/fecha de registro en UploadedBy/UploadedAtUtc actuales (aún falta obtener actor y fecha de carga reales desde metadata Storage si difieren). Advisory lock por archivo, índice único existente StorageFileId, versionado de expediente y Outbox para registro. Se reutiliza almacenamiento/dedup existente por referencia de etapa; ambas pestañas usan ID idéntico y no crean archivos nuevos. No se certifica dedup físico entre cargas independientes de distintas etapas. Pendientes compensación de archivo huérfano, ciclo de reemplazo/retención e integración de carga/registro.
+- Auditoría OperationsAuditWriter y eventos operations.document.registered.v1, operations.document.reviewed.v1 y operations.case.updated.v1; payloads realtime con IDs/versiones, no bytes ni nombres o motivo. Reutiliza Outbox/Inbox/Redis/SignalR actuales; no se verificó entrega, recuperación ni revocación en vivo. El review no modifica el archivo físico. Se niega extracción legacy de documentos con OwnerStageId; nuevo circuito de extracción pendiente.
+- Auth: operations.document.upload/edit/validate/delete registrados con nombres españoles y prueba catálogo. No se crean roles ni se conceden grants automáticos. Edición y eliminación solo catálogo, no comandos nuevos; lectura transversal usa acceso existente al caso. Política de scopes por equipo y retención pendiente.
+- Web: mismo registro v2 en Documentación y Origen, utilidad operacional de filas por versión, validación caseId/sequence para descartar respuestas tardías, DhCard/DhDataTable/DhBadge/DhButton existentes, fetchBlobClient con JWT y ruta protegida; se conserva UI anterior si feature deshabilitada. No se introducen nuevos componentes DH ni librerías. Uploader, visor, revisión, organización visual por área/país/tramo, i18n, responsive y ambos temas pendientes. No se afirma que el usuario pueda cargar y revisar desde la nueva UI.
+- Riesgo preexistente observado: StorageEndpoints legacy /files/{id}/content y POST /files usan AllowAnonymous, comprobación de scope condicional para usuarios autenticados; metadata genérica no verifica pertenencia de IDTRA. Registro legacy Operations acepta StorageFileId y metadata del cliente sin verificar vínculo. El namespace nuevo está aislado, pero rutas legacy y documentos comerciales/históricos requieren remediación específica, incluyendo evitar apropiación de ID nuevo no registrado a través de POST legacy y acceso por referencias heredadas, verificar rutas auxiliares y permisos directos. No activar hasta resolver estos riesgos, completar migración/autorización y validación. No se bloquean globalmente rutas existentes sin inventario de consumidores.
+- Versiones base: Operations 0.39.3, Storage 1.5.0, Auth 1.24.0, Web 1.146.5, System/global 1.146.5. Sin publicación de versiones; SemVer final, metadata, manifiesto y CHANGELOG F9 para único release acumulado. Pricing/Config/Gateway/AuditLogs sin cambios en F4.
+
+### Evidencia de validación
+
+- Relectura de catorce archivos reales desde ramas y 21 comprobaciones estáticas: 21/21 correctas. Cubrieron migración aditiva, concurrencia, misma pertenencia/clase, allowlist, scopes y etapa, metadatos Storage, idempotencia, exclusión namespace de rutas genéricas, referencia inmutable, carga protegida, firma PDF, autorización delegada, flags, ausencia de redirects, auditoría/outbox, descarga no-store, scopes en catálogo, vista compartida, ruta cliente y suite prebuild. Son inspecciones de fuente, no ejecución de backend.
+- Ejecución local aislada sobre copias byte-idénticas de archivos GitHub, verificados por git hash-object: src/modules/operations/utils/operationalDocumentRows.ts = 3de2c956144856ecd2cb5c45c90628e9abe317a9; tests/operationsOperationalDocumentRows.test.mjs = dfc1b5c71b8c3ce73d16ede993f2006e3a260bfe. Comando: node --experimental-strip-types --test tests/operationsOperationalDocumentRows.test.mjs. Resultado TAP 3 pass, 0 fail, 0 skipped (Node v22.16.0). Casos: mismas referencias en ambas vistas, respuesta de otro caso/deshabilitada no muestra filas, historial sin versiones repetidas. Esto no es prueba de componente Vue, autorización backend, Storage, ni descarga.
+- MSTest de política Operations, Storage y Auth añadido/actualizado, no ejecutado. Entorno revalidado: dotnet y docker no disponibles; git ls-remote falla DNS a github.com (exit 128); Node y tsc disponibles sin checkout completo. No se ejecutó restore/build/test .NET, migración, CI completo, typecheck/lint/build Web, ni pruebas E17/E18/E32/E33/E34/E35. No hay staging ni producción.
+
+### Criterios pendientes y salida
+
+F4 parcial: pruebas de seguridad end-to-end con dos departamentos/otro IDTRA, permisos directos Storage, gateway y todos los caminos legacy; clasificación/migración histórica verificada, modelo tramos/país y autor/fecha de carga reales, carga/revisión UI con componentes DH, edición/reemplazo y retención, protección de contenido/antimalware, recuperación de fallos y huérfanos, autorización de extracción, realtime y regresiones. No activar flags. F5–F10 pendientes por dependencia; ningún PR, merge, staging ni despliegue. No se declara fase validada.
