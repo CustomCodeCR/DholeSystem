@@ -65,7 +65,7 @@ PRs abiertos que requieren reconciliación: Operations #49/#50, Pricing #355/#35
 | 3 Origen | Parcial | Matriz de perfiles, cálculo temporal, GET autorizado y guardado parcial; 6 pruebas Web correctas; formularios completos, persistencia y .NET pendientes |
 | 4 Documentación | Parcial | Registro protegido, Storage por etapa, scopes, consulta Web y 3 pruebas Node; migración, seguridad E2E, carga/revisión UI e histórico pendientes |
 | 5 Transiciones | Parcial | Motor y catálogo inactivo, transferencia manual deshabilitada, recibo y pool, checklist Web; 6 pruebas Node; .NET/DB/E2E y aprobación pendientes |
-| 6 DCSA | Pendiente | Depende de F0/F1/F3 y homologación |
+| 6 DCSA | Parcial | Núcleo canónico FCL, correlación y retry, consulta de cobertura y UI; 5 pruebas Node; adaptadores, persistencia, homologación y E2E pendientes |
 | 7 Tránsito/Destino | Pendiente | Depende de fases anteriores |
 | 8 Realtime | Pendiente | Validación transversal |
 | 9 QA/release | Pendiente | E01–E36: 0 ejecutadas |
@@ -326,3 +326,82 @@ HEADs comparados contra develop: Operations 1812eb4cc3dde67b5e0685741fd09355e804
 ### Criterios pendientes y salida
 
 F5 parcial: aprobación real de plantillas por equipo/modo, permisos de administración Config/validación de metadata e aislamiento por empresa; modelo de tramo F1/F7, fuentes confirmadas F2/F3/F4, historial de acceso, alcance de pendientes comerciales, definición de responsable por requisito, salida posterior a transferencia, política de excepciones y reapertura, automatización solo tras autorización, pruebas transaccionales simultáneas/duplicados, pool elegible y vacío, fallos Auth/Redis, notificaciones y revocación, migraciones y UI. No activar OperationsTransitions:Enabled. No se inició F6 por dependencias F0/F1/F3 aún parciales; preparar homologación documental y credenciales autorizadas en su fase, sin afirmar integración. F0–F5 parciales, F6–F10 pendientes; ningún merge ni despliegue. Producción no autorizada.
+
+
+## FASE 6 — ejecución parcial (2026-11-28)
+
+Contrato maestro reabierto: DHOLE_Operations_Coordinacion_Origen_Codex(1).md, 738 líneas, 73853 bytes, SHA-256 9f695bcbb7d39441ac07f0e31635d3071f073431a2f5658b298013f98a8182d3. Se cotejó la sección 6.1–6.5, criterios de salida y E22–E26. F0–F5 permanecen parciales. Se implementan tareas independientes; no se considera una homologación ni se habilita un proveedor.
+
+### Commits F6
+
+Todos en feature/operations-origin-workflow.
+
+| Repo | SHA | Cambio |
+|---|---|---|
+| Operations | 0741a81fb77fc72c1a17b17b5cccb76d060273ab | Observación canónica, correlación y conciliación de datos |
+| Operations | 522778a029fcbe67fa9a2018da44533757402fbf | HMM y catálogo explícito de candidatos |
+| Operations | f47135b269d496f3173bb1ca2338ce504064ac7e | Separación del mapeo FCL de producto LCL no verificado |
+| Operations | ed2b8ff359c750ce0ee8f934346da1fd58a1d5f7 | Decisión acotada de reintento |
+| Operations | 2e1a2b484041d990a51e66065f6f0355b50e63b8 | Gate de conexión, capacidad y cuenta |
+| Operations | 5b727e5c7c6c4a523fdecdbb567df51caed60516 | MSTest de observaciones y retry |
+| Operations | b0c0da1304f58ccbd2f136b690adac253db1e9e9 | GET de cobertura y estado por expediente |
+| Operations | b7c2788d6dad180d541653c964a9889b677d2c72 | Distingue transporte desconocido y no aplicable, conserva permisos |
+| Operations | 1875d89e1fdd851030657870d8b87ee09bc45f62 | Correlación por sentido de escala, metadatos de fuente y recepción |
+| Operations | e7916ce5745e7d3ccc1ebeff490931ccda63ed6b | Pruebas de sentido y trazabilidad |
+| Web | 5a7a65dfe45d22abbbf45a2602a41afa9e102da9 | DTO y cliente REST de estado |
+| Web | c8a0c6cff0588034bfd342952ee3b0e25c769af4 | Helper de presentación fail-closed |
+| Web | d7f2fc43e7d604219320edcae0a5049898f95992 | Indicador en vista existente con componentes DH |
+| Web | add4c4e71069dc08b403f563124a6e5bf68d1380 | Cinco pruebas de comportamiento Node |
+| Web | fcdfb3cff4b2bf0fd30e771f01c608410fba1e31 | Inclusión en suite UX prebuild |
+
+HEADs verificados mediante compare contra develop: Operations e7916ce5745e7d3ccc1ebeff490931ccda63ed6b (51 ahead/0 behind), Web fcdfb3cff4b2bf0fd30e771f01c608410fba1e31 (24/0), Auth cd6ed7bd0f305f58ea302317c12e993af7756925 (6/0), Config 38e10f49f4b7db22a92115d8a865e22f2009f044 (3/0), Storage 89c66a5e68960944edee527215f8d6bc3bb55543 (5/0), Pricing bc2d3adecba6d2ea4dfe7d59b8cf6bb4f3fc46cf (3/0), System e6091d15d7257878927e965845a542f1b1e5fcc9 antes de este registro (6/0). 15 commits funcionales y pruebas más este registro; 99 acumulados tras guardarlo. Sin PR/merges/despliegue.
+
+### Inventario documental de candidatos (consulta pública 2026-11-28)
+
+Fuentes oficiales base:
+- DCSA, adopción declarada por miembros: https://dcsa.org/about-us/members
+- DCSA, alcance de conformidad y distinción de versiones: https://dcsa.org/standard-conformance
+- DCSA, Track & Trace: https://dcsa.org/standards/track-and-trace ; guía 2.2 https://reference.dcsa.org/content/standards/guidelines/implementation-guides/implementing-track-and-trace (resultado indexado, apertura directa devolvió 403); DCSA distingue también 3.0.0 publicada recientemente. No tratar 2.2 y 3.0 como mismo contrato.
+- Catálogos oficiales de códigos de evento: https://models.dcsa.org/2024Q4/EARoot/EA5/EA2/EA6/EA7/EA1/EA1/EA2575.htm y https://models.dcsa.org/2024Q4/EARoot/EA5/EA2/EA6/EA7/EA1/EA1/EA2640.htm . ACT/EST/PLN y DEPA/ARRI informan el modelo canónico, no certifican una API de naviera.
+
+TNT = Track & Trace; CS = Commercial Schedules; OVS = Operational Vessel Schedules; BL = Bill of Lading. La columna de adopción resume la publicación DCSA, no acceso concedido a DHOLE ni cobertura de campos efectiva. Beta no equivale a producción. Todo candidato está DESHABILITADO en esta entrega. Para todos: acceso solicitado/concedido no acreditado; cuenta, scopes y credenciales no verificados; sandbox/producción no autorizados; no llamadas, contratos por proveedor ni pruebas reales. Salvo los datos de documentación pública explícitos debajo, endpoint/base URL, auth específica, cuotas, callbacks, filtros y OpenAPI completo quedan pendientes de obtener/verificar. No se registran secretos.
+
+| Naviera | Producto/versión públicamente descritos | Portal / evidencia pública y limitaciones | Estado DHOLE |
+|---|---|---|---|
+| MAERSK FCL | TNT 2.2; Booking 2 beta; OVS 3 beta; BL 2 según DCSA | https://developer.maersk.com/api-catalogue/Track%20and%20Trace%20Plus/Learn-more ; https://developer.maersk.com/support/faqs ; https://developer.maersk.com/api-catalogue/ocean-commercial-schedules/Learn-more . Portal describe REST/EDI/webhook, productos OAuth2 client credentials según FAQ; falta producto exacto, OpenAPI, sandbox, cuota y permiso de cuenta. | Pendiente |
+| MAERSK LCL | Producto LCL Booking separado | https://developer.maersk.com/api-catalogue/lcl-booking/Learn-more ; no inferir TNT FCL, acceso a HBL, lectura de consolidado o permiso de escritura a partir de ficha comercial. | Pendiente |
+| MSC | TNT 1.2/2.2, OVS 3, CS 1 según DCSA | https://www.msc.com/en/newsroom/stories/customer-testimonial-how-mscs-track-and-trace-api-improve-shipment-visibility ; documentación específica de suscripción/alta pendiente de validación contractual. | Pendiente |
+| CMA_CGM | TNT 2.1/2.2, OVS 3, CS 1, BL 2 según DCSA | https://api-portal.cma-cgm.com/products/visibility describe GET /events; API key pública y OAuth2 privado según relación comercial; indica limitaciones en eventos shipment y suscripciones. No inferir acceso privado. | Pendiente |
+| HAPAG_LLOYD | TNT 2.2, OVS 3; CS 1 beta, BL 3 beta según DCSA | https://api-portal.hlag.com/ (enlazado por DCSA); contrato detallado y credenciales pendientes. | Pendiente |
+| ONE | TNT 2.2, OVS 3, CS 1, Booking 2 beta, BL 3 (ISS) según DCSA | https://www.one-line.com/all-digital-solutions/one-developer-portal/api-and-edi-catalog/track-trace ; documentación indexada indica GET /v2/events, filtros booking/BL/equipo y recomendación 60 llamadas/min, no cuota contratada; apertura directa 403. | Pendiente |
+| EVERGREEN | TNT 2.2, OVS 3, CS 1, BL 3 beta según DCSA | https://www.evergreen-line.com/ (portal enlazado por DCSA); especificación/autenticación y alcance contractual pendientes. | Pendiente |
+| HMM | TNT 2.2, Booking 2, BL 3 según DCSA | https://apiportal.hmm21.com/ (enlazado por DCSA); falta acceso y contrato específico. Se incorpora código candidato HMM al registro existente. | Pendiente |
+| YANG_MING | TNT 2.2, OVS 3, BL 3 beta según DCSA | https://e-solution.yangming.com/e-service/EDI/EDI_Request.aspx?FormType=API ofrece solicitud de API TNT 2.2. No se realizó solicitud externa. | Pendiente |
+| ZIM | TNT 2.2, OVS 3 según DCSA | https://api.zim.com/ (enlazado por DCSA); contrato específico pendiente. | Pendiente |
+| PIL | TNT 2.2 según DCSA | https://api.pilship.com/?productId=91 muestra Swagger y ruta GET /tnt/v2/events. No se llamó endpoint ni se verificó el contrato completo. | Pendiente |
+| COSCO | Plataforma propia de cargo tracking; versión DCSA no acreditada | https://elines.coscoshipping.com/ ; no se supone equivalencia DCSA. | Pendiente |
+| OOCL | Candidato existente; versión DCSA y producto de API no acreditados | No se obtuvo contrato oficial de API suficiente para adaptador. | Pendiente |
+
+Total: 12 códigos candidatos FCL y un alcance LCL exclusivamente MAERSK. No se ha acreditado homologación DHOLE de ninguno. El catálogo de candidatos no es un catálogo de navieras SRM ni prueba de cobertura. No se implementó adaptador específico por proveedor: falta la revisión completa de OpenAPI, auth, sandbox y autorización, conforme a 6.1. El núcleo común usa conceptos DCSA, no URLs ni credenciales inventadas.
+
+### Implementación y límites
+
+- Reutiliza OperationsCarrierConnection, OperationsCarrierCapability, registro de candidatos y scopes existentes; no crea otro microservicio ni nueva librería. No modifica Config, Gateway, Pricing, Storage, Auth, AuditLogs ni Notifications en F6. No registra/activa conexiones de terceros ni invoca APIs externas.
+- OperationsCarrierObservation: contrato canónico interno de observación y vínculo por empresa, conexión, SRM provider, carrier, producto/versión, booking, transport call, ubicación, sentido DEPARTURE/ARRIVAL, equipo si está disponible, CaseId y LegId. Exige estado ACTIVE/VERIFIED con evidencia y fechas del registro, además de coincidencia exacta del producto/versión y cuenta. La autenticación real del adaptador debe comprobarse externamente; esos flags no constituyen una prueba de autenticidad. Rechaza cero/múltiples coincidencias, incluyendo booking común o equipo histórico; no realiza fan-out automático. Requiere identificador estable de tramo aún no persistido por F1/F7. Maersk LCL permanece producto separado y no pasa por mapeo FCL. No integra Aéreo ni transportistas terrestres de Estados Unidos.
+- Mapeo inicial de seis campos canónicos de fecha/instante: salida y llegada, cada una planificada, estimada y real, mediante TRANSPORT/VESSEL, DEPA/ARRI y PLN/EST/ACT. Rechaza ACT futuro más allá de una tolerancia técnica provisional de cinco minutos y eventos creados en futuro. No transforma LOAD/STUF en salida ni un ETD vencido en ACT. Conserva IDs, producto, versión, timestamp del evento/creación/recepción y huella SHA-256, con fechas UTC en candidato. No analiza payload bruto ni sustituye reglas de clasificación por proveedor. El método devuelve propuesta; no modifica OpeningDataJson, OriginProgress, Pricing o transiciones.
+- Reconcile separa DUPLICATE, EVENT_ID_CONFLICT, IGNORE_EMPTY, UNCHANGED, REVIEW_REQUIRED, HISTORICAL_ONLY, PROPOSE_UPDATE. No borra datos válidos ni reemplaza manual confirmado. La clave combina empresa/conexión/producto/versión/event ID; huella normalizada para detectar conflicto. Persistencia/índices de Inbox y política de dedup interversión, correcciones/withdrawals, historial y reconciliación humana siguen pendientes; esta lógica sola no garantiza idempotencia durable.
+- OperationsCarrierRetryPolicy: decisión pura de retry para lecturas fallidas, 401/403 requieren revisión y no reintento, 404/422 revisión, fallos transitorios/408/429/5xx con backoff exponencial y jitter, máximo cinco intentos y respeta Retry-After posterior. Cifras 30 s base / cinco intentos son defaults técnicos provisionales, no cuotas de proveedor. Todavía no existe ejecutor, almacenamiento de intentos, rate limiter por cuenta, scheduler ni webhook autenticado. No altera el último dato exitoso.
+- GET /api/operations/carrier-integration-coverage con scope carrier.connection.read y empresa concreta: lista candidatos y marca registro existente REVIEW_REQUIRED, o NOT_CONFIGURED. No expone detalles de conexión ajena ni secretos. enabled=false y lastSuccessfulSyncAt=null explícitos. GET /api/operations/cases/{id}/origin/carrier-sync-status con origin.read, acceso al IDTRA y filtro departamental; clasificación FCL/LCL marítima sin configurar, multimodal/desconocida en revisión, transporte fuera de alcance cuando identificado. No inferir carrier desde nombre o convertir catálogo ID a SRM ID; vínculo pendiente. manualWorkflowUnchanged=true no concede permiso de editar. Ambas rutas solo lectura, no-store, no llaman a naviera ni cambian contratos legacy. No se emite un evento de negocio inexistente.
+- Web reutiliza DhCard y DhBadge en OperationsCaseDetailView.vue, cliente REST y helper de presentación, guardas caseId/version/sequence, error explícito sin indicador verde ni timestamp ficticio. Conserva flujo manual y hook realtime existente de expediente. No crea componentes DH ni cambia sistema visual. No hay sync manual, alertas de ETA/buque, resolución de conflictos o estado real de sincronización. Falta i18n/temas/responsive y pruebas de Vue.
+- No hay migraciones F6; persistencia de eventos/observaciones y Outbox/Inbox debe coordinarse con modelo de tramos F7 y F8. No se simula entrega SignalR/Redis ni notificación a cliente. No se añaden grants. Versiones base Operations 0.39.3, Web 1.146.5, System/global 1.146.5; cambios MINOR previstos, versiones definitivas/CHANGELOG/manifiesto F9, no publicados.
+
+### Validación
+
+- Node v22.16.0: node --experimental-strip-types --test tests/operationsCarrierStatusPresentation.test.mjs -> 5 passed, 0 failed, 0 skipped. Copias locales verificadas byte por byte con git hash-object contra blobs GitHub: helper 18dc88be7422a0722e6b88f576151801e4e5dd63, test 30ec5b495faebb8e735c42f68f6f2de9304e4942. Casos: no éxito ficticio, caso/versión incorrectos, error de consulta, clasificación ambigua/no aplicable, estado inesperado. Se integra a test:operations:ux del prebuild.
+- 27/27 comprobaciones estáticas en diez archivos remotos, más 3/3 comprobaciones posteriores de sentido de escala, metadatos de fuente y test correspondiente: 30/30. No equivalen a compilación ni ejecución de backend.
+- Seis métodos MSTest escritos para registro no autorizado, alcance FCL/LCL, correlación negativa, fechas/sentido, duplicados/conciliación y reintentos. No ejecutados. No se efectuó homologación ni prueba contractual por proveedor, servidor simulado, ni prueba E22–E26 completa.
+- Entorno: Node 22.16.0, tsc 5.8.3, git disponibles; dotnet/docker/psql no disponibles. git ls-remote falla DNS github.com (exit 128). Consulta CI por HEAD de Operations/Web: cero workflows PR y cero estados combinados devueltos; no evidencia CI aprobada; wrapper limitado a runs de PR. Build .NET/Web, tests de integración, TypeScript completo/lint, PostgreSQL, Redis/SignalR y staging siguen pendientes.
+
+### Criterios pendientes / salida
+
+F6 parcial: OpenAPI y adaptadores específicos homologados, piloto Maersk FCL y Maersk LCL independiente, autenticación segura/cuenta, vínculos persistidos por tramo/equipo, evidencias con timestamp explícito y parser versionado, durable Inbox/Outbox y deduplicación interversión, programación y límites por proveedor, webhooks verificados, resolución de conflictos y UI de fuentes, documentos y demás campos, eventos/notificaciones reales, pruebas contractuales simuladas y reales autorizadas, E22–E26. Ningún proveedor activo, ninguna escritura ni consulta a producción. F7–F10 continúan pendientes, no están habilitadas para integración por dependencias; continuar trabajo independiente según orden del responsable. No PR, merge, despliegue ni afirmación de compilación.
