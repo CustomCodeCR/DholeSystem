@@ -60,7 +60,7 @@ PRs abiertos que requieren reconciliación: Operations #49/#50, Pricing #355/#35
 | Fase | Estado | Evidencia / pendiente |
 |---|---|---|
 | 0 Auditoría | Parcial | Inventario remoto, ramas, mapa inicial, ADR; baseline bloqueado |
-| 1 Modelo/permisos | Pendiente | Depende de F0 |
+| 1 Modelo/permisos | Parcial | Candidato de navegación v2 y autorización de etapa, 8 commits; falta compilación, pruebas, modelo de tramos y activación UI |
 | 2 Costos/Pricing | Pendiente | Depende de F1 |
 | 3 Origen | Pendiente | Depende de F1 y contratos |
 | 4 Documentación | Pendiente | Depende de F1/F3 |
@@ -73,4 +73,47 @@ PRs abiertos que requieren reconciliación: Operations #49/#50, Pricing #355/#35
 
 Decisiones pendientes del contrato: GCF, campos aéreos, reglas de transición y discrepancias bloqueantes, distribución de costos multi-IDTRA, cardinalidad Booking/HBL/MBL, entrada multimodal, capacidades DCSA, avisos cliente y autorización producción. No fijadas en código.
 
-Siguiente fase habilitada: ninguna hasta completar los criterios de F0. Continuar investigación independiente permitida. Este registro no modifica el manifiesto del release activo ni declara nuevas versiones.
+Siguiente fase habilitada para validación e integración: ninguna hasta completar criterios de F0 y F1. Por orden expresa del responsable se inició trabajo independiente de F1 en ramas intermedias, sin declarar F0 validada. Este registro no modifica el manifiesto del release activo ni declara nuevas versiones.
+
+
+## FASE 1 — ejecución parcial (2026-11-28)
+
+Contrato completo cotejado con adjunto SHA-256 9f695bcbb7d39441ac07f0e31635d3071f073431a2f5658b298013f98a8182d3. F0 sigue parcial por baseline bloqueado; se avanzó en tareas de F1 aisladas y reversibles por solicitud expresa. No se valida F1.
+
+### Commits funcionales y de pruebas
+
+Todos sobre feature/operations-origin-workflow.
+
+| Repositorio | Commit | Cambio |
+|---|---|---|
+| DholeOperationsService | a0473879f421d6c73ba7cf59497647ad7de81170 | CanEditAssignedStageAsync: caso visible, estado vigente, membresía activa, equipo/empresa/departamento y asignación no liberada |
+| DholeOperationsService | 6f50ef9feee2ca937030ef995c09e48df1eaa415 | Reutiliza política de etapa en workspace; agrega GET /cases/{id}/tabs/v2, preserva /tabs |
+| DholeOperationsService | 5b46c586ecac55b7c3f4d4c7880450193f3697b2 | Referencia API en proyecto de pruebas de integración |
+| DholeOperationsService | 69034a301b1047f03d81f3fd2dcdb6242f37c9ce | OperationsStageAccessPostgresTests: acceso correcto, tenant/scope incorrectos, etapa inexistente, equipo inactivo, etapa completada, revocación con expediente aún visible por Tránsito |
+| DholeOperationsService | 2d9b21ca2918b597ccae50042ca6c654d4d32662 | Scopes de lectura y país combinados con filtro existente en contrato v2 |
+| DholeAuthService | 11e4694e50150b14675090d0519be651e655ecea | 5 scopes nuevos de lectura/país, sin cambiar política de grants de membresía |
+| DholeAuthService | 5a340c556f6d6b12c90fe8a6340f037525a497ae | Actualiza prueba de catálogo a 41 scopes y verifica nuevos códigos |
+| DholeWeb | afb64614a2efb45e368377aee006f279ff63eb16 | Tipo OperationsCaseTabsV2, OperationsTabCodeV2 y cliente caseTabsV2, sin activar vista nueva |
+
+HEADs verificados por compare contra develop: Operations 2d9b21ca2918b597ccae50042ca6c654d4d32662 (5 ahead, 0 behind), Auth 5a340c556f6d6b12c90fe8a6340f037525a497ae (2/0), Web afb64614a2efb45e368377aee006f279ff63eb16 (1/0). Pricing y Config siguen idénticos a develop. Ningún merge.
+
+### Contratos, decisiones y compatibilidad
+
+- GET /api/operations/cases/{id}/tabs/v2: RESUMEN, QUO, DOCUMENTACION, COORDINACION_ORIGEN, TRANSITO, DESTINO. Solo metadatos; autorización de caso previa; QUO bloqueada hasta proyección por responsabilidad; Documentación solo indica consulta potencial, no cambia permisos de archivos; Destino y Tránsito de solo lectura en v2, no se añaden escrituras. Vista legacy sigue usando /tabs. No confundir contrato v2 con UI terminada ni con seguridad de proyecciones legacy.
+- Scopes: operations.transit.read, operations.destination.read, operations.destination.cr, operations.destination.pa, operations.destination.all. Compatibilidad con operations.transit.manage, operations.panama.manage, operations.costa-rica.manage. Nuevos grants de destino requieren scope de acción y país (o all explícito), además de acceso y filtro por departamento. No se cambia OperationsTeamScopePolicy ni se crean roles. No se amplían permisos generales de Pricing.
+- Se reutiliza filtro de casos y política de claims existente; se mantiene bypass de administrador preexistente, no se inventan nuevos privilegios. Para edición, se exige membresía de equipo vigente y coincidencia de empresa/departamento; la comprobación de scope de acción permanece en cada caller. No se resuelve aún acceso histórico independiente. Pendiente probar traducción SQL y posibles regresiones de aperturas y supervisores.
+- OperationsDbContext contiene índice único (CaseId, DepartmentCode) en OperationsCaseStage. Debe migrarse cuidadosamente para permitir tramos repetidos, con revisión de SingleOrDefault por departamento y consumidores. No se hizo migración ni backfill especulativo.
+- No hay cambios en documentos, costos, eventos, Outbox/Inbox, Redis Streams o SignalR: cambios de autorización y contrato de lectura usan infraestructura actual; escrituras existentes conservan su publicación. Verificación realtime pendiente.
+- No se crean componentes DH ni se modifica UI legacy, navegación definitiva pendiente. Sin nueva librería o estilos.
+- Versionamiento: se acumulan commits en un solo candidato no publicado; versiones observadas siguen Operations 0.39.3, Auth 1.24.0, Web 1.146.5 y global 1.146.5. Asignación final de SemVer, manifiesto, metadatos y CHANGELOG pendientes F9, conforme a contrato 9.4; no declarar release válido antes de ello. No sobrescribir manifiesto activo.
+
+### Verificación ejecutada
+
+Lectura de nueve archivos reales desde ramas y doce comprobaciones automatizadas estáticas mediante JavaScript: 12/12 correctas. Comprobaciones: orden exacto seis pestañas, coincidencia tipos Web/servidor, rutas antigua/nueva, autorización caso, QUO bloqueada, condición acción+país, membresía/equipo/asignación, seis llamadas al nuevo método (cinco existentes y una v2), scopes declarados y cubiertos por prueba, ausencia de nuevos grants automáticos de equipo, archivo de prueba PostgreSQL y referencia API, vista legacy sin activación. Son verificaciones de texto fuente, no compilación ni ejecución de C# ni prueba de comportamiento.
+
+Entorno local revalidado: dotnet --info -> command not found; git ls-remote https://github.com/CustomCodeCR/DholeOperationsService.git refs/heads/develop -> Could not resolve host: github.com; docker --version -> command not found; node v22.16.0/npm 10.9.2 disponibles pero sin checkout. Pruebas MSTest añadidas, no ejecutadas. TypeScript/lint/build, migraciones, CI, E01–E36, seguridad de endpoints/SignalR y staging no ejecutados.
+
+### Criterios pendientes
+
+F1: modelo persistente por tramos/país, perfil de coordinación y referencias aditivas; política completa de acciones y lectura histórica; permisos restantes; DTO y endpoints de costos filtrados (incluido legacy), documentación y descargas seguras; UI definitiva con seis pestañas y conservación de Finanzas, Panamá y Costa Rica; migraciones, regresiones y CI. No se declara F1 validada. F2–F10 permanecen pendientes según dependencias. No se abrió PR, no se integró develop/master ni se desplegó staging/producción. Ninguna producción autorizada.
+
