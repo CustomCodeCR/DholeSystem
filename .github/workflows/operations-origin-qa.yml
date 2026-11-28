@@ -1,0 +1,25 @@
+name: Operations origin QA evidence
+on:
+  pull_request:
+    branches: [develop, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  operations-origin-qa:
+    name: Operations origin acceptance gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check candidate acceptance evidence
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+          manifest = json.loads(Path("release-manifest.json").read_text())
+          if manifest.get("releaseId") == "DH-20261128-OPERATIONS-ORIGIN":
+              subprocess.run(["python3", "scripts/verify_operations_origin_qa.py"], check=True)
+          else:
+              print("Operations origin candidate not selected")
+          PY
