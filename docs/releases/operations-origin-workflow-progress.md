@@ -1,0 +1,76 @@
+# Coordinación de Origen — Registro de ejecución y ADR preliminar
+
+Fecha: 2026-11-28. Contrato: DHOLE_Operations_Coordinacion_Origen_Codex.md (SHA-256 del adjunto: 9f695bcbb7d39441ac07f0e31635d3071f073431a2f5658b298013f98a8182d3).
+Estado: FASE 0 PARCIAL; no es un release ni una certificación de CI.
+
+## Inventario observado
+
+| Repositorio (CustomCodeCR) | develop SHA | master SHA | develop versión | master versión | ahead/behind de develop |
+|---|---|---|---|---|---|
+| DholeOperationsService | 6caffd6fb094a627c76e6d3180d253001122da36 | 076f8a7b1ef85f8ff0c2687954746d4d62935a2b | 0.39.3 | 0.17.0 | 401/82 |
+| DholeWeb | ad5753cf3d01ac4b2466e618fe51bdfab2368ed5 | 53d314e4c52bc9f608731ea0d8df60871766df75 | 1.146.5 | 1.146.5 | 6581/1991 |
+| DholePricingService | c6422e79dfdab8a4039349dbf11aa89d065ac17b | a469327d59e836d6fe743aaf5c91184105e33994 | 1.35.3 | 1.35.3 | 2150/518 |
+| DholeAuthService | 0609f5fcf60351c85b278825c53c26e612a9040d | 590ba1432a27e27acfb6e666887fe674881cb898 | 1.24.0 | 1.18.0 | 301/95 |
+| DholeConfigService | 6c89ee7be07c822feaabd9d0b7eeaf5d1e67d2e8 | 6712473ea49f9a463f149978177d29c5268ba84b | 1.12.0 | 1.12.0 | 152/58 |
+| DholeApiGateway | 79978c5d133b5c5db36cdc547e3d752eb4069d40 | 04dc77aa2cf40cf446fd6c7ea1126ed3c471b548 | 1.11.1 | 1.11.1 | 191/32 |
+| DholeStorageService | eab36c5fb852616007be78762d1f214aba09d0c2 | 91fad9b20a752d2b882a1558661a7525d04b403a | 1.5.0 | 1.2.3 | 57/4 |
+| DholeNotificationsService | d9dd54f917bb685750211d51ab8c058674fba447 | d4a63060334f63c9e530191b9275fcbac8569504 | 1.9.1 | 1.9.1 | 116/26 |
+| DholeAuditLogsService | e89cdb723dc55ac4588b5a75d5b697d10a896305 | 4dcfb7608627de8adce12ef4479f8fc45f39a433 | 1.6.0 | 1.2.1 | 42/0 |
+| DholeCRMService | efaefa0c0984ab3e237f4b7a6271e9f86ccfabe1 | 1576938fef6b88b98f63887222b127203f266c80 | 1.47.0 | 1.43.1 | 657/326 |
+| DholeSystem | e0b9fa3ba589e9c66c7b948e9a9f783be70dbc44 | 10e5d67644ef12d7cfb3bb20bf34b2ec74fd0f9d | 1.146.5 | 1.146.5 | 1973/1009 |
+
+GitHub reporta permisos push para los once repos. Se crearon ramas feature/operations-origin-workflow desde los SHA develop anteriores en Operations, Web, Pricing, Auth, Config y System. Gateway, Storage, Notifications, AuditLogs y CRM quedan bajo evaluación de impacto: no crear cambios artificiales. No se modificaron ramas protegidas.
+
+Manifiesto central: DholeSystem/release-manifest.json; versión global observada 1.146.5, release DH-20261127-PRICING-HOSTED-BUILD, status candidate-ci-staging-pending. No sobrescribir ese release ni el manifiesto realtime histórico docs/realtime/release-manifest.yaml. El manifiesto central lista además DataExtraction 1.9.0, AI 1.9.0, Reports 1.8.1, Content 1.5.0, Agent 1.6.0 y DynamicsConnector 1.5.0 (declaraciones del manifiesto, no verificadas individualmente). Tags y versiones publicadas pendientes de comprobación; MINOR previsto, sin reservar versión.
+
+PRs abiertos que requieren reconciliación: Operations #49/#50, Pricing #355/#356, Web #1050/#1061, System #814/#826/#927. No cerrar, fusionar o sobrescribir trabajo ajeno. Las comparaciones demuestran divergencias: la promoción debe aislar el release sobre master y revalidar; no fusionar develop completo.
+
+## Mapa de código observado
+
+- Operations: src/Dhole.Operations.Domain/Models/OperationsCase.cs contiene case, stage, equipo, miembros, reglas y asignaciones, con versión optimista. Extender identidad de tramo de manera aditiva.
+- src/Dhole.Operations.Api/Security/OperationsCaseAccess.cs centraliza filtrado de expedientes por tenant, scope, equipo y asignación; preservar y extender por área/tramo, incluidos accesos históricos explícitos.
+- src/Dhole.Operations.Api/Endpoints/OperationsCaseWorkspaceEndpoints.cs expone tabs/workspace, planning y peso real. Actualmente hay tabs separadas PANAMA, COSTA_RICA, FINANZAS y DOCUMENTACION; conservar capacidades anteriores mientras se construye la nueva navegación.
+- src/Dhole.Operations.Api/Endpoints/OperationsCommercialReviewEndpoints.cs contiene vinculación QUO manual con transacción, concurrencia, outbox y comparación comercial; src/Dhole.Operations.Domain/Models/OperationsQuoteDiscrepancyReview.cs conserva revisión/alternativa, fingerprint y resultado Pricing. Extender flujo, no duplicarlo. Revisar filtrado de comparison.Rows, historial y payload por responsabilidad; no se ha demostrado fuga.
+- src/Dhole.Operations.Domain/Models/OperationsDocument.cs ya conserva StorageFileId y versiones sin binarios; extender propietario/tramo y autorización de descarga.
+- Paths localizados por diff (lectura detallada pendiente): OperationsDbContext, OperationsCaseStore, OperationsCommercialSnapshotReader, OperationsQuoteComparison, OperationsOriginRouting, OperationsOriginStatusPolicy, OperationsTeamResponsibility, OperationsOutboxFactory, OperationsRealtimeRelay, OperationsHub, OperationsInboxConsumer, OperationsOutboxPublisher, OperationsPricingAcceptanceInboxWorker, OperationsPricingReviewResolutionInboxWorker, OperationsOriginAssignmentWorker, OperationsOriginTransferPostgresTests y OperationsQuoteComparisonTests.
+- Web: src/modules/operations/views/OperationsCasesView.vue y OperationsAperturesView.vue usan DhDataTable/DhTableColumn, DhDrawer, DhModal, DhBadge, DhButton, DhInput, DhSelect, DhTextarea, DhCard. CasesView usa operationsApi, useOperationsCaseRealtime, useOperationsDashboardRealtime y useRealtimeListRefresh. Revisar workspace de detalle y catálogo completo DH antes de editar. No se autoriza componente nuevo.
+- AGENTS.md leído en Operations, Web y System: version.json, metadatos nativos, CHANGELOG y manifiesto; gate de versión obligatorio; no producción sin autorización. Falta leer instrucciones de restantes repos.
+- DCSA: búsqueda en rama por defecto sin resultados, no demuestra inexistencia en develop. Pendiente inventario de conectores, documentación oficial, credenciales autorizadas y pruebas por capacidad.
+
+## ADR preliminar (pendiente de validación contra código y baseline)
+
+1. Mantener OperationsCase como agregado operativo; extender etapas con identidad de tramo estable, propietario y país. Migraciones expand/contract, opcionales al inicio, sin borrar IDs ni documentos. Backfill determinista y revisión explícita de ambigüedades.
+2. Pricing mantiene autoridad sobre QUO; snapshots operativos con revisión/alternativa/linea/tramo y DTO de solo costo autorizado, diferencia decimal misma moneda/base, solicitudes idempotentes. Extender revisión existente; no duplicar circuito.
+3. Documentación referencia archivos existentes y conserva historial; autorización de recurso en API y Storage. Mantener acceso de documentos transversal sin otorgar edición cruzada.
+4. DCSA por capacidad comprobada, deshabilitada hasta homologación; separar fuente/valor manual confirmado, evento estimado/real, correlación por tramo, sin escrituras externas. No activar nuevas reglas de transición automáticas sin aprobación.
+5. Reutilizar Outbox/Inbox y SignalR existentes; publicar invalidaciones mínimas autorizadas, recuperar por REST, mantener concurrencia. Contratos aditivos y activación coordinada. Operations README indica despliegues automáticos para develop/master, por lo que revisar triggers y no merge master.
+6. Dependencias propuestas (no orden final de despliegue): Config/Auth -> Operations y contratos Pricing/Storage/Notifications -> Gateway -> Web; System coordina. Validar dependencias reales y migraciones antes de fijar orden.
+
+## Baseline y bloqueos
+
+- git --version: 2.47.3; node --version: v22.16.0; npm --version: 10.9.2.
+- git ls-remote https://github.com/CustomCodeCR/DholeOperationsService.git refs/heads/develop refs/heads/master: fatal: unable to access ... Could not resolve host: github.com.
+- dotnet --info: command not found. docker --version: command not found. No checkout local disponible.
+- Operations README y .github/workflows/ci.yml confirman dotnet restore DholeOperationsService.slnx --configfile NuGet.Config; dotnet build DholeOperationsService.slnx -c Release --no-restore --warnaserror; dotnet test DholeOperationsService.slnx -c Release --no-build --logger trx; CI usa PostgreSQL 16 y .NET 10.0.x. No ejecutados. CI configurado para PR/push develop/master y dispatch; no se ha disparado ninguna ejecución.
+- Consulta de workflows por SHA (limitada a PR) y combined status devolvió listas vacías en los seis repos con ramas. No prueba ausencia de runs ni CI verde. No se dispone de shell remoto/dispatch verificable en esta sesión. No crear PR incompleto ni cambiar protecciones para obtener CI.
+- Pendiente: clonar todos los repos en entorno autorizado, inspección completa, tags, colisiones, rama protections, baseline compilación/pruebas, pruebas de staging y proveedores. No se determinó versión nueva. No se cambió código funcional.
+
+## Progreso
+
+| Fase | Estado | Evidencia / pendiente |
+|---|---|---|
+| 0 Auditoría | Parcial | Inventario remoto, ramas, mapa inicial, ADR; baseline bloqueado |
+| 1 Modelo/permisos | Pendiente | Depende de F0 |
+| 2 Costos/Pricing | Pendiente | Depende de F1 |
+| 3 Origen | Pendiente | Depende de F1 y contratos |
+| 4 Documentación | Pendiente | Depende de F1/F3 |
+| 5 Transiciones | Pendiente | Depende de F1–4 |
+| 6 DCSA | Pendiente | Depende de F0/F1/F3 y homologación |
+| 7 Tránsito/Destino | Pendiente | Depende de fases anteriores |
+| 8 Realtime | Pendiente | Validación transversal |
+| 9 QA/release | Pendiente | E01–E36: 0 ejecutadas |
+| 10 Integración | Pendiente | Sin PR/merge/staging/master/producción |
+
+Decisiones pendientes del contrato: GCF, campos aéreos, reglas de transición y discrepancias bloqueantes, distribución de costos multi-IDTRA, cardinalidad Booking/HBL/MBL, entrada multimodal, capacidades DCSA, avisos cliente y autorización producción. No fijadas en código.
+
+Siguiente fase habilitada: ninguna hasta completar los criterios de F0. Continuar investigación independiente permitida. Este registro no modifica el manifiesto del release activo ni declara nuevas versiones.
