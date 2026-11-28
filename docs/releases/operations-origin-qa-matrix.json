@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "DH-20261128-OPERATIONS-ORIGIN",
+  "previousEcosystemVersion": "1.146.5",
+  "productionDeploymentAuthorized": false,
+  "scopeAccepted": false,
+  "scopeAcceptanceEvidence": null,
+  "tagAuditComplete": true,
+  "tagAuditEvidence": "GitHub GET git/matching-refs/tags and GET releases?per_page=100 returned empty arrays for all seven changed repositories; develop/master version.json checked for all 17. Revalidate before promotion.",
+  "phases": {
+    "0": "PARTIAL",
+    "1": "PARTIAL",
+    "2": "PARTIAL",
+    "3": "PARTIAL",
+    "4": "PARTIAL",
+    "5": "PARTIAL",
+    "6": "PARTIAL",
+    "7": "PARTIAL",
+    "8": "PARTIAL"
+  },
+  "knownBlockingDefects": [
+    "F0-F8 parciales; falta alcance aprobado y completar criterios",
+    "No se dispone de ejecución .NET, PostgreSQL/Redis ni CI aprobado",
+    "Faltan controles y pruebas de rutas legacy de costos/documentación",
+    "Adaptadores DCSA no homologados; credenciales autorizadas no acreditadas",
+    "Migraciones, paridad visual, autorización y recuperación realtime E2E pendientes"
+  ],
+  "acceptance": [
+    {
+      "id": "E01",
+      "scenario": "Apertura automática desde QUO aceptada FCL",
+      "expected": "IDTRA único, vínculo correcto, herencia y perfil FCL",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E02",
+      "scenario": "Apertura manual FCL sin QUO",
+      "expected": "Guardado válido y posterior vínculo autorizado",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E03",
+      "scenario": "LCL con WHS y consolidado",
+      "expected": "Selectores reales, persistencia y visibilidad correcta",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E04",
+      "scenario": "Estados Unidos FCL y LCL",
+      "expected": "Formularios normales más Tracking/Carrier",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E05",
+      "scenario": "Perfil aéreo",
+      "expected": "Sin campos marítimos no aplicables ni reglas no aprobadas bloqueantes",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E06",
+      "scenario": "FCL por Caldera / otro puerto",
+      "expected": "GCF solo cuando aplica; semántica configurable pendiente",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E07",
+      "scenario": "Múltiples contenedores y shippers",
+      "expected": "Datos independientes, persistentes y referencias correctas",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E08",
+      "scenario": "Origen valida costo coincidente",
+      "expected": "Estado guardado sin solicitud innecesaria",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E09",
+      "scenario": "Flete USD 1800 → 1950",
+      "expected": "Diferencia +150 y alerta de cambio de tarifa",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E10",
+      "scenario": "Costo USD 150 → 120",
+      "expected": "Diferencia −30 y solicitud correcta",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E11",
+      "scenario": "Cargo nuevo USD 85",
+      "expected": "Alerta separada de monto a agregar",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E12",
+      "scenario": "Moneda/base distinta, monto faltante o motivo ausente",
+      "expected": "Rechazar comparación incorrecta",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E13",
+      "scenario": "Operativo valida costo de otro equipo",
+      "expected": "Acceso denegado en API; sin fuga UI/eventos",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E14",
+      "scenario": "QUO alternativa A/B y varios IDTRA",
+      "expected": "Línea de alternativa aceptada; sin duplicación",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E15",
+      "scenario": "Pricing resuelve, rechaza o cancela ajuste",
+      "expected": "Estado e historial correctos; realtime",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E16",
+      "scenario": "Dos usuarios actualizan misma línea",
+      "expected": "Conflicto controlado, sin pérdida ni doble solicitud",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E17",
+      "scenario": "Documento de Origen visible a Tránsito",
+      "expected": "Lectura y descarga autorizadas; edición ajena denegada",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E18",
+      "scenario": "Descarga de otro IDTRA con ID manipulado",
+      "expected": "Acceso denegado",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E19",
+      "scenario": "Transferencia con requisito bloqueante",
+      "expected": "Rechazada con checklist explicativo",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E20",
+      "scenario": "Diferencia Pricing pendiente no bloqueante",
+      "expected": "Transferencia permitida; solicitud sigue pendiente",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E21",
+      "scenario": "Transferencia duplicada / pool sin elegibles",
+      "expected": "Sin duplicados; asignación pendiente y aviso pertinente",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E22",
+      "scenario": "Evento DCSA real de salida",
+      "expected": "Hito confirmado solo en tramo correcto",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E23",
+      "scenario": "ETD vencido sin evento real",
+      "expected": "Zarpe pendiente",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E24",
+      "scenario": "API DCSA 401/429/timeout",
+      "expected": "Datos previos preservados; estado correcto y retry limitado",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E25",
+      "scenario": "Eventos duplicados, fuera de orden, reconexión",
+      "expected": "Idempotencia, reconciliación y estado vigente",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E26",
+      "scenario": "Mismo contenedor en dos operaciones históricas",
+      "expected": "Correlación correcta, no actualizar operación ajena",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E27",
+      "scenario": "Panamá directo / Costa Rica directo",
+      "expected": "Configuración final correcta, paridad histórica",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E28",
+      "scenario": "China → Panamá POE → Costa Rica final",
+      "expected": "Secciones multimodales, permisos y tramos independientes",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E29",
+      "scenario": "País nuevo sin/con configuración",
+      "expected": "Pendiente explícito o perfil dinámico correcto",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E30",
+      "scenario": "Actualización QUO tras iniciar Operations",
+      "expected": "Preservar datos operativos y líneas no solicitadas",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E31",
+      "scenario": "Autoguardado/PATCH parcial y recarga",
+      "expected": "Preservar valores omitidos",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E32",
+      "scenario": "Realtime entre usuarios autorizados",
+      "expected": "Sin recarga completa ni fuga entre equipos",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E33",
+      "scenario": "Migración de datos históricos",
+      "expected": "IDTRA, documentos, vínculos y estados conservados",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E34",
+      "scenario": "Tema claro/oscuro, móvil/escritorio",
+      "expected": "Uniformidad DH, formularios y tablas utilizables",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E35",
+      "scenario": "Fallo/reinicio consumidor, replay Outbox",
+      "expected": "Recuperación sin duplicar alertas, solicitudes o transferencias",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E36",
+      "scenario": "QUO sin acceso comercial y usuario operativo limitado",
+      "expected": "Costo propio sin venta, margen, subtotal ni total",
+      "status": "NOT_RUN",
+      "evidence": null
+    }
+  ],
+  "checks": {
+    "build": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "unit": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "integration": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "contract": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "migration": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "security": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "realtime": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "visual": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "regression": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "semver": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "backup_restore": {
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    "rollback": {
+      "status": "NOT_RUN",
+      "evidence": null
+    }
+  },
+  "componentValidation": {
+    "DholeOperationsService": {
+      "status": "NOT_RUN",
+      "sha": null,
+      "evidence": null
+    },
+    "DholeConfigService": {
+      "status": "NOT_RUN",
+      "sha": null,
+      "evidence": null
+    },
+    "DholeAuthService": {
+      "status": "NOT_RUN",
+      "sha": null,
+      "evidence": null
+    },
+    "DholeWeb": {
+      "status": "NOT_RUN",
+      "sha": null,
+      "evidence": null
+    },
+    "DholeStorageService": {
+      "status": "NOT_RUN",
+      "sha": null,
+      "evidence": null
+    },
+    "DholePricingService": {
+      "status": "NOT_RUN",
+      "sha": null,
+      "evidence": null
+    },
+    "DholeSystem": {
+      "status": "NOT_RUN",
+      "sha": null,
+      "evidence": null
+    }
+  }
+}
