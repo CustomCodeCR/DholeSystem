@@ -5,8 +5,8 @@
   "productionDeploymentAuthorized": false,
   "scopeAccepted": false,
   "scopeAcceptanceEvidence": null,
-  "tagAuditComplete": true,
-  "tagAuditEvidence": "GitHub GET git/matching-refs/tags and GET releases?per_page=100 returned empty arrays for all seven changed repositories; develop/master version.json checked for all 17. Revalidate before promotion.",
+  "tagAuditComplete": false,
+  "tagAuditEvidence": null,
   "phases": {
     "0": "PARTIAL",
     "1": "PARTIAL",
@@ -365,5 +365,15 @@
       "sha": null,
       "evidence": null
     }
+  },
+  "recordedTagAudit": {
+    "complete": true,
+    "evidence": "GitHub GET git/matching-refs/tags and GET releases?per_page=100 returned empty arrays for all seven changed repositories; develop/master version.json checked for all 17. Revalidate before promotion."
+  },
+  "independentValidation": {
+    "date": "2026-11-28",
+    "versionMetadata": "All seven candidate repositories checked against manifest and changelogs; Web package and lock consistent; five backend targets consistent.",
+    "gateTests": "11/11 synthetic tests of exact script blob d073801f0e9611062291d025a7a41d3256483e56 passed; not E2E.",
+    "tagAuditLimitation": "Previously recorded tag audit retained; current connector cannot independently enumerate tags or releases, and direct Git DNS fails. Revalidate before publication."
   }
 }
