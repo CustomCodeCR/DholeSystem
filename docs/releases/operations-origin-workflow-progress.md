@@ -62,7 +62,7 @@ PRs abiertos que requieren reconciliación: Operations #49/#50, Pricing #355/#35
 | 0 Auditoría | Parcial | Inventario remoto, ramas, mapa inicial, ADR; baseline bloqueado |
 | 1 Modelo/permisos | Parcial | Candidato de navegación v2 y autorización de etapa, 8 commits; falta compilación, pruebas, modelo de tramos y activación UI |
 | 2 Costos/Pricing | Parcial | Motor decimal, proyección Origen v2 de solo lectura, idempotencia Pricing, pruebas fuente y contrato TS; persistencia, UI y envío real pendientes |
-| 3 Origen | Pendiente | Depende de F1 y contratos |
+| 3 Origen | Parcial | Matriz de perfiles, cálculo temporal, GET autorizado y guardado parcial; 6 pruebas Web correctas; formularios completos, persistencia y .NET pendientes |
 | 4 Documentación | Pendiente | Depende de F1/F3 |
 | 5 Transiciones | Pendiente | Depende de F1–4 |
 | 6 DCSA | Pendiente | Depende de F0/F1/F3 y homologación |
@@ -161,3 +161,50 @@ HEADs comparados contra develop: Operations c1c24a6e2682f359a2adccf17ac4194b4c9b
 ### Criterios pendientes y dependencia de salida
 
 Persistencia de estado por línea/IDTRA/tramo y revisión; asignación configurada por catálogo y reparto multi-IDTRA; permisos de escritura y lectura histórica; revalidación y control de concurrencia de cada costo; interfaz DhDataTable; envío estructurado e idempotente de diferencias/cargos por el circuito existente con alertas diferenciadas y correo; resolución Pricing de línea y actualización realtime; regresiones del wizard, autorización negativa y retiro seguro de proyecciones legacy; QA, versionamiento y staging. F2 no validada. F3–F10 pendientes. No se autorizó ni ejecutó producción.
+
+
+## FASE 3 — ejecución parcial (2026-11-28)
+
+Contrato maestro reabierto desde archivo adjunto, 738 líneas, SHA-256 9f695bcbb7d39441ac07f0e31635d3071f073431a2f5658b298013f98a8182d3. Se continúa el trabajo independiente de F3 por instrucción expresa, sin dar por validadas F0–F2.
+
+### Commits F3
+
+Todos en feature/operations-origin-workflow.
+
+| Repositorio | SHA | Cambio |
+|---|---|---|
+| Operations | 86594fdb1a2e175f07dafd5d31fbe4f938e839b0 | Matriz común de perfiles FCL/LCL, extensión US, preview AIR |
+| Operations | 8351fdf524d8544e0470e5d9043b2c6c2d9a1763 | Cálculo temporal con precisión calendario/instante |
+| Operations | 6a824af787232b89f2f4d61faab83924cf5211e3 | Merge parcial de fechas de planificación |
+| Operations | 4e355450665d64acdc814332590bb421766a28d1 | GET origin/profile autorizado, preservación de fechas/consolidado omitidos, conserva versión y Outbox |
+| Operations | a0b100a11e2b45a302ab922ec15fc9ba74ce2ce4 | MSTest matriz exacta, US, Caldera por ID y AIR no marítimo |
+| Operations | 8f4f2db42c8e7b09f4aafaf29dfefaea7a3ea0b1 | MSTest precisión temporal, offsets, fechas inválidas y merge parcial |
+| Web | 8c615798de927fa4fd1ad18f6449ce581b8c5555 | Cliente y tipo de perfil, planificación con campos opcionales |
+| Web | 55170cb4d3739b36f08547f575514df6338bc1cb | Consulta perfil, muestra duración guardada y restringe referencias LCL; envío parcial |
+| Web | a5ddead40022c9331f80008821fd12225ddad8df | Extrae generador de payload en originPlanningPatch.ts |
+| Web | b81719f2a41bcadd9b6fb3f3c447856dd7e3116d | Vista reutiliza generador |
+| Web | 3f7e854e6bb5de80238b6ddb30d89283ee1cac35 | Seis pruebas de comportamiento Node |
+| Web | 3fd49fea734d25eadd70430ed227d73f13dfad77 | Integra pruebas en test:operations:ux ya invocada por prebuild |
+
+HEADs comparados: Operations 8f4f2db42c8e7b09f4aafaf29dfefaea7a3ea0b1 (16 ahead, 0 behind de develop); Web 3fd49fea734d25eadd70430ed227d73f13dfad77 (8/0); Pricing bc2d3adecba6d2ea4dfe7d59b8cf6bb4f3fc46cf (3/0); Auth 5a340c556f6d6b12c90fe8a6340f037525a497ae (2/0); Config idéntico a develop. No integración ni despliegue.
+
+### Contratos y decisiones técnicas
+
+- OperationsOriginProfile usa códigos persistidos de modalidad y transporte; 27 campos FCL base, 28 LCL incluyendo GCF, dos adicionales US. Aéreo es provisional: 24 campos de propuesta solo cuando preview habilitado, no crea requisitos bloqueantes, no incluye marítimos ni extiende Tracking/Carrier a AIR. MULTIMODAL y combinaciones incompatibles quedan UNRESOLVED hasta modelo de tramos. La matriz describe aplicabilidad y tipo, no valores, persistencia, permiso de escritura ni obligatoriedad de transferencia. Marcador ExternalCandidate es capacidad potencial, no prueba de integración DCSA ni procedencia de dato.
+- Configuración provisional de servidor, sin valores activados: Operations:OriginProfiles:CalderaCatalogIds (IDs reales de catálogo de puerto, contraste con polCatalogId/poeCatalogId/podCatalogId; nunca texto de ciudad); Operations:OriginProfiles:UnitedStatesTeamIds (IDs de equipo), con compatibilidad explícita con nombre canónico persistido OperationsOriginRouting.UnitedStatesTeam, no etiqueta UI; Operations:OriginProfiles:AirPreviewEnabled (false salvo configuración explícita). No se crea catálogo nuevo ni se sustituye DholeConfig. Pendiente verificar IDs de Caldera en catálogo real y migrar/centralizar parámetros.
+- GET /api/operations/cases/{id}/origin/profile exige operations.origin.read, visibilidad de caso y filtro de departamento de F1; obtiene equipo real de etapa/empresa, devuelve metadata y duración estimada guardada con versión. Sin nuevos datos de documentos, proveedores, partes ni efectos de escritura. No se modifica contrato legacy. Acceso histórico y modelado de tramos pendientes.
+- ETD/ETA con fecha calendario usan diferencia de DayNumber; dos timestamps con offset explícito usan diferencia de instantes en días decimales, sin asumir zona ni redondeo de negocio. Faltantes PENDING; incoherencia, fecha inválida, timestamp sin offset o mezcla de precisión INVALID. No se infiere salida real ni se calcula duración real sin llegada. UI muestra duración guardada con hasta cuatro decimales, no convierte el dato persistido.
+- POST legacy origin/planning mantiene versión esperada, autorización de etapa, auditoría y operations.case.updated.v1 Outbox; campos null/omitidos preservan el dato, cadena vacía explícita conserva convención de borrado anterior. Sigue aceptando fechas calendario en escritura legacy; no implementa edición nueva de timestamp con offset, pero no pierde timestamps omitidos. Si cambia un extremo, valida ambos. Conserva consolidado omitido y mantiene compatibilidad de referencias LTL. No se añade mutación automática de QUO.
+- DholeWeb reutiliza DhCard, DhBadge, DhInput, DhSelect existentes, consulta perfil con guardas de IDTRA, versión y secuencia, muestra duración y perfil, oculta PO/factura en LCL cuando el perfil está disponible; preserva valores ocultos por payload parcial. La vista anterior sigue disponible si GET no está disponible; el fallback conserva comportamiento legacy. No se modifica componente compartido ni se introduce sistema de diseño. Se conserva el mecanismo existente de SignalR y recarga, con manejo de borrador obsoleto. No se añade autoguardado nuevo, UI de matriz completa ni i18n definitivo; textos siguen convención actual de vista en español.
+- No se implementó aún persistencia estructurada de múltiples contenedores/marchamos, partes/shippers, documentos, fuentes por campo, ni se consultaron sistemas externos. No se modificó Config, CRM, Storage, Auth o Pricing en F3. No hay migraciones.
+
+### Verificaciones
+
+- 21/21 comprobaciones estáticas iniciales de los archivos de GitHub (matrices, unicidad, perfiles, fechas, permisos, config, GET sin escritura, merge parcial, compatibilidad, DTO, controles UI y pruebas fuente). Tras extraer el generador, 5/5 comprobaciones estáticas adicionales: coincidencia de blobs, import/uso del helper, suite prebuild y payload/version.
+- Ejecución real aislada de Node v22.16.0: node --experimental-strip-types --test tests/operationsOriginPlanningPatch.test.mjs -> 6 passed, 0 failed, 0 skipped. Copias de los archivos exactos de GitHub, comprobadas con git hash-object y fetch_file: helper daedd35e979ae619d4571ef9de8720b19f3c998e, test 968f6fbc37974cd61b589e17ca8948bc472a42bc. Casos: no reenviar valores sin modificar, cambio de una fecha, borrado explícito, consolidado LCL y referencias ocultas, LTL/FCL, factura independiente. No equivale a build de Vue ni integración API.
+- Nuevo test integrado en test:operations:ux, invocado desde prebuild. No se ejecutó prebuild completo ni CI. Entorno: Node 22.16.0, tsc 5.8.3, git 2.47.3; dotnet/docker ausentes; git ls-remote falla DNS (Could not resolve host: github.com, exit 128). MSTest añadido pero no ejecutado; .NET, TypeScript completo, lint, PostgreSQL, SignalR, pruebas de componente y E01–E36 pendientes. No se afirma que compile.
+- Versiones base observadas Operations 0.39.3, Web 1.146.5, global 1.146.5. Candidato acumulado no publicado; bumps definitivos, CHANGELOG, manifiesto y metadata F9. No se cambian ramas protegidas.
+
+### Criterios pendientes / salida
+
+F3 parcial: matriz completa de campos interactivos en UI y persistencia, herencia segura de QUO/apertura con procedencia, selector WHS, validación de identidad real de consolidado, múltiples shippers con DhMultipleSelect y CRM limitado, consignatario/notify, contenedores/marchamos y fechas por equipo, adjuntos sin duplicación, autoguardado con debounce, protección de campos nuevos en actualización comercial, i18n/responsive/temas y pruebas de comportamiento backend. GCF sin semántica aprobada; Aéreo pendiente de aprobación de negocio. F0–F3 no validadas, F4–F10 pendientes. Siguiente fase no habilitada para integración hasta criterios dependientes; trabajo independiente permitido por orden del responsable. No PR, merge ni despliegue.
