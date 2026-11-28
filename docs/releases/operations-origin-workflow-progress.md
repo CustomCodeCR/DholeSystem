@@ -68,7 +68,7 @@ PRs abiertos que requieren reconciliación: Operations #49/#50, Pricing #355/#35
 | 6 DCSA | Parcial | Núcleo canónico FCL, correlación y retry, consulta de cobertura y UI; 5 pruebas Node; adaptadores, persistencia, homologación y E2E pendientes |
 | 7 Tránsito/Destino | Parcial | Modelo relacional, borrador y estimaciones, proyecciones por país y perfiles, Web DH; 6 pruebas Node; migraciones, paridad, transferencias y E2E pendientes |
 | 8 Realtime | Parcial | ACL al entregar, recuperación XAUTOCLAIM, cuarentena Inbox, Outbox por evento, reconexión Web; 6 pruebas Node y 36 verificaciones estáticas; E2E y CI pendientes |
-| 9 QA/release | Pendiente | E01–E36: 0 ejecutadas |
+| 9 QA y release | Parcial | Versiones candidatas, manifiesto, matriz E01–E36, gate QA; 11 pruebas sintéticas; CI, migraciones, alcance y E2E pendientes |
 | 10 Integración | Pendiente | Sin PR/merge/staging/master/producción |
 
 Decisiones pendientes del contrato: GCF, campos aéreos, reglas de transición y discrepancias bloqueantes, distribución de costos multi-IDTRA, cardinalidad Booking/HBL/MBL, entrada multimodal, capacidades DCSA, avisos cliente y autorización producción. No fijadas en código.
@@ -534,3 +534,34 @@ HEADs comprobados contra develop: Operations 3d52a82669932b037a94ce9df126d16bbbe
 ### Salida / bloqueos
 
 F8 parcial; falta validar infraestructura y consumidores de negocio reales, correlación/causación de todos los envelopes, retry/DLQ/replay seguro comercial, revocación Auth y dashboard, reconciliación localizada, pruebas multi-sesión/multi-réplica/reinicio, observabilidad/exporters y carga; dependencias funcionales F0–F7 siguen parciales. F9 permite preparar inventario QA y versión candidata cuando se retome, pero no cerrar ni aprobar release sin remediaciones, alcance aceptado y CI real. F10 bloqueada por F9; ningún merge a develop/master ni despliegue de staging/producción, no autorizar producción ni modificar main.
+
+
+## FASE 9 — ejecución parcial (2026-11-28)
+
+Contrato reabierto: DHOLE_Operations_Coordinacion_Origen_Codex(1).md, 738 líneas, 73853 bytes, SHA-256 9f695bcbb7d39441ac07f0e31635d3071f073431a2f5658b298013f98a8182d3. F0–F8 parciales; se verificó el trabajo remoto F8 aunque el informe previo no lo reflejaba. Al iniciar F9, compare de las siete ramas contra develop mostró 158 commits acumulados y cero behind.
+
+### Versionamiento candidato, no publicado
+
+Release DH-20261128-OPERATIONS-ORIGIN, global 1.146.5 → 1.147.0. Rama feature/operations-origin-workflow.
+
+| Repositorio | Base develop | Master verificado | Candidato | SHA último de metadatos |
+|---|---|---|---|---|
+| Operations | 0.39.3 | 0.17.0 | 0.40.0 | b54483784e008fff0a98ecef6368b14440388200 |
+| Pricing | 1.35.3 | 1.35.3 | 1.35.4 | ef15749decbfe92ae6b8f6e62293f5863511a2e7 |
+| Auth | 1.24.0 | 1.18.0 | 1.25.0 | 092884c8785c7edae23003f354fdf0ad0f51ebac |
+| Config | 1.12.0 | 1.12.0 | 1.13.0 | d7df2fbdf3a0b5f321f6f5f7cf9407cd3436e903 |
+| Storage | 1.5.0 | 1.2.3 | 1.6.0 | 118e770c918585bb4786f19ba2ea16e072c5202b |
+| Web | 1.146.5 | 1.146.5 | 1.147.0 | 16ec18097e9df4a8ef6acc42c2f5565b2b9d4241 |
+| System | 1.146.5 | 1.146.5 | 1.147.0 | 8bacc9db99042bbd7033861c7c86801c2b94ac8b (manifiesto) |
+
+Cinco backends: version.json, Directory.Build.targets (Version, AssemblyVersion, FileVersion, InformationalVersion), CHANGELOG. Web: version.json, package.json, package-lock.json, CHANGELOG. System: version.json, CHANGELOG y release-manifest.json con 17 componentes, siete afectados, diez sin bump; conserva snapshot del release anterior. Pricing PATCH por corrección de identidad/replay, resto MINOR provisional por funcionalidad aditiva; revisar incompatibilidades antes de aprobar. No tags ni releases publicados. El registro QA existente afirmaba una consulta de tags/release, pero esta sesión no pudo reproducirla con el conector; se conserva la evidencia previa separada y se marca auditoría independiente pendiente. Revalidar tags, releases, otros candidatos activos y base actual antes de publicar. Versiones no modificadas tomadas del manifiesto previo, no certifican compatibilidad de runtime. El candidato hosted-build anterior tiene CI/staging pendientes y debe reconciliarse.
+
+### QA y CI
+
+- Se localizaron archivos ya existentes en la rama scripts/verify_operations_origin_qa.py y docs/releases/operations-origin-qa-matrix.json; se preservaron. Matriz 36 escenarios NOT_RUN y 12 categorías obligatorias NOT_RUN. F0–F8 parciales, alcance no aceptado, defectos bloqueantes pendientes. No se promovieron pruebas aisladas a E2E.
+- Workflow .github/workflows/operations-origin-qa.yml añadido, commit 231545e23f6ea05cd350fda9fbdbe9c10da460ca. PR develop/master o dispatch, permiso contents:read, sin despliegue; ejecuta script si releaseId corresponde. No se verificó ejecución en Actions ni se configuró protección requerida: falta permiso/evidencia de branch protection y check obligatorio. El gate comprueba estructura y declaraciones de evidencia; no verifica por sí mismo autenticidad de enlaces ni runtime. No sustituye gates de build/test/version existentes.
+- 11/11 pruebas sintéticas ejecutadas localmente con Python sobre copia exacta del script (git hash-object d073801f0e9611062291d025a7a41d3256483e56 coincide con GitHub): fixture completo, rechazo de E01 ausente, escenario pendiente, SHA distinto, producción autorizada, alcance no aceptado, tag audit pendiente, fase parcial, migración pendiente, componente duplicado, defecto bloqueante. No se ejecutó suite de aplicación ni se certificó evidencia real. Matriz actualizada en 0bed0b14e757f5ac22a22accfa466eb45032f81d con evidencia de estas pruebas y limitación tags.
+- Comprobación remota automatizada de version.json vs manifiesto y CHANGELOG para siete componentes; cinco targets coinciden, package.json y ambos campos de package-lock de Web coinciden; roster 17 único, diez sin incremento, releaseId/global consistentes y productionDeploymentAuthorized=false. Es revisión de metadatos, no compilación ni ejecución completa del gate universal con checkout.
+- Entorno: node v22.16.0, tsc 5.8.3, git; dotnet/docker/psql no disponibles. git ls-remote https://github.com/CustomCodeCR/DholeOperationsService.git HEAD devuelve fatal: Could not resolve host: github.com. No restore/build/test .NET, npm ci/build/lint/typecheck completo, migraciones PostgreSQL, Redis, E2E ni staging. Sin alteración de infraestructura.
+- Decisión: plan de recuperación expand/contract, flags apagados, primero ensayar backups/restores y migraciones en copia segura, verificar conteos/relaciones y compatibilidad de versiones. Preorden provisional Config/Auth/Storage/Pricing → Operations → Web; System coordina manifiesto y evidencia, validar Gateway/Notifications/AuditLogs sin bump si no hay cambios. No rollback destructivo de migraciones ni restore de datos sin autorización; preferir desactivar flags y corrección hacia adelante. Plan no ensayado.
+- Bloqueos: F0–F8 no validadas, alcance reducido no aceptado, rutas legacy de costos/documentos requieren remediación, navieras no homologadas, seis pestañas y paridad aún pendientes, pruebas reales, CI y auditoría de tags. F10 bloqueada. No PR coordinado, merge, staging, master ni producción. No autorización implícita para despliegue.
