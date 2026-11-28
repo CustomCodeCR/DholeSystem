@@ -27,7 +27,16 @@ jobs:
       - name: Validate Operations Origin QA evidence gate
         if: github.event_name == 'pull_request' && github.base_ref == 'develop'
         run: |
-          python3 -c 'import json,sys; sys.exit(0 if json.load(open("release-manifest.json"))["releaseId"] == "DH-20261128-OPERATIONS-ORIGIN" else 1)' && python3 scripts/verify_operations_origin_qa.py || {
-            python3 -c 'import json,sys; sys.exit(0 if json.load(open("release-manifest.json"))["releaseId"] != "DH-20261128-OPERATIONS-ORIGIN" else 1)'
-          }
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          release = json.loads(Path("release-manifest.json").read_text())
+          if release["releaseId"] == "DH-20261128-OPERATIONS-ORIGIN":
+              subprocess.run(["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_verify_operations_origin_qa.py"], check=True)
+              subprocess.run(["python3", "scripts/verify_operations_origin_qa.py"], check=True)
+          else:
+              print("Operations Origin release not selected; existing version validation remains mandatory.")
+          PY
 
