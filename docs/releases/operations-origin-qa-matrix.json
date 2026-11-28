@@ -20,7 +20,7 @@
   },
   "knownBlockingDefects": [
     "F0-F8 parciales; falta alcance aprobado y completar criterios",
-    "No se dispone de ejecución .NET, PostgreSQL/Redis ni CI aprobado",
+    "CI individual de seis repositorios aprobado; QA transversal de System, pruebas PostgreSQL/Redis E2E y ensayo de migraciones pendientes",
     "Faltan controles y pruebas de rutas legacy de costos/documentación",
     "Adaptadores DCSA no homologados; credenciales autorizadas no acreditadas",
     "Migraciones, paridad visual, autorización y recuperación realtime E2E pendientes"
@@ -281,12 +281,12 @@
   ],
   "checks": {
     "build": {
-      "status": "NOT_RUN",
-      "evidence": null
+      "status": "PASSED",
+      "evidence": "Five .NET solution builds and DholeWeb Type-check and build succeeded; System is an orchestration repository, its version/native metadata step passed: DholeAuthService 092884c8785c7edae23003f354fdf0ad0f51ebac: https://github.com/CustomCodeCR/DholeAuthService/actions/runs/46177127102/job/141078247016; DholeConfigService d7df2fbdf3a0b5f321f6f5f7cf9407cd3436e903: https://github.com/CustomCodeCR/DholeConfigService/actions/runs/46177130930/job/141078259537; DholeStorageService 118e770c918585bb4786f19ba2ea16e072c5202b: https://github.com/CustomCodeCR/DholeStorageService/actions/runs/46177134025/job/141078271110; DholePricingService ef15749decbfe92ae6b8f6e62293f5863511a2e7: https://github.com/CustomCodeCR/DholePricingService/actions/runs/46177138267/job/141078284711; DholeOperationsService 41fa5ad48881d53a0847673877bbb00bfe53573e: https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/46177346966/job/141078933036; DholeWeb 5178508e63e9507f3a3e83d15a3d8b7741552754: https://github.com/CustomCodeCR/DholeWeb/actions/runs/46177355860/job/141078960269; https://github.com/CustomCodeCR/DholeSystem/actions/runs/46177411733/job/141079139213"
     },
     "unit": {
-      "status": "NOT_RUN",
-      "evidence": null
+      "status": "PASSED",
+      "evidence": "Existing executable CI test suites passed at the recorded SHAs (Operations 161 unit tests; 33 integration tests separately); System 8 QA gate, 8 integration gate and 2 routing tests passed, while release acceptance gate failed: DholeAuthService 092884c8785c7edae23003f354fdf0ad0f51ebac: https://github.com/CustomCodeCR/DholeAuthService/actions/runs/46177127102/job/141078247016; DholeConfigService d7df2fbdf3a0b5f321f6f5f7cf9407cd3436e903: https://github.com/CustomCodeCR/DholeConfigService/actions/runs/46177130930/job/141078259537; DholeStorageService 118e770c918585bb4786f19ba2ea16e072c5202b: https://github.com/CustomCodeCR/DholeStorageService/actions/runs/46177134025/job/141078271110; DholePricingService ef15749decbfe92ae6b8f6e62293f5863511a2e7: https://github.com/CustomCodeCR/DholePricingService/actions/runs/46177138267/job/141078284711; DholeOperationsService 41fa5ad48881d53a0847673877bbb00bfe53573e: https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/46177346966/job/141078933036; DholeWeb 5178508e63e9507f3a3e83d15a3d8b7741552754: https://github.com/CustomCodeCR/DholeWeb/actions/runs/46177355860/job/141078960269; https://github.com/CustomCodeCR/DholeSystem/actions/runs/46177411733/job/141079139213; https://github.com/CustomCodeCR/DholeSystem/actions/runs/46177411724/job/141079139219. No E01-E36 claim."
     },
     "integration": {
       "status": "NOT_RUN",
@@ -317,8 +317,8 @@
       "evidence": null
     },
     "semver": {
-      "status": "NOT_RUN",
-      "evidence": null
+      "status": "PASSED",
+      "evidence": "Six component version-policy runs succeeded; System step 'Validate component, ecosystem, native binaries and changelog' succeeded; its subsequent QA step failed. https://github.com/CustomCodeCR/DholeAuthService/actions/runs/46177127176; https://github.com/CustomCodeCR/DholeConfigService/actions/runs/46177130933; https://github.com/CustomCodeCR/DholeStorageService/actions/runs/46177134035; https://github.com/CustomCodeCR/DholePricingService/actions/runs/46177138272; https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/46177346950; https://github.com/CustomCodeCR/DholeWeb/actions/runs/46177355873; https://github.com/CustomCodeCR/DholeSystem/actions/runs/46177411733/job/141079139213. Published-tag audit is separate and pending."
     },
     "backup_restore": {
       "status": "NOT_RUN",
@@ -401,5 +401,69 @@
       "directTagsEndpoint": "Not allowed by connector; complete audit remains pending"
     },
     "limitations": "No acceptance case, full CI, migration, or security test is marked PASSED by this evidence."
+  },
+  "ciEvidence20261128": {
+    "description": "Verified GitHub job steps and log output; not cross-service acceptance. Six executable component builds/test suites and version policies successful. System version metadata and routing steps successful; QA gate failed. Evidence is historical and must be refreshed for changed code/refs.",
+    "components": [
+      {
+        "component": "DholeAuthService",
+        "candidateSha": "092884c8785c7edae23003f354fdf0ad0f51ebac",
+        "buildAndTest": "https://github.com/CustomCodeCR/DholeAuthService/actions/runs/46177127102/job/141078247016",
+        "versionPolicy": "https://github.com/CustomCodeCR/DholeAuthService/actions/runs/46177127176",
+        "observed": "success"
+      },
+      {
+        "component": "DholeConfigService",
+        "candidateSha": "d7df2fbdf3a0b5f321f6f5f7cf9407cd3436e903",
+        "buildAndTest": "https://github.com/CustomCodeCR/DholeConfigService/actions/runs/46177130930/job/141078259537",
+        "versionPolicy": "https://github.com/CustomCodeCR/DholeConfigService/actions/runs/46177130933",
+        "observed": "success"
+      },
+      {
+        "component": "DholeStorageService",
+        "candidateSha": "118e770c918585bb4786f19ba2ea16e072c5202b",
+        "buildAndTest": "https://github.com/CustomCodeCR/DholeStorageService/actions/runs/46177134025/job/141078271110",
+        "versionPolicy": "https://github.com/CustomCodeCR/DholeStorageService/actions/runs/46177134035",
+        "observed": "success"
+      },
+      {
+        "component": "DholePricingService",
+        "candidateSha": "ef15749decbfe92ae6b8f6e62293f5863511a2e7",
+        "buildAndTest": "https://github.com/CustomCodeCR/DholePricingService/actions/runs/46177138267/job/141078284711",
+        "versionPolicy": "https://github.com/CustomCodeCR/DholePricingService/actions/runs/46177138272",
+        "observed": "success"
+      },
+      {
+        "component": "DholeOperationsService",
+        "candidateSha": "41fa5ad48881d53a0847673877bbb00bfe53573e",
+        "buildAndTest": "https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/46177346966/job/141078933036",
+        "versionPolicy": "https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/46177346950",
+        "observed": "success"
+      },
+      {
+        "component": "DholeWeb",
+        "candidateSha": "5178508e63e9507f3a3e83d15a3d8b7741552754",
+        "buildAndTest": "https://github.com/CustomCodeCR/DholeWeb/actions/runs/46177355860/job/141078960269",
+        "versionPolicy": "https://github.com/CustomCodeCR/DholeWeb/actions/runs/46177355873",
+        "observed": "success"
+      }
+    ],
+    "system": {
+      "candidateSha": "77aed8bf987ff49f80abe9bcf62477a0e62506b3",
+      "versionAndRouting": "https://github.com/CustomCodeCR/DholeSystem/actions/runs/46177411733/job/141079139213",
+      "acceptanceGate": "https://github.com/CustomCodeCR/DholeSystem/actions/runs/46177411724/job/141079139219",
+      "versionAndRoutingSteps": "success",
+      "qaGate": "failure",
+      "qaGateUnitTests": "8 passed",
+      "integrationGateUnitTests": "8 passed",
+      "routingUnitTests": "2 passed"
+    },
+    "operations": {
+      "unitPassed": 161,
+      "integrationPassed": 33,
+      "failed": 0,
+      "skipped": 0
+    },
+    "limitations": "Does not attest full integration, migrations on historical data, backup/restore, security, realtime E2E, visual acceptance, approved scope or E01-E36. System evidence predates evidence-only changes; recheck new CI."
   }
 }
