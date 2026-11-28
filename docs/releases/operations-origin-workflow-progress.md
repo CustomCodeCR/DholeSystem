@@ -64,7 +64,7 @@ PRs abiertos que requieren reconciliación: Operations #49/#50, Pricing #355/#35
 | 2 Costos/Pricing | Parcial | Motor decimal, proyección Origen v2 de solo lectura, idempotencia Pricing, pruebas fuente y contrato TS; persistencia, UI y envío real pendientes |
 | 3 Origen | Parcial | Matriz de perfiles, cálculo temporal, GET autorizado y guardado parcial; 6 pruebas Web correctas; formularios completos, persistencia y .NET pendientes |
 | 4 Documentación | Parcial | Registro protegido, Storage por etapa, scopes, consulta Web y 3 pruebas Node; migración, seguridad E2E, carga/revisión UI e histórico pendientes |
-| 5 Transiciones | Pendiente | Depende de F1–4 |
+| 5 Transiciones | Parcial | Motor y catálogo inactivo, transferencia manual deshabilitada, recibo y pool, checklist Web; 6 pruebas Node; .NET/DB/E2E y aprobación pendientes |
 | 6 DCSA | Pendiente | Depende de F0/F1/F3 y homologación |
 | 7 Tránsito/Destino | Pendiente | Depende de fases anteriores |
 | 8 Realtime | Pendiente | Validación transversal |
@@ -266,3 +266,63 @@ Storage: nueva rama intermedia creada desde develop eab36c5fb852616007be78762d1f
 ### Criterios pendientes y salida
 
 F4 parcial: pruebas de seguridad end-to-end con dos departamentos/otro IDTRA, permisos directos Storage, gateway y todos los caminos legacy; clasificación/migración histórica verificada, modelo tramos/país y autor/fecha de carga reales, carga/revisión UI con componentes DH, edición/reemplazo y retención, protección de contenido/antimalware, recuperación de fallos y huérfanos, autorización de extracción, realtime y regresiones. No activar flags. F5–F10 pendientes por dependencia; ningún PR, merge, staging ni despliegue. No se declara fase validada.
+
+
+## FASE 5 — ejecución parcial (2026-11-28)
+
+Contrato maestro reabierto: DHOLE_Operations_Coordinacion_Origen_Codex(1).md, 738 líneas, 73853 bytes, SHA-256 9f695bcbb7d39441ac07f0e31635d3071f073431a2f5658b298013f98a8182d3. Se cotejaron explícitamente F5, decisiones pendientes y E19–E21/E23/E35. Se avanzó por orden expresa en trabajo independiente, sin considerar validadas F0–F4.
+
+### Commits F5
+
+Rama feature/operations-origin-workflow en todos los repositorios.
+
+| Repo | SHA | Cambio |
+|---|---|---|
+| Operations | bc28a5e7ce63a5010b405fec0cd14316d0d44477 | Motor puro de resolución de reglas y checklist |
+| Config | 28cc6377fcb49849d90e385880cec399c38522af | Migración catálogo y plantilla inactiva |
+| Config | da93739bd8e43310b17482561920ba033a1b0dbc | GET fresco y acotado del catálogo |
+| Config | 38e10f49f4b7db22a92115d8a865e22f2009f044 | Mapea endpoint Config |
+| Operations | 96fce008b2b6130e99c3edfa5ac9acb60fa2f7d2 | Evaluación de fuentes persistidas y consulta Config |
+| Operations | e5e1dbaa9163a1e6accd3278f7355820efefaec8 | Huella y snapshot inmutable de regla |
+| Operations | f2a14c05d4d41b8119206e83cff32339870866d2 | Modelo de recibo de transferencia |
+| Operations | 458218a2e235da4a9488c7f2c62fee36d9ba463b | Mapeo EF y unicidad de etapa/solicitud |
+| Operations | 5cb4abb7af2140086a93d12f30e812afd58811ce | Migración de recibos |
+| Operations | 7723c658ae7bec95c07dfc125481d859f52ef7ab | GET checklist y POST manual transaccional |
+| Operations | d2768b0d7dbbfd566d4b36d593ef18db65b2ce95 | Evidencia persistida únicamente y multimodal no resuelto |
+| Operations | 920a5639a179f2aec383ae02d1df19b772bac422 | Separa confirmación de salida de transferencia bajo flag; conserva default legacy |
+| Operations | e7dd78fda79ac10909460154f5487ca68d81e905 | DI y rutas |
+| Auth | d2283c11b663782c5dd89991a9d291c0a87e9de4 | Scope explícito operations.workflow.transfer sin grants |
+| Auth | cd6ed7bd0f305f58ea302317c12e993af7756925 | Test catálogo 46 scopes |
+| Operations | 89694d794ecc7eea1892bc8670ae693aa3f5923b | Outbox notificaciones Tránsito dirigidas/idempotentes |
+| Operations | 03de3c3da5397f45f3fa24efce6fb20a0ae1b20f | Reutiliza asignador equitativo, Auth y tareas |
+| Operations | 5f6225f9b2f93a33944c65fbc1111e806ba9f16b | Recuperación de pendientes de Tránsito en worker existente |
+| Web | e816912030a4cba8003d6ca88109fbb869f13d20 | DTO y cliente checklist/transfer |
+| Web | 025a7cf1489475b0fe3e1d77e78af560705ba592 | Helper de checklist/versiones/semaforización |
+| Web | 72c1d84108430c8c00eee046a96d23a3c07bacf1 | UI DH en vista existente, confirmación en dos pasos |
+| Operations | 433004c80c0c42278a174052ba8f645bd1a21a24 | MSTest reglas, revisión comercial y replay |
+| Web | 1a2ad82618b1395a62366ff81c5d8594e9991726 | Seis pruebas Node de helper real |
+| Web | 35fa5c659c6a7ac3bd7174c4921864cbb25a5134 | Pruebas en suite UX del prebuild |
+| Operations | 1812eb4cc3dde67b5e0685741fd09355e804fe47 | Feature flag false explícito |
+
+HEADs comparados contra develop: Operations 1812eb4cc3dde67b5e0685741fd09355e804fe47 (41 ahead, 0 behind); Config 38e10f49f4b7db22a92115d8a865e22f2009f044 (3/0); Auth cd6ed7bd0f305f58ea302317c12e993af7756925 (6/0); Web 35fa5c659c6a7ac3bd7174c4921864cbb25a5134 (19/0); Storage 89c66a5e68960944edee527215f8d6bc3bb55543 (5/0); Pricing bc2d3adecba6d2ea4dfe7d59b8cf6bb4f3fc46cf (3/0); System antes de este registro f9cd0e2ecfc601c11cc022d7e6075fe581bbfbbb (5/0). 25 commits funcionales/pruebas F5 más registro actual, 83 acumulados tras este registro. Ningún merge, PR ni despliegue.
+
+### Contratos y decisiones técnicas
+
+- Config reutiliza CatalogGroups/CatalogItems, su CRUD y circuito de eventos existentes. Migración 202611280005_OperationsTransitionRules crea el grupo operations-transition-rules y un borrador inactivo, approved=false, cuatro criterios PENDING_ALLOWED (ETD, ETA, ACTUAL_DEPARTURE, PRICING_RESOLVED); no constituye política aprobada. GET /api/config/operations/transition-rules consulta filas activas directamente, sin caché, con límite 200 y scopes operations.case.read + operations.origin.read. No contiene datos de clientes o importes. Reglas de catálogo son configuración compartida y no deben contener información privada; aún falta ACL específica de administración workflow.configure, aislamiento de metadata por empresa, formulario/validador dedicado y flujo de aprobación formal. El CRUD genérico de Config conserva sus permisos y puede editar metadata; no habilitar ejecución hasta gobernanza aprobada.
+- Motor resuelve regla completa de mayor número de dimensiones coincidentes; empates entre reglas vigentes aprobadas de igual especificidad devuelven RULE_CONFLICT (no se elige arbitrariamente por ID/versión). Criterios REQUIRED/BLOCKING impiden si no confirmado, PENDING_ALLOWED mantiene pendiente, NOT_APPLICABLE no bloquea. Dimensiones incluyen etapas, empresa, equipo, transporte, embarque, país, IDs de puerto, incoterm, servicio (un código por regla) y legType preparado. No se inventa legType; MULTIMODAL y transporte multimodal quedan LEG_UNRESOLVED. No hay executor automático; modo AUTOMATIC se puede representar/evaluar pero comando manual lo rechaza. Config inválida o no disponible falla cerrado en el candidato. No se activa ninguna regla nueva.
+- GET /api/operations/cases/{id}/origin/transition-checklist exige acceso al expediente, origin.read y filtro de etapa. Carga reglas desde Config:ApiBaseUrl mediante cliente existente config-operations-opening, JWT y sin redirecciones. Evalúa ETD/ETA como estimaciones coherentes; salida real únicamente persistida con evidencia documental aprobada del mismo IDTRA/etapa; HBL/MBL/BOOKING/SHIPPING_ORDER mediante registro protegido y revisión de versión. PRICING_RESOLVED representa solo inexistencia de revisiones/alertas registradas pendientes (no certifica costos conciliados ni discrepancias aún no registradas; rechazos/estados desconocidos conservadoramente pendientes). Campos F2/F3 no consolidados se muestran UNVERIFIED. No se confunde ETD vencido con zarpe. No se modifica QUO.
+- POST /api/operations/cases/{id}/origin/transfers requiere flag OperationsTransitions:Enabled (false explícito), operations.workflow.transfer, origin.read, acceso al IDTRA y edición efectiva de etapa activa. Versión esperada caso/etapa, ID/revisión/huella de regla, reevaluación antes de confirmar. Transacción Serializable, lock por request y lock de caso compartido con legacy departure. Recibo único por RequestId, OriginStageId, TransitStageId, validación de identidad inmutable y respuesta 409 para conflictos/concurrencia; replay autorizado no duplica. Un actor que pierda acceso al IDTRA después de transferir puede recibir 403 en replay; acceso histórico autorizado aún pendiente. Migración aditiva 202611280006_OperationsOriginTransfers con FK restrict y sin borrar historia; persistencia de regla completa/checklist/versiones, SHA-256, fecha/actor. Auditoría y outbox operations.origin.transferred.v1 en misma transacción. No se ejecutó migración. Cierre de Origen libera asignaciones activas conservando filas; crea Tránsito PENDING y tarea pendiente. No cambia estado de revisiones comerciales ni fabrica salida real.
+- Legacy POST departure-confirmations: flag apagado conserva cierre/creación de Tránsito anteriores, con replay más estricto (mismo evento, fecha, evidencia); flag encendido exige etapa activa y evidencia aprobada del registro protegido, persiste salida real separada sin cerrar etapa; nuevo POST es el único cierre del candidato. La ruta anterior con flag apagado conserva riesgos y reglas legacy, no afirmar remediación integral. Falta confirmar política de evidencia real y procedimiento para registrar salida posterior a una transferencia manual sin zarpe (F6/F7). No se reabre automáticamente.
+- Reutiliza AssignStageHandler/OperationsCaseStore, mismo bloqueo de pool y criterio de carga relativa; selección Tránsito con recibo usa reglas específicas por ruta/modalidad/empresa/departamento, prioridad y verificación de elegibilidad Auth. Si falta candidato, tarea PENDING no se pierde. Notifica a supervisores disponibles del pool coincidente o responsable OperationsHead/LogisticsManager de empresa si no hay supervisor de pool; verifica elegibilidad Auth, sin difusión masiva, clave estable y marcador auditado para evitar reenvíos. No avisa si no existe destinatario elegible; requiere configurar responsables y probar permisos efectivos de receptores. Si asigna, completa tarea, notificación de sistema y correo solo si existe email válido; reutiliza formato Outbox NotificationRequested. Worker existente busca recibos durables con etapa TRANSITO PENDING y caso ACTIVE, llama mismo handler cada ciclo, no consume eventos de transferencia duplicando efecto. Las nuevas notificaciones, dedup, capacidad, reintentos y recuperación no se probaron en runtime. Auditoría de worker conserva actor causal original conforme a patrón previo. Revisión de carga, backoff y límite de lotes pendiente.
+- Web usa misma vista y DhCard/DhBadge/DhButton y funciones openingStatusLabel/openingStatusVariant; helper chequea caseId/version de caso y etapa, modo MANUAL, flag, canExecute, ruleId/revisión/huella y bloqueantes. Confirmación explícita en dos pasos sin componente nuevo; tras respuesta OK navega al listado existente (actor puede perder visibilidad tras traspaso). Invalida preview al recibir señal del caso; cambios Config sin evento de caso se detectan con reevaluación server y recarga. No se añade un nuevo diseño ni se altera semáforo de Aperturas. i18n, actualización localizada de Config, responsive y pruebas reales de Vue pendientes. No se usan datos de otros IDTRA.
+- No se modifica Storage, Pricing, Notifications, AuditLogs ni Gateway en F5; se reutilizan contratos existentes. Versiones base Operations 0.39.3, Config 1.12.0, Auth 1.24.0, Web y System/global 1.146.5. Versiones definitivas, CHANGELOG, manifiesto y validación SemVer se consolidan F9 del release acumulado, no publicados.
+
+### Evidencia de pruebas y estado CI
+
+- Node v22.16.0: node --experimental-strip-types --test tests/operationsOriginTransitionChecklist.test.mjs, 6 pass, 0 fail, 0 skipped. Se ejecutó sobre copias verificadas con git hash-object contra blobs reales de GitHub: helper src/modules/operations/utils/originTransitionChecklist.ts = 0a269aa288c0ac2bb79dbfe2ef8bc240b9377861; test = d4ed10c4f817dc598f6b16d8e27d2123ebe5e2c8. Casos: IDTRA/revisiones obsoletos, Pricing pendiente permitido, bloqueante contradictorio, feature flag/permiso/modo manual, huella/identidad/conflicto, payload repetido. Son pruebas del helper, no tests de transferencia backend, pool, documento, notificación, Vue o E2E.
+- 31/31 comprobaciones estáticas en 18 archivos remotos: vigencia/aprobación, especificidad/empate, cuatro categorías, fuente desconocida, borrador inactivo, lectura Config fresca/acotada, correlación, evidencia persistida, Pricing sin mutación, snapshot, permisos, reevaluación, versión/huella, transacción, locks, unicidad, etapa pendiente, ausencia de zarpe ficticio, compatibilidad legacy, audit/outbox, reutilización pool, elegibilidad, aviso dirigido, flag, scope, rutas/DTO Web, semáforo, invalidación, blobs y suite prebuild. No equivalen a compilación ni pruebas de comportamiento del backend.
+- MSTest OperationsTransitionRulesTests y prueba catálogo Auth añadidas/actualizadas, no ejecutadas. Migraciones Config/Operations no aplicadas. No .NET/Docker en entorno, git ls-remote a GitHub falla DNS (Could not resolve host: github.com, exit 128). Se consultó estado combinado y workflows PR por HEAD de Operations/Config/Auth/Web: listas vacías; no hay evidencia de CI satisfactorio (la herramienta solo devuelve runs de PR). No existe acción de despacho de workflow accesible en conector; no se abrió PR incompleto. Build completo, lint, typecheck completo, PostgreSQL, Redis/SignalR, seguridad y E19–E21/E23/E35 pendientes. No se certifica compilación.
+
+### Criterios pendientes y salida
+
+F5 parcial: aprobación real de plantillas por equipo/modo, permisos de administración Config/validación de metadata e aislamiento por empresa; modelo de tramo F1/F7, fuentes confirmadas F2/F3/F4, historial de acceso, alcance de pendientes comerciales, definición de responsable por requisito, salida posterior a transferencia, política de excepciones y reapertura, automatización solo tras autorización, pruebas transaccionales simultáneas/duplicados, pool elegible y vacío, fallos Auth/Redis, notificaciones y revocación, migraciones y UI. No activar OperationsTransitions:Enabled. No se inició F6 por dependencias F0/F1/F3 aún parciales; preparar homologación documental y credenciales autorizadas en su fase, sin afirmar integración. F0–F5 parciales, F6–F10 pendientes; ningún merge ni despliegue. Producción no autorizada.
