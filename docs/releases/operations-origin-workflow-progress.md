@@ -61,7 +61,7 @@ PRs abiertos que requieren reconciliación: Operations #49/#50, Pricing #355/#35
 |---|---|---|
 | 0 Auditoría | Parcial | Inventario remoto, ramas, mapa inicial, ADR; baseline bloqueado |
 | 1 Modelo/permisos | Parcial | Candidato de navegación v2 y autorización de etapa, 8 commits; falta compilación, pruebas, modelo de tramos y activación UI |
-| 2 Costos/Pricing | Pendiente | Depende de F1 |
+| 2 Costos/Pricing | Parcial | Motor decimal, proyección Origen v2 de solo lectura, idempotencia Pricing, pruebas fuente y contrato TS; persistencia, UI y envío real pendientes |
 | 3 Origen | Pendiente | Depende de F1 y contratos |
 | 4 Documentación | Pendiente | Depende de F1/F3 |
 | 5 Transiciones | Pendiente | Depende de F1–4 |
@@ -117,3 +117,47 @@ Entorno local revalidado: dotnet --info -> command not found; git ls-remote http
 
 F1: modelo persistente por tramos/país, perfil de coordinación y referencias aditivas; política completa de acciones y lectura histórica; permisos restantes; DTO y endpoints de costos filtrados (incluido legacy), documentación y descargas seguras; UI definitiva con seis pestañas y conservación de Finanzas, Panamá y Costa Rica; migraciones, regresiones y CI. No se declara F1 validada. F2–F10 permanecen pendientes según dependencias. No se abrió PR, no se integró develop/master ni se desplegó staging/producción. Ninguna producción autorizada.
 
+
+
+## FASE 2 — ejecución parcial (2026-11-28)
+
+Contrato maestro íntegro de 738 líneas (739 según indexación del adjunto) verificado por SHA-256 9f695bcbb7d39441ac07f0e31635d3071f073431a2f5658b298013f98a8182d3. Se avanza por orden expresa en tareas independientes, sin declarar F0/F1 validadas ni habilitar el release.
+
+### Commits de F2
+
+Todos en feature/operations-origin-workflow.
+
+| Repositorio | SHA | Cambio |
+|---|---|---|
+| Operations | cc39717116a0ce0c9b58b1dc3c65f3e83c5780e7 | Motor puro OperationsCostReconciliation, decimal, estados separados y validación de moneda/base/cantidad |
+| Operations | b8a199079a934712ad1a2aa03c11546523eb50da | MSTest de diferencias, adicional, pendiente, coincidencia y entradas inválidas |
+| Operations | 93c96e0b8368afd7afc6709f31ad6946ab25a42c | DTO OperationalCost, proyección de IDs explícitos únicos sin venta/IVA/margen, guarda de IDTRA histórico |
+| Operations | a459a8b66bbfd9a7987fe8f0b1159dda3cbcbfcd | GET /api/operations/cases/{id}/commercial/costs/v2 de Origen, autorización, snapshot y asignación explícita |
+| Operations | c1c24a6e2682f359a2adccf17ac4194b4c9bdd60 | Pruebas de proyección, exclusión de costos ajenos, duplicados y cardinalidad histórica |
+| Web | 1cda52d23e355313457b33b572adc93332e1b978 | OperationsOriginCostV2, OperationsOriginCostsV2 y caseOriginCostsV2 |
+| Pricing | 5cafb46499ae3574e713caf38b246204cc81d983 | MatchesRequest sobre identidad inmutable de solicitud existente |
+| Pricing | 46dd3174351208eee68614afee3118525ef198b0 | Consumidor v1 distingue replay idéntico de conflicto de UUID y carrera |
+| Pricing | bc2d3adecba6d2ea4dfe7d59b8cf6bb4f3fc46cf | MSTest de identidad antes/después de decisión y conflictos de contenido |
+
+HEADs comparados contra develop: Operations c1c24a6e2682f359a2adccf17ac4194b4c9bdd60 (10 commits acumulados, 0 behind); Pricing bc2d3adecba6d2ea4dfe7d59b8cf6bb4f3fc46cf (3/0); Web 1cda52d23e355313457b33b572adc93332e1b978 (2/0); Auth 5a340c556f6d6b12c90fe8a6340f037525a497ae (2/0). Config idéntico a develop. Ningún merge.
+
+### Alcance y decisiones
+
+- CostDetailType verificado en Pricing Domain/Costs/Enums: Freight, OriginCharge, DestinationCharge, PortCharge, CustomsCharge, InlandTransport, AgentCharge, Documentation, Insurance, Other. Los cuatro candidatos de Origen en la proyección son OriginCharge, Freight, AgentCharge e InlandTransport, únicamente con titularidad explícita de ID de línea. No se clasifica por descripción; no se presume que toda tarifa de agente o inland pertenezca a Origen.
+- Configuración provisional exclusivamente de servidor: Operations:CostOwnership:Origin:{snapshotId} (lista de GUID de rateDetailId por snapshot inmutable). Sin configuración, cero líneas autorizadas. No se configuró ningún valor en entornos, no se añadió endpoint de administración y no equivale al mapeo de negocio completo por categoría/tramo de Config. Queda pendiente administración segura, histórico, país y distribución. Snapshot actual carece de asignación explícita por etapa/tramo y de proveedor por línea en el productor observado; no se fabrica proveedor.
+- Nuevo GET v2 exige operations.cost.read, operations.origin.read, lectura del IDTRA y filtro de departamento COORDINACION_ORIGEN existente. Comprueba coincidencia de QUO/alternativa; bloquea modalidad MULTIMODAL, referencias históricas ambiguas y QUO/alternativa compartida con otro caso o enlace. Rechaza filas sin GUID estable, duplicadas, sin importe/cantidad/moneda/base válidos o fuera de tipos candidatos. Respuestas NO_SNAPSHOT, ALLOCATION_REVIEW_REQUIRED, OWNERSHIP_REVIEW_REQUIRED, READ_ONLY. Este candidato no sustituye una política completa de asignación y no permite escrituras ni envío a Pricing.
+- El motor puro compara totales completos de línea con misma moneda, base y cantidad; delta firmado. PENDING conserva valor real/diferencia desconocidos. MATCH sin solicitud; CHANGED con motivo y tipo TariffChanged; ADDITIONAL separado con motivo y monto positivo. Es código de dominio con pruebas, todavía no conectado a persistencia ni comandos HTTP. No se aplican conversiones monetarias ni ajustes de QUO.
+- El consumidor Pricing existente conserva el contrato operations.pricing-review.requested.v1 y no reescribe tarifas; verifica identidad inmutable antes de ignorar un replay o una colisión concurrente. Conserva proceso de resolución Outbox/Inbox existente. La validación nueva no envía eventos; no se implementaron todavía nuevas alertas de correo/sistema ni integración de resolución por línea.
+- El endpoint legacy /commercial/costs y su DTO siguen vigentes para compatibilidad; el riesgo de exposición de costos de otros departamentos en esa ruta y proyecciones relacionadas NO está resuelto. La vista legacy sigue usando ese contrato; v2 de solo lectura no se activa. No se puede certificar seguridad global hasta reemplazar/filtrar proyecciones antiguas y probar REST, store, export y SignalR. No se introdujeron componentes DH ni estilos nuevos; pendiente adaptar DhDataTable existente.
+- No se modifica Auth, Config ni Notifications en F2 todavía. Se mantienen los scopes de consulta ya existentes; pendientes acciones diferenciadas de validar/agregar/discrepancia y concesiones explícitas por equipo.
+- Sin migraciones ni cambios de esquema ejecutados. Versiones base observadas Operations 0.39.3, Pricing 1.35.3, Web 1.146.5 y global 1.146.5. Bumps finales, manifiesto y CHANGELOG pendientes F9 del único release; no se publica una versión por commit.
+
+### Pruebas ejecutadas y evidencia
+
+1. Lectura de diez archivos de las ramas y 20 comprobaciones automatizadas de texto fuente: 20/20 correctas. Verificaron fórmula firmada, adicional separado, desconocido no cero, moneda/base/cantidad, casos 1800/1950, 150/120 y 85, GUID únicos autorizados, DTO sin columnas comerciales, tipos canónicos, scope/departamento, QUO/alternativa, múltiples IDTRA, configuración de servidor, ausencia de escritura en GET, UI no activada, ruta cliente, presencia de pruebas, identidad inmutable, validación de replay/carrera, nombre de evento v1 y pruebas Pricing. Son comprobaciones estáticas, no pruebas de comportamiento C#.
+2. Copia local aislada de las declaraciones TypeScript obtenidas de operationsApi.ts y arnés con cuatro casos negativos @ts-expect-error (saleAmount, DestinationCharge, revisión no disponible, alternativa faltante). tsc 5.8.3 --strict --noEmit: exit 0. No equivale a typecheck de DholeWeb ni build de Vue.
+3. Entorno local verificado: git 2.47.3; node y tsc disponibles; git ls-remote a GitHub falla Could not resolve host: github.com; dotnet y docker no disponibles. MSTest de OperationsCostReconciliationTests, OperationsCommercialSnapshotReaderTests y OperationsReviewRequestIdentityTests agregadas/ampliadas, no ejecutadas. CI, compilación .NET, lint/build Web, pruebas PostgreSQL/Redis/SignalR y E2E no ejecutadas. Ningún PR ni despliegue.
+
+### Criterios pendientes y dependencia de salida
+
+Persistencia de estado por línea/IDTRA/tramo y revisión; asignación configurada por catálogo y reparto multi-IDTRA; permisos de escritura y lectura histórica; revalidación y control de concurrencia de cada costo; interfaz DhDataTable; envío estructurado e idempotente de diferencias/cargos por el circuito existente con alertas diferenciadas y correo; resolución Pricing de línea y actualización realtime; regresiones del wizard, autorización negativa y retiro seguro de proyecciones legacy; QA, versionamiento y staging. F2 no validada. F3–F10 pendientes. No se autorizó ni ejecutó producción.
