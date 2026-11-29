@@ -36,6 +36,18 @@ jobs:
           if release["releaseId"] == "DH-20261128-OPERATIONS-ORIGIN":
               subprocess.run(["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_verify_operations_origin_qa.py"], check=True)
               subprocess.run(["python3", "scripts/verify_operations_origin_qa.py"], check=True)
+          elif release["releaseId"] == "DH-20261128-OPERATIONS-DESTINATION":
+              subprocess.run(["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_verify_operations_origin_qa.py"], check=True)
+              subprocess.run(["python3", "scripts/verify_operations_origin_qa.py", "--manifest", "docs/releases/DH-20261128-OPERATIONS-ORIGIN-pre-destination.json"], check=True)
+              matrix = json.loads(Path("docs/releases/operations-destination-qa-matrix.json").read_text())
+              expected = ["web-build-types-lint","operations-build-unit-integration","auth-build-unit-integration","country-scope-cross-user-denial","team-grants-and-revocation","document-transversal-ownership","legacy-and-multimodal-destination","signalr-reconnect-and-access-revocation","light-dark-responsive","published-version-audit","authenticated-staging"]
+              assert matrix["releaseId"] == release["releaseId"] and matrix["productionDeploymentAuthorized"] is False
+              assert set(matrix["checks"]) == set(expected)
+              pending = [key for key in expected if matrix["checks"][key]["status"] != "PASSED"
+                         or not str(matrix["checks"][key].get("evidence") or "").strip()
+                         or str(matrix["checks"][key].get("evidence")).strip().lower() in {"pending", "todo", "none", "n/a"}]
+              if pending:
+                  raise SystemExit("Destination QA pending: " + ", ".join(pending))
           else:
               print("Operations Origin release not selected; existing version validation remains mandatory.")
           PY

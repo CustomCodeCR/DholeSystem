@@ -1,5 +1,10 @@
 ## [1.147.0] - 2026-11-28 (unpublished candidate)
 
+## [1.148.0] - 2026-11-28
+
+- Candidato de navegación de trámites, documentación y destinos por país. Se conserva el bloqueo de aceptación de Origen y no se autoriza producción.
+
+
 - Coordinate Operations Origin workflow candidate across Operations, Web, Pricing, Auth, Config and Storage.
 - Additive migrations, scoped access and realtime hardening; external carriers remain unhomologated.
 - F0–F8 partial; QA, tag inventory, scope acceptance, CI and staging pending. No production authorization.
