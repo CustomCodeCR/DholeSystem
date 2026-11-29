@@ -1,3 +1,7 @@
+## [1.150.0] - 2026-11-29 (candidato incompleto; no integrar)
+
+- Registro coordinado de ajuste parcial QUO costos únicamente (DholeWeb); conciliación de costos, permisos, Pricing y pruebas pendientes. No merge ni producción.
+
 ## [1.149.1] - 2026-11-29
 
 - Coordinate Operations and Web all-teams collaboration fix. Existing case/tenant authorization retained; CI and staging pending. No production authorization.
