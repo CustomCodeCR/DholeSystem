@@ -1,3 +1,7 @@
+## [1.152.0] - 2026-11-29 (candidato incompleto; no integrar)
+
+- Registrar candidato parcial de recotización integral: comparación consolidada, semáforo y solicitud manual. Editor de propuesta, nuevos rubros, contrato Pricing versionado, envío automático y HOLD pendientes. Sin autorización de producción.
+
 ## [1.151.1] - 2026-11-29
 
 - Corrección de moneda comercial en modal QUO y autorización de conciliación para gerencia, jefatura y superadministradores sin depender de etapa. Mantiene aislamiento de empresa, rubros válidos, expediente abierto y asignaciones no ambiguas. Candidato Web/Operations/System, CI y staging pendientes. No producción.
