@@ -69,6 +69,19 @@ class OperationsOriginGateTests(unittest.TestCase):
         self.assertIn("E02: acceptance evidence pending", blockers)
         self.assertIn("security: validation evidence pending", blockers)
 
+    def test_compact_reporting_keeps_all_pending_identifiers_and_other_errors(self):
+        from verify_operations_origin_qa import summarize_blockers
+        blockers = ["E01: acceptance evidence pending", "E02: acceptance evidence pending",
+                    "security: validation evidence pending", "DholeWeb: full validation pending",
+                    "known blocking defects remain"]
+        self.assertEqual(summarize_blockers(blockers), [
+            "Acceptance scenarios pending (2): E01, E02",
+            "Validation evidence pending (1): security",
+            "Component validation pending (1): DholeWeb",
+            "known blocking defects remain",
+        ])
+        self.assertEqual(summarize_blockers([]), [])
+
     def test_stale_sha_blocks(self):
         manifest, matrix = fixture()
         matrix["componentValidation"]["DholeOperationsService"]["sha"] = "b" * 40
