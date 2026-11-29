@@ -18,9 +18,11 @@ jobs:
           import subprocess
           from pathlib import Path
           manifest = json.loads(Path("release-manifest.json").read_text())
-          if manifest.get("releaseId") == "DH-20261128-OPERATIONS-ORIGIN":
-              subprocess.run(["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_verify_operations_origin_integration.py"], check=True)
-              subprocess.run(["python3", "scripts/verify_operations_origin_qa.py"], check=True)
+          if manifest.get("releaseId") in {"DH-20261128-OPERATIONS-ORIGIN", "DH-20261128-OPERATIONS-ORIGIN-FUNCTIONAL"}:
+              result = subprocess.run(["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_verify_operations_origin_integration.py"])
+              if result.returncode:
+                  raise SystemExit(result.returncode)
+              raise SystemExit(subprocess.run(["python3", "scripts/verify_operations_origin_qa.py", "--compact"]).returncode)
           else:
               print("Operations origin candidate not selected")
           PY

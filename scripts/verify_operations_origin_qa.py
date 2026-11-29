@@ -12,6 +12,9 @@ CASES = {f"E{i:02d}" for i in range(1, 37)}
 CHECKS = set("build unit integration contract migration security realtime visual regression semver backup_restore rollback".split())
 BRANCH = "feature/operations-origin-workflow"
 RELEASE = "DH-20261128-OPERATIONS-ORIGIN"
+FOLLOWUP_RELEASE = "DH-20261128-OPERATIONS-ORIGIN-FUNCTIONAL"
+FOLLOWUP_BRANCH = "feature/operations-origin-functional-completion"
+RELEASE_PROFILES = {RELEASE: (BRANCH, CHANGED), FOLLOWUP_RELEASE: (FOLLOWUP_BRANCH, {"DholeSystem", "DholeWeb", "DholeOperationsService"})}
 
 def semver(value):
     if not isinstance(value, str) or not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", value):
@@ -30,22 +33,24 @@ def inspect(manifest, matrix):
     def require(condition, reason):
         if not condition:
             errors.append(reason)
-    require(manifest.get("releaseId") == RELEASE and matrix.get("releaseId") == RELEASE, "release identity mismatch")
-    require(manifest.get("candidateBranch") == BRANCH, "wrong candidate branch")
+    release = manifest.get("releaseId")
+    require(release in RELEASE_PROFILES and matrix.get("releaseId") == release, "release identity mismatch")
+    branch, changed = RELEASE_PROFILES.get(release, (BRANCH, CHANGED))
+    require(manifest.get("candidateBranch") == branch, "wrong candidate branch")
     require(manifest.get("productionDeploymentAuthorized") is False and matrix.get("productionDeploymentAuthorized") is False, "production authorization must remain false in F9")
     require(manifest.get("expectedRepositories") == len(COMPONENTS), "manifest expected repository count")
     components = manifest.get("components", [])
     names = [c["component"] for c in components]
     require(len(names) == len(COMPONENTS) and set(names) == COMPONENTS, "component roster missing/duplicate")
-    require(set(manifest.get("releaseComponents", [])) == CHANGED, "changed component roster mismatch")
+    require(set(manifest.get("releaseComponents", [])) == changed, "changed component roster mismatch")
     by_name = {c["component"]: c for c in components}
     for c in components:
         name = c["component"]
         require(c.get("repository") == f"CustomCodeCR/{name}", f"{name}: wrong repository")
         old, new = semver(c["previousVersion"]), semver(c["version"])
-        require(new > old if name in CHANGED else new == old, f"{name}: incorrect version increment")
-        if name in CHANGED:
-            require(c.get("candidateBranch") == BRANCH, f"{name}: wrong branch")
+        require(new > old if name in changed else new == old, f"{name}: incorrect version increment")
+        if name in changed:
+            require(c.get("candidateBranch") == branch, f"{name}: wrong branch")
             if name != "DholeSystem" and not valid_sha(c.get("candidateSha")):
                 blockers.append(f"{name}: candidate SHA not recorded")
     for name in ("DholeWeb", "DholeSystem"):
@@ -64,7 +69,7 @@ def inspect(manifest, matrix):
         if result.get("status") != "PASSED" or not evidence(result.get("evidence")):
             blockers.append(f"{check}: validation evidence pending")
     tested = matrix.get("componentValidation", {})
-    require(set(tested) == CHANGED, "component validation roster mismatch")
+    require(set(tested) == changed, "component validation roster mismatch")
     for name, result in tested.items():
         if (result.get("status") != "PASSED" or not valid_sha(result.get("sha")) or
             not evidence(result.get("evidence"))):
@@ -81,18 +86,41 @@ def inspect(manifest, matrix):
         blockers.append("known blocking defects remain")
     return errors, blockers
 
+def summarize_blockers(blockers):
+    groups = {
+        "Acceptance scenarios": [],
+        "Validation evidence": [],
+        "Component validation": [],
+    }
+    remaining = []
+    for message in blockers:
+        key, _, detail = message.partition(": ")
+        if key in CASES and detail == "acceptance evidence pending":
+            groups["Acceptance scenarios"].append(key)
+        elif key in CHECKS and detail == "validation evidence pending":
+            groups["Validation evidence"].append(key)
+        elif key in COMPONENTS and detail == "full validation pending":
+            groups["Component validation"].append(key)
+        else:
+            remaining.append(message)
+    return [
+        f"{label} pending ({len(items)}): {', '.join(sorted(items))}"
+        for label, items in groups.items() if items
+    ] + remaining
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--manifest", default="release-manifest.json")
     p.add_argument("--matrix", default="docs/releases/operations-origin-qa-matrix.json")
     p.add_argument("--inventory-only", action="store_true", help="validate structure only; never authorizes release")
+    p.add_argument("--compact", action="store_true", help="group pending evidence in CI logs; exit status is unchanged")
     args = p.parse_args()
     try:
         errors, blockers = inspect(json.loads(Path(args.manifest).read_text()), json.loads(Path(args.matrix).read_text()))
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         print(f"OPERATIONS_ORIGIN_QA_INVALID: {exc}", file=sys.stderr)
         return 2
-    for message in errors + blockers:
+    for message in errors + (summarize_blockers(blockers) if args.compact else blockers):
         print(message)
     if errors:
         print("OPERATIONS_ORIGIN_QA_INVALID")

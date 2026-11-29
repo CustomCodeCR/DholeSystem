@@ -8,7 +8,7 @@ import verify_operations_origin_integration as gate
 class IntegrationPreflightTests(unittest.TestCase):
     def setUp(self):
         self.head = "a" * 40
-        self.manifest = {"releaseComponents": ["DholeSystem", "DholeWeb"], "components": [
+        self.manifest = {"releaseId": gate.RELEASE, "releaseComponents": ["DholeSystem", "DholeWeb"], "components": [
             {"component": "DholeSystem", "version": "1.147.0"},
             {"component": "DholeWeb", "version": "1.147.0", "candidateSha": self.head},
         ]}

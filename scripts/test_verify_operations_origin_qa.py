@@ -34,6 +34,25 @@ class OperationsOriginGateTests(unittest.TestCase):
     def test_complete_synthetic_evidence(self):
         self.assertEqual(inspect(*fixture()), ([], []))
 
+    def test_followup_does_not_relax_acceptance(self):
+        from verify_operations_origin_qa import FOLLOWUP_RELEASE, FOLLOWUP_BRANCH, RELEASE_PROFILES
+        manifest, matrix = fixture()
+        _, changed = RELEASE_PROFILES[FOLLOWUP_RELEASE]
+        manifest.update(releaseId=FOLLOWUP_RELEASE, candidateBranch=FOLLOWUP_BRANCH, releaseComponents=sorted(changed))
+        matrix["releaseId"] = FOLLOWUP_RELEASE
+        for row in manifest["components"]:
+            if row["component"] in changed:
+                row["candidateBranch"] = FOLLOWUP_BRANCH
+            else:
+                row["version"] = row["previousVersion"]
+                row["candidateBranch"] = None
+                row["candidateSha"] = None
+        matrix["componentValidation"] = {k: v for k, v in matrix["componentValidation"].items() if k in changed}
+        matrix["acceptance"][0]["status"] = "NOT_RUN"
+        errors, blockers = inspect(manifest, matrix)
+        self.assertEqual(errors, [])
+        self.assertIn("E01: acceptance evidence pending", blockers)
+
     def test_missing_or_duplicate_scenario_fails(self):
         manifest, matrix = fixture()
         matrix["acceptance"][-1] = copy.deepcopy(matrix["acceptance"][0])
@@ -49,6 +68,19 @@ class OperationsOriginGateTests(unittest.TestCase):
         self.assertIn("E01: acceptance evidence pending", blockers)
         self.assertIn("E02: acceptance evidence pending", blockers)
         self.assertIn("security: validation evidence pending", blockers)
+
+    def test_compact_reporting_keeps_all_pending_identifiers_and_other_errors(self):
+        from verify_operations_origin_qa import summarize_blockers
+        blockers = ["E01: acceptance evidence pending", "E02: acceptance evidence pending",
+                    "security: validation evidence pending", "DholeWeb: full validation pending",
+                    "known blocking defects remain"]
+        self.assertEqual(summarize_blockers(blockers), [
+            "Acceptance scenarios pending (2): E01, E02",
+            "Validation evidence pending (1): security",
+            "Component validation pending (1): DholeWeb",
+            "known blocking defects remain",
+        ])
+        self.assertEqual(summarize_blockers([]), [])
 
     def test_stale_sha_blocks(self):
         manifest, matrix = fixture()
