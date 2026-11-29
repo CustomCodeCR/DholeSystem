@@ -1,3 +1,7 @@
+## [1.149.1] - 2026-11-29
+
+- Coordinate Operations and Web all-teams collaboration fix. Existing case/tenant authorization retained; CI and staging pending. No production authorization.
+
 ## [1.149.0] - 2026-11-28 (candidate)
 
 - Coordinate Operations case collaboration, scoped private notes and attachments, customer notifications, checklist and team instructions. Operations CI passed; Web, staging and cross-service validation pending. No production authorization.
