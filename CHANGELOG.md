@@ -1,6 +1,8 @@
-## [1.152.0] - 2026-11-29 (candidato incompleto; no integrar)
+## [1.152.0] - 2026-11-29 
 
-- Registrar candidato parcial de recotización integral: comparación consolidada, semáforo y solicitud manual. Editor de propuesta, nuevos rubros, contrato Pricing versionado, envío automático y HOLD pendientes. Sin autorización de producción.
+Alcance autónomo para develop: comparación de costos y condiciones, semáforo informativo y envío manual consolidado mediante contrato v1. El flujo automático integral, edición de propuesta, nuevos rubros y HOLD efectivo quedan fuera del release; staging pendiente.
+
+- Registrar release de comparación comercial: comparación consolidada, semáforo y solicitud manual. Editor de propuesta, nuevos rubros, contrato Pricing versionado, envío automático y HOLD pendientes. Sin autorización de producción.
 
 ## [1.151.1] - 2026-11-29
 
