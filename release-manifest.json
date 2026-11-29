@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261129-OPERATIONS-QUO-CURRENCY-LEADERSHIP",
+  "releaseId": "DH-20261129-OPERATIONS-COMMERCIAL-REQUOTATION",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.151.1",
-  "status": "candidate-ci-staging-pending",
+  "ecosystemVersion": "1.152.0",
+  "status": "candidate-incomplete-no-merge",
   "branches": {
-    "develop": "fix/operations-quo-currency-leadership",
+    "develop": "feature/operations-commercial-requotation",
     "master": null
   },
-  "candidateBranch": "fix/operations-quo-currency-leadership",
+  "candidateBranch": "feature/operations-commercial-requotation",
   "expectedRepositories": 17,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.151.1",
-      "previousVersion": "1.151.0",
+      "version": "1.152.0",
+      "previousVersion": "1.151.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-quo-currency-leadership",
-      "developCandidateBranch": "fix/operations-quo-currency-leadership",
+      "candidateBranch": "feature/operations-commercial-requotation",
+      "developCandidateBranch": "feature/operations-commercial-requotation",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -57,13 +57,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.151.1",
-      "previousVersion": "1.151.0",
+      "version": "1.152.0",
+      "previousVersion": "1.151.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-quo-currency-leadership",
-      "developCandidateBranch": "fix/operations-quo-currency-leadership",
-      "candidateSha": "9b0fb15f0b29d5ab62938af9607574120d757acb",
+      "candidateBranch": "feature/operations-commercial-requotation",
+      "developCandidateBranch": "feature/operations-commercial-requotation",
+      "candidateSha": "3dbfa4764ed34512f23955e317ec0cde63378426",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -239,13 +239,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.43.1",
-      "previousVersion": "0.43.0",
+      "version": "0.44.0",
+      "previousVersion": "0.43.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-quo-currency-leadership",
-      "developCandidateBranch": "fix/operations-quo-currency-leadership",
-      "candidateSha": "40be761c26e0074348d211fc59cfa50d149b5ca4",
+      "candidateBranch": "feature/operations-commercial-requotation",
+      "developCandidateBranch": "feature/operations-commercial-requotation",
+      "candidateSha": "a87e660e74b4bcd5f00a23a512cf22e5fb945333",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -270,7 +270,8 @@
     "All-teams hotfix: automated regression checks and authenticated staging acceptance pending. Prior release limitations retained.",
     "Cost-only presentation candidate: CI on final HEAD and authenticated staging validation pending. Prior blockers retained; no approval for reconciliation or production.",
     "Cost validation candidate: final CI, PostgreSQL migration and authenticated staging checks pending; no ambiguous allocation or Pricing notifications enabled.",
-    "QUO currency/leadership hotfix: CI and authenticated staging pending; Pricing notifications and additional items remain excluded."
+    "QUO currency/leadership hotfix: CI and authenticated staging pending; Pricing notifications and additional items remain excluded.",
+    "Incomplete: proposed operational changes editor, additional costs, structured versioned Pricing request and amendments, automatic trigger, notification, effective HOLD and customer acceptance loop; do not merge."
   ],
   "validationEvidence": {
     "status": "not-run",
@@ -282,8 +283,8 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Display commercial currency in cost check dialog using existing catalog resolver",
-    "Case-wide authorized cost reconciliation for leadership and system administrators without stage dependency; keep ordinary departmental ACL and audit"
+    "Aggregate confirmed cost differences with existing operational comparison",
+    "Full-requote classification for structural change and six changed costs; manual batch review via existing v1 contract"
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -339,7 +340,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261129-OPERATIONS-QUO-CURRENCY-LEADERSHIP",
+  "businessReleaseId": "DH-20261129-OPERATIONS-COMMERCIAL-REQUOTATION",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -8192,6 +8193,266 @@
       "Pricing notification and additional items"
     ],
     "validation": "pending",
+    "productionDeploymentAuthorized": false
+  },
+  "previousCommercialRequotationBaseline": {
+    "releaseId": "DH-20261129-OPERATIONS-QUO-CURRENCY-LEADERSHIP",
+    "ecosystemVersion": "1.151.1",
+    "components": [
+      {
+        "repository": "CustomCodeCR/DholeSystem",
+        "component": "DholeSystem",
+        "version": "1.151.1",
+        "previousVersion": "1.151.0",
+        "mergeState": "intermediate-only",
+        "versionVerified": false,
+        "candidateBranch": "fix/operations-quo-currency-leadership",
+        "developCandidateBranch": "fix/operations-quo-currency-leadership",
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeApiGateway",
+        "component": "DholeApiGateway",
+        "version": "1.11.1",
+        "previousVersion": "1.11.1",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeAuthService",
+        "component": "DholeAuthService",
+        "version": "1.27.0",
+        "previousVersion": "1.27.0",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeWeb",
+        "component": "DholeWeb",
+        "version": "1.151.1",
+        "previousVersion": "1.151.0",
+        "mergeState": "intermediate-only",
+        "versionVerified": false,
+        "candidateBranch": "fix/operations-quo-currency-leadership",
+        "developCandidateBranch": "fix/operations-quo-currency-leadership",
+        "candidateSha": "9b0fb15f0b29d5ab62938af9607574120d757acb",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeConfigService",
+        "component": "DholeConfigService",
+        "version": "1.13.0",
+        "previousVersion": "1.13.0",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeAuditLogsService",
+        "component": "DholeAuditLogsService",
+        "version": "1.6.0",
+        "previousVersion": "1.6.0",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeDataExtractionService",
+        "component": "DholeDataExtractionService",
+        "version": "1.9.0",
+        "previousVersion": "1.9.0",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholePricingService",
+        "component": "DholePricingService",
+        "version": "1.35.4",
+        "previousVersion": "1.35.4",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeAIService",
+        "component": "DholeAIService",
+        "version": "1.9.0",
+        "previousVersion": "1.9.0",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeStorageService",
+        "component": "DholeStorageService",
+        "version": "1.6.0",
+        "previousVersion": "1.6.0",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeReportsService",
+        "component": "DholeReportsService",
+        "version": "1.8.1",
+        "previousVersion": "1.8.1",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeNotificationsService",
+        "component": "DholeNotificationsService",
+        "version": "1.9.1",
+        "previousVersion": "1.9.1",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeContentService",
+        "component": "DholeContentService",
+        "version": "1.5.0",
+        "previousVersion": "1.5.0",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeAgentService",
+        "component": "DholeAgentService",
+        "version": "1.6.0",
+        "previousVersion": "1.6.0",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeDynamicsConnectorService",
+        "component": "DholeDynamicsConnectorService",
+        "version": "1.5.0",
+        "previousVersion": "1.5.0",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeCRMService",
+        "component": "DholeCRMService",
+        "version": "1.47.0",
+        "previousVersion": "1.47.0",
+        "versionVerified": false,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeOperationsService",
+        "component": "DholeOperationsService",
+        "version": "0.43.1",
+        "previousVersion": "0.43.0",
+        "mergeState": "intermediate-only",
+        "versionVerified": false,
+        "candidateBranch": "fix/operations-quo-currency-leadership",
+        "developCandidateBranch": "fix/operations-quo-currency-leadership",
+        "candidateSha": "40be761c26e0074348d211fc59cfa50d149b5ca4",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      }
+    ],
+    "status": "candidate-ci-staging-pending"
+  },
+  "operationsCommercialRequotation": {
+    "scopeAccepted": false,
+    "implemented": [
+      "Cost comparison and red/yellow classification",
+      "Manual consolidated request via v1"
+    ],
+    "pending": [
+      "Pricing and Auth contract review",
+      "Proposal editor, additional charges",
+      "Automatic request versioning, notifications, effective HOLD, customer acceptance/reconciliation",
+      "CI and staging"
+    ],
+    "featureActivationAuthorized": false,
     "productionDeploymentAuthorized": false
   }
 }
