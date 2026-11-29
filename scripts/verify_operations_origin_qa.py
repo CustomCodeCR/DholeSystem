@@ -86,18 +86,41 @@ def inspect(manifest, matrix):
         blockers.append("known blocking defects remain")
     return errors, blockers
 
+def summarize_blockers(blockers):
+    groups = {
+        "Acceptance scenarios": [],
+        "Validation evidence": [],
+        "Component validation": [],
+    }
+    remaining = []
+    for message in blockers:
+        key, _, detail = message.partition(": ")
+        if key in CASES and detail == "acceptance evidence pending":
+            groups["Acceptance scenarios"].append(key)
+        elif key in CHECKS and detail == "validation evidence pending":
+            groups["Validation evidence"].append(key)
+        elif key in COMPONENTS and detail == "full validation pending":
+            groups["Component validation"].append(key)
+        else:
+            remaining.append(message)
+    return [
+        f"{label} pending ({len(items)}): {', '.join(sorted(items))}"
+        for label, items in groups.items() if items
+    ] + remaining
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--manifest", default="release-manifest.json")
     p.add_argument("--matrix", default="docs/releases/operations-origin-qa-matrix.json")
     p.add_argument("--inventory-only", action="store_true", help="validate structure only; never authorizes release")
+    p.add_argument("--compact", action="store_true", help="group pending evidence in CI logs; exit status is unchanged")
     args = p.parse_args()
     try:
         errors, blockers = inspect(json.loads(Path(args.manifest).read_text()), json.loads(Path(args.matrix).read_text()))
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         print(f"OPERATIONS_ORIGIN_QA_INVALID: {exc}", file=sys.stderr)
         return 2
-    for message in errors + blockers:
+    for message in errors + (summarize_blockers(blockers) if args.compact else blockers):
         print(message)
     if errors:
         print("OPERATIONS_ORIGIN_QA_INVALID")
