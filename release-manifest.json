@@ -3,7 +3,7 @@
   "releaseId": "DH-20261129-OPERATIONS-COMMERCIAL-REQUOTATION",
   "ecosystem": "Dhole",
   "ecosystemVersion": "1.152.0",
-  "status": "candidate-incomplete-no-merge",
+  "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/operations-commercial-requotation",
     "master": null
@@ -63,7 +63,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-commercial-requotation",
       "developCandidateBranch": "feature/operations-commercial-requotation",
-      "candidateSha": "3dbfa4764ed34512f23955e317ec0cde63378426",
+      "candidateSha": "2890af2ecb8a9ee8d5d4e69a820e9e81260edd5f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -245,7 +245,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-commercial-requotation",
       "developCandidateBranch": "feature/operations-commercial-requotation",
-      "candidateSha": "a87e660e74b4bcd5f00a23a512cf22e5fb945333",
+      "candidateSha": "3e22b05dff5407899697a9eb598ae5b3fd224ad7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -271,10 +271,10 @@
     "Cost-only presentation candidate: CI on final HEAD and authenticated staging validation pending. Prior blockers retained; no approval for reconciliation or production.",
     "Cost validation candidate: final CI, PostgreSQL migration and authenticated staging checks pending; no ambiguous allocation or Pricing notifications enabled.",
     "QUO currency/leadership hotfix: CI and authenticated staging pending; Pricing notifications and additional items remain excluded.",
-    "Incomplete: proposed operational changes editor, additional costs, structured versioned Pricing request and amendments, automatic trigger, notification, effective HOLD and customer acceptance loop; do not merge."
+    "Manual comparison release: final CI and authenticated staging pending. Automated integral requotation, additional items, amendments and server-side HOLD excluded."
   ],
   "validationEvidence": {
-    "status": "not-run",
+    "status": "pending-final-ci",
     "staging": "not-run"
   },
   "releaseComponents": [
@@ -8441,7 +8441,7 @@
     "status": "candidate-ci-staging-pending"
   },
   "operationsCommercialRequotation": {
-    "scopeAccepted": false,
+    "scopeAccepted": true,
     "implemented": [
       "Cost comparison and red/yellow classification",
       "Manual consolidated request via v1"
@@ -8453,6 +8453,8 @@
       "CI and staging"
     ],
     "featureActivationAuthorized": false,
-    "productionDeploymentAuthorized": false
+    "productionDeploymentAuthorized": false,
+    "releaseScope": "standalone cost/condition comparison, informational semaphore and explicit consolidated manual v1 review",
+    "fullAutomatedRequotationExcluded": true
   }
 }
