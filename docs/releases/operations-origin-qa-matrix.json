@@ -414,5 +414,13 @@
       "limitations": "Does not attest full integration, migrations on historical data, backup/restore, security, realtime E2E, visual acceptance, approved scope or E01-E36. System evidence predates evidence-only changes; recheck new CI."
     },
     "note": "Historical evidence is not validation of this release."
+  },
+  "isolatedFrontendEvidence": {
+    "command": "node --experimental-strip-types --test tests/operationsOriginPlanningPatch.test.mjs",
+    "result": "9 passed, 0 failed",
+    "sourceBlob": "d75c217af0755387efacbbb398616e0b815320cc",
+    "testBlob": "4245b4f99caad8b07d639fe16818f2ad248c66ab",
+    "candidateSha": "1110f354e3b6f8ab3d0cd6091e6a0854d3736867",
+    "note": "Local exact copies verified against Git blobs, not full build, lint, UI, or E2E."
   }
 }
