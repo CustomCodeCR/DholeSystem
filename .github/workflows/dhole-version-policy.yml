@@ -36,6 +36,10 @@ jobs:
           if release["releaseId"] == "DH-20261128-OPERATIONS-ORIGIN":
               subprocess.run(["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_verify_operations_origin_qa.py"], check=True)
               subprocess.run(["python3", "scripts/verify_operations_origin_qa.py"], check=True)
+          elif release["releaseId"] == "DH-20261128-OPERATIONS-DESTINATION":
+              subprocess.run(["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_verify_operations_origin_qa.py"], check=True)
+              subprocess.run(["python3", "scripts/verify_operations_origin_qa.py", "--manifest", "docs/releases/DH-20261128-OPERATIONS-ORIGIN-pre-destination.json"], check=True)
+              raise SystemExit("Destination candidate requires separate acceptance evidence before integration.")
           else:
               print("Operations Origin release not selected; existing version validation remains mandatory.")
           PY
