@@ -1,3 +1,7 @@
+## [1.152.1] - 2026-11-29
+
+- Corrección coordinada de recepción y visualización de revisiones de Operations en Pricing, invalidación SignalR mediante Outbox y recuperación idempotente de solicitudes pendientes. Web/Operations/Pricing/System. CI y staging pendientes; producción no autorizada.
+
 ## [1.152.0] - 2026-11-29 
 
 Alcance autónomo para develop: comparación de costos y condiciones, semáforo informativo y envío manual consolidado mediante contrato v1. El flujo automático integral, edición de propuesta, nuevos rubros y HOLD efectivo quedan fuera del release; staging pendiente.
