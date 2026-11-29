@@ -9,7 +9,7 @@ import json
 import re
 from pathlib import Path
 
-from verify_operations_origin_qa import inspect as inspect_qa
+from verify_operations_origin_qa import inspect as inspect_qa, RELEASE_PROFILES
 
 RELEASE = "DH-20261128-OPERATIONS-ORIGIN"
 BRANCH = "feature/operations-origin-workflow"
@@ -25,7 +25,9 @@ def evidence(value):
 
 def inspect(manifest, matrix, inventory):
     errors, blockers = inspect_qa(manifest, matrix)
-    if inventory.get("releaseId") != RELEASE or inventory.get("branch") != BRANCH:
+    release = manifest.get("releaseId")
+    branch, _ = RELEASE_PROFILES.get(release, (BRANCH, set()))
+    if release not in RELEASE_PROFILES or inventory.get("releaseId") != release or inventory.get("branch") != branch:
         errors.append("integration inventory identity mismatch")
     rows = inventory.get("repositories", [])
     names = [r["component"] for r in rows]
