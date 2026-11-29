@@ -1,9 +1,10 @@
-## [1.147.0] - 2026-11-28 (unpublished candidate)
-
 ## [1.148.0] - 2026-11-28 (candidate)
 
+- CI groups pending evidence and propagates exit codes without redundant Python tracebacks; mandatory checks remain unchanged.
 - Coordinated origin reference follow-up; full contract acceptance, CI and staging remain pending.
 - No production authorization; the master Operations contract remains incomplete.
+
+## [1.147.0] - 2026-11-28 (unpublished candidate)
 
 - Coordinate Operations Origin workflow candidate across Operations, Web, Pricing, Auth, Config and Storage.
 - Additive migrations, scoped access and realtime hardening; external carriers remain unhomologated.
