@@ -1,3 +1,7 @@
+## [1.151.1] - 2026-11-29
+
+- Corrección de moneda comercial en modal QUO y autorización de conciliación para gerencia, jefatura y superadministradores sin depender de etapa. Mantiene aislamiento de empresa, rubros válidos, expediente abierto y asignaciones no ambiguas. Candidato Web/Operations/System, CI y staging pendientes. No producción.
+
 ## [1.151.0] - 2026-11-29
 
 - QUO: etiquetas legibles y registro de conciliación de costos por rubro, roles y etapa. Candidato coordinado Web/Operations/Auth/System. Migración y CI pendientes, no producción. Envío a Pricing, rubros nuevos y asignaciones ambiguas fuera de alcance.
