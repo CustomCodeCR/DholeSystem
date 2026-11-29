@@ -34,6 +34,25 @@ class OperationsOriginGateTests(unittest.TestCase):
     def test_complete_synthetic_evidence(self):
         self.assertEqual(inspect(*fixture()), ([], []))
 
+    def test_followup_does_not_relax_acceptance(self):
+        from verify_operations_origin_qa import FOLLOWUP_RELEASE, FOLLOWUP_BRANCH, RELEASE_PROFILES
+        manifest, matrix = fixture()
+        _, changed = RELEASE_PROFILES[FOLLOWUP_RELEASE]
+        manifest.update(releaseId=FOLLOWUP_RELEASE, candidateBranch=FOLLOWUP_BRANCH, releaseComponents=sorted(changed))
+        matrix["releaseId"] = FOLLOWUP_RELEASE
+        for row in manifest["components"]:
+            if row["component"] in changed:
+                row["candidateBranch"] = FOLLOWUP_BRANCH
+            else:
+                row["version"] = row["previousVersion"]
+                row["candidateBranch"] = None
+                row["candidateSha"] = None
+        matrix["componentValidation"] = {k: v for k, v in matrix["componentValidation"].items() if k in changed}
+        matrix["acceptance"][0]["status"] = "NOT_RUN"
+        errors, blockers = inspect(manifest, matrix)
+        self.assertEqual(errors, [])
+        self.assertIn("E01: acceptance evidence pending", blockers)
+
     def test_missing_or_duplicate_scenario_fails(self):
         manifest, matrix = fixture()
         matrix["acceptance"][-1] = copy.deepcopy(matrix["acceptance"][0])
