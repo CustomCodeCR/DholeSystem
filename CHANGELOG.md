@@ -1,3 +1,7 @@
+## [1.151.0] - 2026-11-29
+
+- QUO: etiquetas legibles y registro de conciliación de costos por rubro, roles y etapa. Candidato coordinado Web/Operations/Auth/System. Migración y CI pendientes, no producción. Envío a Pricing, rubros nuevos y asignaciones ambiguas fuera de alcance.
+
 ## [1.150.0] - 2026-11-29
 
 - Release de presentación QUO costos únicamente (DholeWeb), autorizado para develop; conciliación, permisos de edición y avisos a Pricing quedan fuera de este release y pendientes. CI y staging requeridos; no producción.
