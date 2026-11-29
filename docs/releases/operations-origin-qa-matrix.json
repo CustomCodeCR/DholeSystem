@@ -282,12 +282,12 @@
   ],
   "checks": {
     "build": {
-      "status": "NOT_RUN",
-      "evidence": null
+      "status": "PASSED",
+      "evidence": "Operations runtime build passed at bb3f2d539be99e1cb749bcf099fbb66f4a3020ca: https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/46220318165; Web typecheck and production build passed at 1110f354e3b6f8ab3d0cd6091e6a0854d3736867: https://github.com/CustomCodeCR/DholeWeb/actions/runs/46220320850. System has no executable application build."
     },
     "unit": {
       "status": "NOT_RUN",
-      "evidence": null
+      "evidence": "Operations 164 unit tests and 33 integration tests passed, zero failed/skipped: https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/46220318165. Web regression CI passed: https://github.com/CustomCodeCR/DholeWeb/actions/runs/46220320850. Previous System gate unit tests passed: https://github.com/CustomCodeCR/DholeSystem/actions/runs/46220385841; new reporting changes require fresh System CI."
     },
     "integration": {
       "status": "NOT_RUN",
@@ -319,7 +319,7 @@
     },
     "semver": {
       "status": "NOT_RUN",
-      "evidence": null
+      "evidence": "Operations and Web version policies passed: https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/46220318174 and https://github.com/CustomCodeCR/DholeWeb/actions/runs/46220320814. Prior System metadata step passed; current System SHA needs revalidation."
     },
     "backup_restore": {
       "status": "NOT_RUN",
@@ -422,5 +422,28 @@
     "testBlob": "4245b4f99caad8b07d639fe16818f2ad248c66ab",
     "candidateSha": "1110f354e3b6f8ab3d0cd6091e6a0854d3736867",
     "note": "Local exact copies verified against Git blobs, not full build, lint, UI, or E2E."
+  },
+  "ciEvidence20261129": {
+    "operations": {
+      "sha": "bb3f2d539be99e1cb749bcf099fbb66f4a3020ca",
+      "run": "https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/46220318165",
+      "unitPassed": 164,
+      "integrationPassed": 33,
+      "failed": 0,
+      "skipped": 0
+    },
+    "web": {
+      "sha": "1110f354e3b6f8ab3d0cd6091e6a0854d3736867",
+      "run": "https://github.com/CustomCodeCR/DholeWeb/actions/runs/46220320850",
+      "buildAndTypecheck": "PASSED",
+      "regressionCI": "PASSED"
+    },
+    "system": {
+      "previousSha": "09133193891bb615534834fdc85edeea09506cdf",
+      "run": "https://github.com/CustomCodeCR/DholeSystem/actions/runs/46220385841",
+      "metadata": "PASSED",
+      "acceptance": "BLOCKED"
+    },
+    "limitations": "Application CI is not complete acceptance evidence. New System reporting changes require rerun; no E2E acceptance or full component certification inferred."
   }
 }
