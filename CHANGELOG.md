@@ -1,3 +1,7 @@
+## [1.152.2] - 2026-11-29
+
+- Unificar solicitudes de modificación de Ventas y Operations en la bandeja existente de Pricing, retirar tarjeta independiente, conservar flujo de revisión y SignalR. Web/Pricing/System; CI y staging pendientes. Sin autorización de producción.
+
 ## [1.152.1] - 2026-11-29
 
 - Corrección coordinada de recepción y visualización de revisiones de Operations en Pricing, invalidación SignalR mediante Outbox y recuperación idempotente de solicitudes pendientes. Web/Operations/Pricing/System. CI y staging pendientes; producción no autorizada.
