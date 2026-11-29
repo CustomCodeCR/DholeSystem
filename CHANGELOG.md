@@ -1,6 +1,6 @@
-## [1.150.0] - 2026-11-29 (candidato incompleto; no integrar)
+## [1.150.0] - 2026-11-29
 
-- Registro coordinado de ajuste parcial QUO costos únicamente (DholeWeb); conciliación de costos, permisos, Pricing y pruebas pendientes. No merge ni producción.
+- Release de presentación QUO costos únicamente (DholeWeb), autorizado para develop; conciliación, permisos de edición y avisos a Pricing quedan fuera de este release y pendientes. CI y staging requeridos; no producción.
 
 ## [1.149.1] - 2026-11-29
 
