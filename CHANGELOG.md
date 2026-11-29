@@ -1,3 +1,7 @@
+## [1.149.0] - 2026-11-28 (candidate)
+
+- Coordinate Operations case collaboration, scoped private notes and attachments, customer notifications, checklist and team instructions. Operations CI passed; Web, staging and cross-service validation pending. No production authorization.
+
 ## [1.147.0] - 2026-11-28 (unpublished candidate)
 
 ## [1.148.0] - 2026-11-28
