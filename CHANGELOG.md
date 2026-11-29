@@ -1,3 +1,7 @@
+## [1.150.0] - 2026-11-29
+
+- Release de presentación QUO costos únicamente (DholeWeb), autorizado para develop; conciliación, permisos de edición y avisos a Pricing quedan fuera de este release y pendientes. CI y staging requeridos; no producción.
+
 ## [1.149.1] - 2026-11-29
 
 - Coordinate Operations and Web all-teams collaboration fix. Existing case/tenant authorization retained; CI and staging pending. No production authorization.
