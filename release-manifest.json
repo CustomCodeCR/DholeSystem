@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261128-OPERATIONS-COLLABORATION",
+  "releaseId": "DH-20261129-OPERATIONS-ALL-TEAMS",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.149.0",
+  "ecosystemVersion": "1.149.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "feature/operations-case-collaboration",
+    "develop": "fix/operations-all-collaboration-teams",
     "master": null
   },
-  "candidateBranch": "feature/operations-case-collaboration",
+  "candidateBranch": "fix/operations-all-collaboration-teams",
   "expectedRepositories": 17,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.149.0",
-      "previousVersion": "1.148.0",
+      "version": "1.149.1",
+      "previousVersion": "1.149.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-case-collaboration",
-      "developCandidateBranch": "feature/operations-case-collaboration",
+      "candidateBranch": "fix/operations-all-collaboration-teams",
+      "developCandidateBranch": "fix/operations-all-collaboration-teams",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -57,13 +57,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.149.0",
-      "previousVersion": "1.148.0",
+      "version": "1.149.1",
+      "previousVersion": "1.149.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-case-collaboration",
-      "developCandidateBranch": "feature/operations-case-collaboration",
-      "candidateSha": "7764c74fd67635c387d2f4dd9f4ac49a7af691dd",
+      "candidateBranch": "fix/operations-all-collaboration-teams",
+      "developCandidateBranch": "fix/operations-all-collaboration-teams",
+      "candidateSha": "7ce0ba4763e700f177d6ee92d8efa3ede4602425",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -239,13 +239,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.42.0",
-      "previousVersion": "0.41.0",
+      "version": "0.42.1",
+      "previousVersion": "0.42.0",
       "mergeState": "intermediate-only",
-      "versionVerified": true,
-      "candidateBranch": "feature/operations-case-collaboration",
-      "developCandidateBranch": "feature/operations-case-collaboration",
-      "candidateSha": "7fc5d71e49fbbd48b147743edd5ddca1043f26be",
+      "versionVerified": false,
+      "candidateBranch": "fix/operations-all-collaboration-teams",
+      "developCandidateBranch": "fix/operations-all-collaboration-teams",
+      "candidateSha": "5ccf6d3ddab7de3ebf143cd463a2ee6ae6b8b5f8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -266,15 +266,13 @@
     "Published tag audit unavailable; do not publish.",
     "Collaboration candidate: final Web CI and central version access gate pending.",
     "Authenticated staging, ACL and document upload/download, email sandbox delivery and two-session realtime not verified.",
-    "Customer notification sending disabled by default; customer-visible destination status mapping not approved."
+    "Customer notification sending disabled by default; customer-visible destination status mapping not approved.",
+    "All-teams hotfix: automated regression checks and authenticated staging acceptance pending. Prior release limitations retained."
   ],
   "validationEvidence": {
     "status": "candidate-ci-staging-pending",
-    "operationsCommit": "7fc5d71e49fbbd48b147743edd5ddca1043f26be",
-    "operationsBuildTest": "success",
-    "operationsSemanticGate": "success",
-    "webCommit": "7764c74fd67635c387d2f4dd9f4ac49a7af691dd",
-    "webCi": "pending",
+    "operationsCommit": "5ccf6d3ddab7de3ebf143cd463a2ee6ae6b8b5f8",
+    "webCommit": "7ce0ba4763e700f177d6ee92d8efa3ede4602425",
     "staging": "not-run"
   },
   "releaseComponents": [
@@ -283,9 +281,7 @@
     "DholeSystem"
   ],
   "changes": [
-    "Team-scoped private case notes and protected PDF attachments.",
-    "Customer status notification snapshots, verified recipients and delivery history with explicit PDF email requests.",
-    "Applicable checklist tasks, manual lifecycle, automatic audited events and per-team special instructions with followups."
+    "Correct collaboration team catalog and checklist team ownership without requiring an assigned workflow stage."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -341,7 +337,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261128-OPERATIONS-COLLABORATION",
+  "businessReleaseId": "DH-20261129-OPERATIONS-ALL-TEAMS",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
