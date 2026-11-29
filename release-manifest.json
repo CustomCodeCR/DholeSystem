@@ -3,7 +3,7 @@
   "releaseId": "DH-20261129-OPERATIONS-QUO-RECONCILIATION",
   "ecosystem": "Dhole",
   "ecosystemVersion": "1.150.0",
-  "status": "candidate-incomplete-no-merge",
+  "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/operations-quo-cost-reconciliation",
     "master": null
@@ -63,7 +63,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-quo-cost-reconciliation",
       "developCandidateBranch": "feature/operations-quo-cost-reconciliation",
-      "candidateSha": "031b92732db53f192d71d0d5a0eddfde498979ee",
+      "candidateSha": "7f12a041fddbf059a39feaf565131bcf3e960e67",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -268,11 +268,11 @@
     "Authenticated staging, ACL and document upload/download, email sandbox delivery and two-session realtime not verified.",
     "Customer notification sending disabled by default; customer-visible destination status mapping not approved.",
     "All-teams hotfix: automated regression checks and authenticated staging acceptance pending. Prior release limitations retained.",
-    "QUO per-department reconciliation, additional costs, Pricing alert, persistence, realtime and full CI/staging pending. Do not merge partial candidate."
+    "Cost-only presentation candidate: CI on final HEAD and authenticated staging validation pending. Prior blockers retained; no approval for reconciliation or production."
   ],
   "validationEvidence": {
-    "status": "not-run",
-    "webCommit": "031b92732db53f192d71d0d5a0eddfde498979ee",
+    "status": "pending-final-ci",
+    "webCommit": "7f12a041fddbf059a39feaf565131bcf3e960e67",
     "staging": "not-run"
   },
   "releaseComponents": [
@@ -280,7 +280,7 @@
     "DholeSystem"
   ],
   "changes": [
-    "Partial UI: remove sale/tax columns and sale summary from Operations QUO; keep quoted cost per currency."
+    "Operations QUO: remove sale/tax columns and sale summary; preserve quoted cost by currency and existing REST, access control and realtime."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -7658,7 +7658,7 @@
   "operationsQuoReconciliationCandidate": {
     "scopeAccepted": false,
     "implemented": [
-      "cost-only QUO UI"
+      "cost-only QUO UI; independently scoped presentation release"
     ],
     "pending": [
       "Origin: pickup, origin, agent, freight; destination: destination and delivery; authoritative responsibility from explicit category and team",
@@ -7666,6 +7666,8 @@
       "Backend permission checks, durable idempotent Pricing review and alerts, SignalR",
       "Version audit, build, tests, staging"
     ],
-    "featureActivationAuthorized": false
+    "featureActivationAuthorized": false,
+    "releaseScope": "cost-only presentation",
+    "reconciliationExcluded": true
   }
 }
