@@ -1,3 +1,7 @@
+## [1.152.18] - 2026-11-30
+
+- PATCH coordinado: promoción selectiva de ALL IN obligatorio para multimodal o POD fuera de Panamá, sin cambiar rubros, monedas ni totales. CI develop aprobado; staging autenticado y CI master pendientes. Sin despliegue de producción.
+
 ## [1.152.16] - 2026-11-30
 
 - Promoción selectiva de integridad de ventas: Web 1.152.16, Pricing 1.35.12, Auth 1.28.0. Staging desplegado y smoke de reporte aprobado; CI de master y validación funcional pendientes. Sin variables de destinatarios.
