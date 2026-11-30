@@ -1,3 +1,7 @@
+## [1.152.21] - 2026-11-30
+
+- PATCH Web/Pricing/System: ALL IN exclusivo de FCL; LCL y demás embarques conservan sus rubros individuales, incluso cotizaciones históricas. Sin cambios de importes. CI y staging pendientes.
+
 ## [1.152.20] - 2026-11-30
 
 - PATCH coordinado Pricing 1.35.15/Web 1.152.20/System: recuperar fecha de aceptación histórica con evidencia Outbox o última modificación de QUO aceptada con IDTRA válido; auditoría transaccional, diagnóstico de diferencias y CSV. Versiones de 14 componentes restantes verificadas en develop. CI, ensayo PostgreSQL y staging pendientes; promoción a master solicitada.
