@@ -1,3 +1,7 @@
+## [1.152.12] - 2026-11-30
+
+- PATCH Web/System: motivo automático auditable «Solicitado por operativo» en wizard compartido, sin paso manual ni reserva de Ventas; botón compacto en encabezado y borradores aislados por solicitud. Las 15 versiones restantes verificadas en develop y sin cambios. CI y staging pendientes; no producción.
+
 ## [1.152.11] - 2026-11-30
 
 - PATCH Web/System: unificar encabezado y comparativo de Operations, Ventas e historial de modificaciones de la QUO en el componente existente, y visualizar comparaciones históricas explícitas de costos, sin asumir moneda ni revisión. Las otras 15 versiones se verificaron en develop y se mantienen. CI y staging pendientes; no producción.
