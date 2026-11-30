@@ -1,3 +1,7 @@
+## [1.152.13] - 2026-11-30 (candidate)
+
+- PATCH Config 1.13.1: POL/POE/POD permiten mismo nombre para terminales diferentes, conservan IDs y rechazan duplicados del mismo tipo. Web/System sincronizados a 1.152.13; resto del inventario verificado en master. Se registra Pricing 1.35.9 ya presente en master, sin certificar cambios ajenos. CI, migración y staging pendientes; no producción.
+
 ## [1.152.8] - 2026-11-30
 
 - DH-20261130-RETURN-WORKSPACE: Web/System; corrección selectiva de devoluciones; preserva el dashboard comercial y versiones de los restantes servicios. CI y staging pendientes.
