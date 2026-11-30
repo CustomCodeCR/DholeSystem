@@ -1,3 +1,7 @@
+## [1.152.18] - 2026-11-30
+
+- PATCH coordinado Web/Pricing/Reports/System: ALL IN obligatorio para multimodal o POD fuera de Panamá en cotizaciones individuales, históricas y MultiQUO. El índice MultiQUO muestra el subtotal ALL IN sin revelar el flete individual. Conservar rubros, totales y monedas; inventario de 17 componentes del manifiesto verificado en develop. CI y staging pendientes; promoción a master solicitada, no ejecutada.
+
 ## [1.152.17] - 2026-11-30
 
 - PATCH: conciliación de moneda histórica verificada por Config, recuperación de evidencia aceptada y revisión guardada. Conserva release de Ventas 1.152.16 y Auth 1.28.0. CI y staging pendientes.
