@@ -1,3 +1,7 @@
+## [1.152.20] - 2026-11-30
+
+- PATCH coordinado Pricing 1.35.15/Web 1.152.20/System: recuperar fecha de aceptación histórica con evidencia Outbox o última modificación de QUO aceptada con IDTRA válido; auditoría transaccional, diagnóstico de diferencias y CSV. Versiones de 14 componentes restantes verificadas en develop. CI, ensayo PostgreSQL y staging pendientes; promoción a master solicitada.
+
 ## [1.152.19] - 2026-11-30
 
 - PATCH Web/System: vista completa de tarifa presenta ALL IN comercial, con desglose interno y Excel plegados. Pricing y Reports conservan sus versiones. CI y staging pendientes.
