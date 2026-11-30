@@ -1,6 +1,10 @@
+## [1.152.17] - 2026-11-30
+
+- PATCH: conciliación de moneda histórica verificada por Config, recuperación de evidencia aceptada y revisión guardada. Conserva release de Ventas 1.152.16 y Auth 1.28.0. CI y staging pendientes.
+
 ## [1.152.16] - 2026-11-30
 
-- PATCH Web/Pricing/Operations/System: comparar moneda comercial verificada con códigos históricos del catálogo, recuperar moneda y revisión aceptada en las solicitudes, mostrar moneda real y conciliar montos sin guardar otra revisión ni alterar historial comercial. CI y staging pendientes.
+- Candidato coordinado de integridad comercial: Web 1.152.16, Pricing 1.35.12, Auth 1.28.0. Destinatarios por scope de Auth sin variables nuevas. Se preservan releases concurrentes de Operations; CI y staging pendientes.
 
 ## [1.152.15] - 2026-11-30
 

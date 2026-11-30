@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261130-OPERATIONS-REAL-CURRENCY",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.152.16",
+  "ecosystemVersion": "1.152.17",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "fix/operations-real-currency-reconciliation",
@@ -15,8 +15,8 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.152.16",
-      "previousVersion": "1.152.15",
+      "version": "1.152.17",
+      "previousVersion": "1.152.16",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "fix/operations-real-currency-reconciliation",
@@ -24,7 +24,8 @@
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
-      "masterMergeSha": null
+      "masterMergeSha": null,
+      "validationStatus": "candidate-incomplete"
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -43,8 +44,8 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "1.27.0",
-      "previousVersion": "1.27.0",
+      "version": "1.28.0",
+      "previousVersion": "1.28.0",
       "versionVerified": true,
       "mergeState": "unchanged",
       "candidateBranch": null,
@@ -52,21 +53,23 @@
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
-      "masterMergeSha": null
+      "masterMergeSha": null,
+      "validationStatus": "candidate-incomplete"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.152.16",
-      "previousVersion": "1.152.15",
+      "version": "1.152.17",
+      "previousVersion": "1.152.16",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "fix/operations-real-currency-reconciliation",
       "developCandidateBranch": "fix/operations-real-currency-reconciliation",
-      "candidateSha": "7b9f8a0cf6f804d88ae0cc26800429af516b6c65",
+      "candidateSha": "b7cb87651e14c5ca50e42af7cbed1980ec215f44",
       "developMergeSha": null,
       "masterCandidateBranch": null,
-      "masterMergeSha": null
+      "masterMergeSha": null,
+      "validationStatus": "candidate-incomplete"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -113,17 +116,17 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "1.35.12",
-      "previousVersion": "1.35.11",
+      "version": "1.35.13",
+      "previousVersion": "1.35.12",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "fix/operations-real-currency-reconciliation",
       "developCandidateBranch": "fix/operations-real-currency-reconciliation",
-      "candidateSha": "8f2bac5b992ef6bd2658b2a706dbcaa1569d2734",
+      "candidateSha": "94b0f2032571f5ae6cd8018546257b7ae2d0bbeb",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "external-candidate-incomplete-not-certified-by-this-release"
+      "validationStatus": "candidate-incomplete"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -246,7 +249,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/operations-real-currency-reconciliation",
       "developCandidateBranch": "fix/operations-real-currency-reconciliation",
-      "candidateSha": "14b64a7ee8882ff27ad3795e6a654b2981cbc11a",
+      "candidateSha": "a5ec96507400a5bc14e0633612387d2318a7a246",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -289,6 +292,7 @@
     "Published tag inventory could not be verified by connector.",
     "Saved revision reconciliation: coordinated Web/Pricing/Operations CI, additive Operations migration rehearsal, Redis/Outbox/Inbox contract and authenticated two-session staging validation pending. Only unambiguous stable cost-only changes auto-reconcile; all non-cost, ambiguous allocation and mismatching rows remain pending. Prior commercial candidate not certified. No production authorization.",
     "Operations revision-saved 500: staging diagnostic confirmed incompatible user transaction with Npgsql retry strategy. Fix candidate requires CI and authenticated staging handoff/reconciliation replay; prior migration/realtime validation remains pending. No production authorization.",
+    "Sales integrity: final CI, Auth notification scope assignments to Royner and José Pablo, notification delivery, historical inventory and authenticated staging unverified.",
     "Operations currency reconciliation: staging read-only evidence confirms original revision 1 and saved revision 5 have same line and currency catalog IDs; current costs 150 and 5850 USD. New verified catalog alias, historical display and recovery require coordinated CI and authenticated staging replay. No production authorization."
   ],
   "validationEvidence": {
@@ -302,9 +306,11 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Config: scope POL/POE/POD names by terminal type in application and PostgreSQL, preserving IDs and existing audit/realtime contract.",
-    "Web: version metadata only; existing form sends terminalType and distinct slugs.",
-    "Ambiguous name-only route resolution returns no match; explicit identifiers still resolve."
+    "Preserve first commercial acceptance and one sale per QUO group",
+    "Retain recognition during revision and refresh realtime",
+    "Require authorized withdrawal and transactional outbox",
+    "Resolve recipients via dedicated Auth notification scope; no new environment variables",
+    "Recover earliest evidenced historical acceptance; preserve concurrent Operations changes"
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -11426,22 +11432,23 @@
     "productionDeploymentAuthorized": false
   },
   "previousOperationsRealCurrencyBaseline": {
-    "releaseId": "DH-20261130-OPERATIONS-REVISION-SAVED-500",
-    "ecosystemVersion": "1.152.15",
+    "releaseId": "DH-20261130-SALES-INTEGRITY-V2",
+    "ecosystemVersion": "1.152.16",
     "components": [
       {
         "repository": "CustomCodeCR/DholeSystem",
         "component": "DholeSystem",
-        "version": "1.152.15",
-        "previousVersion": "1.152.14",
+        "version": "1.152.16",
+        "previousVersion": "1.152.15",
         "mergeState": "intermediate-only",
         "versionVerified": false,
-        "candidateBranch": "fix/operations-revision-saved-500",
-        "developCandidateBranch": "fix/operations-revision-saved-500",
+        "candidateBranch": "fix/sales-integrity-20261130-v2",
+        "developCandidateBranch": "fix/sales-integrity-20261130-v2",
         "candidateSha": null,
         "developMergeSha": null,
         "masterCandidateBranch": null,
-        "masterMergeSha": null
+        "masterMergeSha": null,
+        "validationStatus": "candidate-incomplete"
       },
       {
         "repository": "CustomCodeCR/DholeApiGateway",
@@ -11460,30 +11467,32 @@
       {
         "repository": "CustomCodeCR/DholeAuthService",
         "component": "DholeAuthService",
-        "version": "1.27.0",
+        "version": "1.28.0",
         "previousVersion": "1.27.0",
-        "versionVerified": true,
-        "mergeState": "unchanged",
-        "candidateBranch": null,
-        "developCandidateBranch": null,
-        "candidateSha": null,
+        "versionVerified": false,
+        "mergeState": "intermediate-only",
+        "candidateBranch": "fix/sales-integrity-20261130-v2",
+        "developCandidateBranch": "fix/sales-integrity-20261130-v2",
+        "candidateSha": "66a56c76ec4289ddca60d592934fc32650e92d51",
         "developMergeSha": null,
         "masterCandidateBranch": null,
-        "masterMergeSha": null
+        "masterMergeSha": null,
+        "validationStatus": "candidate-incomplete"
       },
       {
         "repository": "CustomCodeCR/DholeWeb",
         "component": "DholeWeb",
-        "version": "1.152.15",
-        "previousVersion": "1.152.14",
+        "version": "1.152.16",
+        "previousVersion": "1.152.15",
         "mergeState": "intermediate-only",
         "versionVerified": false,
-        "candidateBranch": "fix/operations-revision-saved-500",
-        "developCandidateBranch": "fix/operations-revision-saved-500",
-        "candidateSha": "03a34271f20896cc2ea849427d6b76f3966f4a0b",
+        "candidateBranch": "fix/sales-integrity-20261130-v2",
+        "developCandidateBranch": "fix/sales-integrity-20261130-v2",
+        "candidateSha": "b4d25794908370271164cd08fbbb39a3887e5d3a",
         "developMergeSha": null,
         "masterCandidateBranch": null,
-        "masterMergeSha": null
+        "masterMergeSha": null,
+        "validationStatus": "candidate-incomplete"
       },
       {
         "repository": "CustomCodeCR/DholeConfigService",
@@ -11530,17 +11539,17 @@
       {
         "repository": "CustomCodeCR/DholePricingService",
         "component": "DholePricingService",
-        "version": "1.35.11",
-        "previousVersion": "1.35.10",
+        "version": "1.35.12",
+        "previousVersion": "1.35.11",
         "versionVerified": false,
         "mergeState": "intermediate-only",
-        "candidateBranch": "fix/operations-revision-saved-500",
-        "developCandidateBranch": "fix/operations-revision-saved-500",
-        "candidateSha": "fe47eb158a65fc3b75967e8c8a71a16664fb726e",
+        "candidateBranch": "fix/sales-integrity-20261130-v2",
+        "developCandidateBranch": "fix/sales-integrity-20261130-v2",
+        "candidateSha": "e73137bc03b79f8d1b8a82142bd1d2f2b19fccb4",
         "developMergeSha": null,
         "masterCandidateBranch": null,
         "masterMergeSha": null,
-        "validationStatus": "external-candidate-incomplete-not-certified-by-this-release"
+        "validationStatus": "candidate-incomplete"
       },
       {
         "repository": "CustomCodeCR/DholeAIService",
@@ -11668,6 +11677,13 @@
         "masterCandidateBranch": null,
         "masterMergeSha": null
       }
+    ],
+    "status": "candidate-incomplete",
+    "releaseComponents": [
+      "DholeSystem",
+      "DholeWeb",
+      "DholePricingService",
+      "DholeAuthService"
     ]
   },
   "operationsRealCurrency": {
@@ -11693,6 +11709,7 @@
     ],
     "migration": "none",
     "stagingValidation": "pending",
-    "productionDeploymentAuthorized": false
+    "productionDeploymentAuthorized": false,
+    "concurrentReleasePreserved": "DH-20261130-SALES-INTEGRITY-V2"
   }
 }
