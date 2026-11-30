@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261130-SELLER-PANAMA-CR-ROAD-EXCESS",
+  "releaseId": "DH-20261130-SELLER-RETURN-REQUEST-VIEW",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.152.5",
+  "ecosystemVersion": "1.152.6",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/seller-panama-cr-road-excess",
+    "develop": "fix/seller-return-request-view",
     "master": null
   },
-  "candidateBranch": "fix/seller-panama-cr-road-excess",
+  "candidateBranch": "fix/seller-return-request-view",
   "expectedRepositories": 17,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.152.5",
-      "previousVersion": "1.152.4",
+      "version": "1.152.6",
+      "previousVersion": "1.152.5",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/seller-panama-cr-road-excess",
-      "developCandidateBranch": "fix/seller-panama-cr-road-excess",
+      "candidateBranch": "fix/seller-return-request-view",
+      "developCandidateBranch": "fix/seller-return-request-view",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -57,13 +57,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.152.5",
-      "previousVersion": "1.152.4",
+      "version": "1.152.6",
+      "previousVersion": "1.152.5",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/seller-panama-cr-road-excess",
-      "developCandidateBranch": "fix/seller-panama-cr-road-excess",
-      "candidateSha": "5810ee427599b1984e6e5b89c932d451063681a5",
+      "candidateBranch": "fix/seller-return-request-view",
+      "developCandidateBranch": "fix/seller-return-request-view",
+      "candidateSha": "09cc6ea75a9024df666e07ca2b1e8e4c7ed61707",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -276,10 +276,11 @@
     "Unified Pricing queue: final CI and authenticated staging visual and two-session realtime checks pending; Operations review workflow and SLA remain distinct from seller delivery/lease actions.",
     "Detailed Operations modifications: final CI, Pricing migration and authenticated staging validation pending; wizard requires manual application of proposed changes and independent review resolution.",
     "Panama seller overweight: full CI, authenticated staging and master hotfix promotion pending.",
-    "Seller Panama–Costa Rica road/excess CI, authenticated staging and selective master promotion pending."
+    "Seller Panama–Costa Rica road/excess CI, authenticated staging and selective master promotion pending.",
+    "Seller return view: final Web CI, authenticated staging and two-session realtime validation pending."
   ],
   "validationEvidence": {
-    "status": "not-run",
+    "status": "pending",
     "staging": "not-run"
   },
   "releaseComponents": [
@@ -287,7 +288,7 @@
     "DholeWeb"
   ],
   "changes": [
-    "Preserve explicit FCL seller POD, recover valid legacy route IDs and reconcile independent Panama–Costa Rica road freight and 19,000 kg excess; retain prior master tariff data"
+    "Returned seller requests open the shared edit wizard with request context and return history above; resend same request via existing PUT; historical and locked requests retain read-only modal"
   ],
   "stagingValidation": {
     "status": "not-run",
