@@ -1,3 +1,7 @@
+## [1.152.7] - 2026-11-30
+
+- DH-20261130-RETURN-WORKSPACE: Web/System; eliminar modal de devolución en todos los casos, reutilizar formulario comercial y conservar los permisos de edición. Servicios restantes sin cambios. CI y staging pendientes.
+
 ## [1.152.6] - 2026-11-30
 
 - DH-20261130-SELLER-RETURN-REQUEST-VIEW: candidato selectivo Web/System; corrección y reenvío de solicitudes devueltas en el wizard comercial. Las 15 versiones de servicios se mantienen y se verificaron en master. CI y staging pendientes; producción no ejecutada.

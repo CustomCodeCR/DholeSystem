@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261130-SELLER-RETURN-REQUEST-VIEW",
+  "releaseId": "DH-20261130-RETURN-WORKSPACE",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.152.6",
+  "ecosystemVersion": "1.152.7",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/seller-return-request-view",
-    "master": "fix/seller-return-request-view-master"
+    "develop": "fix/return-workspace-develop",
+    "master": "fix/return-workspace-master"
   },
-  "candidateBranch": "fix/seller-return-request-view-master",
+  "candidateBranch": "fix/return-workspace-master",
   "expectedRepositories": 17,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.152.6",
-      "previousVersion": "1.152.5",
+      "version": "1.152.7",
+      "previousVersion": "1.152.6",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/seller-return-request-view-master",
-      "developCandidateBranch": "fix/seller-return-request-view",
-      "masterCandidateBranch": "fix/seller-return-request-view-master",
+      "candidateBranch": "fix/return-workspace-master",
+      "developCandidateBranch": "fix/return-workspace-develop",
+      "masterCandidateBranch": "fix/return-workspace-master",
       "candidateSha": null,
       "developMergeSha": null,
       "masterMergeSha": null
@@ -57,14 +57,14 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.152.6",
-      "previousVersion": "1.152.5",
+      "version": "1.152.7",
+      "previousVersion": "1.152.6",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/seller-return-request-view-master",
-      "developCandidateBranch": "fix/seller-return-request-view",
-      "masterCandidateBranch": "fix/seller-return-request-view-master",
-      "candidateSha": "2d816319701d47fe3e70facf2ec580c4da941e4b",
+      "candidateBranch": "fix/return-workspace-master",
+      "developCandidateBranch": "fix/return-workspace-develop",
+      "masterCandidateBranch": "fix/return-workspace-master",
+      "candidateSha": "5a27935a0ec9c83bea6c785a708a9d2ad23fa82f",
       "developMergeSha": null,
       "masterMergeSha": null
     },
@@ -260,7 +260,8 @@
     "Pricing hosted build and staging not yet verified.",
     "Authenticated staging validation and master candidate CI required before promotion.",
     "Seller Panama–Costa Rica road/excess master CI and authenticated staging pending.",
-    "Seller return view: develop CI, authenticated staging and master CI pending; do not promote before validation."
+    "Seller return view: develop CI, authenticated staging and master CI pending; do not promote before validation.",
+    "Return workspace: CI and authenticated staging pending."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -271,7 +272,7 @@
     "DholeWeb"
   ],
   "changes": [
-    "Selective candidate: returned seller requests open shared edit wizard with original request context and history; resend existing request ID via PUT"
+    "Remove legacy modal for all return histories; reuse full request workspace, enable existing owner edit on Open or Returned, keep read-only when server editing policy disallows."
   ],
   "stagingValidation": {
     "status": "not-run",
