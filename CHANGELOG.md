@@ -1,7 +1,15 @@
-## [1.152.8] - 2026-11-30
+## [1.152.11] - 2026-11-30
 
 ## [1.153.0] - 2026-11-30
-- Register Analytics foundation services and isolated staging/production deployment configuration.
+- Register Analytics foundation, isolated deployment services and coordinated release.
+
+- PATCH Web/System: unificar encabezado y comparativo de Operations, Ventas e historial de modificaciones de la QUO en el componente existente, y visualizar comparaciones históricas explícitas de costos, sin asumir moneda ni revisión. Las otras 15 versiones se verificaron en develop y se mantienen. CI y staging pendientes; no producción.
+
+## [1.152.10] - 2026-11-30
+
+- Unificar experiencia de modificaciones de Pricing: resumen Antes/Después solicitado compartido y acceso directo al wizard en Operations. Registrar versión Pricing 1.35.9 ya presente en develop por PR #408, sin certificar su candidato incompleto. CI y staging pendientes; no producción.
+
+## [1.152.8] - 2026-11-30
 
 - DH-20261130-RETURN-WORKSPACE: Web/System; corrección selectiva de devoluciones; preserva versiones de los restantes servicios y cambios de cada canal. CI y staging pendientes.
 
