@@ -57,13 +57,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.152.14",
+      "version": "1.152.15",
       "previousVersion": "1.152.14",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/operations-revision-saved-500",
+      "developCandidateBranch": "fix/operations-revision-saved-500",
+      "candidateSha": "03a34271f20896cc2ea849427d6b76f3966f4a0b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -296,7 +296,8 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholePricingService"
+    "DholePricingService",
+    "DholeWeb"
   ],
   "changes": [
     "Config: scope POL/POE/POD names by terminal type in application and PostgreSQL, preserving IDs and existing audit/realtime contract.",
@@ -11402,7 +11403,7 @@
   },
   "operationsRevisionSaved500": {
     "releaseId": "DH-20261130-OPERATIONS-REVISION-SAVED-500",
-    "scope": "Replace manual transactions in Operations Pricing decision and revision-saved endpoints with one EF atomic SaveChanges including outbox/realtime; preserve authorization, concurrency and retry of persisted revision.",
+    "scope": "Replace manual transactions in Operations Pricing decision and revision-saved endpoints with one EF atomic SaveChanges including outbox/realtime; preserve authorization, concurrency and retry of persisted revision. Web metadata synchronized to satisfy mandatory shared SemVer; no functional Web changes.",
     "diagnosis": {
       "workflowRun": 46513286517,
       "classification": "Npgsql retry strategy rejects user-initiated transaction"
@@ -11410,11 +11411,13 @@
     "verifiedDevelopComponents": 17,
     "changedComponents": [
       "DholeSystem",
-      "DholePricingService"
+      "DholePricingService",
+      "DholeWeb"
     ],
     "integrationOrder": [
       "DholeSystem",
-      "DholePricingService"
+      "DholePricingService",
+      "DholeWeb"
     ],
     "migration": "none",
     "stagingValidation": "pending",
