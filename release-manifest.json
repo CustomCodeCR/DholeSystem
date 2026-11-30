@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261130-SELLER-RETURN-REQUEST-VIEW",
+  "releaseId": "DH-20261130-COMMERCIAL-ACCEPTANCE-DASHBOARD",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.152.6",
+  "ecosystemVersion": "1.152.7",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/seller-return-request-view",
+    "develop": "fix/commercial-acceptance-dashboard-20261130",
     "master": null
   },
-  "candidateBranch": "fix/seller-return-request-view",
+  "candidateBranch": "fix/commercial-acceptance-dashboard-20261130",
   "expectedRepositories": 17,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.152.6",
-      "previousVersion": "1.152.5",
+      "version": "1.152.7",
+      "previousVersion": "1.152.6",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/seller-return-request-view",
-      "developCandidateBranch": "fix/seller-return-request-view",
+      "candidateBranch": "fix/commercial-acceptance-dashboard-20261130",
+      "developCandidateBranch": "fix/commercial-acceptance-dashboard-20261130",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -57,13 +57,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.152.6",
-      "previousVersion": "1.152.5",
+      "version": "1.152.7",
+      "previousVersion": "1.152.6",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/seller-return-request-view",
-      "developCandidateBranch": "fix/seller-return-request-view",
-      "candidateSha": "09cc6ea75a9024df666e07ca2b1e8e4c7ed61707",
+      "candidateBranch": "fix/commercial-acceptance-dashboard-20261130",
+      "developCandidateBranch": "fix/commercial-acceptance-dashboard-20261130",
+      "candidateSha": "c14fe1a98f3712cd38d19313e209db4c9f6a6043",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -113,13 +113,13 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "1.35.7",
+      "version": "1.35.8",
       "previousVersion": "1.35.7",
-      "versionVerified": true,
-      "mergeState": "unchanged",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "versionVerified": false,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "fix/commercial-acceptance-dashboard-20261130",
+      "developCandidateBranch": "fix/commercial-acceptance-dashboard-20261130",
+      "candidateSha": "f000154492701c945c456092dfa0fb5f0f8457ae",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -277,7 +277,8 @@
     "Detailed Operations modifications: final CI, Pricing migration and authenticated staging validation pending; wizard requires manual application of proposed changes and independent review resolution.",
     "Panama seller overweight: full CI, authenticated staging and master hotfix promotion pending.",
     "Seller Panama–Costa Rica road/excess CI, authenticated staging and selective master promotion pending.",
-    "Seller return view: final Web CI, authenticated staging and two-session realtime validation pending."
+    "Seller return view: final Web CI, authenticated staging and two-session realtime validation pending.",
+    "Commercial acceptance dashboard: CI and authenticated two-session staging validation pending; master promotion requires validated staging."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -285,10 +286,13 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholePricingService"
   ],
   "changes": [
-    "Returned seller requests open the shared edit wizard with request context and return history above; resend same request via existing PUT; historical and locked requests retain read-only modal"
+    "Stable commercial group and creation date for individual and MultiQUO dashboard projections; authorized seller scope unchanged.",
+    "SignalR Pricing invalidations reconcile the dashboard through authorized REST; stale responses cannot overwrite newer data.",
+    "Regression tests for selection changing the row ID and validity, plus version increments."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -344,7 +348,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261130-SELLER-PANAMA-CR-ROAD-EXCESS",
+  "businessReleaseId": "DH-20261130-COMMERCIAL-ACCEPTANCE-DASHBOARD",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -9762,6 +9766,25 @@
       "Unified Pricing queue: final CI and authenticated staging visual and two-session realtime checks pending; Operations review workflow and SLA remain distinct from seller delivery/lease actions.",
       "Detailed Operations modifications: final CI, Pricing migration and authenticated staging validation pending; wizard requires manual application of proposed changes and independent review resolution.",
       "Panama seller overweight: full CI, authenticated staging and master hotfix promotion pending."
+    ]
+  },
+  "commercialAcceptanceDashboardRelease": {
+    "releaseId": "DH-20261130-COMMERCIAL-ACCEPTANCE-DASHBOARD",
+    "versions": {
+      "DholeSystem": "1.152.7",
+      "DholeWeb": "1.152.7",
+      "DholePricingService": "1.35.8"
+    },
+    "commits": {
+      "DholeWeb": "c14fe1a98f3712cd38d19313e209db4c9f6a6043",
+      "DholePricingService": "f000154492701c945c456092dfa0fb5f0f8457ae"
+    },
+    "productionDeploymentAuthorized": false,
+    "requiresStaging": [
+      "Accept sent quotation without IDTRA and with IDTRA",
+      "Accept selected MultiQUO alternative across validity/date filter",
+      "Verify seller and supervisory dashboards, amounts and two-session realtime",
+      "Check reconnect and duplicate invalidation"
     ]
   }
 }

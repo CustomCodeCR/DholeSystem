@@ -1,3 +1,7 @@
+## [1.152.7] - 2026-11-30
+
+- DH-20261130-COMMERCIAL-ACCEPTANCE-DASHBOARD: Web/System 1.152.7, Pricing 1.35.8; conservar QUO aceptada y fecha de cohorte, reconciliar por realtime y evitar doble conteo de alternativas. Otras 14 versiones de servicios verificadas en develop y conservadas. CI, staging y promoción pendientes.
+
 ## [1.152.6] - 2026-11-30
 
 - DH-20261130-SELLER-RETURN-REQUEST-VIEW: Web/System; resumen, motivo e historial de devolución en el formulario comercial existente, con reenvío de la misma solicitud. Las 15 versiones de servicios permanecen sin cambios y se verificaron en develop. CI y staging pendientes; producción no ejecutada.
