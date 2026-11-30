@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261130-SELLER-RETURN-REQUEST-VIEW",
+  "releaseId": "DH-20261130-RETURN-WORKSPACE",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.152.6",
+  "ecosystemVersion": "1.152.7",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/seller-return-request-view",
+    "develop": "fix/return-workspace-develop",
     "master": null
   },
-  "candidateBranch": "fix/seller-return-request-view",
+  "candidateBranch": "fix/return-workspace-develop",
   "expectedRepositories": 17,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.152.6",
-      "previousVersion": "1.152.5",
+      "version": "1.152.7",
+      "previousVersion": "1.152.6",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/seller-return-request-view",
-      "developCandidateBranch": "fix/seller-return-request-view",
+      "candidateBranch": "fix/return-workspace-develop",
+      "developCandidateBranch": "fix/return-workspace-develop",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -57,13 +57,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.152.6",
-      "previousVersion": "1.152.5",
+      "version": "1.152.7",
+      "previousVersion": "1.152.6",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/seller-return-request-view",
-      "developCandidateBranch": "fix/seller-return-request-view",
-      "candidateSha": "09cc6ea75a9024df666e07ca2b1e8e4c7ed61707",
+      "candidateBranch": "fix/return-workspace-develop",
+      "developCandidateBranch": "fix/return-workspace-develop",
+      "candidateSha": "dffaa8f580efe456b2332932072c75d4175fffbd",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -277,7 +277,8 @@
     "Detailed Operations modifications: final CI, Pricing migration and authenticated staging validation pending; wizard requires manual application of proposed changes and independent review resolution.",
     "Panama seller overweight: full CI, authenticated staging and master hotfix promotion pending.",
     "Seller Panama–Costa Rica road/excess CI, authenticated staging and selective master promotion pending.",
-    "Seller return view: final Web CI, authenticated staging and two-session realtime validation pending."
+    "Seller return view: final Web CI, authenticated staging and two-session realtime validation pending.",
+    "Return workspace: CI and authenticated staging pending."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -288,7 +289,7 @@
     "DholeWeb"
   ],
   "changes": [
-    "Returned seller requests open the shared edit wizard with request context and return history above; resend same request via existing PUT; historical and locked requests retain read-only modal"
+    "Remove legacy modal for all return histories; reuse full request workspace, enable existing owner edit on Open or Returned, keep read-only when server editing policy disallows."
   ],
   "stagingValidation": {
     "status": "not-run",
