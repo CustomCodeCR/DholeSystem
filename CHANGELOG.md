@@ -1,3 +1,7 @@
+## [1.152.5] - 2026-11-30
+
+- Pricing 1.35.8: retirar transferencia de artefactos del despliegue staging, construir imágenes identificadas por commit en el runner local, conservar preflight EF y pruebas de salud, limitar tiempos y mantener producción intacta. CI y medición real de staging pendientes.
+
 ## [1.152.4] - 2026-11-30
 
 - PATCH Web/System: activar sobrepeso FCL por unidad superior a 21.500 kg en solicitudes con destino final Panamá; mantener excedente multimodal Panamá → Costa Rica de 19.000 kg. CI y staging pendientes; producción no ejecutada.
