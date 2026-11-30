@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261130-RETURN-WORKSPACE",
+  "releaseId": "DH-20261130-PRICING-UNIFIED-BEFORE-AFTER",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.152.8",
+  "ecosystemVersion": "1.152.10",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/return-workspace-v1528-develop",
+    "develop": "fix/pricing-unified-before-after-workspace",
     "master": null
   },
-  "candidateBranch": "fix/return-workspace-v1528-develop",
+  "candidateBranch": "fix/pricing-unified-before-after-workspace",
   "expectedRepositories": 17,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.152.8",
-      "previousVersion": "1.152.7",
+      "version": "1.152.10",
+      "previousVersion": "1.152.8",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/return-workspace-v1528-develop",
-      "developCandidateBranch": "fix/return-workspace-v1528-develop",
+      "candidateBranch": "fix/pricing-unified-before-after-workspace",
+      "developCandidateBranch": "fix/pricing-unified-before-after-workspace",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -57,13 +57,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.152.8",
-      "previousVersion": "1.152.7",
+      "version": "1.152.10",
+      "previousVersion": "1.152.8",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/return-workspace-v1528-develop",
-      "developCandidateBranch": "fix/return-workspace-v1528-develop",
-      "candidateSha": "c76a012285855c6a2042df840e55157a43c95fa7",
+      "candidateBranch": "fix/pricing-unified-before-after-workspace",
+      "developCandidateBranch": "fix/pricing-unified-before-after-workspace",
+      "candidateSha": "1ffc0e4674f9f297de31ab3a67473e4334c26541",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -113,16 +113,17 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "1.35.8",
+      "version": "1.35.9",
       "previousVersion": "1.35.8",
       "versionVerified": true,
-      "mergeState": "unchanged",
+      "mergeState": "external-develop-merged-unvalidated",
       "candidateBranch": null,
       "developCandidateBranch": null,
       "candidateSha": null,
-      "developMergeSha": null,
+      "developMergeSha": "6d0ec7b09e34468ceadc6e5e77f4c8092da350a4",
       "masterCandidateBranch": null,
-      "masterMergeSha": null
+      "masterMergeSha": null,
+      "validationStatus": "external-candidate-incomplete-not-certified-by-this-release"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -279,18 +280,23 @@
     "Seller Panama–Costa Rica road/excess CI, authenticated staging and selective master promotion pending.",
     "Seller return view: final Web CI, authenticated staging and two-session realtime validation pending.",
     "Commercial acceptance dashboard: CI and authenticated two-session staging validation pending; master promotion requires validated staging.",
-    "Return workspace 1.152.8: CI and authenticated staging pending."
+    "Return workspace 1.152.8: CI and authenticated staging pending.",
+    "Unified modification UX: CI, authenticated staging, responsive/light-dark validation pending; Operations wizard application and linked completion remain manual.",
+    "External Pricing #408 merged to develop as 1.35.9 / ecosystem 1.152.9 with incomplete candidate metadata; not certified by this release. Avoid reuse of 1.152.9."
   ],
   "validationEvidence": {
-    "status": "pending",
+    "status": "not-run",
     "staging": "not-run"
   },
   "releaseComponents": [
-    "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeSystem"
   ],
   "changes": [
-    "Remove legacy return modal; preserve acceptance-dashboard release in develop and existing master service versions. Owner edit and original PUT retained."
+    "Extend existing PricingSellerHandoffPreview with shared read-only before/after requested comparison and DH table",
+    "Open existing Pricing wizard automatically for authorized active Operations requests; no pre-review decision",
+    "Resolve WHS and preserve immutable historical evidence; do not invent missing evidence",
+    "Record independently merged Pricing 1.35.9 baseline without certifying its incomplete work"
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -346,7 +352,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261130-COMMERCIAL-ACCEPTANCE-DASHBOARD",
+  "businessReleaseId": "DH-20261130-PRICING-UNIFIED-BEFORE-AFTER",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -9784,5 +9790,258 @@
       "Verify seller and supervisory dashboards, amounts and two-session realtime",
       "Check reconnect and duplicate invalidation"
     ]
+  },
+  "previousUnifiedBeforeAfterBaseline": {
+    "releaseId": "DH-20261130-RETURN-WORKSPACE",
+    "ecosystemVersion": "1.152.8",
+    "components": [
+      {
+        "repository": "CustomCodeCR/DholeSystem",
+        "component": "DholeSystem",
+        "version": "1.152.8",
+        "previousVersion": "1.152.7",
+        "mergeState": "intermediate-only",
+        "versionVerified": false,
+        "candidateBranch": "fix/return-workspace-v1528-develop",
+        "developCandidateBranch": "fix/return-workspace-v1528-develop",
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeApiGateway",
+        "component": "DholeApiGateway",
+        "version": "1.11.1",
+        "previousVersion": "1.11.1",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeAuthService",
+        "component": "DholeAuthService",
+        "version": "1.27.0",
+        "previousVersion": "1.27.0",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeWeb",
+        "component": "DholeWeb",
+        "version": "1.152.8",
+        "previousVersion": "1.152.7",
+        "mergeState": "intermediate-only",
+        "versionVerified": false,
+        "candidateBranch": "fix/return-workspace-v1528-develop",
+        "developCandidateBranch": "fix/return-workspace-v1528-develop",
+        "candidateSha": "c76a012285855c6a2042df840e55157a43c95fa7",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeConfigService",
+        "component": "DholeConfigService",
+        "version": "1.13.0",
+        "previousVersion": "1.13.0",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeAuditLogsService",
+        "component": "DholeAuditLogsService",
+        "version": "1.6.0",
+        "previousVersion": "1.6.0",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeDataExtractionService",
+        "component": "DholeDataExtractionService",
+        "version": "1.9.0",
+        "previousVersion": "1.9.0",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholePricingService",
+        "component": "DholePricingService",
+        "version": "1.35.8",
+        "previousVersion": "1.35.8",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeAIService",
+        "component": "DholeAIService",
+        "version": "1.9.0",
+        "previousVersion": "1.9.0",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeStorageService",
+        "component": "DholeStorageService",
+        "version": "1.6.0",
+        "previousVersion": "1.6.0",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeReportsService",
+        "component": "DholeReportsService",
+        "version": "1.8.1",
+        "previousVersion": "1.8.1",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeNotificationsService",
+        "component": "DholeNotificationsService",
+        "version": "1.9.1",
+        "previousVersion": "1.9.1",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeContentService",
+        "component": "DholeContentService",
+        "version": "1.5.0",
+        "previousVersion": "1.5.0",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeAgentService",
+        "component": "DholeAgentService",
+        "version": "1.6.0",
+        "previousVersion": "1.6.0",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeDynamicsConnectorService",
+        "component": "DholeDynamicsConnectorService",
+        "version": "1.5.0",
+        "previousVersion": "1.5.0",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeCRMService",
+        "component": "DholeCRMService",
+        "version": "1.47.0",
+        "previousVersion": "1.47.0",
+        "versionVerified": true,
+        "mergeState": "unchanged",
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeOperationsService",
+        "component": "DholeOperationsService",
+        "version": "0.44.2",
+        "previousVersion": "0.44.2",
+        "mergeState": "unchanged",
+        "versionVerified": true,
+        "candidateBranch": null,
+        "developCandidateBranch": null,
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null
+      }
+    ],
+    "status": "candidate-ci-staging-pending"
+  },
+  "pricingUnifiedBeforeAfter": {
+    "scope": "shared read-only before/after display and direct wizard access",
+    "externalPricingBaseline": "1.35.9",
+    "externalPricingValidation": "not-certified",
+    "automaticOperationsDraftApplication": false,
+    "linkedCompletion": false,
+    "productionDeploymentAuthorized": false
   }
 }
