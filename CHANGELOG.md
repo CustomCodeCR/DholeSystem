@@ -1,7 +1,24 @@
-## [1.152.11] - 2026-11-30
-
 ## [1.153.0] - 2026-11-30
-- Register Analytics foundation, isolated deployment services and coordinated release.
+
+- Register Analytics foundation and isolated deployment services; reconcile manifest with develop 1.152.15 without discarding prior release evidence. Analytics CI, staging and production validation pending.
+
+## [1.152.15] - 2026-11-30
+
+- PATCH Pricing/System: corregir HTTP 500 de conciliación de Operations por transacción manual incompatible con reintentos Npgsql; persistencia atómica de solicitud y Outbox. Web sincroniza su versión a 1.152.15 sin cambios funcionales; Operations conserva su versión. Validación CI y staging pendiente.
+
+## [1.152.14] - 2026-11-30
+
+- PATCH coordinado Web/Pricing/Operations/System: retorno al IDTRA después de guardar, entrega durable, conciliación verificada de costos por revisión y recuperación sin duplicar QUO. Preserva aceptación y venta original. Config 1.13.1 y demás componentes de develop conservados. CI, migración y staging pendientes.
+
+## [1.152.13] - 2026-11-30 (candidate)
+
+- PATCH Config 1.13.1: POL/POE/POD permiten mismo nombre para terminales diferentes, conservan IDs y rechazan duplicados del mismo tipo. Web/System sincronizados a 1.152.13; resto del inventario verificado en develop. CI, migración y staging pendientes; no producción.
+
+## [1.152.12] - 2026-11-30
+
+- PATCH Web/System: motivo automático auditable «Solicitado por operativo» en wizard compartido, sin paso manual ni reserva de Ventas; botón compacto en encabezado y borradores aislados por solicitud. Las 15 versiones restantes verificadas en develop y sin cambios. CI y staging pendientes; no producción.
+
+## [1.152.11] - 2026-11-30
 
 - PATCH Web/System: unificar encabezado y comparativo de Operations, Ventas e historial de modificaciones de la QUO en el componente existente, y visualizar comparaciones históricas explícitas de costos, sin asumir moneda ni revisión. Las otras 15 versiones se verificaron en develop y se mantienen. CI y staging pendientes; no producción.
 
