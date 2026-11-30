@@ -1,3 +1,7 @@
+## [1.152.21] - 2026-11-30
+
+- PATCH Web/Pricing/System: ALL IN exclusivo de FCL; los demás embarques conservan rubros individuales. Sin cambios económicos. CI y staging pendientes.
+
 ## [1.152.20] - 2026-11-30
 
 - PATCH coordinado Pricing 1.35.15/Web 1.152.20/System: recuperación histórica de fechas de aceptación y diagnóstico comercial. Promoción selectiva; conserva versiones de los demás servicios en master. Validación staging pendiente.
