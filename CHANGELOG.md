@@ -1,3 +1,7 @@
+## [1.152.13] - 2026-11-30 (candidate)
+
+- PATCH Config 1.13.1: POL/POE/POD permiten mismo nombre para terminales diferentes, conservan IDs y rechazan duplicados del mismo tipo. Web/System sincronizados a 1.152.13; resto del inventario verificado en develop. CI, migración y staging pendientes; no producción.
+
 ## [1.152.12] - 2026-11-30
 
 - PATCH Web/System: motivo automático auditable «Solicitado por operativo» en wizard compartido, sin paso manual ni reserva de Ventas; botón compacto en encabezado y borradores aislados por solicitud. Las 15 versiones restantes verificadas en develop y sin cambios. CI y staging pendientes; no producción.
