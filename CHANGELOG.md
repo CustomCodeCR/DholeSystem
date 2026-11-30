@@ -1,3 +1,7 @@
+## [1.152.4] - 2026-11-30
+
+- PATCH selectivo Web/System: sobrepeso FCL destino Panamá superior a 21.500 kg por unidad; conserva regla multimodal Panamá → Costa Rica de 19.000 kg. CI de develop correcto; staging autenticado y CI de master pendientes.
+
 ## [1.146.5] - 2026-11-27
 
 - DH-20261127-PRICING-HOSTED-BUILD: hosted Pricing builds and verified artifact handoff; retain Dynamics FTL mapping. Pricing 1.35.3; Web metadata only. CI/staging pending.
