@@ -1,3 +1,7 @@
+## [1.152.4] - 2026-11-30
+
+- PATCH Web/System: activar sobrepeso FCL por unidad superior a 21.500 kg en solicitudes con destino final Panamá; mantener excedente multimodal Panamá → Costa Rica de 19.000 kg. CI y staging pendientes; producción no ejecutada.
+
 ## [1.152.3] - 2026-11-30
 
 - Corrección de interfaz de modificación de Operations: comparativo detallado, wizard compartido, evidencia inmutable y resolución WHS. Web/Pricing/Operations/System; CI, migración y staging pendientes. No producción.
