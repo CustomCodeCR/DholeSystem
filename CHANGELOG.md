@@ -1,3 +1,7 @@
+## [1.152.16] - 2026-11-30
+
+- Candidato coordinado de integridad comercial: Web 1.152.16, Pricing 1.35.12, Auth 1.28.0. Destinatarios por scope de Auth sin variables nuevas. Se preservan releases concurrentes de Operations; CI y staging pendientes.
+
 ## [1.152.15] - 2026-11-30
 
 - PATCH Pricing/System: corregir HTTP 500 de conciliación de Operations por transacción manual incompatible con reintentos Npgsql; persistencia atómica de solicitud y Outbox. Web sincroniza su versión a 1.152.15 sin cambios funcionales; Operations conserva su versión. Validación CI y staging pendiente.
