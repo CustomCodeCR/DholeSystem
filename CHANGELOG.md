@@ -1,3 +1,7 @@
+## [1.152.15] - 2026-11-30
+
+- PATCH Pricing/System: corregir HTTP 500 de conciliación de Operations por transacción manual incompatible con reintentos Npgsql; persistencia atómica de solicitud y Outbox. Web y Operations conservan sus versiones. Validación CI y staging pendiente.
+
 ## [1.152.14] - 2026-11-30
 
 - PATCH coordinado Web/Pricing/Operations/System: retorno al IDTRA después de guardar, entrega durable, conciliación verificada de costos por revisión y recuperación sin duplicar QUO. Preserva aceptación y venta original. Config 1.13.1 y demás componentes de develop conservados. CI, migración y staging pendientes.
