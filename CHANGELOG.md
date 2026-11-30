@@ -1,3 +1,7 @@
+## [1.152.6] - 2026-11-30
+
+- DH-20261130-SELLER-RETURN-REQUEST-VIEW: Web/System; resumen, motivo e historial de devolución en el formulario comercial existente, con reenvío de la misma solicitud. Las 15 versiones de servicios permanecen sin cambios y se verificaron en develop. CI y staging pendientes; producción no ejecutada.
+
 ## [1.152.5] - 2026-11-30
 
 - DH-20261130-SELLER-PANAMA-CR-ROAD-EXCESS: Web seller FCL final POD preservation and independent Panama–Costa Rica land freight/excess. All develop service versions verified. CI and staging pending.
