@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261130-COMMERCIAL-ACCEPTANCE-DASHBOARD",
+  "releaseId": "DH-20261130-RETURN-WORKSPACE",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.152.7",
+  "ecosystemVersion": "1.152.8",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/commercial-acceptance-dashboard-20261130",
+    "develop": "fix/return-workspace-v1528-develop",
     "master": null
   },
-  "candidateBranch": "fix/commercial-acceptance-dashboard-20261130",
+  "candidateBranch": "fix/return-workspace-v1528-develop",
   "expectedRepositories": 17,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.152.7",
-      "previousVersion": "1.152.6",
+      "version": "1.152.8",
+      "previousVersion": "1.152.7",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/commercial-acceptance-dashboard-20261130",
-      "developCandidateBranch": "fix/commercial-acceptance-dashboard-20261130",
+      "candidateBranch": "fix/return-workspace-v1528-develop",
+      "developCandidateBranch": "fix/return-workspace-v1528-develop",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -57,13 +57,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.152.7",
-      "previousVersion": "1.152.6",
+      "version": "1.152.8",
+      "previousVersion": "1.152.7",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/commercial-acceptance-dashboard-20261130",
-      "developCandidateBranch": "fix/commercial-acceptance-dashboard-20261130",
-      "candidateSha": "c14fe1a98f3712cd38d19313e209db4c9f6a6043",
+      "candidateBranch": "fix/return-workspace-v1528-develop",
+      "developCandidateBranch": "fix/return-workspace-v1528-develop",
+      "candidateSha": "c76a012285855c6a2042df840e55157a43c95fa7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -114,12 +114,12 @@
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
       "version": "1.35.8",
-      "previousVersion": "1.35.7",
-      "versionVerified": false,
-      "mergeState": "intermediate-only",
-      "candidateBranch": "fix/commercial-acceptance-dashboard-20261130",
-      "developCandidateBranch": "fix/commercial-acceptance-dashboard-20261130",
-      "candidateSha": "f000154492701c945c456092dfa0fb5f0f8457ae",
+      "previousVersion": "1.35.8",
+      "versionVerified": true,
+      "mergeState": "unchanged",
+      "candidateBranch": null,
+      "developCandidateBranch": null,
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -278,7 +278,8 @@
     "Panama seller overweight: full CI, authenticated staging and master hotfix promotion pending.",
     "Seller Panama–Costa Rica road/excess CI, authenticated staging and selective master promotion pending.",
     "Seller return view: final Web CI, authenticated staging and two-session realtime validation pending.",
-    "Commercial acceptance dashboard: CI and authenticated two-session staging validation pending; master promotion requires validated staging."
+    "Commercial acceptance dashboard: CI and authenticated two-session staging validation pending; master promotion requires validated staging.",
+    "Return workspace 1.152.8: CI and authenticated staging pending."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -286,13 +287,10 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb",
-    "DholePricingService"
+    "DholeWeb"
   ],
   "changes": [
-    "Stable commercial group and creation date for individual and MultiQUO dashboard projections; authorized seller scope unchanged.",
-    "SignalR Pricing invalidations reconcile the dashboard through authorized REST; stale responses cannot overwrite newer data.",
-    "Regression tests for selection changing the row ID and validity, plus version increments."
+    "Remove legacy return modal; preserve acceptance-dashboard release in develop and existing master service versions. Owner edit and original PUT retained."
   ],
   "stagingValidation": {
     "status": "not-run",
