@@ -1,3 +1,7 @@
+## [1.152.8] - 2026-11-30
+
+- DH-20261130-RETURN-WORKSPACE: Web/System; corrección selectiva de devoluciones; preserva el dashboard comercial y versiones de los restantes servicios. CI y staging pendientes.
+
 ## [1.152.7] - 2026-11-30
 
 - DH-20261130-COMMERCIAL-ACCEPTANCE-DASHBOARD: Web/System 1.152.7, Pricing 1.35.8; conservar QUO aceptada y fecha de cohorte, reconciliar por realtime y evitar doble conteo de alternativas. Otras 14 versiones de servicios verificadas en master y conservadas. CI, staging y promoción pendientes.
