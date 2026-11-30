@@ -16,7 +16,7 @@
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
       "version": "1.152.8",
-      "previousVersion": "1.152.6",
+      "previousVersion": "1.152.7",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "fix/return-workspace-v1528-master",
@@ -58,13 +58,13 @@
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
       "version": "1.152.8",
-      "previousVersion": "1.152.6",
+      "previousVersion": "1.152.7",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "fix/return-workspace-v1528-master",
       "developCandidateBranch": "fix/return-workspace-v1528-develop",
       "masterCandidateBranch": "fix/return-workspace-v1528-master",
-      "candidateSha": "179ba1aa3795c89a62c321d77bd9d5d254e46344",
+      "candidateSha": "be07f3abb9154dfc07e6a1bcb60f10ee4a4aa740",
       "developMergeSha": null,
       "masterMergeSha": null
     },
@@ -113,8 +113,8 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "1.35.3",
-      "previousVersion": "1.35.3",
+      "version": "1.35.8",
+      "previousVersion": "1.35.8",
       "mergeState": "unchanged",
       "versionVerified": true,
       "candidateBranch": null,
@@ -261,6 +261,7 @@
     "Authenticated staging validation and master candidate CI required before promotion.",
     "Seller Panama–Costa Rica road/excess master CI and authenticated staging pending.",
     "Seller return view: develop CI, authenticated staging and master CI pending; do not promote before validation.",
+    "Commercial acceptance dashboard: CI and authenticated two-session staging validation pending; master promotion requires validated staging.",
     "Return workspace 1.152.8: CI and authenticated staging pending."
   ],
   "validationEvidence": {
@@ -272,7 +273,7 @@
     "DholeWeb"
   ],
   "changes": [
-    "Remove legacy return modal; preserve acceptance-dashboard release in develop and existing master service versions. Owner edit and original PUT retained."
+    "Remove legacy return modal; preserve commercial acceptance dashboard on both channels. Owner edit and original PUT retained."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -328,7 +329,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261130-SELLER-PANAMA-CR-ROAD-EXCESS",
+  "businessReleaseId": "DH-20261130-COMMERCIAL-ACCEPTANCE-DASHBOARD",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -4132,6 +4133,25 @@
       "New mapping CI and authenticated staging retry validation pending.",
       "Pricing hosted build and staging not yet verified.",
       "Authenticated staging validation and master candidate CI required before promotion."
+    ]
+  },
+  "commercialAcceptanceDashboardRelease": {
+    "releaseId": "DH-20261130-COMMERCIAL-ACCEPTANCE-DASHBOARD",
+    "versions": {
+      "DholeSystem": "1.152.7",
+      "DholeWeb": "1.152.7",
+      "DholePricingService": "1.35.8"
+    },
+    "commits": {
+      "DholeWeb": "0e9764b3589e6b2d6496a9980cf94814405332d0",
+      "DholePricingService": "bd566ec34d5b37efcf2dd6dfbce8d10115b915d2"
+    },
+    "productionDeploymentAuthorized": false,
+    "requiresStaging": [
+      "Accept sent quotation without IDTRA and with IDTRA",
+      "Accept selected MultiQUO alternative across validity/date filter",
+      "Verify seller and supervisory dashboards, amounts and two-session realtime",
+      "Check reconnect and duplicate invalidation"
     ]
   }
 }
