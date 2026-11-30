@@ -1,3 +1,7 @@
+## [1.152.14] - 2026-11-30
+
+- PATCH coordinado Web/Pricing/Operations/System: retorno al IDTRA después de guardar, entrega durable, conciliación verificada de costos por revisión y recuperación sin duplicar QUO. Preserva aceptación y venta original. Config 1.13.1 y demás componentes de develop conservados. CI, migración y staging pendientes.
+
 ## [1.152.13] - 2026-11-30 (candidate)
 
 - PATCH Config 1.13.1: POL/POE/POD permiten mismo nombre para terminales diferentes, conservan IDs y rechazan duplicados del mismo tipo. Web/System sincronizados a 1.152.13; resto del inventario verificado en develop. CI, migración y staging pendientes; no producción.
