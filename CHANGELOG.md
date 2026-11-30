@@ -1,6 +1,18 @@
-## [1.152.13] - 2026-11-30
+## [1.152.16] - 2026-11-30
 
-- Candidato de integridad de ventas: Web 1.152.13, Pricing 1.35.10 y Auth 1.28.0 (scope independiente sin concesión automática). Se conservan las demás versiones verificadas en develop. Destinatarios resueltos por scope independiente de Auth; sin variables de entorno nuevas. Asignaciones, notificaciones, conciliación y staging pendientes; no producción.
+- Candidato coordinado de integridad comercial: Web 1.152.16, Pricing 1.35.12, Auth 1.28.0. Destinatarios por scope de Auth sin variables nuevas. Se preservan releases concurrentes de Operations; CI y staging pendientes.
+
+## [1.152.15] - 2026-11-30
+
+- PATCH Pricing/System: corregir HTTP 500 de conciliación de Operations por transacción manual incompatible con reintentos Npgsql; persistencia atómica de solicitud y Outbox. Web sincroniza su versión a 1.152.15 sin cambios funcionales; Operations conserva su versión. Validación CI y staging pendiente.
+
+## [1.152.14] - 2026-11-30
+
+- PATCH coordinado Web/Pricing/Operations/System: retorno al IDTRA después de guardar, entrega durable, conciliación verificada de costos por revisión y recuperación sin duplicar QUO. Preserva aceptación y venta original. Config 1.13.1 y demás componentes de develop conservados. CI, migración y staging pendientes.
+
+## [1.152.13] - 2026-11-30 (candidate)
+
+- PATCH Config 1.13.1: POL/POE/POD permiten mismo nombre para terminales diferentes, conservan IDs y rechazan duplicados del mismo tipo. Web/System sincronizados a 1.152.13; resto del inventario verificado en develop. CI, migración y staging pendientes; no producción.
 
 ## [1.152.12] - 2026-11-30
 
