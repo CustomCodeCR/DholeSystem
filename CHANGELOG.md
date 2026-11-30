@@ -1,6 +1,6 @@
 ## [1.152.11] - 2026-11-30
 
-- PATCH Web/System: alinear solicitudes de Operations con Ventas y visualizar comparaciones históricas explícitas de costos, sin asumir moneda ni revisión. Las otras 15 versiones se verificaron en develop y se mantienen. CI y staging pendientes; no producción.
+- PATCH Web/System: unificar encabezado y comparativo de Operations, Ventas e historial de modificaciones de la QUO en el componente existente, y visualizar comparaciones históricas explícitas de costos, sin asumir moneda ni revisión. Las otras 15 versiones se verificaron en develop y se mantienen. CI y staging pendientes; no producción.
 
 ## [1.152.10] - 2026-11-30
 
