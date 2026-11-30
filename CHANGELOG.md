@@ -1,3 +1,7 @@
+## [1.152.3] - 2026-11-30
+
+- Corrección de interfaz de modificación de Operations: comparativo detallado, wizard compartido, evidencia inmutable y resolución WHS. Web/Pricing/Operations/System; CI, migración y staging pendientes. No producción.
+
 ## [1.152.2] - 2026-11-29
 
 - Unificar solicitudes de modificación de Ventas y Operations en la bandeja existente de Pricing, retirar tarjeta independiente, conservar flujo de revisión y SignalR. Web/Pricing/System; CI y staging pendientes. Sin autorización de producción.
