@@ -1,5 +1,8 @@
 ## [1.152.8] - 2026-11-30
 
+## [1.153.0] - 2026-11-30
+- Register Analytics foundation services and isolated staging/production deployment configuration.
+
 - DH-20261130-RETURN-WORKSPACE: Web/System; corrección selectiva de devoluciones; preserva versiones de los restantes servicios y cambios de cada canal. CI y staging pendientes.
 
 ## [1.152.7] - 2026-11-30

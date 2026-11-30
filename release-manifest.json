@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261130-RETURN-WORKSPACE",
+  "releaseId": "DH-20261130-ANALYTICS-FOUNDATION",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.152.8",
+  "ecosystemVersion": "1.153.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/return-workspace-v1528-develop",
+    "develop": "feature/analytics-foundation",
     "master": null
   },
-  "candidateBranch": "fix/return-workspace-v1528-develop",
-  "expectedRepositories": 17,
+  "candidateBranch": "feature/analytics-foundation",
+  "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.152.8",
-      "previousVersion": "1.152.7",
+      "version": "1.153.0",
+      "previousVersion": "1.152.8",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/return-workspace-v1528-develop",
-      "developCandidateBranch": "fix/return-workspace-v1528-develop",
+      "candidateBranch": "feature/analytics-foundation",
+      "developCandidateBranch": "feature/analytics-foundation",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -57,13 +57,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.152.8",
-      "previousVersion": "1.152.7",
+      "version": "1.153.0",
+      "previousVersion": "1.152.8",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/return-workspace-v1528-develop",
-      "developCandidateBranch": "fix/return-workspace-v1528-develop",
-      "candidateSha": "c76a012285855c6a2042df840e55157a43c95fa7",
+      "candidateBranch": "feature/analytics-foundation",
+      "developCandidateBranch": "feature/analytics-foundation",
+      "candidateSha": "5db9172f102dabfbf18fd202be5267d511bc7196",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -249,6 +249,20 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
+    },
+    {
+      "repository": "CustomCodeCR/DholeAnalyticsService",
+      "component": "DholeAnalyticsService",
+      "version": "0.1.0",
+      "previousVersion": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "feature/analytics-foundation",
+      "developCandidateBranch": "feature/analytics-foundation",
+      "candidateSha": "61a63ee7f8d213cb34c787dd02fa3e7a5f6b0569",
+      "developMergeSha": null,
+      "masterCandidateBranch": null,
+      "masterMergeSha": null
     }
   ],
   "policyCheck": "pending",
@@ -287,7 +301,8 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeAnalyticsService"
   ],
   "changes": [
     "Remove legacy return modal; preserve acceptance-dashboard release in develop and existing master service versions. Owner edit and original PUT retained."
@@ -346,7 +361,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261130-COMMERCIAL-ACCEPTANCE-DASHBOARD",
+  "businessReleaseId": "DH-20261130-ANALYTICS-FOUNDATION",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -9783,6 +9798,26 @@
       "Accept selected MultiQUO alternative across validity/date filter",
       "Verify seller and supervisory dashboards, amounts and two-session realtime",
       "Check reconnect and duplicate invalidation"
+    ]
+  },
+  "previousAnalyticsFoundationBaseline": {
+    "releaseId": "DH-20261130-RETURN-WORKSPACE",
+    "ecosystemVersion": "1.152.8",
+    "status": "candidate-ci-staging-pending",
+    "releaseComponents": [
+      "DholeSystem",
+      "DholeWeb"
+    ]
+  },
+  "analyticsFoundation": {
+    "status": "candidate",
+    "stagingValidated": false,
+    "productionDeployed": false,
+    "blockers": [
+      "CI and package access",
+      "Create database per environment",
+      "Staging runtime verification",
+      "Auth/Gateway and source event contracts/SignalR not enabled"
     ]
   }
 }
