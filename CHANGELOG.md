@@ -1,3 +1,7 @@
+## [1.152.20] - 2026-11-30
+
+- PATCH coordinado Pricing 1.35.15/Web 1.152.20/System: recuperación histórica de fechas de aceptación y diagnóstico comercial. Promoción selectiva; conserva versiones de los demás servicios en master. Validación staging pendiente.
+
 ## [1.152.19] - 2026-11-30
 
 - PATCH: vista completa de tarifa presenta ALL IN comercial, con desglose interno y Excel plegados. CI y staging pendientes.
