@@ -165,17 +165,17 @@
     {
       "repository": "CustomCodeCR/DholeReportsService",
       "component": "DholeReportsService",
-      "version": "1.8.1",
+      "version": "1.8.2",
       "previousVersion": "1.8.1",
-      "versionVerified": true,
-      "mergeState": "unchanged",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "versionVerified": false,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "fix/pricing-all-in-destination-20261130",
+      "developCandidateBranch": "fix/pricing-all-in-destination-20261130",
+      "candidateSha": "10bb7763681051b2ded19068663527d4dbdfdf7e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "version-verified-unchanged"
+      "validationStatus": "candidate-ci-staging-pending"
     },
     {
       "repository": "CustomCodeCR/DholeNotificationsService",
@@ -316,12 +316,14 @@
   "releaseComponents": [
     "DholeWeb",
     "DholePricingService",
-    "DholeSystem"
+    "DholeSystem",
+    "DholeReportsService"
   ],
   "changes": [
     "Mandatory ALL IN for explicit multimodal or configured final POD outside Panama, per alternative",
     "Effective presentation for saved quotes without rewriting charge lines or commercial values",
-    "Preserve conversion guard and existing realtime/REST contracts"
+    "Preserve conversion guard and existing realtime/REST contracts",
+    "MultiQUO index uses canonical ALL IN subtotal instead of showing individual Ocean Freight"
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -11994,7 +11996,8 @@
     "versions": {
       "DholeWeb": "1.152.18",
       "DholePricingService": "1.35.14",
-      "DholeSystem": "1.152.18"
+      "DholeSystem": "1.152.18",
+      "DholeReportsService": "1.8.2"
     },
     "validation": "pending"
   }
