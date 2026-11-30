@@ -1,3 +1,7 @@
+## [1.152.6] - 2026-11-30
+
+- DH-20261130-SELLER-RETURN-REQUEST-VIEW: candidato selectivo Web/System; corrección y reenvío de solicitudes devueltas en el wizard comercial. Las 15 versiones de servicios se mantienen y se verificaron en master. CI y staging pendientes; producción no ejecutada.
+
 ## [1.152.5] - 2026-11-30
 
 - DH-20261130-SELLER-PANAMA-CR-ROAD-EXCESS: selective Web/System hotfix for seller FCL final POD and independent Panama–Costa Rica land freight/excess. All master service versions verified. Develop CI passed; master CI and staging pending.
