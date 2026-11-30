@@ -50,7 +50,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "fix/sales-integrity-20261130-v2",
       "developCandidateBranch": "fix/sales-integrity-20261130-v2",
-      "candidateSha": "a22397130308f06a5b6952558dbc07397c311160",
+      "candidateSha": "a83fb929e21b46010a5a61db7b0ffdab28d28cd6",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -122,7 +122,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "fix/sales-integrity-20261130-v2",
       "developCandidateBranch": "fix/sales-integrity-20261130-v2",
-      "candidateSha": "6fa9b6ac57a4cbdaaff40cbe4b44e6acc8eda3c4",
+      "candidateSha": "d7cbc124e47b54a525a24d1791526b4945521965",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -288,9 +288,10 @@
     "External Pricing #408 merged to develop as 1.35.9 / ecosystem 1.152.9 with incomplete candidate metadata; not certified by this release. Avoid reuse of 1.152.9.",
     "Operations request parity: final CI, authenticated visual validation, historical evidence and two-session realtime pending; no production.",
     "Operations automatic reason: final Web CI, authenticated staging validation of wizard/save/audit and two-session realtime pending; no production.",
-    "Sales integrity: Auth scope assignment, verified notification recipients and delivery, historical reconciliation, complete regression and authenticated staging required.",
+    "Sales integrity: Auth scope assignment, explicit Auth notification scope assignments to Royner and José Pablo and verified delivery, historical reconciliation, complete regression and authenticated staging required.",
     "Auth scope candidate #89 exists; CI, deployment/seed verification and explicit assignment remain pending",
-    "Historical report read reconciliation implemented; actual production data inventory and authenticated staging evidence remain unverified."
+    "Historical report read reconciliation implemented; actual production data inventory and authenticated staging evidence remain unverified.",
+    "Grant pricing.sale.withdraw.notify directly to the two intended users in Auth; verify active accounts and valid emails. No new environment settings."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -308,7 +309,8 @@
     "Require permission and configured recipients for audited sale withdrawal",
     "Web report realtime refresh and counts",
     "Register independent sale withdrawal scope in Auth without automatic role grants",
-    "Resolve report acceptance date using earliest persisted or outbox acceptance timestamp; no synthetic dates"
+    "Resolve report acceptance date using earliest persisted or outbox acceptance timestamp; no synthetic dates",
+    "Remove PricingSales recipient environment settings; resolve exactly two distinct active Auth users with pricing.sale.withdraw.notify independently of cancellation permission"
   ],
   "stagingValidation": {
     "status": "not-run",
