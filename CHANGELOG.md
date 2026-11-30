@@ -1,3 +1,7 @@
+## [1.152.13] - 2026-11-30
+
+- Candidato de integridad de ventas: Web 1.152.13, Pricing 1.35.10. Se conservan las demás versiones verificadas en develop. Auth, notificaciones, conciliación y staging pendientes; no producción.
+
 ## [1.152.12] - 2026-11-30
 
 - PATCH Web/System: motivo automático auditable «Solicitado por operativo» en wizard compartido, sin paso manual ni reserva de Ventas; botón compacto en encabezado y borradores aislados por solicitud. Las 15 versiones restantes verificadas en develop y sin cambios. CI y staging pendientes; no producción.

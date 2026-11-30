@@ -1,30 +1,31 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261130-OPERATIONS-AUTO-REASON",
+  "releaseId": "DH-20261130-SALES-INTEGRITY-V2",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.152.12",
-  "status": "candidate-ci-staging-pending",
+  "ecosystemVersion": "1.152.13",
+  "status": "candidate-incomplete",
   "branches": {
-    "develop": "fix/operations-automatic-modification-reason",
+    "develop": "fix/sales-integrity-20261130-v2",
     "master": null
   },
-  "candidateBranch": "fix/operations-automatic-modification-reason",
+  "candidateBranch": "fix/sales-integrity-20261130-v2",
   "expectedRepositories": 17,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.152.12",
-      "previousVersion": "1.152.11",
+      "version": "1.152.13",
+      "previousVersion": "1.152.12",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-automatic-modification-reason",
-      "developCandidateBranch": "fix/operations-automatic-modification-reason",
+      "candidateBranch": "fix/sales-integrity-20261130-v2",
+      "developCandidateBranch": "fix/sales-integrity-20261130-v2",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
-      "masterMergeSha": null
+      "masterMergeSha": null,
+      "validationStatus": "candidate-incomplete"
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -57,16 +58,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.152.12",
-      "previousVersion": "1.152.11",
+      "version": "1.152.13",
+      "previousVersion": "1.152.12",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-automatic-modification-reason",
-      "developCandidateBranch": "fix/operations-automatic-modification-reason",
-      "candidateSha": "9de5be9a85ac4b8fbf87b48e7c8b1d3b40eb2068",
+      "candidateBranch": "fix/sales-integrity-20261130-v2",
+      "developCandidateBranch": "fix/sales-integrity-20261130-v2",
+      "candidateSha": "5a993c0975d42792f8a7b219e5e5cf24a694d969",
       "developMergeSha": null,
       "masterCandidateBranch": null,
-      "masterMergeSha": null
+      "masterMergeSha": null,
+      "validationStatus": "candidate-incomplete"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -113,17 +115,17 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "1.35.9",
+      "version": "1.35.10",
       "previousVersion": "1.35.9",
-      "versionVerified": true,
-      "mergeState": "external-develop-merged-unvalidated",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
-      "developMergeSha": "6d0ec7b09e34468ceadc6e5e77f4c8092da350a4",
+      "versionVerified": false,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "fix/sales-integrity-20261130-v2",
+      "developCandidateBranch": "fix/sales-integrity-20261130-v2",
+      "candidateSha": "46d770fc48f61e80a0c202b93c5a5f6f3cc755d3",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "external-candidate-incomplete-not-certified-by-this-release"
+      "validationStatus": "candidate-incomplete"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -284,21 +286,23 @@
     "Unified modification UX: CI, authenticated staging, responsive/light-dark validation pending; Operations wizard application and linked completion remain manual.",
     "External Pricing #408 merged to develop as 1.35.9 / ecosystem 1.152.9 with incomplete candidate metadata; not certified by this release. Avoid reuse of 1.152.9.",
     "Operations request parity: final CI, authenticated visual validation, historical evidence and two-session realtime pending; no production.",
-    "Operations automatic reason: final Web CI, authenticated staging validation of wizard/save/audit and two-session realtime pending; no production."
+    "Operations automatic reason: final Web CI, authenticated staging validation of wizard/save/audit and two-session realtime pending; no production.",
+    "Sales integrity: Auth scope assignment, verified notification recipients and delivery, historical reconciliation, complete regression and authenticated staging required."
   ],
   "validationEvidence": {
-    "status": "not-run",
+    "status": "pending",
     "staging": "not-run"
   },
   "releaseComponents": [
     "DholeWeb",
+    "DholePricingService",
     "DholeSystem"
   ],
   "changes": [
-    "Extend existing PricingSellerHandoffPreview with shared read-only before/after requested comparison and DH table",
-    "Open existing Pricing wizard automatically for authorized active Operations requests; no pre-review decision",
-    "Resolve WHS and preserve immutable historical evidence; do not invent missing evidence",
-    "Record independently merged Pricing 1.35.9 baseline without certifying its incomplete work"
+    "Separate sales recognition from workflow changes",
+    "Keep original acceptance date and deduplicate commercial QUO",
+    "Require permission and configured recipients for audited sale withdrawal",
+    "Web report realtime refresh and counts"
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -354,7 +358,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261130-OPERATIONS-AUTO-REASON",
+  "businessReleaseId": "DH-20261130-SALES-INTEGRITY-V2",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
