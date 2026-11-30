@@ -57,13 +57,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.152.4",
+      "version": "1.152.5",
       "previousVersion": "1.152.4",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/pricing-staging-no-artifact-transfer",
+      "developCandidateBranch": "fix/pricing-staging-no-artifact-transfer",
+      "candidateSha": "d87c4c790c2244af1cf9f45ed20ec40a054c7673",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -284,12 +284,14 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholePricingService"
+    "DholePricingService",
+    "DholeWeb"
   ],
   "changes": [
     "Remove Pricing staging Docker tar artifact upload/download; build on existing staging runner using local BuildKit cache and commit-specific image labels",
     "Keep hosted EF validation and hosted PR image builds; prevent PR or non-develop manual deployment; isolate PR concurrency from staging",
-    "Bound build/deploy steps and preserve image identity verification, health and report smoke checks"
+    "Bound build/deploy steps and preserve image identity verification, health and report smoke checks",
+    "Synchronize DholeWeb ecosystem version metadata only, as required by universal version policy"
   ],
   "stagingValidation": {
     "status": "not-run",
