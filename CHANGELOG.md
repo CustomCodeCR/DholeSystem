@@ -1,3 +1,7 @@
+## [1.152.5] - 2026-11-30
+
+- DH-20261130-SELLER-PANAMA-CR-ROAD-EXCESS: Web seller FCL final POD preservation and independent Panama–Costa Rica land freight/excess. All develop service versions verified. CI and staging pending.
+
 ## [1.152.4] - 2026-11-30
 
 - PATCH Web/System: activar sobrepeso FCL por unidad superior a 21.500 kg en solicitudes con destino final Panamá; mantener excedente multimodal Panamá → Costa Rica de 19.000 kg. CI y staging pendientes; producción no ejecutada.
