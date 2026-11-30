@@ -1,3 +1,7 @@
+## [1.152.19] - 2026-11-30
+
+- PATCH: vista completa de tarifa presenta ALL IN comercial, con desglose interno y Excel plegados. CI y staging pendientes.
+
 ## [1.152.18] - 2026-11-30
 
 - PATCH coordinado: promoción selectiva de ALL IN obligatorio para multimodal o POD fuera de Panamá, sin cambiar rubros, monedas ni totales. CI develop aprobado; staging autenticado y CI master pendientes. Sin despliegue de producción.
