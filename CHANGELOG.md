@@ -1,6 +1,6 @@
 ## [1.152.13] - 2026-11-30
 
-- Candidato de integridad de ventas: Web 1.152.13, Pricing 1.35.10. Se conservan las demás versiones verificadas en develop. Auth, notificaciones, conciliación y staging pendientes; no producción.
+- Candidato de integridad de ventas: Web 1.152.13, Pricing 1.35.10 y Auth 1.28.0 (scope independiente sin concesión automática). Se conservan las demás versiones verificadas en develop. Auth, notificaciones, conciliación y staging pendientes; no producción.
 
 ## [1.152.12] - 2026-11-30
 

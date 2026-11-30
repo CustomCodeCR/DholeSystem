@@ -44,16 +44,17 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "1.27.0",
+      "version": "1.28.0",
       "previousVersion": "1.27.0",
-      "versionVerified": true,
-      "mergeState": "unchanged",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "versionVerified": false,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "fix/sales-integrity-20261130-v2",
+      "developCandidateBranch": "fix/sales-integrity-20261130-v2",
+      "candidateSha": "a22397130308f06a5b6952558dbc07397c311160",
       "developMergeSha": null,
       "masterCandidateBranch": null,
-      "masterMergeSha": null
+      "masterMergeSha": null,
+      "validationStatus": "candidate-incomplete"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -287,7 +288,8 @@
     "External Pricing #408 merged to develop as 1.35.9 / ecosystem 1.152.9 with incomplete candidate metadata; not certified by this release. Avoid reuse of 1.152.9.",
     "Operations request parity: final CI, authenticated visual validation, historical evidence and two-session realtime pending; no production.",
     "Operations automatic reason: final Web CI, authenticated staging validation of wizard/save/audit and two-session realtime pending; no production.",
-    "Sales integrity: Auth scope assignment, verified notification recipients and delivery, historical reconciliation, complete regression and authenticated staging required."
+    "Sales integrity: Auth scope assignment, verified notification recipients and delivery, historical reconciliation, complete regression and authenticated staging required.",
+    "Auth scope candidate #89 exists; CI, deployment/seed verification and explicit assignment remain pending"
   ],
   "validationEvidence": {
     "status": "pending",
@@ -296,13 +298,15 @@
   "releaseComponents": [
     "DholeWeb",
     "DholePricingService",
-    "DholeSystem"
+    "DholeSystem",
+    "DholeAuthService"
   ],
   "changes": [
     "Separate sales recognition from workflow changes",
     "Keep original acceptance date and deduplicate commercial QUO",
     "Require permission and configured recipients for audited sale withdrawal",
-    "Web report realtime refresh and counts"
+    "Web report realtime refresh and counts",
+    "Register independent sale withdrawal scope in Auth without automatic role grants"
   ],
   "stagingValidation": {
     "status": "not-run",
