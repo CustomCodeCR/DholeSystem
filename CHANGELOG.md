@@ -1,3 +1,7 @@
+## [1.152.16] - 2026-11-30
+
+- PATCH Web/Pricing/Operations/System: comparar moneda comercial verificada con códigos históricos del catálogo, recuperar moneda y revisión aceptada en las solicitudes, mostrar moneda real y conciliar montos sin guardar otra revisión ni alterar historial comercial. CI y staging pendientes.
+
 ## [1.152.15] - 2026-11-30
 
 - PATCH Pricing/System: corregir HTTP 500 de conciliación de Operations por transacción manual incompatible con reintentos Npgsql; persistencia atómica de solicitud y Outbox. Web sincroniza su versión a 1.152.15 sin cambios funcionales; Operations conserva su versión. Validación CI y staging pendiente.
