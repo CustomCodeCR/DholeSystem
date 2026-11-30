@@ -1,3 +1,7 @@
+## [1.152.19] - 2026-11-30
+
+- PATCH Web/System: vista completa de tarifa presenta ALL IN comercial, con desglose interno y Excel plegados. Pricing y Reports conservan sus versiones. CI y staging pendientes.
+
 ## [1.152.18] - 2026-11-30
 
 - PATCH coordinado Web/Pricing/Reports/System: ALL IN obligatorio para multimodal o POD fuera de Panamá en cotizaciones individuales, históricas y MultiQUO. El índice MultiQUO muestra el subtotal ALL IN sin revelar el flete individual. Conservar rubros, totales y monedas; inventario de 17 componentes del manifiesto verificado en develop. CI y staging pendientes; promoción a master solicitada, no ejecutada.
