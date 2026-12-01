@@ -1,6 +1,8 @@
 ## [1.153.2] - 2026-11-30
 
-- PATCH (candidato parcial): registrar versión coordinada de la presentación unificada de solicitudes Operations/Ventas y referencia histórica exacta. Paridad funcional, CI y staging pendientes; no autorizado para integración ni producción.
+- Comparativo de antes/después en tiempo real para el vendedor y consulta registrada; precarga verificable de ajustes de costos de Operations en el wizard existente. Sin cambios de backend; paridad de reservas, estados y conciliación pendiente.
+
+- PATCH (candidato parcial): registrar versión coordinada de la presentación unificada de solicitudes Operations/Ventas y referencia histórica exacta. Paridad funcional, CI y staging pendientes; sin autorización de producción; integración condicionada a validaciones.
 
 ## [1.153.1] - 2026-11-30
 

@@ -66,7 +66,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/operations-seller-parity-20261130",
       "developCandidateBranch": "fix/operations-seller-parity-20261130",
-      "candidateSha": "2e53f218cab494b8d006a2e5619eeff75736594c",
+      "candidateSha": "63ce27a7e731ecde321db214508849f47c6edd3c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -331,7 +331,7 @@
     "Database and runtime readiness per environment, staging authorization smoke tests and published version inventory pending.",
     "Analytics 0.1.3 CI passed; staging runtime and authenticated Gateway acceptance pending.",
     "Single-save operational QUO UI: final CI and authenticated staging validation of existing automatic save-to-reconciliation path pending; previous currency reconciliation must be verified on persisted review. No production authorization.",
-    "Operations/Sales lifecycle parity incomplete; reservation, work status, requested draft application and reconciliation still need implementation and staging validation."
+    "Remaining Operations/Sales lifecycle parity requires a separate backend change: common reservation and work status, non-cost draft application, and authenticated reconciliation validation. This candidate covers comparison and verified cost-only draft loading; not full lifecycle parity."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -342,10 +342,10 @@
     "DholeSystem"
   ],
   "changes": [
-    "Same four-screen DH read-only handoff presentation for Operations and Sales",
-    "Exact historical reference; no invented requested values",
-    "Compact queue descriptions",
-    "No backend workflow changes yet"
+    "Shared DH before/after comparison for Sales and Operations; live seller draft and recorded request",
+    "Same four-screen Operations reference from the exact original historical revision",
+    "Compact shared queue summaries",
+    "Verified cost-only proposal loaded into the existing wizard draft without changing sale amounts; no write on open"
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -13271,17 +13271,19 @@
   },
   "operationsSellerParity": {
     "releaseId": "DH-20261130-OPERATIONS-SELLER-PARITY",
-    "status": "partial-candidate-do-not-merge",
+    "status": "comparison-and-verified-cost-draft-candidate",
     "verifiedDevelopComponents": 18,
     "changedComponents": [
       "DholeWeb",
       "DholeSystem"
     ],
-    "webCommit": "2e53f218cab494b8d006a2e5619eeff75736594c",
+    "webCommit": "63ce27a7e731ecde321db214508849f47c6edd3c",
     "productionDeploymentAuthorized": false,
     "stagingValidation": "not-run",
     "pending": [
-      "Shared work lease and status, exact requested draft hydration, end-to-end reconciliation, authenticated staging parity"
+      "Shared work reservation and work status persistence for Operations",
+      "Automatic reconciliation for existing unresolved reviews and non-cost modifications",
+      "Authenticated staging end-to-end checks"
     ]
   }
 }
