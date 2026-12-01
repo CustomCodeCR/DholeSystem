@@ -1,0 +1,61 @@
+name: QA read-only staging commercial continuity 1.152.22
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - '.github/workflows/qa-commercial-acceptance-staging-115222.yml'
+permissions:
+  contents: read
+jobs:
+  verify-staging:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'qa/commercial-acceptance-staging-readonly-20261130'
+    runs-on: [self-hosted, linux, x64, dhole]
+    timeout-minutes: 5
+    steps:
+      - name: Verify deployed images, local health, and acceptance guard in staging only
+        shell: bash
+        run: |
+          set -euo pipefail
+          one_container() {
+            local project="$1" service="$2" ids
+            ids="$(docker ps --filter "label=com.docker.compose.project=$project" --filter "label=com.docker.compose.service=$service" --format '{{.ID}}')"
+            [[ -n "$ids" && "$(printf '%s\n' "$ids" | wc -l)" = 1 ]]
+            printf '%s' "$ids"
+          }
+          assert_image() {
+            local id="$1" tag="$2"
+            [[ "$(docker inspect --format '{{.Image}}' "$id")" = "$(docker image inspect --format '{{.Id}}' "$tag")" ]]
+          }
+          pricing="$(one_container dhole-staging pricing-api)"
+          web="$(one_container dhole-staging dhole-web)"
+          pg="$(one_container dhole-staging-infra postgres)"
+          assert_image "$pricing" dhole/pricing-api:staging-345b774f9632
+          assert_image "$web" dhole/web:staging-c037a817c724
+          docker exec "$pricing" sh -ec 'curl -fsS --max-time 5 http://127.0.0.1:8080/health >/dev/null'
+          docker exec "$web" wget -qO- http://127.0.0.1/health | grep -qx 'ok'
+          echo 'STAGING_IMAGES_AND_HEALTH_PASS'
+          # The staging PostgreSQL container was identified by exact compose labels.
+          # Only aggregates and schema evidence are returned; no client records or credentials.
+          docker exec -i "$pg" sh -ec 'PGOPTIONS="-c default_transaction_read_only=on" psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d dhole_pricing' <<'SQL'
+          BEGIN READ ONLY;
+          SELECT current_setting('transaction_read_only') AS read_only;
+          SELECT 1 / CASE WHEN to_regclass('pricing."CommercialAcceptanceContinuityAudit"') IS NOT NULL THEN 1 ELSE 0 END AS recovery_ledger_present;
+          SELECT 1 / CASE WHEN EXISTS (
+              SELECT 1 FROM pg_trigger t
+              JOIN pg_class c ON c.oid=t.tgrelid
+              JOIN pg_namespace n ON n.oid=c.relnamespace
+              WHERE n.nspname='pricing' AND c.relname='RateHeaders'
+                AND t.tgname='preserve_commercial_acceptance_history'
+                AND t.tgenabled IN ('O','A') AND NOT t.tgisinternal
+          ) THEN 1 ELSE 0 END AS acceptance_guard_enabled;
+          SELECT count(*) AS repaired_rows FROM pricing."CommercialAcceptanceContinuityAudit";
+          SELECT count(*) AS accepted_without_date FROM pricing."RateHeaders"
+            WHERE NOT is_deleted AND status='AcceptedByClient' AND accepted_at_utc IS NULL;
+          SELECT count(*) AS active_commercial_sale_candidates FROM pricing."RateHeaders"
+            WHERE NOT is_deleted
+              AND status NOT IN ('Cancelled','RejectedByClient','Closed','QUOVinculada')
+              AND (status='AcceptedByClient' OR pending_reapproval OR accepted_at_utc IS NOT NULL)
+              AND NOT (rate_type='Tariff' AND coalesce(client_name,'') ILIKE '%tarifario%');
+          COMMIT;
+          SQL
+          echo 'STAGING_DB_GUARD_READ_ONLY_PASS'
