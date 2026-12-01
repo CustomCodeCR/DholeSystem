@@ -1,3 +1,7 @@
+## [1.158.0] - 2026-12-01
+
+- Candidato parcial Origen: Web 1.158.0 y Operations 0.49.0; consulta de ruta y registro de booking basado en evidencia documental. Quince componentes sin cambios verificados contra develop. No integrar hasta completar campos, relaciones CRM, pruebas y UAT. Producción no autorizada.
+
 ## [1.157.0] - 2026-12-01
 
 - Documentación: vista previa protegida PDF e imágenes, generación con datos persistidos, selección transversal del área documental. Web 1.157.0, Operations 0.48.0, Storage 1.7.0. Migración aditiva, 18 componentes verificados en develop, CI y staging pendientes. Producción no autorizada.
