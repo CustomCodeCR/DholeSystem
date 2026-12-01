@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.169.0",
+  "ecosystemVersion": "1.170.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.169.0",
+      "version": "1.170.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -66,13 +66,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.169.0",
+      "version": "1.170.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "8345d082c4b786e58904d91e2d168ee94486470f",
+      "candidateSha": "9ca5a172daf6400b4fa798d1adbf465b9f472385",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -304,13 +304,13 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.15.0",
+      "version": "0.16.0",
       "previousVersion": "0.10.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "67e7eb0bc48e439d1c79c70f5c01d82e353bec49",
+      "candidateSha": "237acf738fdb2e143e0f69872350fc7a05ca44a7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -335,11 +335,11 @@
     "developComponentVersionsVerified": 18,
     "analyticsCandidateCI": {
       "status": "pending",
-      "sha": "67e7eb0bc48e439d1c79c70f5c01d82e353bec49"
+      "sha": "237acf738fdb2e143e0f69872350fc7a05ca44a7"
     },
     "webCandidateCI": {
       "status": "pending",
-      "sha": "8345d082c4b786e58904d91e2d168ee94486470f"
+      "sha": "9ca5a172daf6400b4fa798d1adbf465b9f472385"
     },
     "operationsCandidateCI": {
       "status": "no-check-reported",
@@ -397,7 +397,8 @@
     "Stream approved many-to-one aggregates over large fact sources with independently bounded lookup indexes and unmatched base coverage.",
     "Read-only indicator exploration with selected group and authorized breakdown dimension; reuse DH controls and existing realtime query path.",
     "Conditional AVG_IF/MIN_IF/MAX_IF implemented in both formula execution paths, with authorization, null behavior and regression tests.",
-    "Guided conditional measure creation using existing DH controls and authorized typed fields; safe formula literals and preview."
+    "Guided conditional measure creation using existing DH controls and authorized typed fields; safe formula literals and preview.",
+    "Typed conditional quantity thresholds and Costa Rica calendar-day comparisons in interpreter, incremental conditions and guided builder."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17298,7 +17299,7 @@
   },
   "analyticsCrossDomainStudio": {
     "status": "candidate",
-    "analyticsServiceVersion": "0.15.0",
+    "analyticsServiceVersion": "0.16.0",
     "productionDeployed": false,
     "masterAuthorized": false,
     "fullAcceptance": false,
@@ -17307,7 +17308,7 @@
       "webVersion": "1.164.0",
       "webSha": "3c6b023e2aacc55784139a8aeb7a892fc9dcdf49",
       "validation": "pending",
-      "currentWebVersion": "1.169.0"
+      "currentWebVersion": "1.170.0"
     },
     "typedFilters": {
       "status": "candidate",
@@ -17356,7 +17357,7 @@
       "totalLookupRows": 40000,
       "unsupportedFormulas": "legacy-bounded",
       "validation": "pending",
-      "currentAnalyticsSha": "67e7eb0bc48e439d1c79c70f5c01d82e353bec49"
+      "currentAnalyticsSha": "237acf738fdb2e143e0f69872350fc7a05ca44a7"
     },
     "drillDown": {
       "status": "candidate",
@@ -17386,6 +17387,19 @@
         "MAX_IF"
       ],
       "validation": "pending"
+    },
+    "typedConditionalThresholds": {
+      "status": "candidate",
+      "analyticsSha": "237acf738fdb2e143e0f69872350fc7a05ca44a7",
+      "webSha": "9ca5a172daf6400b4fa798d1adbf465b9f472385",
+      "functions": [
+        "QUANTITY",
+        "DATE",
+        "LOCAL_DATE"
+      ],
+      "validation": "pending",
+      "calendar": "Costa Rica UTC-06:00",
+      "currencyConversion": false
     }
   }
 }

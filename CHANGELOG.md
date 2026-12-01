@@ -1,3 +1,7 @@
+## [1.170.0] - 2026-12-01
+
+- Coordinate Analytics 0.16.0 and Web 1.170.0 typed conditions; retain Operations 0.51.0 and the existing candidate scope. CI, staging, concurrent base reconciliation and universal warehouse remain pending. No merge or deployment.
+
 ## [1.169.0] - 2026-12-01
 
 - Coordinate visual conditional formula builder: Web 1.169.0, Analytics 0.15.0, Operations 0.51.0. CI, full BI acceptance and staging remain pending. No merge or deployment.
