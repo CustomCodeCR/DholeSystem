@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261130-GLOBAL-SEARCH-IDTRA",
+  "releaseId": "DH-20261130-OPERATIONS-LIVE-EDIT-QUOTE-COMPLETENESS",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.154.1",
+  "ecosystemVersion": "1.155.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/global-search-idtra-20261130",
+    "develop": "fix/operations-live-edit-quote-completeness-20261130",
     "master": null
   },
-  "candidateBranch": "fix/global-search-idtra-20261130",
+  "candidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.154.1",
-      "previousVersion": "1.154.0",
+      "version": "1.155.0",
+      "previousVersion": "1.154.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/global-search-idtra-20261130",
-      "developCandidateBranch": "fix/global-search-idtra-20261130",
+      "candidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
+      "developCandidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -60,13 +60,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.154.1",
-      "previousVersion": "1.154.0",
+      "version": "1.155.0",
+      "previousVersion": "1.154.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/global-search-idtra-20261130",
-      "developCandidateBranch": "fix/global-search-idtra-20261130",
-      "candidateSha": "25340f4af5e0813fe2028c0b3de7e197a8bdd331",
+      "candidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
+      "developCandidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
+      "candidateSha": "9fd7fa760894e5e9d9ebc029ec2cd7d6110dca30",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -255,17 +255,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.45.0",
+      "version": "0.46.0",
       "previousVersion": "0.45.0",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
+      "developCandidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
+      "candidateSha": "0936c4917dbae4110f26de92f0b9acaddc808e33",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "version-verified-unchanged"
+      "validationStatus": "candidate-ci-staging-pending"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -334,21 +334,24 @@
     "Remaining Operations/Sales lifecycle parity requires a separate backend change: common reservation and work status, non-cost draft application, and authenticated reconciliation validation. This candidate covers comparison and verified cost-only draft loading; not full lifecycle parity.",
     "Operations SLA/owner: authenticated staging migration, two-session work lease and persisted reconciliation pending.",
     "Operations reconciliation/pickup: authenticated staging review, end-to-end EXW and existing pending IDTRA validation required.",
-    "Global IDTRA search: Web CI, authenticated staging, authorized/unauthorized lookup and exact IDTRA navigation pending."
+    "Global IDTRA search: Web CI, authenticated staging, authorized/unauthorized lookup and exact IDTRA navigation pending.",
+    "Live edit candidate: full TypeScript/.NET and regression CI, authenticated staging and two-session realtime, per-field UX, historical supplier/condition data and recovery of unpersisted edits after browser closure remain unverified. No production authorization."
   ],
   "validationEvidence": {
     "status": "pending",
     "staging": "not-run"
   },
   "releaseComponents": [
-    "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeOperationsService",
+    "DholeSystem"
   ],
   "changes": [
-    "Publish saved Operations quote revision from the server, retain idempotent recovery endpoint",
-    "Reconcile exact requested route, Incoterm, pickup and cost changes from persisted quote snapshot",
-    "Record additional pickup cost from QUO tab with origin permissions and catalog currency selection",
-    "Recover legacy saved reviews and acknowledge duplicate handoffs without duplicate quote revisions"
+    "Keep existing IDTRA editor on screen and autosave through versioned PATCH",
+    "Keep case workspace mounted during save refreshes",
+    "Project historical cargo lines, route codes, inland addresses and carrier remarks, preserving restricted sale data",
+    "Preserve existing creation draft and stop on version conflict",
+    "Preserve integrated global IDTRA search hotfix 1.154.1 and regression coverage"
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -371,7 +374,6 @@
     "validation": "CI and staging pending"
   },
   "realtimeReleaseComponents": [
-    "DholePricingService",
     "DholeOperationsService",
     "DholeWeb"
   ],

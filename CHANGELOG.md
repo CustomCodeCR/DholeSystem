@@ -1,3 +1,7 @@
+## [1.155.0] - 2026-11-30
+
+- MINOR candidato: edición operativa reactiva y autoguardado de IDTRA existentes; amplía la proyección de QUO aceptada sin modificar ventas ni revisión original. Web 1.155.0, Operations 0.46.0; los otros 15 componentes conservan versiones verificadas en develop. CI, staging y recuperación histórica de proveedores pendientes.
+
 ## [1.154.1] - 2026-11-30
 
 - PATCH: búsqueda global de trámites IDTRA mediante API autorizada de Operations y navegación al expediente, manteniendo resultados de Pricing. Web y System 1.154.1; otros componentes sin cambios de este release. CI y staging pendientes.
