@@ -289,7 +289,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Staging wave 2 not fully successful and strict five-minute SLO failed under concurrent load",
+    "Staging wave 2: Storage and Web exceeded 300 seconds; Notifications succeeded only on retry; DataExtraction artifact download timed out; other deployments pending.",
     "Remaining production component backports not prepared",
     "Web requires exact matching System master version",
     "No master merges or production deployment until coordinated validation"
@@ -338,10 +338,21 @@
       {
         "component": "DholeNotificationsService",
         "runId": 46730505580,
-        "workflowSeconds": 265,
+        "workflowSeconds": 410,
+        "conclusion": "success",
+        "attempt": 2,
+        "firstAttempt": "artifact download timeout",
+        "sloPassed": false
+      },
+      {
+        "component": "DholeDataExtractionService",
+        "runId": 46730547043,
+        "workflowSeconds": 460,
         "conclusion": "failure",
         "attempt": 1,
-        "reason": "artifact download timeout"
+        "reason": "artifact download timeout",
+        "retryRequested": true,
+        "sloPassed": false
       }
     ]
   },
