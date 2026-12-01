@@ -1,3 +1,7 @@
+## [1.153.1] - 2026-11-30
+
+- PATCH: eliminar resolución comercial manual de modificaciones QUO de Operations; mantener guardado automático, conciliación y recuperación de revisión. Conserva Analytics y demás cambios concurrentes de develop. CI y staging pendientes.
+
 ## [1.153.0] - 2026-11-30
 
 - Register Analytics 0.1.3 (CI and real PostgreSQL/Redis integration passed) and Gateway 1.12.3; staging verification pending.
