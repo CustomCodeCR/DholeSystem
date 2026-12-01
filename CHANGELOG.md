@@ -1,3 +1,7 @@
+## [1.170.0] - 2026-12-01
+
+- Coordinate maritime operational field candidates for Web and Operations, including authorized cargo facts and multi-equipment persistence; validation pending.
+
 ## [1.162.6] - 2026-12-01
 
 - Coordinate the Origin maritime booking visibility and workspace layout hotfix with DholeWeb; preserve the verified 18-component develop inventory. Staging validation pending.
