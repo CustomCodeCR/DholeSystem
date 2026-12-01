@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.172.0",
+  "ecosystemVersion": "1.173.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.172.0",
+      "version": "1.173.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -134,19 +134,20 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "1.35.20",
-      "previousVersion": "1.35.20",
-      "versionVerified": false,
-      "mergeState": "prior-manifest-discrepancy",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
-      "developMergeSha": "36117abb81269dc0f8df9dce31c559b19e16e0cb",
+      "version": "1.36.0",
+      "previousVersion": "1.35.21",
+      "versionVerified": true,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "candidateSha": "653f48a1e87c37104acf873fefe44e61c3358d22",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "observed-develop-ahead-of-prior-manifest",
+      "validationStatus": "candidate-ci-staging-and-owner-contract-pending",
       "observedDevelopVersion": "1.35.21",
-      "previousObservedDevelopVersion": "1.35.20"
+      "previousObservedDevelopVersion": "1.35.20",
+      "observedMasterVersion": "1.35.22"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -328,7 +329,8 @@
     "Auth and Config observed develop versions ahead of previous manifest; preserve previous declared versions for unchanged components per release gate.",
     "User explicitly prohibits merge or deployment.",
     "Develop versions advanced concurrently across all 18 components; reconcile branch bases and updated manifest declarations before integration. No force push or overwrite of existing changes.",
-    "Operations producer disabled pending CI, exhaustive owner write-path/version validation, Redis ACL and consumer integration; deletions, historical reconciliation and owner ACL still pending."
+    "Operations producer disabled pending CI, exhaustive owner write-path/version validation, Redis ACL and consumer integration; deletions, historical reconciliation and owner ACL still pending.",
+    "Pricing: RateHeader has no persisted company identity; existing commercial revision cannot be assumed to order all financial changes. Dirty-record producer remains disabled; authoritative company/sale/version, alternative policy, consumer and real write-path validation pending."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -374,13 +376,18 @@
       "sha": "237acf738fdb2e143e0f69872350fc7a05ca44a7",
       "check": "build-test",
       "url": "https://github.com/CustomCodeCR/DholeAnalyticsService/actions/runs/46754913646/job/143027748749"
+    },
+    "pricingCandidateCI": {
+      "status": "pending",
+      "sha": "653f48a1e87c37104acf873fefe44e61c3358d22"
     }
   },
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
     "DholeAnalyticsService",
-    "DholeOperationsService"
+    "DholeOperationsService",
+    "DholePricingService"
   ],
   "changes": [
     "Cross-domain owner-authorized relationships with user-selectable approved edges.",
@@ -401,7 +408,8 @@
     "Guided conditional measure creation using existing DH controls and authorized typed fields; safe formula literals and preview.",
     "Typed conditional quantity thresholds and Costa Rica calendar-day comparisons in interpreter, incremental conditions and guided builder.",
     "Add typed Operations case current/history/receipt warehouse persistence, tenant-qualified indexes and atomic Inbox/Outbox invalidation. No production consumer or published warehouse dataset yet.",
-    "Opt-in Operations case snapshot producer with transactional outbox and isolated Redis routing; not enabled or accepted."
+    "Opt-in Operations case snapshot producer with transactional outbox and isolated Redis routing; not enabled or accepted.",
+    "Opt-in Pricing rate/cost dirty-record producer (metadata only), transactional outbox and isolated Redis routing; no financial snapshots or tenant inference."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17435,7 +17443,21 @@
           "enabled": false,
           "ci": "pending"
         },
-        "allOtherSources": "pending"
+        "allOtherSources": "pending except Operations case and Pricing dirty-record producers",
+        "pricing": {
+          "status": "partial-dirty-record-only",
+          "version": "1.36.0",
+          "sha": "653f48a1e87c37104acf873fefe44e61c3358d22",
+          "enabled": false,
+          "entities": [
+            "rate",
+            "cost"
+          ],
+          "financialSnapshots": false,
+          "tenantMapping": false,
+          "ownerVersion": false,
+          "ci": "pending"
+        }
       }
     }
   }

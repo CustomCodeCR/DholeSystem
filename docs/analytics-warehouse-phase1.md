@@ -7,3 +7,7 @@ Status: partial candidate, not accepted. Operations case producer only. All seve
 - Tests added in Operations: contract/identity validation and PostgreSQL transaction rollback/version behavior. Execution pending.
 - Next: verify all owner case mutation paths (including direct SQL and deletes), then implement owner-verified Pricing sale identity/version and the remaining source contracts. Do not infer missing company or sale versions from other services. Dedicated consumer group, ACK after durable commit, reclaim, retry and poison-event quarantine are task 2; historical backfill, incremental checkpoints, deletions, reconciliation and effective ACL are tasks 3–7.
 - Candidate branches only; no production authorization, no develop or master merge. Existing manifest discrepancies remain unresolved.
+
+## Pricing follow-up — 1.173.0
+
+Pricing 1.36.0 emits internal dirty-record signals for tracked rate/cost changes in the existing transactional Outbox. `Analytics__ChangeProducer__Enabled` remains false/unset. The dedicated stream is shared with the candidate Operations producer. No tenant, amounts or synthetic aggregate versions are emitted; the signals must not be treated as financial facts. The authoritative company association, canonical alternative identity and monotonic financial revision remain unresolved. PR #428 is draft. Task 1 remains partial; tasks 2–7 not accepted.
