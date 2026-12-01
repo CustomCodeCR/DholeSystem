@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261201-ANALYTICS-MONITORING",
+  "releaseId": "DH-20261201-ANALYTICS-VISUAL-BUILDER",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.158.1",
+  "ecosystemVersion": "1.159.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/analytics-monitoring-navigation-20261201",
+    "develop": "feature/analytics-visual-builder",
     "master": null
   },
-  "candidateBranch": "fix/analytics-monitoring-navigation-20261201",
+  "candidateBranch": "feature/analytics-visual-builder",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.158.1",
-      "previousVersion": "1.158.0",
+      "version": "1.159.0",
+      "previousVersion": "1.158.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/analytics-monitoring-navigation-20261201",
-      "developCandidateBranch": "fix/analytics-monitoring-navigation-20261201",
+      "candidateBranch": "feature/analytics-visual-builder",
+      "developCandidateBranch": "feature/analytics-visual-builder",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -30,13 +30,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "1.12.5",
-      "previousVersion": "1.12.4",
+      "version": "1.12.6",
+      "previousVersion": "1.12.5",
       "versionVerified": true,
       "mergeState": "intermediate-only",
-      "candidateBranch": "fix/analytics-monitoring-navigation-20261201",
-      "developCandidateBranch": "fix/analytics-monitoring-navigation-20261201",
-      "candidateSha": "e76889c8fb38ff1c4a3b757ab2cf86c3e6d51a2e",
+      "candidateBranch": "feature/analytics-visual-builder",
+      "developCandidateBranch": "feature/analytics-visual-builder",
+      "candidateSha": "b058b122ca3d76c51388f329f3602b5e8947eb55",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -60,13 +60,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.158.1",
-      "previousVersion": "1.158.0",
+      "version": "1.159.0",
+      "previousVersion": "1.158.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/analytics-monitoring-navigation-20261201",
-      "developCandidateBranch": "fix/analytics-monitoring-navigation-20261201",
-      "candidateSha": "d81617933ffd1e3744a81bb67ada96b5552b2164",
+      "candidateBranch": "feature/analytics-visual-builder",
+      "developCandidateBranch": "feature/analytics-visual-builder",
+      "candidateSha": "0a13a9397c60762f9e6061db166bfae5b56615f5",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -270,38 +270,41 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "previousVersion": "0.7.0",
-      "mergeState": "unchanged",
+      "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "feature/analytics-visual-builder",
+      "developCandidateBranch": "feature/analytics-visual-builder",
+      "candidateSha": "f8f2c32bb6c9ab99b98c2f9949b339a5c9ea191f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "version-verified-unchanged"
+      "validationStatus": "ci-success"
     }
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Analytics preview still uses synthetic formulas, no live source publication. Authenticated QA acceptance remains pending; no production promotion."
+    "Visual builder uses initial allowlisted metrics from authorized source APIs; full semantic catalog, historical ingestion, arbitrary formulas and joins not yet published. Authenticated UI acceptance and staging deployment pending. No production promotion."
   ],
   "validationEvidence": {
-    "status": "pending",
+    "status": "partial",
+    "analyticsCiRunId": 46687362561,
     "staging": "not-run"
   },
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
-    "DholeApiGateway"
+    "DholeApiGateway",
+    "DholeAnalyticsService"
   ],
   "changes": [
-    "Register actual rendered MainLayout navigation and monitoring entry.",
-    "Register Analytics Gateway readiness alias and environment destination mapping.",
-    "All 18 develop versions reconciled."
+    "Personal persisted dashboard workspaces, optimistic concurrency and owner-only ACL.",
+    "Visual drag-and-drop builder using shared DH components; 18 live source metrics across Pricing, Operations, CRM and SRM.",
+    "Source REST authorization preserved; configuration only stored; realtime invalidation reconciles current data.",
+    "All 18 develop component versions verified."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -358,7 +361,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261201-ANALYTICS-MONITORING",
+  "businessReleaseId": "DH-20261201-ANALYTICS-VISUAL-BUILDER",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -14937,5 +14940,75 @@
     "healthAlias": "/api/health/analytics",
     "masterAuthorized": false,
     "productionDeployed": false
+  },
+  "previousAnalyticsVisualBuilderBaseline": {
+    "releaseId": "DH-20261201-ANALYTICS-MONITORING",
+    "ecosystemVersion": "1.158.1",
+    "status": "candidate-ci-staging-pending",
+    "releaseComponents": [
+      "DholeSystem",
+      "DholeWeb",
+      "DholeApiGateway"
+    ],
+    "components": [
+      {
+        "repository": "CustomCodeCR/DholeSystem",
+        "component": "DholeSystem",
+        "version": "1.158.1",
+        "previousVersion": "1.158.0",
+        "mergeState": "intermediate-only",
+        "versionVerified": true,
+        "candidateBranch": "fix/analytics-monitoring-navigation-20261201",
+        "developCandidateBranch": "fix/analytics-monitoring-navigation-20261201",
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "candidate-ci-staging-pending"
+      },
+      {
+        "repository": "CustomCodeCR/DholeApiGateway",
+        "component": "DholeApiGateway",
+        "version": "1.12.5",
+        "previousVersion": "1.12.4",
+        "versionVerified": true,
+        "mergeState": "intermediate-only",
+        "candidateBranch": "fix/analytics-monitoring-navigation-20261201",
+        "developCandidateBranch": "fix/analytics-monitoring-navigation-20261201",
+        "candidateSha": "e76889c8fb38ff1c4a3b757ab2cf86c3e6d51a2e",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "candidate-ci-staging-pending"
+      },
+      {
+        "repository": "CustomCodeCR/DholeWeb",
+        "component": "DholeWeb",
+        "version": "1.158.1",
+        "previousVersion": "1.158.0",
+        "mergeState": "intermediate-only",
+        "versionVerified": true,
+        "candidateBranch": "fix/analytics-monitoring-navigation-20261201",
+        "developCandidateBranch": "fix/analytics-monitoring-navigation-20261201",
+        "candidateSha": "d81617933ffd1e3744a81bb67ada96b5552b2164",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "candidate-ci-staging-pending"
+      }
+    ],
+    "stagingValidation": {
+      "status": "not-run",
+      "authenticated": false
+    }
+  },
+  "analyticsVisualBuilder": {
+    "status": "candidate",
+    "analyticsServiceVersion": "0.8.0",
+    "sourceMode": "authorized-owner-rest",
+    "liveMetricCount": 18,
+    "productionDeployed": false,
+    "ciRunId": 46687362561,
+    "masterAuthorized": false
   }
 }

@@ -1,3 +1,7 @@
+## [1.159.0] - 2026-12-01
+
+- Coordinate Analytics visual dashboard builder with private persisted layouts, 18 live source indicators and DH drag/drop components. Verify the existing 18-component develop inventory. No production promotion.
+
 ## [1.158.1] - 2026-12-01
 
 - Correct Analytics monitoring and visible sidebar integration. Configure the same Analytics internal URL for Gateway API and readiness routes. All 18 develop component versions verified. Staging only.
