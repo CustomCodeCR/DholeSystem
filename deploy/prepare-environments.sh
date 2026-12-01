@@ -110,6 +110,9 @@ prepare_runtime_env() {
   append_if_missing "$file" OPERATIONS_DB "dhole_operations"
   append_if_missing "$file" OPERATIONS_HTTP_URL "http://operations-api:8080"
   append_if_missing "$file" OPERATIONS_GRPC_URL "http://operations-api:8081"
+  # Analytics uses only the isolated database of the selected environment.
+  append_if_missing "$file" ANALYTICS_DB "dhole_analytics"
+  append_if_missing "$file" ANALYTICS_HTTP_URL "http://analytics-api:8080"
   append_if_missing "$file" HERMES_GATEWAY_URL "http://hermes-agent:8642"
 
   # Default to active monitoring and the schema-gated Maersk circuit.
