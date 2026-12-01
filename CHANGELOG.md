@@ -1,3 +1,7 @@
+## [1.158.1] - 2026-12-01
+
+- Correct Analytics monitoring and visible sidebar integration. Configure the same Analytics internal URL for Gateway API and readiness routes. All 18 develop component versions verified. Staging only.
+
 ## [1.158.0] - 2026-12-01
 
 - Coordinated staging preview of Analytics 0.7.0, Auth 1.31.0, Gateway 1.12.4 and Web 1.158.0. All 18 existing develop versions verified. Synthetic formula lab and protected metadata only; master not authorized by this request.
