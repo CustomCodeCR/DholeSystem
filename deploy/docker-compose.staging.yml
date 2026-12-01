@@ -52,6 +52,10 @@ services:
       Realtime__BatchApproved: "true"
       Realtime__ReleaseId: "rt-20261107-01"
 
+  analytics-api:
+    environment:
+      Analytics__SourceGatewayUrl: "http://api-gateway:8080"
+
   api-gateway:
     environment:
       CONTENT_HTTP_URL: http://content-api:8080

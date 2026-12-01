@@ -1,3 +1,7 @@
+## [1.161.0] - 2026-12-01
+
+- Coordinate dynamic Analytics Dataset Studio: Web 1.161.0, Analytics 0.10.0. Source-owner authorized query API, selectable fields, multiple formulas, dimensions, filters and staging internal gateway configuration. Verify all 18 develop versions. CI and authenticated staging pending; production not authorized.
+
 ## [1.160.1] - 2026-12-01
 
 - Coordinate 18-component deployment SLO remediation; reconcile with concurrent Analytics report designer release 1.160.0. Preserve hosted image integrity and runtime safeguards; add bounded transport, warm cache and end-to-end telemetry. Staging measurements and capacity validation pending.
