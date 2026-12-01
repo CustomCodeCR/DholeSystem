@@ -1,3 +1,7 @@
+## [1.152.22] - 2026-11-30
+
+- PATCH coordinado Pricing 1.35.17/Web 1.152.22/System: continuidad de ventas y protección de primera aceptación en PostgreSQL; promoción selectiva, mantiene demás versiones de master. Validación staging pendiente.
+
 ## [1.152.21] - 2026-11-30
 
 - PATCH Web/Pricing/System: ALL IN exclusivo de FCL; los demás embarques conservan rubros individuales. Sin cambios económicos. CI y staging pendientes.
