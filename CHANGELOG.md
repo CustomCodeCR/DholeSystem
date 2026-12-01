@@ -1,3 +1,7 @@
+## [1.154.0] - 2026-11-30
+
+- MINOR: registro de costo adicional de recolecta desde QUO y conciliación automática de cambios operativos contra revisión persistida. Recuperación de revisiones guardadas y reenvíos idempotentes sin duplicar cotizaciones. Pricing 1.35.19, Operations 0.45.0, Web 1.154.0. CI y staging pendientes.
+
 ## [1.153.3] - 2026-11-30
 
 - PATCH: SLA desde recepción original y responsable persistente en solicitudes Operations, reserva y estados de trabajo, validación del guardado y versión comercial independiente. Elimina tarjeta separada de modificación guardada; recuperación compacta. Migración aditiva Pricing 1.35.18; CI y staging pendientes.
