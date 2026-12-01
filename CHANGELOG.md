@@ -1,3 +1,7 @@
+## [1.157.0] - 2026-12-01
+
+- Documentación: vista previa protegida PDF e imágenes, generación con datos persistidos, selección transversal del área documental. Web 1.157.0, Operations 0.48.0, Storage 1.7.0. Migración aditiva, 18 componentes verificados en develop, CI y staging pendientes. Producción no autorizada.
+
 ## [1.156.0] - 2026-12-01
 
 - MINOR candidato de Documentación transversal: DholeWeb 1.156.0, Operations 0.47.0, Auth 1.30.0, Storage 1.6.1, manifiesto de 18 componentes. Modales DH de carga y generación de borradores PDF mediante Reports, clasificación y persistencia protegidas; configuración de Storage y Operations solo en staging. CI y UAT pendientes; emisión oficial y otros formatos no incluidos. Sin autorización de producción.
