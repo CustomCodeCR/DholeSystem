@@ -30,13 +30,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "1.12.2",
+      "version": "1.12.3",
       "previousVersion": "1.11.1",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/analytics-foundation",
       "developCandidateBranch": "feature/analytics-foundation",
-      "candidateSha": "184fd311fd86b47e4961259a3771ccb43eb9f82e",
+      "candidateSha": "b9461df67078bf5fa596c750ff45a01e70ca766e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -270,13 +270,13 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "previousVersion": null,
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feature/analytics-foundation",
       "developCandidateBranch": "feature/analytics-foundation",
-      "candidateSha": "89ca9719728c82c1adb6c9e5e342144e0a7eb3a3",
+      "candidateSha": "837409982f9fde599a4371e36235ae847e9385b8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null
@@ -328,7 +328,7 @@
     "Commercial sale continuity: CI and staging/report reconciliation against live data pending. No production deployment authorized.",
     "PostgreSQL 16 continuity workflow and authenticated staging reconciliation required before master promotion.",
     "Database and runtime readiness per environment, staging authorization smoke tests and published version inventory pending.",
-    "Analytics 0.1.2 integration CI, staging runtime and authenticated Gateway smoke pending."
+    "Analytics 0.1.3 CI passed; staging runtime and authenticated Gateway acceptance pending."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -346,7 +346,8 @@
     "Reconcile candidate with current develop 1.152.22; preserve concurrent releases and historical evidence.",
     "Preserve Auth sales scopes; register Analytics read scope at Auth 1.29.0.",
     "No Analytics UI or business event consumers enabled.",
-    "Add PostgreSQL and Redis readiness, CI startup/restart and JWT scope tests, isolated database provisioning and runtime env defaults."
+    "Add PostgreSQL and Redis readiness, CI startup/restart and JWT scope tests, isolated database provisioning and runtime env defaults.",
+    "Register Analytics 0.1.3 UTC clock and restricted worker identity; CI PostgreSQL/Redis integration smoke passed."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -12662,7 +12663,6 @@
     "stagingValidated": false,
     "productionDeployed": false,
     "blockers": [
-      "New Analytics 0.1.2 CI and integration smoke pending",
       "Staging runtime and authenticated Gateway acceptance pending",
       "Business event consumers and SignalR delivery not implemented"
     ],
@@ -12673,6 +12673,22 @@
       "restore": "success",
       "build": "success",
       "unitTestsPassed": 3
+    },
+    "integrationCi": {
+      "version": "0.1.3",
+      "runId": 46553218946,
+      "restore": "success",
+      "build": "success",
+      "unitTestsPassed": 3,
+      "postgresMigration": "success",
+      "restart": "success",
+      "redisReadiness": "success",
+      "jwtScopeStatusCodes": [
+        401,
+        403,
+        200
+      ],
+      "workerStartup": "success"
     }
   }
 }
