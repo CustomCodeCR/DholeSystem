@@ -1,3 +1,7 @@
+## [1.153.3] - 2026-11-30
+
+- PATCH: SLA desde recepción original y responsable persistente en solicitudes Operations, reserva y estados de trabajo, validación del guardado y versión comercial independiente. Elimina tarjeta separada de modificación guardada; recuperación compacta. Migración aditiva Pricing 1.35.18; CI y staging pendientes.
+
 ## [1.153.2] - 2026-11-30
 
 - Comparativo de antes/después en tiempo real para el vendedor y consulta registrada; precarga verificable de ajustes de costos de Operations en el wizard existente. Sin cambios de backend; paridad de reservas, estados y conciliación pendiente.
