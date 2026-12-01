@@ -1,5 +1,6 @@
 ## [1.153.0] - 2026-11-30
 
+- Reconcile Analytics 0.1.2 and Gateway 1.12.2; append non-secret Analytics runtime defaults to generated environment copies only.
 - Register Analytics foundation and isolated deployment services; reconcile manifest with develop 1.152.22, Auth 1.29.0 and prior release evidence. CI, staging and production validation pending.
 
 ## [1.152.22] - 2026-11-30
