@@ -1,3 +1,7 @@
+## [1.153.0] - 2026-11-30
+
+- Selectively promote staged Analytics foundation 0.1.3 with isolated runtime and verified production baseline; preserve production-only changes. All five staging deployments passed; authenticated Gateway acceptance, master CI and production deployment pending.
+
 ## [1.152.22] - 2026-11-30
 
 - PATCH coordinado Pricing 1.35.17/Web 1.152.22/System: continuidad de ventas y protección de primera aceptación en PostgreSQL; promoción selectiva, mantiene demás versiones de master. Validación staging pendiente.

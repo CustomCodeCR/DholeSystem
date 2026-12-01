@@ -226,6 +226,40 @@ services:
       - dhole-runtime
 
 
+  # Analytics foundation: isolated database, no public port, no cross-service credentials.
+  analytics-api:
+    image: dhole/analytics-api:${DHOLE_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      TZ: America/Costa_Rica
+      ConnectionStrings__Postgres: "Host=${POSTGRES_HOST:-postgres};Port=${POSTGRES_PORT:-5432};Database=${ANALYTICS_DB:-dhole_analytics};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      Postgres__ConnectionString: "Host=${POSTGRES_HOST:-postgres};Port=${POSTGRES_PORT:-5432};Database=${ANALYTICS_DB:-dhole_analytics};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      Redis__ConnectionString: ${REDIS_CONNECTION_STRING:-redis:6379}
+      Auth__Jwt__Issuer: ${JWT_ISSUER:-DholeAuthService}
+      Auth__Jwt__Audience: ${JWT_AUDIENCE:-DholeEcosystem}
+      Auth__Jwt__SecretKey: ${AUTH_JWT_SECRET:-${JWT_SECRET:-}}
+      Auth__Jwt__RequireHttpsMetadata: ${JWT_REQUIRE_HTTPS_METADATA:-false}
+      Redis__Streams__Consumer__Enabled: "false"
+    expose:
+      - "8080"
+    networks:
+      - dhole-runtime
+
+  analytics-workers:
+    image: dhole/analytics-workers:${DHOLE_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      DOTNET_ENVIRONMENT: ${DOTNET_ENVIRONMENT:-Production}
+      TZ: America/Costa_Rica
+      ConnectionStrings__Postgres: "Host=${POSTGRES_HOST:-postgres};Port=${POSTGRES_PORT:-5432};Database=${ANALYTICS_DB:-dhole_analytics};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      Postgres__ConnectionString: "Host=${POSTGRES_HOST:-postgres};Port=${POSTGRES_PORT:-5432};Database=${ANALYTICS_DB:-dhole_analytics};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      Redis__ConnectionString: ${REDIS_CONNECTION_STRING:-redis:6379}
+      Redis__Streams__Consumer__Enabled: "false"
+    networks:
+      - dhole-runtime
+
+
 networks:
   dhole-runtime:
     external: true
