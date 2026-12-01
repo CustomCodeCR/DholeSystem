@@ -221,10 +221,10 @@
       "developMergeSha": "27be88b01a4b6c718739f9e573cd1137f198acb0",
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-passed-staging-pending",
+      "validationStatus": "ci-and-deploy-workflow-passed",
       "observedDevelopVersion": "1.9.3",
       "stagingRunId": 46725332619,
-      "stagingWorkflowSeconds": null
+      "stagingWorkflowSeconds": 172
     },
     {
       "repository": "CustomCodeCR/DholeContentService",
@@ -329,14 +329,14 @@
       "developMergeSha": "2d106c0b51622c11a1cf69639842ad0f2b91c12d",
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-passed-staging-pending",
+      "validationStatus": "ci-and-deploy-workflow-passed",
       "observedDevelopVersion": "0.10.1",
       "stagingRunId": 46725421269,
-      "stagingWorkflowSeconds": null
+      "stagingWorkflowSeconds": 162
     }
   ],
   "policyCheck": "pending",
-  "mergeState": "17-develop-merged-system-candidate",
+  "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
     "System manifest reconciliation CI and merge pending",
@@ -386,6 +386,16 @@
         "component": "DholeStorageService",
         "runId": 46725309370,
         "workflowSeconds": 63
+      },
+      {
+        "component": "DholeNotificationsService",
+        "runId": 46725332619,
+        "workflowSeconds": 172
+      },
+      {
+        "component": "DholeAnalyticsService",
+        "runId": 46725421269,
+        "workflowSeconds": 162
       }
     ]
   },
@@ -17339,7 +17349,7 @@
     "productionDeployed": false,
     "requiresTrustedPrivateRepositories": true,
     "operatorReportedSelinux": "Enforcing",
-    "validation": "partial; smoke and four completed staging workflows succeeded; remaining rollout pending",
+    "validation": "partial; smoke and six completed staging workflows succeeded; remaining rollout pending",
     "runnerLeaseSmokePassed": true,
     "runnerCapacityChangeVerified": true
   }
