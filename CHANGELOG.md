@@ -1,3 +1,7 @@
+## [1.162.5] - 2026-12-01
+
+- Prepare a selective production optimization candidate without promoting unrelated develop business features. Record actual staging evidence and partial backport status; preserve exclusive host lease and F10 production gate. No master integration or production deployment yet.
+
 ## [1.152.22] - 2026-11-30
 
 - PATCH coordinado Pricing 1.35.17/Web 1.152.22/System: continuidad de ventas y protección de primera aceptación en PostgreSQL; promoción selectiva, mantiene demás versiones de master. Validación staging pendiente.
