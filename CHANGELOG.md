@@ -1,3 +1,7 @@
+## [1.167.0] - 2026-12-01
+
+- Coordinate approved cross-domain streaming aggregation and read-only indicator drill-down. Web 1.167.0, Analytics 0.14.0, Operations 0.51.0. New commits require CI, staging, base reconciliation and full BI acceptance; no merge or production deployment.
+
 ## [1.166.0] - 2026-12-01
 
 - Coordinate incremental Analytics engine, optional joins, DH resize and widget duplication, and operational duration SQL predicates. Web 1.166.0, Analytics 0.13.0, Operations 0.51.0. Verify observed develop versions for all 18 repositories; concurrent changes require reconciliation. Add compound and conditional aggregates, exact bounded distinct counting, commercial report aggregation, dense rank, percent of total, running totals, radar/polar charts and coverage-aware multi-sheet workbook export. Analytics candidate build-test passed; Web/Operations CI, staging, concurrent base reconciliation and full BI acceptance remain pending; no merge or deployment.
