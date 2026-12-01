@@ -1,3 +1,7 @@
+## [1.162.6] - 2026-12-01
+
+- Coordinate the Origin maritime booking visibility and workspace layout hotfix with DholeWeb; preserve the verified 18-component develop inventory. Staging validation pending.
+
 ## [1.162.4] - 2026-12-01
 
 - Coordinate the second hosted-build optimization wave for nine additional services, preserve measured timing evidence and keep production promotion blocked until staging is validated.
