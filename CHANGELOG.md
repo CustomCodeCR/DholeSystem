@@ -1,3 +1,7 @@
+## [1.159.1] - 2026-12-01
+
+- Coordinate 18-component staging deployment SLO remediation. Bound exact image transfers, reuse warm Docker cache, preserve health and rollback, measure queue-inclusive duration. Add strict evidence report and tests; runner capacity and production promotion pending.
+
 ## [1.159.0] - 2026-12-01
 
 - Coordinate Analytics visual dashboard builder with private persisted layouts, 18 live source indicators and DH drag/drop components. Verify the existing 18-component develop inventory. No production promotion.
