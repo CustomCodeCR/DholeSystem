@@ -72,7 +72,7 @@
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "c23062e3513efafe10548436d44bf83ab1bef242",
+      "candidateSha": "ae3e5448acfbfa0d60fa4f9e0df48c3c105a913c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -310,11 +310,11 @@
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "dad3ea965064878c7b2662f0013f9d9500ae15ff",
+      "candidateSha": "46668a94dac439e74255c6751f6d5521a8b29a30",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-and-base-reconciliation-pending",
+      "validationStatus": "candidate-build-test-passed-staging-and-base-reconciliation-pending",
       "observedDevelopVersion": "0.10.2",
       "previousObservedDevelopVersion": "0.10.0"
     }
@@ -323,7 +323,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Full BI acceptance incomplete: universal historical projections/backfill, full Finance/Dynamics and business field coverage, custom formulas above 5,000 rows, unrestricted collaborative dashboard editing and authenticated staging/realtime validation remain pending. Live sharing currently supports safe guided formulas and verified Operations audiences only.",
+    "Full BI acceptance incomplete: universal historical projections/backfill, full Finance/Dynamics and business field coverage, unsupported formula and joined queries above 5,000 rows, collaborative editing, scheduled reports and alerts, AI, and authenticated staging/realtime validation remain pending. Supported incremental queries have bounded row/time/cardinality budgets; million-row load testing and consistent cross-page snapshots remain unverified.",
     "Pricing event contract lacks owner-verified company and sale-version identity; do not invent historical financial facts.",
     "Auth and Config observed develop versions ahead of previous manifest; preserve previous declared versions for unchanged components per release gate.",
     "User explicitly prohibits merge or deployment.",
@@ -334,15 +334,17 @@
     "staging": "not-run",
     "developComponentVersionsVerified": 18,
     "analyticsCandidateCI": {
-      "status": "pending",
-      "sha": "dad3ea965064878c7b2662f0013f9d9500ae15ff"
+      "status": "success",
+      "sha": "46668a94dac439e74255c6751f6d5521a8b29a30",
+      "check": "build-test",
+      "url": "https://github.com/CustomCodeCR/DholeAnalyticsService/actions/runs/46751583275/job/143015864011"
     },
     "webCandidateCI": {
-      "status": "pending",
-      "sha": "c23062e3513efafe10548436d44bf83ab1bef242"
+      "status": "no-check-reported",
+      "sha": "ae3e5448acfbfa0d60fa4f9e0df48c3c105a913c"
     },
     "operationsCandidateCI": {
-      "status": "pending",
+      "status": "no-check-reported",
       "sha": "c0b048d4b112025c1d571a98bb47d0da2a7d2a19"
     },
     "observedDevelopVersions": {
@@ -364,6 +366,9 @@
       "DholeCRMService": "1.47.2",
       "DholeAnalyticsService": "0.10.2",
       "DholeOperationsService": "0.49.2"
+    },
+    "systemCandidateCI": {
+      "status": "pending"
     }
   },
   "releaseComponents": [
@@ -382,7 +387,9 @@
     "Guided indicator creation from authorized source catalog with automatic aggregation and chart selection; preserve advanced designer.",
     "Typed filter predicates: legacy equality, inequality, text matching, numeric/date comparisons and null checks; Operations SQL path remains equality-only.",
     "Incremental authorized paginated queries for supported aggregate arithmetic, conditional and distinct calculations; 100k default / 1m hard row budget, resource and timeout limits retained.",
-    "Optional many-to-one left joins, duplicate widgets and DH pointer/keyboard resize; Operations numeric duration predicates pushed into PostgreSQL."
+    "Optional many-to-one left joins, duplicate widgets and DH pointer/keyboard resize; Operations numeric duration predicates pushed into PostgreSQL.",
+    "Extend bounded incremental aggregates to arithmetic AST plans, conditional sums/counts, exact distinct counts and authorized complete commercial report responses; no arbitrary SQL or fabricated financial identities.",
+    "Add dense ranking, additive percent of total and running totals, radar/polar-area visualizations, unit compatibility checks and authorized multi-sheet dashboard workbook with coverage metadata."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17310,7 +17317,27 @@
       "operationsSql": "duration-comparisons-and-null",
       "webVersion": "1.166.0",
       "analyticsVersion": "0.13.0",
-      "operationsVersion": "0.51.0"
+      "operationsVersion": "0.51.0",
+      "analyticsSha": "46668a94dac439e74255c6751f6d5521a8b29a30",
+      "webSha": "ae3e5448acfbfa0d60fa4f9e0df48c3c105a913c",
+      "operationsSha": "c0b048d4b112025c1d571a98bb47d0da2a7d2a19",
+      "compoundAggregates": true,
+      "completeCommercialReport": true,
+      "distinctValueBudget": 200000,
+      "consistentSourceSnapshot": "not-verified",
+      "validation": "analytics-ci-passed-web-and-operations-unverified"
+    },
+    "analyticalWindows": {
+      "status": "candidate",
+      "denseRank": true,
+      "percentOfTotal": "additive",
+      "runningTotal": "chronological-additive",
+      "visualizations": [
+        "radar",
+        "polarArea"
+      ],
+      "reportWorkbook": "visible-authorized-results-and-coverage",
+      "scheduledReports": false
     }
   }
 }
