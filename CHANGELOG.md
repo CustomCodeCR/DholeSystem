@@ -1,3 +1,7 @@
+## [1.160.2] - 2026-12-01
+
+- Record actual successful Web (106s) and infrastructure (41s) deployments, failed Analytics predeployment cache switch and 0.9.2 corrective candidate. Remaining 15 service candidates stay pending validation and rollout.
+
 ## [1.160.1] - 2026-12-01
 
 - Coordinate 18-component deployment SLO remediation; reconcile with concurrent Analytics report designer release 1.160.0. Preserve hosted image integrity and runtime safeguards; add bounded transport, warm cache and end-to-end telemetry. Staging measurements and capacity validation pending.
