@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261201-DEPLOYMENT-SLO",
+  "releaseId": "DH-20261201-DEPLOYMENT-SLO-FIX",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.160.1",
+  "ecosystemVersion": "1.160.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/deployment-slo-20261201",
+    "develop": "fix/deployment-slo-evidence-20261201",
     "master": null
   },
-  "candidateBranch": "fix/deployment-slo-20261201",
+  "candidateBranch": "fix/deployment-slo-evidence-20261201",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.160.1",
-      "previousVersion": "1.160.0",
+      "version": "1.160.2",
+      "previousVersion": "1.160.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/deployment-slo-20261201",
-      "developCandidateBranch": "fix/deployment-slo-20261201",
+      "candidateBranch": "fix/deployment-slo-evidence-20261201",
+      "developCandidateBranch": "fix/deployment-slo-evidence-20261201",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -62,15 +62,15 @@
       "component": "DholeWeb",
       "version": "1.160.1",
       "previousVersion": "1.160.0",
-      "mergeState": "intermediate-only",
+      "mergeState": "develop",
       "versionVerified": true,
       "candidateBranch": "fix/deployment-slo-20261201",
       "developCandidateBranch": "fix/deployment-slo-20261201",
       "candidateSha": "3be9111e9f7b459c9dd27ffbf2c733c474869c38",
-      "developMergeSha": null,
+      "developMergeSha": "49f60e88f06da4f27f5fbcb3ea52cdb75b9cec40",
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending"
+      "validationStatus": "staging-deployed-slo-met"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -270,13 +270,13 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.9.1",
-      "previousVersion": "0.9.0",
+      "version": "0.9.2",
+      "previousVersion": "0.9.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/deployment-slo-20261201",
-      "developCandidateBranch": "fix/deployment-slo-20261201",
-      "candidateSha": "fcdabdbbe80fe82ff7aaec04f412ea298d62bf1f",
+      "candidateBranch": "fix/analytics-deploy-cache-env",
+      "developCandidateBranch": "fix/analytics-deploy-cache-env",
+      "candidateSha": "567a1a33e08b2e690403977d7bbfb34e7a844962",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -287,37 +287,18 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "The 300-second deployment SLO is an end-to-end target, not verified for this release. Runner queue capacity and network transfer availability remain external constraints; no production promotion."
+    "Remaining component candidates require staged rollout and actual deployment timing. Analytics 0.9.1 failed before replacing containers; 0.9.2 is pending validation. Runner capacity is not yet expanded. No master promotion."
   ],
   "validationEvidence": {
     "status": "partial",
-    "staging": "not-run"
+    "staging": "web-and-infra-passed-analytics-retry-pending"
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeApiGateway",
-    "DholeAuthService",
-    "DholeWeb",
-    "DholeConfigService",
-    "DholeAuditLogsService",
-    "DholeDataExtractionService",
-    "DholePricingService",
-    "DholeAIService",
-    "DholeStorageService",
-    "DholeReportsService",
-    "DholeNotificationsService",
-    "DholeContentService",
-    "DholeAgentService",
-    "DholeDynamicsConnectorService",
-    "DholeCRMService",
-    "DholeOperationsService",
     "DholeAnalyticsService"
   ],
   "changes": [
-    "Bound Web, Pricing and Operations exact-artifact downloads to two one-minute attempts while preserving hosted builds and checksums.",
-    "Use warm base-image and BuildKit caches for local staging builds; manual refresh; preserve migrations, backups, rollback and health probes.",
-    "Record actual elapsed deployment SLO in all 18 candidate workflows; stage coordinated release, measure before production.",
-    "Preserve existing reviewed/manual approval policies and separate environment isolation."
+    "Record verified Web and infrastructure SLO measurements; capture failed Analytics 0.9.1 and corrective cache-switch candidate 0.9.2. Preserve pending coordinated component inventory."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -374,7 +355,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261201-DEPLOYMENT-SLO",
+  "businessReleaseId": "DH-20261201-DEPLOYMENT-SLO-FIX",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -15324,7 +15305,7 @@
     "analyticsServiceVersion": "0.9.0"
   },
   "deploymentSlo": {
-    "status": "candidate",
+    "status": "partial-staging-validation",
     "targetSeconds": 300,
     "strictlyLessThanTarget": true,
     "includesQueue": true,
@@ -15484,7 +15465,36 @@
       "DholeDynamicsConnectorService"
     ],
     "runnerCapacityChangeVerified": false,
-    "reconciledWithReportDesigner": true
+    "reconciledWithReportDesigner": true,
+    "observedAfterChange": [
+      {
+        "component": "DholeSystem",
+        "runId": 46697207584,
+        "seconds": 41,
+        "result": "success",
+        "sloMet": true
+      },
+      {
+        "component": "DholeWeb",
+        "runId": 46697455370,
+        "seconds": 106,
+        "result": "success",
+        "sloMet": true
+      },
+      {
+        "component": "DholeAnalyticsService",
+        "runId": 46697673158,
+        "seconds": 64,
+        "result": "failure",
+        "sloMet": false,
+        "reason": "unset DHOLE_REFRESH_BASE_IMAGES before image build"
+      }
+    ],
+    "analyticsFixCandidate": {
+      "version": "0.9.2",
+      "commit": "567a1a33e08b2e690403977d7bbfb34e7a844962",
+      "pr": 7
+    }
   },
   "previousDeploymentSloBaseline": {
     "releaseId": "DH-20261201-ANALYTICS-REPORT-DESIGNER",
@@ -15551,5 +15561,30 @@
       "status": "not-run",
       "authenticated": false
     }
+  },
+  "previousDeploymentSloRelease": {
+    "releaseId": "DH-20261201-DEPLOYMENT-SLO",
+    "ecosystemVersion": "1.160.1",
+    "releaseComponents": [
+      "DholeSystem",
+      "DholeApiGateway",
+      "DholeAuthService",
+      "DholeWeb",
+      "DholeConfigService",
+      "DholeAuditLogsService",
+      "DholeDataExtractionService",
+      "DholePricingService",
+      "DholeAIService",
+      "DholeStorageService",
+      "DholeReportsService",
+      "DholeNotificationsService",
+      "DholeContentService",
+      "DholeAgentService",
+      "DholeDynamicsConnectorService",
+      "DholeCRMService",
+      "DholeOperationsService",
+      "DholeAnalyticsService"
+    ],
+    "status": "candidate-ci-staging-pending"
   }
 }
