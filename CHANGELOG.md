@@ -1,6 +1,6 @@
 ## [1.170.0] - 2026-12-01
 
-- Coordinate maritime operational field candidates for Web and Operations, including authorized cargo facts and multi-equipment persistence; validation pending.
+- Coordinate maritime Origin candidates for Web, Operations and CRM: authorized cargo facts, multiple equipment, CRM account roles, Config warehouse and carrier catalogs, consolidation classification, legacy visibility and audited versioned persistence. CI and staging validation pending; no production authorization.
 
 ## [1.162.6] - 2026-12-01
 
