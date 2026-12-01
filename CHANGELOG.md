@@ -1,3 +1,7 @@
+## [1.160.0] - 2026-12-01
+
+- Coordinate Analytics report designer candidate: Web 1.160.0, Analytics 0.9.0, extended Pricing commercial and operational metrics, filters, charts and reading/editing modes. Verify all 18 develop versions; CI and staging pending; no master promotion.
+
 ## [1.159.0] - 2026-12-01
 
 - Coordinate Analytics visual dashboard builder with private persisted layouts, 18 live source indicators and DH drag/drop components. Verify the existing 18-component develop inventory. No production promotion.
