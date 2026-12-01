@@ -44,13 +44,35 @@ jobs:
                   if 'permission denied' in line.lower(): print('MARKER permission_denied')
                   if 'deadlock' in line.lower(): print('MARKER deadlock')
                   if 'lock timeout' in line.lower(): print('MARKER lock_timeout')
+                  if 'Exception while reading from stream' in line: print('MARKER stream_read_timeout')
+                  if 'Timeout during reading attempt' in line: print('MARKER timeout_reading')
+                  if 'Applying migration' in line: print('MARKER applying_migration',migration)
+                  if 'Failed executing DbCommand' in line: print('MARKER failed_db_command')
+                  if 'pg_advisory_lock' in line: print('MARKER advisory_lock')
+                  if 'CommandTimeout' in line: print('MARKER command_timeout',re.findall(r'CommandTimeout=[\x27\x22]?(\d+)',line))
               if service=='pricing-api':
                   health=run(['docker','exec',cid,'curl','-fsS','--max-time','5','http://127.0.0.1:8080/health'])
                   print('LOCAL_HEALTH_EXIT',health.returncode)
-          # Production database version via read-only query, exact Compose labels.
-          ids=run(['docker','ps','--filter','label=com.docker.compose.project=dhole','--filter','label=com.docker.compose.service=postgres','--format','{{.ID}}']).stdout.split()
-          print('PROD_POSTGRES_CONTAINERS',len(ids))
-          if len(ids)==1:
-              p=run(['docker','exec',ids[0],'sh','-ec','PGOPTIONS="-c default_transaction_read_only=on" psql -X -At -U "$POSTGRES_USER" -d dhole_pricing -c "SHOW server_version_num"'])
-              print('POSTGRES_VERSION',p.stdout.strip() if p.returncode==0 else 'unavailable')
+          # Discover exact production PostgreSQL by image/network, never touch staging.
+          rows=json.loads(run(['docker','network','inspect','dhole']).stdout)[0].get('Containers',{})
+          candidates=[]
+          for cid in rows:
+              info=json.loads(run(['docker','inspect',cid]).stdout)[0]
+              labels=info['Config'].get('Labels') or {}
+              if 'staging' in info['Name'].lower() or 'staging' in labels.get('com.docker.compose.project','').lower(): continue
+              if re.search(r'(^|/)postgres(?::|$)',info['Config']['Image']) or labels.get('com.docker.compose.service')=='postgres':
+                  candidates.append(cid)
+          print('PROD_DB_CANDIDATES',len(candidates))
+          if len(candidates)==1:
+              cid=candidates[0]
+              sql="""SELECT current_setting('server_version_num');
+          SELECT to_regclass('pricing."CommercialAcceptanceContinuityAudit"') IS NOT NULL;
+          SELECT count(*) FROM pg_trigger WHERE tgname='preserve_commercial_acceptance_history' AND NOT tgisinternal;
+          SELECT state,coalesce(wait_event_type,''),coalesce(wait_event,''),count(*),max(extract(epoch from now()-query_start)::int),count(*) FILTER (WHERE cardinality(pg_blocking_pids(pid))>0) FROM pg_stat_activity WHERE datname=current_database() AND pid<>pg_backend_pid() GROUP BY 1,2,3;
+          SELECT locktype,mode,granted,count(*) FROM pg_locks WHERE database=(SELECT oid FROM pg_database WHERE datname=current_database()) OR locktype='advisory' GROUP BY 1,2,3;"""
+              cmd=['docker','exec','-i',cid,'sh','-ec','PGOPTIONS="-c default_transaction_read_only=on -c statement_timeout=5000" psql -X -v ON_ERROR_STOP=1 -At -U "${POSTGRES_USER:-postgres}" -d dhole_pricing']
+              q=subprocess.run(cmd,input=sql,capture_output=True,text=True,timeout=15)
+              print('DB_DIAGNOSTICS_EXIT',q.returncode)
+              if q.returncode==0: print(q.stdout)
+              else: print('DB_DIAGNOSTICS_UNAVAILABLE')
           PY
