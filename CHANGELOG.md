@@ -1,3 +1,7 @@
+## [1.162.3] - 2026-12-01
+
+- Coordinate hosted AI and Gateway build candidates, preserve runner pool timing evidence and keep production promotion blocked until strict staging SLO and authenticated realtime checks pass.
+
 ## [1.162.2] - 2026-12-01
 
 - Coordinate the 18-repository runner pool release; guard shared infrastructure deployments with exclusive host leases, keep independent services concurrent, remove per-deploy pruning and validate runner labels and lease behavior with a read-only smoke workflow. No production deployment authorization.
