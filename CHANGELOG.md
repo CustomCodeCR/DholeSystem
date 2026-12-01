@@ -1,3 +1,7 @@
+## [1.162.2] - 2026-12-01
+
+- Coordinate the 18-repository runner pool release; guard shared infrastructure deployments with exclusive host leases, keep independent services concurrent, remove per-deploy pruning and validate runner labels and lease behavior with a read-only smoke workflow. No production deployment authorization.
+
 ## [1.162.1] - 2026-12-01
 
 - Reconcile deployment SLO candidate registry with 13 verified develop merges and the newer Operations and Analytics versions. Record measured staging evidence without treating queued deployments as successful. Preserve the previous business release snapshot; no production promotion or runner capacity change verified.
