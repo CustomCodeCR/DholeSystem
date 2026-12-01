@@ -1,3 +1,7 @@
+## [1.154.1] - 2026-11-30
+
+- PATCH: búsqueda global de trámites IDTRA mediante API autorizada de Operations y navegación al expediente, manteniendo resultados de Pricing. Web y System 1.154.1; otros componentes sin cambios de este release. CI y staging pendientes.
+
 ## [1.154.0] - 2026-11-30
 
 - MINOR: registro de costo adicional de recolecta desde QUO y conciliación automática de cambios operativos contra revisión persistida. Recuperación de revisiones guardadas y reenvíos idempotentes sin duplicar cotizaciones. Pricing 1.35.19, Operations 0.45.0, Web 1.154.0. CI y staging pendientes.
