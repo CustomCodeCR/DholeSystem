@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261201-ANALYTICS-DATASET-STUDIO",
+  "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.161.0",
+  "ecosystemVersion": "1.162.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "feature/analytics-dataset-studio-20261201",
+    "develop": "feature/analytics-cross-domain-studio-20261201",
     "master": null
   },
-  "candidateBranch": "feature/analytics-dataset-studio-20261201",
+  "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.161.0",
-      "previousVersion": "1.160.1",
+      "version": "1.162.0",
+      "previousVersion": "1.161.0",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
-      "candidateBranch": "feature/analytics-dataset-studio-20261201",
-      "developCandidateBranch": "feature/analytics-dataset-studio-20261201",
+      "versionVerified": true,
+      "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.160.1"
+      "observedDevelopVersion": "1.161.0"
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -63,18 +63,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.161.0",
-      "previousVersion": "1.160.1",
+      "version": "1.162.0",
+      "previousVersion": "1.161.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "feature/analytics-dataset-studio-20261201",
-      "developCandidateBranch": "feature/analytics-dataset-studio-20261201",
-      "candidateSha": "c9e7f5d1d9b2767ca8603dfbda5a97c6867712c4",
+      "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "candidateSha": "29dc8f2fae003f705813c30aed2820aba3fa5acf",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.160.1"
+      "observedDevelopVersion": "1.161.0"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -287,108 +287,31 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.10.0",
-      "previousVersion": "0.9.2",
+      "version": "0.11.0",
+      "previousVersion": "0.10.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "feature/analytics-dataset-studio-20261201",
-      "developCandidateBranch": "feature/analytics-dataset-studio-20261201",
-      "candidateSha": "f354027cc0785ee187a1def845c53b6356c9d3ee",
+      "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "candidateSha": "cb91a283b173014ef2f0c99c2ed5a70c0f51f11f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "0.9.2"
+      "observedDevelopVersion": "0.10.0"
     }
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI, source contract and authenticated staging validation pending; cross-domain joins, additional source publication and historical projections remain pending.",
-    "Prior deployment SLO manifest contains target versions not yet observed on develop for 15 unchanged services. Preserve prior targets, record observed versions separately; do not claim their integration or downgrade them."
+    "Full BI acceptance incomplete: source-owner publication and historical projections, cross-domain grain reconciliation, sharing, all requested visuals and authenticated staging still require validation.",
+    "Prior release target versions are retained; observed develop versions are recorded separately."
   ],
   "validationEvidence": {
     "status": "pending",
     "staging": "not-run",
-    "developComponentVersionsVerified": 18,
-    "priorReleaseUnmergedComponents": [
-      {
-        "component": "DholeApiGateway",
-        "targetVersion": "1.12.7",
-        "observedDevelopVersion": "1.12.6"
-      },
-      {
-        "component": "DholeAuthService",
-        "targetVersion": "1.31.1",
-        "observedDevelopVersion": "1.31.0"
-      },
-      {
-        "component": "DholeConfigService",
-        "targetVersion": "1.13.2",
-        "observedDevelopVersion": "1.13.1"
-      },
-      {
-        "component": "DholeAuditLogsService",
-        "targetVersion": "1.6.1",
-        "observedDevelopVersion": "1.6.0"
-      },
-      {
-        "component": "DholeDataExtractionService",
-        "targetVersion": "1.9.1",
-        "observedDevelopVersion": "1.9.0"
-      },
-      {
-        "component": "DholePricingService",
-        "targetVersion": "1.35.20",
-        "observedDevelopVersion": "1.35.19"
-      },
-      {
-        "component": "DholeAIService",
-        "targetVersion": "1.9.1",
-        "observedDevelopVersion": "1.9.0"
-      },
-      {
-        "component": "DholeStorageService",
-        "targetVersion": "1.7.1",
-        "observedDevelopVersion": "1.7.0"
-      },
-      {
-        "component": "DholeReportsService",
-        "targetVersion": "1.8.3",
-        "observedDevelopVersion": "1.8.2"
-      },
-      {
-        "component": "DholeNotificationsService",
-        "targetVersion": "1.9.2",
-        "observedDevelopVersion": "1.9.1"
-      },
-      {
-        "component": "DholeContentService",
-        "targetVersion": "1.5.1",
-        "observedDevelopVersion": "1.5.0"
-      },
-      {
-        "component": "DholeAgentService",
-        "targetVersion": "1.6.1",
-        "observedDevelopVersion": "1.6.0"
-      },
-      {
-        "component": "DholeDynamicsConnectorService",
-        "targetVersion": "1.5.1",
-        "observedDevelopVersion": "1.5.0"
-      },
-      {
-        "component": "DholeCRMService",
-        "targetVersion": "1.47.1",
-        "observedDevelopVersion": "1.47.0"
-      },
-      {
-        "component": "DholeOperationsService",
-        "targetVersion": "0.48.1",
-        "observedDevelopVersion": "0.48.0"
-      }
-    ]
+    "developComponentVersionsVerified": 18
   },
   "releaseComponents": [
     "DholeSystem",
@@ -396,9 +319,10 @@
     "DholeAnalyticsService"
   ],
   "changes": [
-    "Dynamic dataset catalog and bounded owner-authorized aggregate query API with existing formula engine.",
-    "Dashboard designer: custom fields, up to six formulas, three dimensions, exact filters, charts and tables. Existing layouts supported.",
-    "Staging-only internal gateway configuration; no new shared .env variables."
+    "Add explicit many-to-one cross-domain datasets with both source owners authorizing rows; no one-to-many financial multiplication.",
+    "Add authorized CRM activities and platform data adapters; allowlisted scalar fields only.",
+    "Add field drag-and-drop, pivot, horizontal/area/stacked charts, scoped CSV/XLSX exports, compatible-field global filters and previous period KPI comparisons.",
+    "Full document acceptance remains pending; no production promotion."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -455,7 +379,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261201-ANALYTICS-DATASET-STUDIO",
+  "businessReleaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -15945,5 +15869,397 @@
     "analyticsServiceVersion": "0.10.0",
     "sourceMode": "owner-rest-bearer",
     "datasets": 16
+  },
+  "previousCrossDomainStudioBaseline": {
+    "releaseId": "DH-20261201-ANALYTICS-DATASET-STUDIO",
+    "ecosystemVersion": "1.161.0",
+    "status": "candidate-ci-staging-pending",
+    "components": [
+      {
+        "repository": "CustomCodeCR/DholeSystem",
+        "component": "DholeSystem",
+        "version": "1.161.0",
+        "previousVersion": "1.160.1",
+        "mergeState": "intermediate-only",
+        "versionVerified": false,
+        "candidateBranch": "feature/analytics-dataset-studio-20261201",
+        "developCandidateBranch": "feature/analytics-dataset-studio-20261201",
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "candidate-ci-staging-pending",
+        "observedDevelopVersion": "1.160.1"
+      },
+      {
+        "repository": "CustomCodeCR/DholeApiGateway",
+        "component": "DholeApiGateway",
+        "version": "1.12.7",
+        "previousVersion": "1.12.6",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "2bcd9240d5836886072c7575e7ae1aaa2ab4e569",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.12.6"
+      },
+      {
+        "repository": "CustomCodeCR/DholeAuthService",
+        "component": "DholeAuthService",
+        "version": "1.31.1",
+        "previousVersion": "1.31.0",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "6d088044f4ce7272676ef5cbdc592322689c2b12",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.31.0"
+      },
+      {
+        "repository": "CustomCodeCR/DholeWeb",
+        "component": "DholeWeb",
+        "version": "1.161.0",
+        "previousVersion": "1.160.1",
+        "mergeState": "intermediate-only",
+        "versionVerified": true,
+        "candidateBranch": "feature/analytics-dataset-studio-20261201",
+        "developCandidateBranch": "feature/analytics-dataset-studio-20261201",
+        "candidateSha": "c9e7f5d1d9b2767ca8603dfbda5a97c6867712c4",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "candidate-ci-staging-pending",
+        "observedDevelopVersion": "1.160.1"
+      },
+      {
+        "repository": "CustomCodeCR/DholeConfigService",
+        "component": "DholeConfigService",
+        "version": "1.13.2",
+        "previousVersion": "1.13.1",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "aa86641075e83fb56889a49d4d7b8d1ca14bd3f6",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.13.1"
+      },
+      {
+        "repository": "CustomCodeCR/DholeAuditLogsService",
+        "component": "DholeAuditLogsService",
+        "version": "1.6.1",
+        "previousVersion": "1.6.0",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "7f18be054d2aabb0da4bb6bf6a72ae4b8c3b59a4",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.6.0"
+      },
+      {
+        "repository": "CustomCodeCR/DholeDataExtractionService",
+        "component": "DholeDataExtractionService",
+        "version": "1.9.1",
+        "previousVersion": "1.9.0",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "9c48f0eb724c9fe1755c85fa8d9b8909bf886dab",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.9.0"
+      },
+      {
+        "repository": "CustomCodeCR/DholePricingService",
+        "component": "DholePricingService",
+        "version": "1.35.20",
+        "previousVersion": "1.35.19",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "411ed01d2f1a3bc49e1f48b79bcbc9e7f9531ecf",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.35.19"
+      },
+      {
+        "repository": "CustomCodeCR/DholeAIService",
+        "component": "DholeAIService",
+        "version": "1.9.1",
+        "previousVersion": "1.9.0",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "3ab86941ebebdc5cbebdfc45ee50472f2a904402",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.9.0"
+      },
+      {
+        "repository": "CustomCodeCR/DholeStorageService",
+        "component": "DholeStorageService",
+        "version": "1.7.1",
+        "previousVersion": "1.7.0",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "6b92b7fdadf1204fea99d5d877d211b71a33b41a",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.7.0"
+      },
+      {
+        "repository": "CustomCodeCR/DholeReportsService",
+        "component": "DholeReportsService",
+        "version": "1.8.3",
+        "previousVersion": "1.8.2",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "444de0f3bd82cbc84145e4de097aad1bd9860463",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.8.2"
+      },
+      {
+        "repository": "CustomCodeCR/DholeNotificationsService",
+        "component": "DholeNotificationsService",
+        "version": "1.9.2",
+        "previousVersion": "1.9.1",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "c0af263264863f5b180f18a000268f328bf4b4a3",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.9.1"
+      },
+      {
+        "repository": "CustomCodeCR/DholeContentService",
+        "component": "DholeContentService",
+        "version": "1.5.1",
+        "previousVersion": "1.5.0",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "4a1166de4986b41c11af2299acd5df0c2926a189",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.5.0"
+      },
+      {
+        "repository": "CustomCodeCR/DholeAgentService",
+        "component": "DholeAgentService",
+        "version": "1.6.1",
+        "previousVersion": "1.6.0",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "f29cb208ebbaf2a79f096a5992df652e72e9bd20",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.6.0"
+      },
+      {
+        "repository": "CustomCodeCR/DholeDynamicsConnectorService",
+        "component": "DholeDynamicsConnectorService",
+        "version": "1.5.1",
+        "previousVersion": "1.5.0",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "bff718405c78b8523fa8bd207f1b865508b82ecf",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.5.0"
+      },
+      {
+        "repository": "CustomCodeCR/DholeCRMService",
+        "component": "DholeCRMService",
+        "version": "1.47.1",
+        "previousVersion": "1.47.0",
+        "versionVerified": false,
+        "mergeState": "prior-release-pending",
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "685a07fedce25f103b447df27c7e01f4b682812b",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "1.47.0"
+      },
+      {
+        "repository": "CustomCodeCR/DholeOperationsService",
+        "component": "DholeOperationsService",
+        "version": "0.48.1",
+        "previousVersion": "0.48.0",
+        "mergeState": "prior-release-pending",
+        "versionVerified": false,
+        "candidateBranch": "fix/deployment-slo-20261201",
+        "developCandidateBranch": "fix/deployment-slo-20261201",
+        "candidateSha": "9b302253ea7ee8eb56d924a155633f8cb06ed32d",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "prior-release-target-not-yet-observed-in-develop",
+        "observedDevelopVersion": "0.48.0"
+      },
+      {
+        "repository": "CustomCodeCR/DholeAnalyticsService",
+        "component": "DholeAnalyticsService",
+        "version": "0.10.0",
+        "previousVersion": "0.9.2",
+        "mergeState": "intermediate-only",
+        "versionVerified": true,
+        "candidateBranch": "feature/analytics-dataset-studio-20261201",
+        "developCandidateBranch": "feature/analytics-dataset-studio-20261201",
+        "candidateSha": "f354027cc0785ee187a1def845c53b6356c9d3ee",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "candidate-ci-staging-pending",
+        "observedDevelopVersion": "0.9.2"
+      }
+    ],
+    "releaseComponents": [
+      "DholeSystem",
+      "DholeWeb",
+      "DholeAnalyticsService"
+    ],
+    "validationEvidence": {
+      "status": "pending",
+      "staging": "not-run",
+      "developComponentVersionsVerified": 18,
+      "priorReleaseUnmergedComponents": [
+        {
+          "component": "DholeApiGateway",
+          "targetVersion": "1.12.7",
+          "observedDevelopVersion": "1.12.6"
+        },
+        {
+          "component": "DholeAuthService",
+          "targetVersion": "1.31.1",
+          "observedDevelopVersion": "1.31.0"
+        },
+        {
+          "component": "DholeConfigService",
+          "targetVersion": "1.13.2",
+          "observedDevelopVersion": "1.13.1"
+        },
+        {
+          "component": "DholeAuditLogsService",
+          "targetVersion": "1.6.1",
+          "observedDevelopVersion": "1.6.0"
+        },
+        {
+          "component": "DholeDataExtractionService",
+          "targetVersion": "1.9.1",
+          "observedDevelopVersion": "1.9.0"
+        },
+        {
+          "component": "DholePricingService",
+          "targetVersion": "1.35.20",
+          "observedDevelopVersion": "1.35.19"
+        },
+        {
+          "component": "DholeAIService",
+          "targetVersion": "1.9.1",
+          "observedDevelopVersion": "1.9.0"
+        },
+        {
+          "component": "DholeStorageService",
+          "targetVersion": "1.7.1",
+          "observedDevelopVersion": "1.7.0"
+        },
+        {
+          "component": "DholeReportsService",
+          "targetVersion": "1.8.3",
+          "observedDevelopVersion": "1.8.2"
+        },
+        {
+          "component": "DholeNotificationsService",
+          "targetVersion": "1.9.2",
+          "observedDevelopVersion": "1.9.1"
+        },
+        {
+          "component": "DholeContentService",
+          "targetVersion": "1.5.1",
+          "observedDevelopVersion": "1.5.0"
+        },
+        {
+          "component": "DholeAgentService",
+          "targetVersion": "1.6.1",
+          "observedDevelopVersion": "1.6.0"
+        },
+        {
+          "component": "DholeDynamicsConnectorService",
+          "targetVersion": "1.5.1",
+          "observedDevelopVersion": "1.5.0"
+        },
+        {
+          "component": "DholeCRMService",
+          "targetVersion": "1.47.1",
+          "observedDevelopVersion": "1.47.0"
+        },
+        {
+          "component": "DholeOperationsService",
+          "targetVersion": "0.48.1",
+          "observedDevelopVersion": "0.48.0"
+        }
+      ]
+    },
+    "stagingValidation": {
+      "status": "not-run",
+      "authenticated": false
+    }
+  },
+  "analyticsCrossDomainStudio": {
+    "status": "candidate",
+    "analyticsServiceVersion": "0.11.0",
+    "productionDeployed": false,
+    "masterAuthorized": false
   }
 }

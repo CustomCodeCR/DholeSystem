@@ -1,3 +1,7 @@
+## [1.162.0] - 2026-12-01
+
+- Coordinate cross-domain Analytics Studio candidate: source relationships, additional authorized datasets, conditional formulas, field drag and drop, pivot, global filters, prior-period KPI comparison and CSV/Excel. Full BI acceptance remains pending; no master or production authorization.
+
 ## [1.161.0] - 2026-12-01
 
 - Coordinate dynamic Analytics Dataset Studio: Web 1.161.0, Analytics 0.10.0. Source-owner authorized query API, selectable fields, multiple formulas, dimensions, filters and staging internal gateway configuration. Verify all 18 develop versions. CI and authenticated staging pending; production not authorized.
