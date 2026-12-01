@@ -1,3 +1,7 @@
+## [1.158.0] - 2026-12-01
+
+- Coordinated staging preview of Analytics 0.7.0, Auth 1.31.0, Gateway 1.12.4 and Web 1.158.0. All 18 existing develop versions verified. Synthetic formula lab and protected metadata only; master not authorized by this request.
+
 ## [1.157.0] - 2026-12-01
 
 - Documentación: vista previa protegida PDF e imágenes, generación con datos persistidos, selección transversal del área documental. Web 1.157.0, Operations 0.48.0, Storage 1.7.0. Migración aditiva, 18 componentes verificados en develop, CI y staging pendientes. Producción no autorizada.
