@@ -1,3 +1,7 @@
+## [1.156.0] - 2026-12-01
+
+- MINOR candidato de Documentación transversal: DholeWeb 1.156.0, Operations 0.47.0, manifiesto de 18 servicios; carga protegida PDF y clasificación operativa. Generación de plantillas, formatos adicionales, CI y staging pendientes. Sin autorización de producción.
+
 ## [1.155.0] - 2026-11-30
 
 - MINOR candidato: edición operativa reactiva y autoguardado de IDTRA existentes; amplía la proyección de QUO aceptada sin modificar ventas ni revisión original. Web 1.155.0, Operations 0.46.0; los otros 15 componentes conservan versiones verificadas en develop. CI, staging y recuperación histórica de proveedores pendientes.
