@@ -75,3 +75,9 @@ services:
   dhole-agent-api:
     ports:
       - "127.0.0.1:18211:8080"
+
+  # Operations document storage authorization is enabled only in staging.
+  storage-api:
+    environment:
+      OperationsDocuments__Enabled: "true"
+      OperationsDocuments__OperationsBaseUrl: "http://operations-api:8080"
