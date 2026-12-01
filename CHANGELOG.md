@@ -1,3 +1,7 @@
+## [1.162.0] - 2026-12-01
+
+- Candidato parcial de Origen: consulta de ruta, datos de booking y automatización basada en evidencia. Web 1.162.0, Operations 0.49.0. Conserva release Analytics previo; registra discrepancias entre manifiesto anterior y versiones observadas. CI/UAT pendientes; producción no autorizada.
+
 ## [1.161.0] - 2026-12-01
 
 - Coordinate dynamic Analytics Dataset Studio: Web 1.161.0, Analytics 0.10.0. Source-owner authorized query API, selectable fields, multiple formulas, dimensions, filters and staging internal gateway configuration. Verify all 18 develop versions. CI and authenticated staging pending; production not authorized.
