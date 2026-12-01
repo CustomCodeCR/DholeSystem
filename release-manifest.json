@@ -308,7 +308,7 @@
   "blockers": [
     "All 11 wave 2 deploy workflows eventually passed, but 7 exceeded 300 seconds including queue and retry; strict SLO remains unmet",
     "Analytics initial production rollout absent",
-    "Candidate PR CI must complete; Web exact System master version gate currently fails and must not be bypassed",
+    "Latest candidate PR CI completion, including Operations and Dynamics, remains required; Web/System coordinated candidate version gate passed without bypass.",
     "Authenticated realtime staging verification pending; coordinated promotion and capacity validation not complete"
   ],
   "validationEvidence": {
@@ -416,8 +416,10 @@
     },
     "webVersionGate": {
       "previousRunId": 46731964459,
-      "reason": "target master System 1.152.22 does not match candidate Web 1.162.5",
-      "status": "blocked-until-coordinated-system-master-integration"
+      "verifiedCandidateRunId": 46734494225,
+      "status": "passed-coordinated-system-web-candidate",
+      "targetMasterVersion": "1.152.22",
+      "candidateVersion": "1.162.5"
     }
   },
   "releaseComponents": [
