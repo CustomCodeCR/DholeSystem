@@ -1,6 +1,32 @@
+## [1.153.1] - 2026-11-30
+
+- PATCH: eliminar resolución comercial manual de modificaciones QUO de Operations; mantener guardado automático, conciliación y recuperación de revisión. Conserva Analytics y demás cambios concurrentes de develop. CI y staging pendientes.
+
+## [1.153.0] - 2026-11-30
+
+- Register Analytics 0.1.3 (CI and real PostgreSQL/Redis integration passed) and Gateway 1.12.3; staging verification pending.
+- Reconcile Analytics 0.1.2 and Gateway 1.12.2; append non-secret Analytics runtime defaults to generated environment copies only.
+- Register Analytics foundation and isolated deployment services; reconcile manifest with develop 1.152.22, Auth 1.29.0 and prior release evidence. CI, staging and production validation pending.
+
+## [1.152.22] - 2026-11-30
+
+- PATCH coordinado Pricing 1.35.17/Web 1.152.22/System: resolver evidencia de aceptación antes de filtros comerciales, conservar ventas en revisión sin resucitar cancelaciones/rechazos; misma lógica para reporte y Excel. CI y conciliación staging pendientes.
+
+## [1.152.21] - 2026-11-30
+
+- PATCH Web/Pricing/System: ALL IN exclusivo de FCL; LCL y demás embarques conservan sus rubros individuales, incluso cotizaciones históricas. Sin cambios de importes. CI y staging pendientes.
+
+## [1.152.20] - 2026-11-30
+
+- PATCH coordinado Pricing 1.35.15/Web 1.152.20/System: recuperar fecha de aceptación histórica con evidencia Outbox o última modificación de QUO aceptada con IDTRA válido; auditoría transaccional, diagnóstico de diferencias y CSV. Versiones de 14 componentes restantes verificadas en develop. CI, ensayo PostgreSQL y staging pendientes; promoción a master solicitada.
+
+## [1.152.19] - 2026-11-30
+
+- PATCH Web/System: vista completa de tarifa presenta ALL IN comercial, con desglose interno y Excel plegados. Pricing y Reports conservan sus versiones. CI y staging pendientes.
+
 ## [1.152.18] - 2026-11-30
 
-- PATCH Web/System: suprimir resolución comercial manual de modificaciones QUO de Operations; guardar inicia conciliación automática y retorno al IDTRA. Recuperación de revisión existente y decisiones de servicios adicionales separadas. Sin cambios de APIs, migraciones ni componentes visuales nuevos. CI y staging pendientes.
+- PATCH coordinado Web/Pricing/Reports/System: ALL IN obligatorio para multimodal o POD fuera de Panamá en cotizaciones individuales, históricas y MultiQUO. El índice MultiQUO muestra el subtotal ALL IN sin revelar el flete individual. Conservar rubros, totales y monedas; inventario de 17 componentes del manifiesto verificado en develop. CI y staging pendientes; promoción a master solicitada, no ejecutada.
 
 ## [1.152.17] - 2026-11-30
 
