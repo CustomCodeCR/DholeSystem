@@ -1,3 +1,7 @@
+## [1.165.0] - 2026-12-01
+
+- Coordinate Analytics Studio typed filters and guided builder: Web 1.165.0, Analytics 0.12.0, Operations 0.50.0. Full BI acceptance and CI/staging remain pending; no production or merge authorized.
+
 ## [1.164.0] - 2026-12-01
 
 - Coordinate guided Analytics Studio candidate: Web 1.164.0, Analytics 0.11.0, Operations 0.50.0. No promotion; CI, full BI acceptance and staging validation remain pending.
