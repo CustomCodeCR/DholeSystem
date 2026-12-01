@@ -1,3 +1,7 @@
+## [1.162.1] - 2026-12-01
+
+- Reconcile deployment SLO candidate registry with 13 verified develop merges and the newer Operations and Analytics versions. Record measured staging evidence without treating queued deployments as successful. Preserve the previous business release snapshot; no production promotion or runner capacity change verified.
+
 ## [1.162.0] - 2026-12-01
 
 - Candidato parcial de Origen: consulta de ruta, datos de booking y automatización basada en evidencia. Web 1.162.0, Operations 0.49.0. Conserva release Analytics previo; registra discrepancias entre manifiesto anterior y versiones observadas. CI/UAT pendientes; producción no autorizada.
