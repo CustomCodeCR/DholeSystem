@@ -1,3 +1,7 @@
+## [1.163.0] - 2026-12-01
+
+- Coordinate Analytics BI candidate with selectable relationships, owner-side Operations stage aggregation and live user/role shared views. Preserve concurrent deployment SLO changes and record outstanding history, source coverage and authenticated validation. User has not authorized integration.
+
 ## [1.162.1] - 2026-12-01
 
 - Reconcile deployment SLO candidate registry with 13 verified develop merges and the newer Operations and Analytics versions. Record measured staging evidence without treating queued deployments as successful. Preserve the previous business release snapshot; no production promotion or runner capacity change verified.
