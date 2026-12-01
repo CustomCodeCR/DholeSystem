@@ -69,7 +69,7 @@
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "ac39f4e68bf67590265df8a26978a02f209a5ae3",
+      "candidateSha": "82b145fb8df16f89f625184c3cb744bf4fd6382f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -277,7 +277,7 @@
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "f6bb73374cecdda760532b8ce12a10c1026d748a",
+      "candidateSha": "e602c8909df6b64506cce871a4f44810143a5662",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -293,7 +293,7 @@
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "5c7746f54b9b3162ee83af144b9a0fbf99882962",
+      "candidateSha": "17873c857503ec5aa732815475fb635998a37a87",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -305,7 +305,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Full BI acceptance incomplete: universal historical projections and backfill, full Finance/Dynamics and business field coverage, unsupported custom formulas above 5,000 source rows, team/department live sharing and authenticated staging reconciliation remain pending.",
+    "Full BI acceptance incomplete: universal historical projections/backfill, full Finance/Dynamics and business field coverage, custom formulas above 5,000 rows, unrestricted collaborative dashboard editing and authenticated staging/realtime validation remain pending. Live sharing currently supports safe guided formulas and verified Operations audiences only.",
     "Pricing event contract lacks owner-verified company and sale-version identity; do not invent historical financial facts.",
     "Auth and Config observed develop versions ahead of previous manifest; preserve previous declared versions for unchanged components per release gate.",
     "User explicitly prohibits merge or deployment."
@@ -316,16 +316,17 @@
     "developComponentVersionsVerified": 18,
     "analyticsCandidateCI": {
       "status": "success",
-      "sha": "5c7746f54b9b3162ee83af144b9a0fbf99882962",
-      "runId": 46724668051
+      "sha": "17873c857503ec5aa732815475fb635998a37a87",
+      "runId": 46725484212
     },
     "webCandidateCI": {
       "status": "pending",
-      "sha": "ac39f4e68bf67590265df8a26978a02f209a5ae3"
+      "sha": "82b145fb8df16f89f625184c3cb744bf4fd6382f"
     },
     "operationsCandidateCI": {
       "status": "pending",
-      "sha": "f6bb73374cecdda760532b8ce12a10c1026d748a"
+      "sha": "e602c8909df6b64506cce871a4f44810143a5662",
+      "previousFailure": "EF Core grouping translation; member-init projection fix submitted"
     }
   },
   "releaseComponents": [
@@ -339,7 +340,8 @@
     "Historical stage facts and database pushdown for guided aggregations; no raw 5,000-row cap for supported stage queries.",
     "Advanced charts, pivot, goals, window calculations, exports, private revision history and home preferences.",
     "Read-only live user/role sharing of safe current dashboard configurations with ACL reconciliation and revocation.",
-    "Reconcile concurrent deployment SLO changes; no merge or production promotion."
+    "Reconcile concurrent deployment SLO changes; no merge or production promotion.",
+    "Team and department publication requires active company-qualified Operations membership at read and publish."
   ],
   "stagingValidation": {
     "status": "not-run",
