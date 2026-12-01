@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.167.0",
+  "ecosystemVersion": "1.168.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.167.0",
+      "version": "1.168.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -304,13 +304,13 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.14.0",
+      "version": "0.15.0",
       "previousVersion": "0.10.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "e0066f6fbf3d7485b9aa7185624ed9b7e9b68571",
+      "candidateSha": "67e7eb0bc48e439d1c79c70f5c01d82e353bec49",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -335,7 +335,7 @@
     "developComponentVersionsVerified": 18,
     "analyticsCandidateCI": {
       "status": "pending",
-      "sha": "e0066f6fbf3d7485b9aa7185624ed9b7e9b68571"
+      "sha": "67e7eb0bc48e439d1c79c70f5c01d82e353bec49"
     },
     "webCandidateCI": {
       "status": "pending",
@@ -395,7 +395,8 @@
     "Extend bounded incremental aggregates to arithmetic AST plans, conditional sums/counts, exact distinct counts and authorized complete commercial report responses; no arbitrary SQL or fabricated financial identities.",
     "Add dense ranking, additive percent of total and running totals, radar/polar-area visualizations, unit compatibility checks and authorized multi-sheet dashboard workbook with coverage metadata.",
     "Stream approved many-to-one aggregates over large fact sources with independently bounded lookup indexes and unmatched base coverage.",
-    "Read-only indicator exploration with selected group and authorized breakdown dimension; reuse DH controls and existing realtime query path."
+    "Read-only indicator exploration with selected group and authorized breakdown dimension; reuse DH controls and existing realtime query path.",
+    "Conditional AVG_IF/MIN_IF/MAX_IF implemented in both formula execution paths, with authorization, null behavior and regression tests."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17296,7 +17297,7 @@
   },
   "analyticsCrossDomainStudio": {
     "status": "candidate",
-    "analyticsServiceVersion": "0.14.0",
+    "analyticsServiceVersion": "0.15.0",
     "productionDeployed": false,
     "masterAuthorized": false,
     "fullAcceptance": false,
@@ -17353,13 +17354,24 @@
       "perLookupRows": 20000,
       "totalLookupRows": 40000,
       "unsupportedFormulas": "legacy-bounded",
-      "validation": "pending"
+      "validation": "pending",
+      "currentAnalyticsSha": "67e7eb0bc48e439d1c79c70f5c01d82e353bec49"
     },
     "drillDown": {
       "status": "candidate",
       "webSha": "68c03a6e95ac8155d68a42491358ecebfeed3667",
       "readOnly": true,
       "windowMeasures": false,
+      "validation": "pending"
+    },
+    "conditionalStatistics": {
+      "status": "candidate",
+      "analyticsSha": "67e7eb0bc48e439d1c79c70f5c01d82e353bec49",
+      "operations": [
+        "AVG_IF",
+        "MIN_IF",
+        "MAX_IF"
+      ],
       "validation": "pending"
     }
   }

@@ -1,3 +1,7 @@
+## [1.168.0] - 2026-12-01
+
+- Coordinate Analytics conditional statistics in both interpreter and incremental engine; Web 1.167.0, Analytics 0.15.0, Operations 0.51.0. CI, staging, base reconciliation and full BI acceptance pending; no merge or deployment.
+
 ## [1.167.0] - 2026-12-01
 
 - Coordinate approved cross-domain streaming aggregation and read-only indicator drill-down. Web 1.167.0, Analytics 0.14.0, Operations 0.51.0. New commits require CI, staging, base reconciliation and full BI acceptance; no merge or production deployment.
