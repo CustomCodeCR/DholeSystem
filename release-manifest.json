@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261130-OPERATIONS-RECONCILIATION-PICKUP",
+  "releaseId": "DH-20261130-OPERATIONS-LIVE-EDIT-QUOTE-COMPLETENESS",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.154.0",
+  "ecosystemVersion": "1.155.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/operations-reconciliation-pickup-20261130",
+    "develop": "fix/operations-live-edit-quote-completeness-20261130",
     "master": null
   },
-  "candidateBranch": "fix/operations-reconciliation-pickup-20261130",
+  "candidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.154.0",
-      "previousVersion": "1.153.3",
+      "version": "1.155.0",
+      "previousVersion": "1.154.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-reconciliation-pickup-20261130",
-      "developCandidateBranch": "fix/operations-reconciliation-pickup-20261130",
+      "candidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
+      "developCandidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -60,13 +60,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.154.0",
-      "previousVersion": "1.153.3",
+      "version": "1.155.0",
+      "previousVersion": "1.154.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-reconciliation-pickup-20261130",
-      "developCandidateBranch": "fix/operations-reconciliation-pickup-20261130",
-      "candidateSha": "6ba745cfd7d8344fb65d248c3ee72a95300523f7",
+      "candidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
+      "developCandidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
+      "candidateSha": "ca72038fda0278ca3b47efe8366dad959a06ad76",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -121,16 +121,16 @@
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
       "version": "1.35.19",
-      "previousVersion": "1.35.18",
-      "versionVerified": false,
-      "mergeState": "intermediate-only",
-      "candidateBranch": "fix/operations-reconciliation-pickup-20261130",
-      "developCandidateBranch": "fix/operations-reconciliation-pickup-20261130",
-      "candidateSha": "df2be17043ef0b39b4bdf4bf5bec462c2abd169d",
+      "previousVersion": "1.35.19",
+      "versionVerified": true,
+      "mergeState": "unchanged",
+      "candidateBranch": null,
+      "developCandidateBranch": null,
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending"
+      "validationStatus": "version-verified-unchanged"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -255,13 +255,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.45.0",
-      "previousVersion": "0.44.4",
+      "version": "0.46.0",
+      "previousVersion": "0.45.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-reconciliation-pickup-20261130",
-      "developCandidateBranch": "fix/operations-reconciliation-pickup-20261130",
-      "candidateSha": "a89e77698181c3aae90d522b06ce092abd5308ea",
+      "candidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
+      "developCandidateBranch": "fix/operations-live-edit-quote-completeness-20261130",
+      "candidateSha": "0936c4917dbae4110f26de92f0b9acaddc808e33",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -333,23 +333,23 @@
     "Single-save operational QUO UI: final CI and authenticated staging validation of existing automatic save-to-reconciliation path pending; previous currency reconciliation must be verified on persisted review. No production authorization.",
     "Remaining Operations/Sales lifecycle parity requires a separate backend change: common reservation and work status, non-cost draft application, and authenticated reconciliation validation. This candidate covers comparison and verified cost-only draft loading; not full lifecycle parity.",
     "Operations SLA/owner: authenticated staging migration, two-session work lease and persisted reconciliation pending.",
-    "Operations reconciliation/pickup: authenticated staging review, end-to-end EXW and existing pending IDTRA validation required."
+    "Operations reconciliation/pickup: authenticated staging review, end-to-end EXW and existing pending IDTRA validation required.",
+    "Live edit candidate: full TypeScript/.NET and regression CI, authenticated staging and two-session realtime, per-field UX, historical supplier/condition data and recovery of unpersisted edits after browser closure remain unverified. No production authorization."
   ],
   "validationEvidence": {
     "status": "pending",
     "staging": "not-run"
   },
   "releaseComponents": [
-    "DholeSystem",
     "DholeWeb",
-    "DholePricingService",
-    "DholeOperationsService"
+    "DholeOperationsService",
+    "DholeSystem"
   ],
   "changes": [
-    "Publish saved Operations quote revision from the server, retain idempotent recovery endpoint",
-    "Reconcile exact requested route, Incoterm, pickup and cost changes from persisted quote snapshot",
-    "Record additional pickup cost from QUO tab with origin permissions and catalog currency selection",
-    "Recover legacy saved reviews and acknowledge duplicate handoffs without duplicate quote revisions"
+    "Keep existing IDTRA editor on screen and autosave through versioned PATCH",
+    "Keep case workspace mounted during save refreshes",
+    "Project historical cargo lines, route codes, inland addresses and carrier remarks, preserving restricted sale data",
+    "Preserve existing creation draft and stop on version conflict"
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -372,7 +372,6 @@
     "validation": "CI and staging pending"
   },
   "realtimeReleaseComponents": [
-    "DholePricingService",
     "DholeOperationsService",
     "DholeWeb"
   ],

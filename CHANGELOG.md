@@ -1,3 +1,7 @@
+## [1.155.0] - 2026-11-30
+
+- MINOR candidato: edición operativa reactiva y autoguardado de IDTRA existentes; amplía la proyección de QUO aceptada sin modificar ventas ni revisión original. Web 1.155.0, Operations 0.46.0; los otros 16 componentes conservan versiones verificadas en develop. CI, staging y recuperación histórica de proveedores pendientes.
+
 ## [1.154.0] - 2026-11-30
 
 - MINOR: registro de costo adicional de recolecta desde QUO y conciliación automática de cambios operativos contra revisión persistida. Recuperación de revisiones guardadas y reenvíos idempotentes sin duplicar cotizaciones. Pricing 1.35.19, Operations 0.45.0, Web 1.154.0. CI y staging pendientes.
