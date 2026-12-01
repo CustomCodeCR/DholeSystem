@@ -1,6 +1,10 @@
+## [1.163.0] - 2026-12-01
+
+- Coordinate Analytics BI candidate, preserving the concurrent Origin booking release. New source adapters, safe cross-domain joins, window calculations, advanced visualizations, goals, template library, revision history, home selection and print/PDF. Full acceptance pending; no merge or production authorization.
+
 ## [1.162.0] - 2026-12-01
 
-- Coordinate cross-domain Analytics Studio candidate: source relationships, additional authorized datasets, conditional formulas, field drag and drop, pivot, global filters, prior-period KPI comparison and CSV/Excel. Full BI acceptance remains pending; no master or production authorization.
+- Candidato parcial de Origen: consulta de ruta, datos de booking y automatización basada en evidencia. Web 1.162.0, Operations 0.49.0. Conserva release Analytics previo; registra discrepancias entre manifiesto anterior y versiones observadas. CI/UAT pendientes; producción no autorizada.
 
 ## [1.161.0] - 2026-12-01
 
