@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.168.0",
+  "ecosystemVersion": "1.169.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.168.0",
+      "version": "1.169.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -66,13 +66,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.167.0",
+      "version": "1.169.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "68c03a6e95ac8155d68a42491358ecebfeed3667",
+      "candidateSha": "8345d082c4b786e58904d91e2d168ee94486470f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -339,7 +339,7 @@
     },
     "webCandidateCI": {
       "status": "pending",
-      "sha": "68c03a6e95ac8155d68a42491358ecebfeed3667"
+      "sha": "8345d082c4b786e58904d91e2d168ee94486470f"
     },
     "operationsCandidateCI": {
       "status": "no-check-reported",
@@ -396,7 +396,8 @@
     "Add dense ranking, additive percent of total and running totals, radar/polar-area visualizations, unit compatibility checks and authorized multi-sheet dashboard workbook with coverage metadata.",
     "Stream approved many-to-one aggregates over large fact sources with independently bounded lookup indexes and unmatched base coverage.",
     "Read-only indicator exploration with selected group and authorized breakdown dimension; reuse DH controls and existing realtime query path.",
-    "Conditional AVG_IF/MIN_IF/MAX_IF implemented in both formula execution paths, with authorization, null behavior and regression tests."
+    "Conditional AVG_IF/MIN_IF/MAX_IF implemented in both formula execution paths, with authorization, null behavior and regression tests.",
+    "Guided conditional measure creation using existing DH controls and authorized typed fields; safe formula literals and preview."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17306,7 +17307,7 @@
       "webVersion": "1.164.0",
       "webSha": "3c6b023e2aacc55784139a8aeb7a892fc9dcdf49",
       "validation": "pending",
-      "currentWebVersion": "1.167.0"
+      "currentWebVersion": "1.169.0"
     },
     "typedFilters": {
       "status": "candidate",
@@ -17368,6 +17369,18 @@
       "status": "candidate",
       "analyticsSha": "67e7eb0bc48e439d1c79c70f5c01d82e353bec49",
       "operations": [
+        "AVG_IF",
+        "MIN_IF",
+        "MAX_IF"
+      ],
+      "validation": "pending"
+    },
+    "conditionalBuilder": {
+      "status": "candidate",
+      "webSha": "8345d082c4b786e58904d91e2d168ee94486470f",
+      "operations": [
+        "COUNT_IF",
+        "SUM_IF",
         "AVG_IF",
         "MIN_IF",
         "MAX_IF"
