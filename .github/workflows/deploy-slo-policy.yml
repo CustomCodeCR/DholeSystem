@@ -1,0 +1,16 @@
+name: Deployment SLO policy tests
+on:
+  pull_request:
+    branches: [develop, master]
+    paths:
+      - 'scripts/deployment/**'
+      - '.github/workflows/deploy-slo-policy.yml'
+      - 'release-manifest.json'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s scripts/deployment -p 'test_*.py'

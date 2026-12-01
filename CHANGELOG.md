@@ -1,3 +1,7 @@
+## [1.160.1] - 2026-12-01
+
+- Coordinate 18-component deployment SLO remediation; reconcile with concurrent Analytics report designer release 1.160.0. Preserve hosted image integrity and runtime safeguards; add bounded transport, warm cache and end-to-end telemetry. Staging measurements and capacity validation pending.
+
 ## [1.160.0] - 2026-12-01
 
 - Coordinate Analytics report designer candidate: Web 1.160.0, Analytics 0.9.0, extended Pricing commercial and operational metrics, filters, charts and reading/editing modes. Verify all 18 develop versions; CI and staging pending; no master promotion.
