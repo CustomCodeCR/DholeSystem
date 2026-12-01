@@ -126,7 +126,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "fix/commercial-report-sale-continuity-20261130",
       "developCandidateBranch": "fix/commercial-report-sale-continuity-20261130",
-      "candidateSha": "66faa19def5aa667049c6924fd3edd0e24efeaf4",
+      "candidateSha": "56b3fd95961586c278cf795723a21580254df7b4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -311,7 +311,8 @@
     "Screen 9 ALL IN: coordinated CI and staging verification pending; authenticated QUO 826 not yet verified.",
     "Historical acceptance recovery: PostgreSQL migration rehearsal, CI, staging and data reconciliation pending. Master promotion requested; production deployment awaits validated staging.",
     "FCL-only ALL IN: coordinated CI and authenticated staging verification pending.",
-    "Commercial sale continuity: CI and staging/report reconciliation against live data pending. No production deployment authorized."
+    "Commercial sale continuity: CI and staging/report reconciliation against live data pending. No production deployment authorized.",
+    "PostgreSQL 16 continuity workflow and authenticated staging reconciliation required before master promotion."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -323,9 +324,9 @@
     "DholePricingService"
   ],
   "changes": [
-    "Resolve historical acceptance before commercial status classification",
-    "Preserve original acceptance date and prevent withdrawn/linked sales from reappearing",
-    "Use shared policy in commercial report and Excel; no data mutation"
+    "Resolve both committed acceptance contracts before status filters",
+    "Persist earliest evidence with audited PostgreSQL recovery and protect accepted dates from overwrite and active sales from soft deletion",
+    "Preserve cancellation/rejection/link exclusions and report/Excel contract"
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -1161,7 +1162,7 @@
     "pricingAutomaticIntegration": "pending",
     "legacyDynamicsBackfill": "pending"
   },
-  "businessReleaseMasterPromotionRequested": false,
+  "businessReleaseMasterPromotionRequested": true,
   "productionAuthorizationScope": "Develop candidate; staging validation required",
   "releaseMasterIntegrationRequested": true,
   "releaseProductionDeploymentPolicy": "Do not merge to master / deploy production before release validation and user approval.",
@@ -12555,8 +12556,15 @@
   "commercialReportSaleContinuity": {
     "releaseId": "DH-20261130-COMMERCIAL-REPORT-SALE-CONTINUITY",
     "validation": "pending",
-    "dataMutation": false,
+    "migration": "20261201000100_PreserveCommercialAcceptanceHistory",
+    "auditTable": "pricing.\"CommercialAcceptanceContinuityAudit\"",
+    "acceptanceContracts": [
+      "pricing.rate.accepted_by_client",
+      "pricing.quote.accepted.v1"
+    ],
+    "dataMutation": "audited acceptance-date repair only",
     "expectedHistoricalReferenceCount": 210,
-    "liveCountVerified": false
+    "liveCountVerified": false,
+    "masterPromotionRequested": true
   }
 }
