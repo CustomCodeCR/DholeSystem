@@ -1,3 +1,7 @@
+## [1.164.0] - 2026-12-01
+
+- Coordinate guided Analytics Studio candidate: Web 1.164.0, Analytics 0.11.0, Operations 0.50.0. No promotion; CI, full BI acceptance and staging validation remain pending.
+
 ## [1.163.0] - 2026-12-01
 
 - Coordinate Analytics BI candidate with selectable relationships, owner-side Operations stage aggregation and live user/role shared views. Preserve concurrent deployment SLO changes and record outstanding history, source coverage and authenticated validation. User has not authorized integration.
