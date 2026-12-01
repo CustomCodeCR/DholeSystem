@@ -1,3 +1,7 @@
+## [1.162.4] - 2026-12-01
+
+- Coordinate the second hosted-build optimization wave for nine additional services, preserve measured timing evidence and keep production promotion blocked until staging is validated.
+
 ## [1.162.3] - 2026-12-01
 
 - Coordinate hosted AI and Gateway build candidates, preserve runner pool timing evidence and keep production promotion blocked until strict staging SLO and authenticated realtime checks pass.
