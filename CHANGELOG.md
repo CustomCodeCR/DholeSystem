@@ -1,6 +1,10 @@
 ## [1.163.0] - 2026-12-01
 
-- Coordinate Analytics BI candidate, preserving the concurrent Origin booking release. New source adapters, safe cross-domain joins, window calculations, advanced visualizations, goals, template library, revision history, home selection and print/PDF. Full acceptance pending; no merge or production authorization.
+- Coordinate Analytics BI candidate with selectable relationships, owner-side Operations stage aggregation and live user/role shared views. Preserve concurrent deployment SLO changes and record outstanding history, source coverage and authenticated validation. User has not authorized integration.
+
+## [1.162.1] - 2026-12-01
+
+- Reconcile deployment SLO candidate registry with 13 verified develop merges and the newer Operations and Analytics versions. Record measured staging evidence without treating queued deployments as successful. Preserve the previous business release snapshot; no production promotion or runner capacity change verified.
 
 ## [1.162.0] - 2026-12-01
 
