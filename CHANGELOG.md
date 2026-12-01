@@ -1,3 +1,7 @@
+## [1.172.0] - 2026-12-01
+
+- Coordinate Operations 0.52.0 opt-in case snapshot producer with Analytics 0.17.0 persistence and Web 1.171.0 unchanged. Stable company/case/version event identity, transactional Outbox, isolated Redis routing; no consumer, historical backfill, deletion handling or publication enabled. CI, staging and prior manifest reconciliation pending. No merge or deployment.
+
 ## [1.171.0] - 2026-12-01
 
 - Coordinate Analytics 0.17.0 Operations case warehouse persistence and Web metadata 1.171.0; Operations remains 0.51.0. Previous Analytics CI passed; new CI, owner producer/consumer, backfill, ACL, publication, staging and base reconciliation pending. No merge or deployment.

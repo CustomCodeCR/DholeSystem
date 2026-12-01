@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.171.0",
+  "ecosystemVersion": "1.172.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.171.0",
+      "version": "1.172.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -287,13 +287,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.51.0",
+      "version": "0.52.0",
       "previousVersion": "0.49.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "c0b048d4b112025c1d571a98bb47d0da2a7d2a19",
+      "candidateSha": "a4fda417a39b4c0aabb3714cb4cc77492624bd01",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -327,7 +327,8 @@
     "Pricing event contract lacks owner-verified company and sale-version identity; do not invent historical financial facts.",
     "Auth and Config observed develop versions ahead of previous manifest; preserve previous declared versions for unchanged components per release gate.",
     "User explicitly prohibits merge or deployment.",
-    "Develop versions advanced concurrently across all 18 components; reconcile branch bases and updated manifest declarations before integration. No force push or overwrite of existing changes."
+    "Develop versions advanced concurrently across all 18 components; reconcile branch bases and updated manifest declarations before integration. No force push or overwrite of existing changes.",
+    "Operations producer disabled pending CI, exhaustive owner write-path/version validation, Redis ACL and consumer integration; deletions, historical reconciliation and owner ACL still pending."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -342,8 +343,8 @@
       "sha": "3018f846b18141db780eea238775af7a92eb317d"
     },
     "operationsCandidateCI": {
-      "status": "no-check-reported",
-      "sha": "c0b048d4b112025c1d571a98bb47d0da2a7d2a19"
+      "status": "pending",
+      "sha": "a4fda417a39b4c0aabb3714cb4cc77492624bd01"
     },
     "observedDevelopVersions": {
       "DholeSystem": "1.162.4",
@@ -399,7 +400,8 @@
     "Conditional AVG_IF/MIN_IF/MAX_IF implemented in both formula execution paths, with authorization, null behavior and regression tests.",
     "Guided conditional measure creation using existing DH controls and authorized typed fields; safe formula literals and preview.",
     "Typed conditional quantity thresholds and Costa Rica calendar-day comparisons in interpreter, incremental conditions and guided builder.",
-    "Add typed Operations case current/history/receipt warehouse persistence, tenant-qualified indexes and atomic Inbox/Outbox invalidation. No production consumer or published warehouse dataset yet."
+    "Add typed Operations case current/history/receipt warehouse persistence, tenant-qualified indexes and atomic Inbox/Outbox invalidation. No production consumer or published warehouse dataset yet.",
+    "Opt-in Operations case snapshot producer with transactional outbox and isolated Redis routing; not enabled or accepted."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17403,16 +17405,38 @@
       "currencyConversion": false
     },
     "warehouseOperationsCases": {
-      "status": "candidate-persistence-only",
+      "status": "candidate-opt-in-owner-producer-and-persistence",
       "analyticsSha": "b55d53833e7f404698e53c598de1606c1079d4bb",
       "version": "0.17.0",
-      "ownerContract": "proposed",
+      "ownerContract": "candidate-owner-implementation-v1",
       "producerEnabled": false,
       "consumerEnabled": false,
       "backfillValidated": false,
       "aclValidated": false,
       "publicationEnabled": false,
-      "validation": "pending"
+      "validation": "pending",
+      "operationsProducerVersion": "0.52.0",
+      "operationsProducerSha": "a4fda417a39b4c0aabb3714cb4cc77492624bd01",
+      "producerConfigKey": "Analytics__CaseSnapshotProducer__Enabled",
+      "ingestionStream": "dhole.analytics.ingestion.events",
+      "deletionsSupported": false,
+      "entityCoverage": "operations.cases only"
+    },
+    "warehousePhase1": {
+      "status": "incomplete",
+      "tasksCompleted": 0,
+      "tasksTotal": 7,
+      "task1": {
+        "status": "partial",
+        "operations": {
+          "version": "0.52.0",
+          "sha": "a4fda417a39b4c0aabb3714cb4cc77492624bd01",
+          "entity": "cases",
+          "enabled": false,
+          "ci": "pending"
+        },
+        "allOtherSources": "pending"
+      }
     }
   }
 }
