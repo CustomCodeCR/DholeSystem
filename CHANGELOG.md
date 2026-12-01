@@ -1,3 +1,7 @@
+## [1.171.0] - 2026-12-01
+
+- Coordinate Analytics 0.17.0 Operations case warehouse persistence and Web metadata 1.171.0; Operations remains 0.51.0. Previous Analytics CI passed; new CI, owner producer/consumer, backfill, ACL, publication, staging and base reconciliation pending. No merge or deployment.
+
 ## [1.170.0] - 2026-12-01
 
 - Coordinate Analytics 0.16.0 and Web 1.170.0 typed conditions; retain Operations 0.51.0 and the existing candidate scope. CI, staging, concurrent base reconciliation and universal warehouse remain pending. No merge or deployment.

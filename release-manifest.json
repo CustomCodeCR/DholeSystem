@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.170.0",
+  "ecosystemVersion": "1.171.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.170.0",
+      "version": "1.171.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -66,13 +66,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.170.0",
+      "version": "1.171.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "9ca5a172daf6400b4fa798d1adbf465b9f472385",
+      "candidateSha": "3018f846b18141db780eea238775af7a92eb317d",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -304,13 +304,13 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.16.0",
+      "version": "0.17.0",
       "previousVersion": "0.10.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "237acf738fdb2e143e0f69872350fc7a05ca44a7",
+      "candidateSha": "b55d53833e7f404698e53c598de1606c1079d4bb",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -335,11 +335,11 @@
     "developComponentVersionsVerified": 18,
     "analyticsCandidateCI": {
       "status": "pending",
-      "sha": "237acf738fdb2e143e0f69872350fc7a05ca44a7"
+      "sha": "b55d53833e7f404698e53c598de1606c1079d4bb"
     },
     "webCandidateCI": {
       "status": "pending",
-      "sha": "9ca5a172daf6400b4fa798d1adbf465b9f472385"
+      "sha": "3018f846b18141db780eea238775af7a92eb317d"
     },
     "operationsCandidateCI": {
       "status": "no-check-reported",
@@ -370,9 +370,9 @@
     },
     "previousAnalyticsCandidateCI": {
       "status": "success",
-      "sha": "46668a94dac439e74255c6751f6d5521a8b29a30",
+      "sha": "237acf738fdb2e143e0f69872350fc7a05ca44a7",
       "check": "build-test",
-      "url": "https://github.com/CustomCodeCR/DholeAnalyticsService/actions/runs/46751583275/job/143015864011"
+      "url": "https://github.com/CustomCodeCR/DholeAnalyticsService/actions/runs/46754913646/job/143027748749"
     }
   },
   "releaseComponents": [
@@ -398,7 +398,8 @@
     "Read-only indicator exploration with selected group and authorized breakdown dimension; reuse DH controls and existing realtime query path.",
     "Conditional AVG_IF/MIN_IF/MAX_IF implemented in both formula execution paths, with authorization, null behavior and regression tests.",
     "Guided conditional measure creation using existing DH controls and authorized typed fields; safe formula literals and preview.",
-    "Typed conditional quantity thresholds and Costa Rica calendar-day comparisons in interpreter, incremental conditions and guided builder."
+    "Typed conditional quantity thresholds and Costa Rica calendar-day comparisons in interpreter, incremental conditions and guided builder.",
+    "Add typed Operations case current/history/receipt warehouse persistence, tenant-qualified indexes and atomic Inbox/Outbox invalidation. No production consumer or published warehouse dataset yet."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17299,7 +17300,7 @@
   },
   "analyticsCrossDomainStudio": {
     "status": "candidate",
-    "analyticsServiceVersion": "0.16.0",
+    "analyticsServiceVersion": "0.17.0",
     "productionDeployed": false,
     "masterAuthorized": false,
     "fullAcceptance": false,
@@ -17308,7 +17309,7 @@
       "webVersion": "1.164.0",
       "webSha": "3c6b023e2aacc55784139a8aeb7a892fc9dcdf49",
       "validation": "pending",
-      "currentWebVersion": "1.170.0"
+      "currentWebVersion": "1.171.0"
     },
     "typedFilters": {
       "status": "candidate",
@@ -17397,9 +17398,21 @@
         "DATE",
         "LOCAL_DATE"
       ],
-      "validation": "pending",
+      "validation": "analytics-ci-passed-web-unverified",
       "calendar": "Costa Rica UTC-06:00",
       "currencyConversion": false
+    },
+    "warehouseOperationsCases": {
+      "status": "candidate-persistence-only",
+      "analyticsSha": "b55d53833e7f404698e53c598de1606c1079d4bb",
+      "version": "0.17.0",
+      "ownerContract": "proposed",
+      "producerEnabled": false,
+      "consumerEnabled": false,
+      "backfillValidated": false,
+      "aclValidated": false,
+      "publicationEnabled": false,
+      "validation": "pending"
     }
   }
 }
