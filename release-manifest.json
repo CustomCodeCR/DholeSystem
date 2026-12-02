@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.178.0",
+  "ecosystemVersion": "1.179.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.178.0",
+      "version": "1.179.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -118,17 +118,17 @@
     {
       "repository": "CustomCodeCR/DholeDataExtractionService",
       "component": "DholeDataExtractionService",
-      "version": "1.9.1",
+      "version": "1.10.0",
       "previousVersion": "1.9.1",
-      "versionVerified": false,
-      "mergeState": "prior-manifest-discrepancy",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
-      "developMergeSha": "9f397c56472f579cce59a2dbc132fdbae04b75e0",
+      "versionVerified": true,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "candidateSha": "c8c226fb5d9a9d42491a3cd28268d21c40a498ae",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "observed-develop-ahead-of-prior-manifest",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.9.3",
       "previousObservedDevelopVersion": "1.9.1"
     },
@@ -153,17 +153,17 @@
     {
       "repository": "CustomCodeCR/DholeAIService",
       "component": "DholeAIService",
-      "version": "1.9.1",
+      "version": "1.10.0",
       "previousVersion": "1.9.1",
-      "versionVerified": false,
-      "mergeState": "prior-manifest-discrepancy",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
-      "developMergeSha": "a422b7b6fc897038b76f11655ac844e7c7b80f7f",
+      "versionVerified": true,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "candidateSha": "fb7924ed7fbdbba0d4e3d246ecec28d1221c10b8",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "observed-develop-ahead-of-prior-manifest",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.9.3",
       "previousObservedDevelopVersion": "1.9.1"
     },
@@ -308,13 +308,13 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.20.0",
+      "version": "0.21.0",
       "previousVersion": "0.10.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "979ccddc96e25814b0be52edb4f6e21366494820",
+      "candidateSha": "ae34b8d0df0f3cf6f20e885cd2eedba84aa5fb56",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -330,7 +330,6 @@
     "Full BI acceptance incomplete: universal historical projections/backfill, full Finance/Dynamics and business field coverage, unsupported formula queries above 5,000 rows, lookup indexes above their bounded budget, universal one-to-many/many-to-many modeling, collaborative editing, scheduled reports and alerts, AI, and authenticated staging/realtime validation remain pending. Supported incremental queries have bounded row/time/cardinality budgets; million-row load testing and consistent cross-page snapshots remain unverified.",
     "Pricing event contract lacks owner-verified company and sale-version identity; do not invent historical financial facts.",
     "Auth and Config observed develop versions ahead of previous manifest; preserve previous declared versions for unchanged components per release gate.",
-    "User explicitly prohibits merge or deployment.",
     "Develop versions advanced concurrently across all 18 components; reconcile branch bases and updated manifest declarations before integration. No force push or overwrite of existing changes.",
     "Operations producer disabled pending CI, exhaustive owner write-path/version validation, Redis ACL and consumer integration; deletions, historical reconciliation and owner ACL still pending.",
     "Pricing: RateHeader has no persisted company identity; existing commercial revision cannot be assumed to order all financial changes. Dirty-record producer remains disabled; authoritative company/sale/version, alternative policy, consumer and real write-path validation pending.",
@@ -339,7 +338,8 @@
     "Warehouse consumer remains disabled; real end-to-end stream tests, producer ACL/isolation, stream retention and conflict/dead-letter handling, owner reconciliation and authorization pending. Dirty receipts are not data warehouse business facts.",
     "Dynamics: owner-authorized connection/entity inventory, actual record import, company mapping, deletion handling and stream acceptance pending. Connection hints are not a financial dataset.",
     "Warehouse rejection receipts implemented; end-to-end ACK tests, operator review/replay, stream retention and source authorization remain unverified. Analytics and System PRs reported non-mergeable; resolve concurrent bases before integration.",
-    "Analytics intermediate branch is six commits behind develop (deployment optimizations). Reconciliation attempt was blocked by tool; preserve current develop changes and do not integrate until reconciled."
+    "Analytics intermediate branch is six commits behind develop (deployment optimizations). Reconciliation attempt was blocked by tool; preserve current develop changes and do not integrate until reconciled.",
+    "User authorizes coordinated develop integration when complete; AI and DataExtraction owner reads, full write-path coverage, CI, other modules, branch reconciliation and staging validation remain outstanding. No production authorization."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -347,10 +347,9 @@
     "developComponentVersionsVerified": 18,
     "analyticsCandidateCI": {
       "status": "pending",
-      "sha": "979ccddc96e25814b0be52edb4f6e21366494820",
-      "previousSha": "6a40068f3af8228218f3e589c265451ebee71f90",
-      "previousStatus": "success",
-      "previousUrl": "https://github.com/CustomCodeCR/DholeAnalyticsService/actions/runs/46920383869"
+      "sha": "ae34b8d0df0f3cf6f20e885cd2eedba84aa5fb56",
+      "previousSha": "979ccddc96e25814b0be52edb4f6e21366494820",
+      "previousStatus": "unverified"
     },
     "webCandidateCI": {
       "status": "pending",
@@ -428,6 +427,16 @@
         46917408104,
         46917408190
       ]
+    },
+    "aiCandidateCI": {
+      "status": "pending",
+      "sha": "fb7924ed7fbdbba0d4e3d246ecec28d1221c10b8",
+      "pr": 46
+    },
+    "extractionCandidateCI": {
+      "status": "pending",
+      "sha": "c8c226fb5d9a9d42491a3cd28268d21c40a498ae",
+      "pr": 59
     }
   },
   "releaseComponents": [
@@ -438,7 +447,9 @@
     "DholePricingService",
     "DholeCRMService",
     "DholeConfigService",
-    "DholeDynamicsConnectorService"
+    "DholeDynamicsConnectorService",
+    "DholeAIService",
+    "DholeDataExtractionService"
   ],
   "changes": [
     "Cross-domain owner-authorized relationships with user-selectable approved edges.",
@@ -467,7 +478,8 @@
     "Dynamics transactional sync-connection change hints and Analytics allowlist integration; no Dataverse facts or tenant inference. Prior consumer and corrected Config CI passed.",
     "Persist warehouse rejection evidence before terminal ACK; unsupported contracts and identity conflicts stay pending. No raw malformed payloads or business facts copied. Consumer remains disabled.",
     "Add real Redis/PostgreSQL warehouse worker acceptance test on isolated CI stream, covering abandoned pending recovery, duplicate ACK, malformed rejection, conflicts and future contracts. Execution not yet confirmed.",
-    "Add source-specific durable reconciliation leases, atomic exclusive claims, lease expiry recovery, fenced retry and bounded backoff; owner adapter and atomic projection completion pending."
+    "Add source-specific durable reconciliation leases, atomic exclusive claims, lease expiry recovery, fenced retry and bounded backoff; owner adapter and atomic projection completion pending.",
+    "Add opt-in AI and DataExtraction job change producers via existing transactional Outbox and isolated warehouse stream; Analytics allowlist expanded. No raw prompts, email bodies, documents or credentials."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17368,7 +17380,7 @@
   },
   "analyticsCrossDomainStudio": {
     "status": "candidate",
-    "analyticsServiceVersion": "0.20.0",
+    "analyticsServiceVersion": "0.21.0",
     "productionDeployed": false,
     "masterAuthorized": false,
     "fullAcceptance": false,
@@ -17501,7 +17513,7 @@
           "enabled": false,
           "ci": "pending"
         },
-        "allOtherSources": "pending except partial Operations, Pricing, CRM, Config/SRM and Dynamics producers",
+        "allOtherSources": "pending except partial Operations, Pricing, CRM, Config/SRM, Dynamics, AI and DataExtraction producers",
         "pricing": {
           "status": "partial-dirty-record-only",
           "version": "1.36.0",
@@ -17562,12 +17574,39 @@
           "ownerFeed": true,
           "ownerReconciliation": false,
           "ci": "success"
+        },
+        "ai": {
+          "status": "partial-dirty-record-only",
+          "version": "1.10.0",
+          "sha": "fb7924ed7fbdbba0d4e3d246ecec28d1221c10b8",
+          "pr": 46,
+          "enabled": false,
+          "entities": [
+            "execution",
+            "emailjob"
+          ],
+          "ownerAcl": false,
+          "ci": "pending"
+        },
+        "dataExtraction": {
+          "status": "partial-dirty-record-only",
+          "version": "1.10.0",
+          "sha": "c8c226fb5d9a9d42491a3cd28268d21c40a498ae",
+          "pr": 59,
+          "enabled": false,
+          "entities": [
+            "execution",
+            "emailjob",
+            "airequest"
+          ],
+          "ownerAcl": false,
+          "ci": "pending"
         }
       },
       "task2": {
         "status": "partial-consumer-candidate",
-        "version": "0.20.0",
-        "sha": "979ccddc96e25814b0be52edb4f6e21366494820",
+        "version": "0.21.0",
+        "sha": "ae34b8d0df0f3cf6f20e885cd2eedba84aa5fb56",
         "enabled": false,
         "typedProjections": [
           "operations.cases",
@@ -17577,7 +17616,9 @@
           "Pricing",
           "CRM",
           "Config/SRM",
-          "Dynamics"
+          "Dynamics",
+          "AI",
+          "DataExtraction"
         ],
         "ackAfterCommit": true,
         "reclaimsPending": true,

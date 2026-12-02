@@ -1,3 +1,7 @@
+## [1.179.0] - 2026-12-02
+
+- Coordinate AI 1.10.0 and DataExtraction 1.10.0 transactional metadata-only job change producers with Analytics 0.21.0 contract allowlist. CI, source-owner reconciliation, remaining modules and staging pending. No activation or integration.
+
 ## [1.178.0] - 2026-12-02
 
 - Coordinate Analytics 0.20.0 durable fenced reconciliation queue. Analytics 0.19.2 real Redis/PostgreSQL CI passed. Owner adapters, atomic completion, new CI, staging and branch reconciliation pending. No activation, merge or deployment.
