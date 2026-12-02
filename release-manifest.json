@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261202-PRICING-EQUIPMENT-LABEL",
+  "releaseId": "DH-20261202-PRICING-DIRECT-SELLER-PROJECTION",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.172.1",
-  "status": "candidate-ci-staging-pending",
+  "ecosystemVersion": "1.172.2",
+  "status": "master-candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/pricing-equipment-label-20261202-develop",
-    "master": "fix/pricing-equipment-label-20261202-master"
+    "develop": "fix/pricing-direct-route-seller-projection-20261202",
+    "master": "fix/pricing-direct-route-seller-projection-20261202-master"
   },
-  "candidateBranch": "fix/pricing-equipment-label-20261202-master",
+  "candidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.172.1",
-      "previousVersion": "1.162.5",
+      "version": "1.172.2",
+      "previousVersion": "1.172.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-equipment-label-20261202-master",
+      "candidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
       "developCandidateBranch": "fix/pricing-equipment-label-20261202-develop",
-      "masterCandidateBranch": "fix/pricing-equipment-label-20261202-master",
+      "masterCandidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
       "candidateSha": null,
       "developMergeSha": null,
       "masterMergeSha": null,
@@ -67,14 +67,14 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.172.1",
-      "previousVersion": "1.162.5",
+      "version": "1.172.2",
+      "previousVersion": "1.172.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-equipment-label-20261202-master",
+      "candidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
       "developCandidateBranch": "fix/pricing-equipment-label-20261202-develop",
-      "masterCandidateBranch": "fix/pricing-equipment-label-20261202-master",
-      "candidateSha": "a6dd307620d75214b5b288ecfdefdbb79e8ef03a",
+      "masterCandidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
+      "candidateSha": null,
       "developMergeSha": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
@@ -136,17 +136,17 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "1.35.22",
-      "previousVersion": "1.35.17",
+      "version": "1.35.23",
+      "previousVersion": "1.35.22",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "release/commercial-report-sale-continuity-20261130-master",
-      "masterCandidateBranch": "release/deploy-optimization-20261201-master",
-      "candidateSha": "c22a966249369931b95dde5fd8015fa13b485c8d",
+      "candidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
+      "masterCandidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
+      "candidateSha": null,
       "masterMergeSha": null,
       "developCandidateBranch": "fix/commercial-report-sale-continuity-20261130",
       "developMergeSha": null,
-      "validationStatus": "master-candidate-ci-staging-pending",
+      "validationStatus": "pending",
       "masterCandidateSha": "00a06331351bed4c3ab9a24c9087636837417e68",
       "masterPullRequest": 427
     },
@@ -318,7 +318,8 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholePricingService"
   ],
   "changes": [
     "Resolve equipment UUID labels in Pricing request dashboard from shared terrestrial and maritime catalogs; preserve consolidated labels; never render unresolved UUIDs.",
@@ -378,7 +379,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261202-PRICING-EQUIPMENT-LABEL",
+  "businessReleaseId": "DH-20261202-PRICING-DIRECT-SELLER-PROJECTION",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -5925,5 +5926,16 @@
     "databaseMigration": false,
     "masterRequested": true,
     "stagingVerified": false
+  },
+  "pricingDirectSellerProjectionRelease": {
+    "releaseId": "DH-20261202-PRICING-DIRECT-SELLER-PROJECTION",
+    "version": "1.172.2",
+    "branch": "fix/pricing-direct-route-seller-projection-20261202-master",
+    "stagingVerified": false,
+    "productionAuthorized": false,
+    "changes": [
+      "Separate ALL IN from Panama route eligibility",
+      "Published seller logistics projection"
+    ]
   }
 }
