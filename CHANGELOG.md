@@ -1,3 +1,7 @@
+## [1.185.0] - 2026-12-02
+
+- Coordinate CRM 1.50.0 and Analytics 0.25.0 live owner-authorized credit limits and contracts. Currency-specific credit, current effective account access, no accounting balances inferred. CI, full warehouse reconciliation, Dynamics financial mapping and staging pending.
+
 ## [1.184.0] - 2026-12-02
 
 - Coordinate reconciled Web 1.173.0 and CRM 1.49.0; retain Gateway develop 1.12.12 without reverting newer changes. CI, warehouse completeness and staging pending.

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.184.0",
+  "ecosystemVersion": "1.185.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.184.0",
+      "version": "1.185.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -312,13 +312,13 @@
     {
       "repository": "CustomCodeCR/DholeCRMService",
       "component": "DholeCRMService",
-      "version": "1.49.0",
+      "version": "1.50.0",
       "previousVersion": "1.47.2",
       "versionVerified": true,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/analytics-cross-domain-reconciled-20261202",
       "developCandidateBranch": "feature/analytics-cross-domain-reconciled-20261202",
-      "candidateSha": "780ab26b01e30153eb68b2a9a9d47b9c23660eea",
+      "candidateSha": "4a64633022c889a10808c32d1295643e1f6f9c10",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -355,13 +355,13 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.24.1",
+      "version": "0.25.0",
       "previousVersion": "0.10.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-reconciled-20261202",
       "developCandidateBranch": "feature/analytics-cross-domain-reconciled-20261202",
-      "candidateSha": "aa39e92d9c6b03cd7dab279e5bd68ea8af8a9985",
+      "candidateSha": "775bee777f2dea2ec79ebdf695fcdd9a1d3971b8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -394,7 +394,8 @@
     "Fifteen of sixteen logical modules have partial producers only. Finance facts, owner reconciliation, all write paths, permissions, current CI and coordinated staging remain outstanding.",
     "Operations baseline requires authorized company/run configuration, active realtime producer, consumer, CI and staging. Legacy rejected records and tombstones still require owner resolution.",
     "Reconciled Analytics and Operations on current develop in new intermediate branches; CI and staging unverified. Older or same-version divergent component candidates must be reconciled separately: DholeApiGateway, DholeWeb, DholeCRMService. No merge authorized for incomplete candidate.",
-    "Web and CRM code reconciled; Gateway ancestry verified. CI, staging and functional source-owner work remain outstanding."
+    "Web and CRM code reconciled; Gateway ancestry verified. CI, staging and functional source-owner work remain outstanding.",
+    "Finance CRM credit reads implemented in candidate; actual Dynamics ledger/invoice/receivables mapping and effective accounting ACL not yet verified. Historical warehouse materialization and cross-domain reconciliation remain incomplete."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -402,10 +403,8 @@
     "developComponentVersionsVerified": 18,
     "analyticsCandidateCI": {
       "status": "pending",
-      "sha": "aa39e92d9c6b03cd7dab279e5bd68ea8af8a9985",
-      "pr": 12,
-      "branchVersionVerified": true,
-      "commitDirectRead": "404"
+      "sha": "775bee777f2dea2ec79ebdf695fcdd9a1d3971b8",
+      "pr": 12
     },
     "webCandidateCI": {
       "status": "pending",
@@ -458,7 +457,7 @@
     },
     "crmCandidateCI": {
       "status": "pending",
-      "sha": "780ab26b01e30153eb68b2a9a9d47b9c23660eea",
+      "sha": "4a64633022c889a10808c32d1295643e1f6f9c10",
       "pr": 212
     },
     "configCandidateCI": {
@@ -586,7 +585,8 @@
     "Add four owner-authorized live Studio datasets for Agent, Content and Reports using verified existing API contracts and safe typed fields; not warehouse projections or historical backfill.",
     "Add explicit-company resumable Operations baseline scan, transactional outbox checkpoints and rejection evidence. Scan is not confirmed warehouse delivery; no old revisions synthesized.",
     "Preserve concurrent develop deployment and Operations security changes; update Analytics and Operations candidates without rewriting original branches. Preserve prior release evidence and component discrepancies.",
-    "Reconcile Web dashboard studio and CRM capture against current develop; Gateway prior candidate is already an ancestor of develop. Preserve concurrent fixes and higher versions."
+    "Reconcile Web dashboard studio and CRM capture against current develop; Gateway prior candidate is already an ancestor of develop. Preserve concurrent fixes and higher versions.",
+    "CRM owner-scoped approved credit limits and contracts available as four live Studio datasets, with currency segregation and effective account visibility. No accounting balance implied."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17491,7 +17491,7 @@
   },
   "analyticsCrossDomainStudio": {
     "status": "candidate",
-    "analyticsServiceVersion": "0.24.1",
+    "analyticsServiceVersion": "0.25.0",
     "productionDeployed": false,
     "masterAuthorized": false,
     "fullAcceptance": false,
@@ -17802,6 +17802,14 @@
           ],
           "ownerAcl": false,
           "ci": "pending"
+        },
+        "finance": {
+          "status": "partial-live-credit-and-contracts",
+          "source": "DholeCRMService",
+          "sha": "4a64633022c889a10808c32d1295643e1f6f9c10",
+          "ledger": "unverified",
+          "warehouseProducer": "credit hints already captured by CRM",
+          "ci": "pending"
         }
       },
       "task2": {
@@ -17881,7 +17889,22 @@
       "warehouseBackfill": false,
       "stagingValidated": false
     },
-    "webVersion": "1.173.0"
+    "webVersion": "1.173.0",
+    "financeLive": {
+      "status": "partial-candidate",
+      "owner": "DholeCRMService",
+      "datasets": [
+        "crm.credit.usd",
+        "crm.credit.crc",
+        "crm.credit.eur",
+        "crm.creditContracts"
+      ],
+      "authorization": "CRM active Auth scopes and VisibleAccounts",
+      "accountingBalance": false,
+      "ledger": false,
+      "warehouseBackfill": false,
+      "ci": "pending"
+    }
   },
   "previousDeploymentRunnerPoolBaseline": {
     "releaseId": "DH-20261201-DEPLOYMENT-SLO-RECONCILE",
