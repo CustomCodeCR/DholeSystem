@@ -1,3 +1,7 @@
+## [1.181.0] - 2026-12-02
+
+- Coordinate Auth 1.32.0, AuditLogs 1.7.0, Reports 1.9.0 and Notifications 1.10.0 metadata-only producers with Analytics 0.23.0. Finance, reconciliation, permissions, CI and staging pending. No activation or integration.
+
 ## [1.180.0] - 2026-12-02
 
 - Coordinate Storage 1.8.0, Agent 1.7.0 and Content 1.6.0 transactional metadata-only change hints with Analytics 0.22.0. CI, remaining modules, owner reconciliation and staging pending. No activation or integration.
