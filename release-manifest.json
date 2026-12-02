@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261202-SELLER-EDIT-PENDING-MODIFICATION",
+  "releaseId": "DH-20261202-SELLER-COMMERCIAL-CONTEXT-UNIT-WEIGHTS",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.172.3",
-  "status": "master-candidate-ci-staging-pending",
+  "ecosystemVersion": "1.172.4",
+  "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/seller-edit-pending-modification-20261202",
-    "master": "fix/seller-edit-pending-modification-20261202-master"
+    "develop": "fix/seller-commercial-context-20261202",
+    "master": "fix/seller-commercial-context-20261202-master"
   },
-  "candidateBranch": "fix/seller-edit-pending-modification-20261202-master",
+  "candidateBranch": "fix/seller-commercial-context-20261202-master",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.172.3",
-      "previousVersion": "1.172.2",
+      "version": "1.172.4",
+      "previousVersion": "1.172.3",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/seller-edit-pending-modification-20261202-master",
+      "candidateBranch": "fix/seller-commercial-context-20261202-master",
       "developCandidateBranch": "fix/pricing-equipment-label-20261202-develop",
-      "masterCandidateBranch": "fix/seller-edit-pending-modification-20261202-master",
+      "masterCandidateBranch": "fix/seller-commercial-context-20261202-master",
       "candidateSha": null,
       "developMergeSha": null,
       "masterMergeSha": null,
@@ -67,13 +67,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.172.3",
-      "previousVersion": "1.172.2",
+      "version": "1.172.4",
+      "previousVersion": "1.172.3",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/seller-edit-pending-modification-20261202-master",
+      "candidateBranch": "fix/seller-commercial-context-20261202-master",
       "developCandidateBranch": "fix/pricing-equipment-label-20261202-develop",
-      "masterCandidateBranch": "fix/seller-edit-pending-modification-20261202-master",
+      "masterCandidateBranch": "fix/seller-commercial-context-20261202-master",
       "candidateSha": null,
       "developMergeSha": null,
       "masterMergeSha": null,
@@ -136,12 +136,12 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "1.35.24",
-      "previousVersion": "1.35.23",
+      "version": "1.35.25",
+      "previousVersion": "1.35.24",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/seller-edit-pending-modification-20261202-master",
-      "masterCandidateBranch": "fix/seller-edit-pending-modification-20261202-master",
+      "candidateBranch": "fix/seller-commercial-context-20261202-master",
+      "masterCandidateBranch": "fix/seller-commercial-context-20261202-master",
       "candidateSha": null,
       "masterMergeSha": null,
       "developCandidateBranch": "fix/commercial-report-sale-continuity-20261130",
@@ -306,7 +306,7 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": true,
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "CI and staging validation pending",
     "Master integration requires validated staging"
@@ -379,7 +379,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261202-SELLER-EDIT-PENDING-MODIFICATION",
+  "businessReleaseId": "DH-20261202-SELLER-COMMERCIAL-CONTEXT-UNIT-WEIGHTS",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -5948,6 +5948,18 @@
       "Update existing seller modification without duplicating requests",
       "Retain original revision and SLA; atomic outbox notification",
       "Protect active pricing leases and prepared revisions"
+    ]
+  },
+  "sellerCommercialContextWeightsRelease": {
+    "releaseId": "DH-20261202-SELLER-COMMERCIAL-CONTEXT-UNIT-WEIGHTS",
+    "version": "1.172.4",
+    "branch": "fix/seller-commercial-context-20261202-master",
+    "stagingVerified": false,
+    "productionAuthorized": true,
+    "changes": [
+      "Restore logistics and separate request/current operational context",
+      "Persist physical unit weights across create/update and amendments",
+      "Snapshot physical weights and retain historical aggregates"
     ]
   }
 }
