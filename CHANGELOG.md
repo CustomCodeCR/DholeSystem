@@ -1,3 +1,7 @@
+## [1.185.3] - 2026-12-02 · DH-20261202-PRICING-LOW-MARGIN-NOTIFICATION-ACL
+
+- PATCH: aislar notificaciones de margen bajo de vendedores; Pricing 1.35.28, versión Web/System sincronizada. Promoción solicitada, condicionada a CI y staging.
+
 ## [1.172.9] - 2026-12-02 · DH-20261202-ALL-IN-MULTIMODAL-ONLY
 
 - PATCH: exigir POE Panamá y POD distinto de Panamá para ALL IN FCL, sin excepción por modalidad o etiqueta histórica; POE sintético de Panamá conserva la misma condición. CI y staging pendientes.
