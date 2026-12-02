@@ -15,3 +15,7 @@ Pricing 1.36.0 emits internal dirty-record signals for tracked rate/cost changes
 ## CRM follow-up — 1.174.0
 
 CRM 1.48.0 migration adds row-level INSERT/UPDATE/DELETE triggers on 12 owner tables. No raw records or company inference. Capture is disabled by default; PostgreSQL session setting `dhole.analytics_crm_capture=on` is required, and the existing CRM realtime outbox publisher still requires its original release flags. The fixed destination is `dhole.analytics.ingestion.events`. Rollback removes triggers but retains committed outbox history. PR #211 is draft. Pricing candidate CI passed; CRM CI and staging pending. No activation authorized.
+
+## Config/SRM follow-up — 1.175.0
+
+SRM is owned by DholeConfigService, not a standalone service. Config 1.14.0 captures tracked catalog group/item changes (including suppliers), route, followup and route-audit changes using the existing transactional Outbox. Supplier bank records are excluded. `Analytics__ChangeProducer__Enabled` defaults to false; the default ingestion destination is `dhole.analytics.ingestion.events`. Bounded retries do not prove recovery or idempotent application. PR #54 is draft; direct SQL coverage, owner-side reads/ACL, consumer, CI and staging remain pending. Task 1 is partial.

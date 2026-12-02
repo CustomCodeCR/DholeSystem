@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.174.0",
+  "ecosystemVersion": "1.175.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.174.0",
+      "version": "1.175.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -83,19 +83,20 @@
     {
       "repository": "CustomCodeCR/DholeConfigService",
       "component": "DholeConfigService",
-      "version": "1.13.2",
-      "previousVersion": "1.13.2",
-      "versionVerified": false,
-      "mergeState": "prior-manifest-discrepancy",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
-      "developMergeSha": "04e3561a9955f6e3388e5fcd956cf84c0cfe8601",
+      "version": "1.14.0",
+      "previousVersion": "1.13.4",
+      "versionVerified": true,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "candidateSha": "5df75429107105ce5fd3acf31fcaaade35a00472",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "observed-develop-ahead-of-prior-manifest",
+      "validationStatus": "candidate-ci-staging-and-owner-contract-pending",
       "observedDevelopVersion": "1.13.4",
-      "previousObservedDevelopVersion": "1.13.3"
+      "previousObservedDevelopVersion": "1.13.3",
+      "observedMasterVersion": "1.13.5"
     },
     {
       "repository": "CustomCodeCR/DholeAuditLogsService",
@@ -332,7 +333,8 @@
     "Develop versions advanced concurrently across all 18 components; reconcile branch bases and updated manifest declarations before integration. No force push or overwrite of existing changes.",
     "Operations producer disabled pending CI, exhaustive owner write-path/version validation, Redis ACL and consumer integration; deletions, historical reconciliation and owner ACL still pending.",
     "Pricing: RateHeader has no persisted company identity; existing commercial revision cannot be assumed to order all financial changes. Dirty-record producer remains disabled; authoritative company/sale/version, alternative policy, consumer and real write-path validation pending.",
-    "CRM capture disabled by default; existing realtime publisher requires its own flags, dedicated consumer and owner ACL absent, full entity coverage and CI/staging pending."
+    "CRM capture disabled by default; existing realtime publisher requires its own flags, dedicated consumer and owner ACL absent, full entity coverage and CI/staging pending.",
+    "Config/SRM producer disabled; EF tracked-write coverage only, owner resolution and authorization, analytics consumer, actual Redis isolation and CI/staging pending."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -392,6 +394,10 @@
     "crmCandidateCI": {
       "status": "pending",
       "sha": "7c5a42a094be7790ff256d3219e53f8182477309"
+    },
+    "configCandidateCI": {
+      "status": "pending",
+      "sha": "5df75429107105ce5fd3acf31fcaaade35a00472"
     }
   },
   "releaseComponents": [
@@ -400,7 +406,8 @@
     "DholeAnalyticsService",
     "DholeOperationsService",
     "DholePricingService",
-    "DholeCRMService"
+    "DholeCRMService",
+    "DholeConfigService"
   ],
   "changes": [
     "Cross-domain owner-authorized relationships with user-selectable approved edges.",
@@ -423,7 +430,8 @@
     "Add typed Operations case current/history/receipt warehouse persistence, tenant-qualified indexes and atomic Inbox/Outbox invalidation. No production consumer or published warehouse dataset yet.",
     "Opt-in Operations case snapshot producer with transactional outbox and isolated Redis routing; not enabled or accepted.",
     "Opt-in Pricing rate/cost dirty-record producer (metadata only), transactional outbox and isolated Redis routing; no financial snapshots or tenant inference.",
-    "Opt-in PostgreSQL CRM dirty-record capture for twelve entity tables including direct SQL; existing durable outbox, dedicated ingestion stream, no personal data or inferred tenant."
+    "Opt-in PostgreSQL CRM dirty-record capture for twelve entity tables including direct SQL; existing durable outbox, dedicated ingestion stream, no personal data or inferred tenant.",
+    "Config/SRM opt-in transactional dirty-record capture for catalog groups/items, supplier routes, followups and route audits; bank records excluded; isolated ingestion and bounded retries."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17457,7 +17465,7 @@
           "enabled": false,
           "ci": "pending"
         },
-        "allOtherSources": "pending except partial Operations, Pricing and CRM producers",
+        "allOtherSources": "pending except partial Operations, Pricing, CRM and Config/SRM producers",
         "pricing": {
           "status": "partial-dirty-record-only",
           "version": "1.36.0",
@@ -17491,6 +17499,22 @@
             "account-viewer-grant",
             "account-assignment"
           ],
+          "ownerAcl": false,
+          "ci": "pending"
+        },
+        "configSrm": {
+          "status": "partial-dirty-record-only",
+          "version": "1.14.0",
+          "sha": "5df75429107105ce5fd3acf31fcaaade35a00472",
+          "enabled": false,
+          "entities": [
+            "catalog-group",
+            "catalog-item (including SRM suppliers)",
+            "supplier-route",
+            "supplier-followup",
+            "supplier-route-audit"
+          ],
+          "bankRecordsExcluded": true,
           "ownerAcl": false,
           "ci": "pending"
         }

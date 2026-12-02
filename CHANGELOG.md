@@ -1,3 +1,7 @@
+## [1.175.0] - 2026-12-02
+
+- Coordinate Config 1.14.0 and SRM transactional analytics change capture; no banking payloads or authorization grants. Five logical modules with partial producers across four services. CI and staging pending; no activation, merge or deployment.
+
 ## [1.174.0] - 2026-12-01
 
 - Coordinate CRM 1.48.0 opt-in transactional dirty-record capture for twelve tables. Pricing 1.36.0 CI passed (version, build-test, acceptance-continuity); CRM and System CI pending. No activation, consumer, owner ACL, historical reconciliation or staging acceptance. No merge or deployment.
