@@ -1,3 +1,7 @@
+## [1.186.0] - 2026-12-02
+
+- Candidate: opening field navigation and shared comparison; select existing Pricing cost and surcharge items without importing commercial amounts. Web 1.186.0, Operations 0.54.0, Pricing 1.36.0. All 18 develop component versions checked; CI and staging pending; no production authorization.
+
 ## [1.185.5] - 2026-12-02 · DH-20261202-OPERATIONS-MODIFICATION-REAPPROVAL
 
 - PATCH candidate: Web 1.185.5, Operations 0.53.4, Pricing 1.35.30; verified weight and costs applied to draft, existing overweight rules, commercial send/reapproval required before reconciliation. Verified all 18 component versions; CI, migrations and authenticated staging pending. No master or production authorization.
