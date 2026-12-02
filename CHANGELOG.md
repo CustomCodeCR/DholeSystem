@@ -1,3 +1,7 @@
+## [1.185.5] - 2026-12-02 · DH-20261202-OPERATIONS-MODIFICATION-REAPPROVAL
+
+- PATCH candidate: Web 1.185.5, Operations 0.53.4, Pricing 1.35.30; verified weight and costs applied to draft, existing overweight rules, commercial send/reapproval required before reconciliation. Verified all 18 component versions; CI, migrations and authenticated staging pending. No master or production authorization.
+
 ## [1.185.4] - 2026-12-02 · DH-20261202-OPERATIONS-REVIEW-AMENDMENT
 
 - PATCH candidate: coordinated Web 1.185.4, Operations 0.53.3, Pricing 1.35.29. Update the existing request and preserve prior evidence, stable business identity and realtime integration. All 18 component develop versions inspected. CI and authenticated staging pending; no production authorization.
