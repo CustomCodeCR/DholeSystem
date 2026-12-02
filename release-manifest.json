@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261202-OPERATIONS-OPEN-REVIEW",
+  "releaseId": "DH-20261202-ALL-IN-MULTIMODAL-ONLY",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.172.7",
+  "ecosystemVersion": "1.172.8",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/operations-open-review-20261202",
+    "develop": "fix/all-in-multimodal-only-20261202",
     "master": null
   },
-  "candidateBranch": "fix/operations-open-review-20261202",
+  "candidateBranch": "fix/all-in-multimodal-only-20261202",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.172.7",
-      "previousVersion": "1.172.6",
+      "version": "1.172.8",
+      "previousVersion": "1.172.7",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-open-review-20261202",
-      "developCandidateBranch": "fix/operations-open-review-20261202",
+      "candidateBranch": "fix/all-in-multimodal-only-20261202",
+      "developCandidateBranch": "fix/all-in-multimodal-only-20261202",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.172.6",
+      "observedDevelopVersion": "1.172.7",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -69,18 +69,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.172.7",
-      "previousVersion": "1.172.6",
+      "version": "1.172.8",
+      "previousVersion": "1.172.7",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-open-review-20261202",
-      "developCandidateBranch": "fix/operations-open-review-20261202",
-      "candidateSha": "083ee4b49ac5f8277844ab14b62f146ffc8bd57e",
+      "candidateBranch": "fix/all-in-multimodal-only-20261202",
+      "developCandidateBranch": "fix/all-in-multimodal-only-20261202",
+      "candidateSha": "6bd3e6148967b92485fa3b0fc24bb1da46805492",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.172.6",
+      "observedDevelopVersion": "1.172.7",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -141,20 +141,20 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "1.35.25",
-      "previousVersion": "1.35.24",
+      "version": "1.35.26",
+      "previousVersion": "1.35.25",
       "versionVerified": true,
       "mergeState": "intermediate-only",
-      "candidateBranch": "fix/seller-commercial-context-20261202",
-      "developCandidateBranch": "fix/seller-commercial-context-20261202",
-      "candidateSha": null,
+      "candidateBranch": "fix/all-in-multimodal-only-20261202",
+      "developCandidateBranch": "fix/all-in-multimodal-only-20261202",
+      "candidateSha": "35687823d1597829da0cc26a3c14909efeee787a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.35.25",
-      "stagingRunId": 46725372071,
-      "stagingWorkflowSeconds": 763
+      "stagingRunId": null,
+      "stagingWorkflowSeconds": null
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -342,7 +342,6 @@
   "productionDeploymentAuthorized": false,
   "blockers": [
     "CI and authenticated staging validation pending",
-    "Open requests retain immutable evidence; new differences are not submitted until current review closes",
     "Production not authorized"
   ],
   "validationEvidence": {
@@ -353,12 +352,12 @@
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
-    "DholeOperationsService"
+    "DholePricingService"
   ],
   "changes": [
-    "Expose open Pricing request independently of current fingerprint and bounded history.",
-    "Preserve unsent justification and show pending state; avoid competing POSTs and reconcile conflicts.",
-    "Retain 414 ticket and version conflict corrections."
+    "Restrict ALL IN to actual multimodal FCL routes, not destination country alone.",
+    "Ignore stale presentation flags for direct saved quotations and PDF; preserve charge lines and amounts.",
+    "Add direct Caldera/Moín and historical-flag regression coverage."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -415,7 +414,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261202-OPERATIONS-OPEN-REVIEW",
+  "businessReleaseId": "DH-20261202-ALL-IN-MULTIMODAL-ONLY",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1235,16 +1234,16 @@
   },
   "versionChanges": {
     "DholeSystem": {
-      "from": "1.172.6",
-      "to": "1.172.7"
+      "from": "1.172.7",
+      "to": "1.172.8"
     },
     "DholeWeb": {
-      "from": "1.172.6",
-      "to": "1.172.7"
+      "from": "1.172.7",
+      "to": "1.172.8"
     },
-    "DholeOperationsService": {
-      "from": "0.52.1",
-      "to": "0.52.2"
+    "DholePricingService": {
+      "from": "1.35.25",
+      "to": "1.35.26"
     }
   },
   "pricingP7EditRelease": {
@@ -6174,7 +6173,7 @@
     ],
     "status": "candidate-ci-staging-pending"
   },
-  "scope": "Origin editable shipment, transport, carrier and agent; focused departmental screens",
+  "scope": "Commercial presentation only; existing routing, prices and realtime contracts unchanged",
   "excludedScope": [
     "Automatic HOLD rules and recotization",
     "General pool extension",
@@ -20046,6 +20045,20 @@
     },
     "restContract": "additive openReview metadata; existing conflict code retained",
     "realtime": "refresh existing comparison on invalidation; preserve existing outbox and immutable review",
+    "databaseMigration": false,
+    "ciPassed": false,
+    "stagingVerified": false,
+    "productionAuthorized": false
+  },
+  "pricingMultimodalOnlyAllInRelease": {
+    "releaseId": "DH-20261202-ALL-IN-MULTIMODAL-ONLY",
+    "version": "1.172.8",
+    "componentHeads": {
+      "DholeWeb": "6bd3e6148967b92485fa3b0fc24bb1da46805492",
+      "DholePricingService": "35687823d1597829da0cc26a3c14909efeee787a"
+    },
+    "restContractChanged": false,
+    "realtimeContractChanged": false,
     "databaseMigration": false,
     "ciPassed": false,
     "stagingVerified": false,
