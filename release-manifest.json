@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261202-SELLER-COMMERCIAL-CONTEXT-UNIT-WEIGHTS",
+  "releaseId": "DH-20261202-OPERATIONS-REVIEW-VERSION-CONFLICT",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.172.4",
+  "ecosystemVersion": "1.172.5",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/seller-commercial-context-20261202",
+    "develop": "fix/operations-review-version-conflict-20261202",
     "master": null
   },
-  "candidateBranch": "fix/seller-commercial-context-20261202",
+  "candidateBranch": "fix/operations-review-version-conflict-20261202",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.172.4",
-      "previousVersion": "1.172.3",
+      "version": "1.172.5",
+      "previousVersion": "1.172.4",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/seller-commercial-context-20261202",
-      "developCandidateBranch": "fix/seller-commercial-context-20261202",
+      "candidateBranch": "fix/operations-review-version-conflict-20261202",
+      "developCandidateBranch": "fix/operations-review-version-conflict-20261202",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
-      "observedDevelopVersion": "1.172.0",
+      "validationStatus": "candidate-ci-staging-pending",
+      "observedDevelopVersion": "1.172.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -69,18 +69,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.172.4",
-      "previousVersion": "1.172.3",
+      "version": "1.172.5",
+      "previousVersion": "1.172.4",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/seller-commercial-context-20261202",
-      "developCandidateBranch": "fix/seller-commercial-context-20261202",
-      "candidateSha": null,
+      "candidateBranch": "fix/operations-review-version-conflict-20261202",
+      "developCandidateBranch": "fix/operations-review-version-conflict-20261202",
+      "candidateSha": "77b195d055c59a98851ba1f040d96b41cca6aa2e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
-      "observedDevelopVersion": "1.172.0",
+      "validationStatus": "candidate-ci-staging-pending",
+      "observedDevelopVersion": "1.172.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -152,7 +152,7 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "1.35.21",
+      "observedDevelopVersion": "1.35.25",
       "stagingRunId": 46725372071,
       "stagingWorkflowSeconds": 763
     },
@@ -314,7 +314,7 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "0.51.0",
+      "observedDevelopVersion": "0.52.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -341,8 +341,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and staging validation pending",
-    "Master integration requires validated staging"
+    "CI and authenticated staging validation pending",
+    "Production not authorized"
   ],
   "validationEvidence": {
     "status": "pending",
@@ -351,12 +351,11 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb",
-    "DholePricingService"
+    "DholeWeb"
   ],
   "changes": [
-    "Resolve equipment UUID labels in Pricing request dashboard from shared terrestrial and maritime catalogs; preserve consolidated labels; never render unresolved UUIDs.",
-    "Regression test included in DholeWeb prebuild; REST and realtime contracts unchanged."
+    "Refresh quote comparison before submitting a commercial review and retry one optimistic concurrency conflict only when commercial fingerprint is unchanged.",
+    "Preserve justification; display new differences for explicit confirmation; existing server duplicate and access protection remain intact."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -413,7 +412,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261202-SELLER-COMMERCIAL-CONTEXT-UNIT-WEIGHTS",
+  "businessReleaseId": "DH-20261202-OPERATIONS-REVIEW-VERSION-CONFLICT",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1233,12 +1232,12 @@
   },
   "versionChanges": {
     "DholeSystem": {
-      "from": "1.172.0",
-      "to": "1.172.1"
+      "from": "1.172.4",
+      "to": "1.172.5"
     },
     "DholeWeb": {
-      "from": "1.172.0",
-      "to": "1.172.1"
+      "from": "1.172.4",
+      "to": "1.172.5"
     }
   },
   "pricingP7EditRelease": {
@@ -19859,5 +19858,133 @@
       "Restore seller logistics with provenance",
       "Persist individual equipment weights in seller wizard and comparison"
     ]
+  },
+  "operationsReviewVersionConflictRelease": {
+    "releaseId": "DH-20261202-OPERATIONS-REVIEW-VERSION-CONFLICT",
+    "version": "1.172.5",
+    "branch": "fix/operations-review-version-conflict-20261202",
+    "previousManifestVersions": [
+      {
+        "component": "DholeSystem",
+        "version": "1.172.4",
+        "observedDevelopVersion": "1.172.0"
+      },
+      {
+        "component": "DholeApiGateway",
+        "version": "1.12.11",
+        "observedDevelopVersion": "1.12.11"
+      },
+      {
+        "component": "DholeAuthService",
+        "version": "1.31.3",
+        "observedDevelopVersion": "1.31.3"
+      },
+      {
+        "component": "DholeWeb",
+        "version": "1.172.4",
+        "observedDevelopVersion": "1.172.0"
+      },
+      {
+        "component": "DholeConfigService",
+        "version": "1.13.4",
+        "observedDevelopVersion": "1.13.4"
+      },
+      {
+        "component": "DholeAuditLogsService",
+        "version": "1.6.3",
+        "observedDevelopVersion": "1.6.3"
+      },
+      {
+        "component": "DholeDataExtractionService",
+        "version": "1.9.3",
+        "observedDevelopVersion": "1.9.3"
+      },
+      {
+        "component": "DholePricingService",
+        "version": "1.35.25",
+        "observedDevelopVersion": "1.35.21"
+      },
+      {
+        "component": "DholeAIService",
+        "version": "1.9.3",
+        "observedDevelopVersion": "1.9.3"
+      },
+      {
+        "component": "DholeStorageService",
+        "version": "1.7.3",
+        "observedDevelopVersion": "1.7.3"
+      },
+      {
+        "component": "DholeReportsService",
+        "version": "1.8.5",
+        "observedDevelopVersion": "1.8.5"
+      },
+      {
+        "component": "DholeNotificationsService",
+        "version": "1.9.4",
+        "observedDevelopVersion": "1.9.4"
+      },
+      {
+        "component": "DholeContentService",
+        "version": "1.5.3",
+        "observedDevelopVersion": "1.5.3"
+      },
+      {
+        "component": "DholeAgentService",
+        "version": "1.6.2",
+        "observedDevelopVersion": "1.6.2"
+      },
+      {
+        "component": "DholeDynamicsConnectorService",
+        "version": "1.5.2",
+        "observedDevelopVersion": "1.5.2"
+      },
+      {
+        "component": "DholeCRMService",
+        "version": "1.48.0",
+        "observedDevelopVersion": "1.48.0"
+      },
+      {
+        "component": "DholeOperationsService",
+        "version": "0.52.0",
+        "observedDevelopVersion": "0.51.0"
+      },
+      {
+        "component": "DholeAnalyticsService",
+        "version": "0.10.2",
+        "observedDevelopVersion": "0.10.2"
+      }
+    ],
+    "observedDevelopVersions": {
+      "DholeSystem": "1.172.4",
+      "DholeWeb": "1.172.4",
+      "DholeApiGateway": "1.12.11",
+      "DholeAuthService": "1.31.3",
+      "DholeConfigService": "1.13.4",
+      "DholeAuditLogsService": "1.6.3",
+      "DholeDataExtractionService": "1.9.3",
+      "DholePricingService": "1.35.25",
+      "DholeAIService": "1.9.3",
+      "DholeStorageService": "1.7.3",
+      "DholeReportsService": "1.8.5",
+      "DholeNotificationsService": "1.9.4",
+      "DholeContentService": "1.5.3",
+      "DholeAgentService": "1.6.2",
+      "DholeDynamicsConnectorService": "1.5.2",
+      "DholeCRMService": "1.48.0",
+      "DholeOperationsService": "0.52.0",
+      "DholeAnalyticsService": "0.10.2"
+    },
+    "webCandidateSha": "77b195d055c59a98851ba1f040d96b41cca6aa2e",
+    "webPullRequest": 1304,
+    "operationsBackendUnchanged": true,
+    "restContractChanged": false,
+    "realtimeContractChanged": false,
+    "databaseMigration": false,
+    "testsAdded": 6,
+    "ciPassed": false,
+    "stagingVerified": false,
+    "productionAuthorized": false,
+    "rollback": "Revert coordinated PRs; no schema change."
   }
 }

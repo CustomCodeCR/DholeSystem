@@ -1,3 +1,8 @@
+## [1.172.5] - 2026-12-02 · DH-20261202-OPERATIONS-REVIEW-VERSION-CONFLICT
+
+- PATCH: recuperar conflictos de versión en solicitudes de revisión de Operations hacia Pricing mediante comparación fresca y reintento limitado a la misma huella comercial; preservar justificación, permisos y deduplicación existente.
+- Candidato DholeWeb y DholeSystem; CI y staging pendientes. No requiere migración ni cambio de contratos REST/realtime. Sin autorización de producción.
+
 ## [1.172.4] - 2026-12-02 · DH-20261202-SELLER-COMMERCIAL-CONTEXT-UNIT-WEIGHTS
 
 - PATCH: recuperar información logística para Ventas, distinguir fuentes y mantener intactos los importes de la revisión publicada.
