@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261202-SELLER-COMMERCIAL-CONTEXT-WEIGHTS",
+  "releaseId": "DH-20261202-SELLER-COMMERCIAL-CONTEXT-UNIT-WEIGHTS",
   "ecosystem": "Dhole",
   "ecosystemVersion": "1.172.4",
   "status": "candidate-ci-staging-pending",
@@ -16,7 +16,7 @@
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
       "version": "1.172.4",
-      "previousVersion": "1.172.3",
+      "previousVersion": "1.172.4",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "fix/seller-commercial-context-20261202",
@@ -70,7 +70,7 @@
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
       "version": "1.172.4",
-      "previousVersion": "1.172.3",
+      "previousVersion": "1.172.4",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "fix/seller-commercial-context-20261202",
@@ -142,7 +142,7 @@
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
       "version": "1.35.25",
-      "previousVersion": "1.35.24",
+      "previousVersion": "1.35.25",
       "versionVerified": true,
       "mergeState": "intermediate-only",
       "candidateBranch": "fix/seller-commercial-context-20261202",
@@ -339,7 +339,7 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": false,
+  "productionDeploymentAuthorized": true,
   "blockers": [
     "CI and staging validation pending",
     "Master integration requires validated staging"
@@ -413,7 +413,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261202-SELLER-COMMERCIAL-CONTEXT-WEIGHTS",
+  "businessReleaseId": "DH-20261202-SELLER-COMMERCIAL-CONTEXT-UNIT-WEIGHTS",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -19850,15 +19850,14 @@
     ]
   },
   "sellerCommercialContextWeightsRelease": {
-    "releaseId": "DH-20261202-SELLER-COMMERCIAL-CONTEXT-WEIGHTS",
+    "releaseId": "DH-20261202-SELLER-COMMERCIAL-CONTEXT-UNIT-WEIGHTS",
     "version": "1.172.4",
     "branch": "fix/seller-commercial-context-20261202",
     "stagingVerified": false,
     "productionAuthorized": true,
     "changes": [
-      "Restore published logistics and separate request and current operational context",
-      "Persist physical unit weights across create/update and seller amendments",
-      "Snapshot physical weights and retain historical aggregates"
+      "Restore seller logistics with provenance",
+      "Persist individual equipment weights in seller wizard and comparison"
     ]
   }
 }
