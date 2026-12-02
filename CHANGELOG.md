@@ -1,3 +1,7 @@
+## [1.180.0] - 2026-12-02
+
+- Coordinate Storage 1.8.0, Agent 1.7.0 and Content 1.6.0 transactional metadata-only change hints with Analytics 0.22.0. CI, remaining modules, owner reconciliation and staging pending. No activation or integration.
+
 ## [1.179.0] - 2026-12-02
 
 - Coordinate AI 1.10.0 and DataExtraction 1.10.0 transactional metadata-only job change producers with Analytics 0.21.0 contract allowlist. CI, source-owner reconciliation, remaining modules and staging pending. No activation or integration.

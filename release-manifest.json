@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.179.0",
+  "ecosystemVersion": "1.180.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.179.0",
+      "version": "1.180.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -170,17 +170,17 @@
     {
       "repository": "CustomCodeCR/DholeStorageService",
       "component": "DholeStorageService",
-      "version": "1.7.1",
+      "version": "1.8.0",
       "previousVersion": "1.7.1",
-      "versionVerified": false,
-      "mergeState": "prior-manifest-discrepancy",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
-      "developMergeSha": "23f44a57eb13d3488331640158ab4333029dbf0a",
+      "versionVerified": true,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "candidateSha": "10082d82801e567e1659d8d0f0d5079637e6a6af",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "observed-develop-ahead-of-prior-manifest",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.7.3",
       "previousObservedDevelopVersion": "1.7.1"
     },
@@ -221,34 +221,34 @@
     {
       "repository": "CustomCodeCR/DholeContentService",
       "component": "DholeContentService",
-      "version": "1.5.1",
+      "version": "1.6.0",
       "previousVersion": "1.5.1",
-      "versionVerified": false,
-      "mergeState": "prior-manifest-discrepancy",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
-      "developMergeSha": "ae9c65fd8b0d41d8d97041c8387be3be88387f88",
+      "versionVerified": true,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "candidateSha": "d52287d6886545b2e44028f61d6b9c0904d0acee",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "observed-develop-ahead-of-prior-manifest",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.5.3",
       "previousObservedDevelopVersion": "1.5.1"
     },
     {
       "repository": "CustomCodeCR/DholeAgentService",
       "component": "DholeAgentService",
-      "version": "1.6.1",
+      "version": "1.7.0",
       "previousVersion": "1.6.1",
-      "versionVerified": false,
-      "mergeState": "prior-manifest-discrepancy",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
-      "developMergeSha": "2beeeb8529459b4f634a70bfa017107174f251d1",
+      "versionVerified": true,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "candidateSha": "2e3a78430cec206d8de597657cad802145e15f4a",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "observed-develop-ahead-of-prior-manifest",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.6.2",
       "previousObservedDevelopVersion": "1.6.1"
     },
@@ -308,13 +308,13 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "previousVersion": "0.10.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "ae34b8d0df0f3cf6f20e885cd2eedba84aa5fb56",
+      "candidateSha": "997a67443b14178586ddc9f66fae26df83ed3591",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -339,7 +339,8 @@
     "Dynamics: owner-authorized connection/entity inventory, actual record import, company mapping, deletion handling and stream acceptance pending. Connection hints are not a financial dataset.",
     "Warehouse rejection receipts implemented; end-to-end ACK tests, operator review/replay, stream retention and source authorization remain unverified. Analytics and System PRs reported non-mergeable; resolve concurrent bases before integration.",
     "Analytics intermediate branch is six commits behind develop (deployment optimizations). Reconciliation attempt was blocked by tool; preserve current develop changes and do not integrate until reconciled.",
-    "User authorizes coordinated develop integration when complete; AI and DataExtraction owner reads, full write-path coverage, CI, other modules, branch reconciliation and staging validation remain outstanding. No production authorization."
+    "User authorizes coordinated develop integration when complete; AI and DataExtraction owner reads, full write-path coverage, CI, other modules, branch reconciliation and staging validation remain outstanding. No production authorization.",
+    "New owner feeds remain disabled pending CI, actual source-owner reads, complete write-path coverage, permissions and coordinated integration. Auth, AuditLogs, Notifications, Reports, Finance producers still outstanding."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -347,8 +348,8 @@
     "developComponentVersionsVerified": 18,
     "analyticsCandidateCI": {
       "status": "pending",
-      "sha": "ae34b8d0df0f3cf6f20e885cd2eedba84aa5fb56",
-      "previousSha": "979ccddc96e25814b0be52edb4f6e21366494820",
+      "sha": "997a67443b14178586ddc9f66fae26df83ed3591",
+      "previousSha": "ae34b8d0df0f3cf6f20e885cd2eedba84aa5fb56",
       "previousStatus": "unverified"
     },
     "webCandidateCI": {
@@ -437,6 +438,21 @@
       "status": "pending",
       "sha": "c8c226fb5d9a9d42491a3cd28268d21c40a498ae",
       "pr": 59
+    },
+    "storageCandidateCI": {
+      "status": "pending",
+      "sha": "10082d82801e567e1659d8d0f0d5079637e6a6af",
+      "pr": 29
+    },
+    "agentCandidateCI": {
+      "status": "pending",
+      "sha": "2e3a78430cec206d8de597657cad802145e15f4a",
+      "pr": 184
+    },
+    "contentCandidateCI": {
+      "status": "pending",
+      "sha": "d52287d6886545b2e44028f61d6b9c0904d0acee",
+      "pr": 49
     }
   },
   "releaseComponents": [
@@ -449,7 +465,10 @@
     "DholeConfigService",
     "DholeDynamicsConnectorService",
     "DholeAIService",
-    "DholeDataExtractionService"
+    "DholeDataExtractionService",
+    "DholeStorageService",
+    "DholeAgentService",
+    "DholeContentService"
   ],
   "changes": [
     "Cross-domain owner-authorized relationships with user-selectable approved edges.",
@@ -479,7 +498,8 @@
     "Persist warehouse rejection evidence before terminal ACK; unsupported contracts and identity conflicts stay pending. No raw malformed payloads or business facts copied. Consumer remains disabled.",
     "Add real Redis/PostgreSQL warehouse worker acceptance test on isolated CI stream, covering abandoned pending recovery, duplicate ACK, malformed rejection, conflicts and future contracts. Execution not yet confirmed.",
     "Add source-specific durable reconciliation leases, atomic exclusive claims, lease expiry recovery, fenced retry and bounded backoff; owner adapter and atomic projection completion pending.",
-    "Add opt-in AI and DataExtraction job change producers via existing transactional Outbox and isolated warehouse stream; Analytics allowlist expanded. No raw prompts, email bodies, documents or credentials."
+    "Add opt-in AI and DataExtraction job change producers via existing transactional Outbox and isolated warehouse stream; Analytics allowlist expanded. No raw prompts, email bodies, documents or credentials.",
+    "Add opt-in Storage, Agent and Content metadata-only transactional change hints via existing Outbox and isolated warehouse stream; Analytics allowlist expanded. Confidential entities excluded."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17380,7 +17400,7 @@
   },
   "analyticsCrossDomainStudio": {
     "status": "candidate",
-    "analyticsServiceVersion": "0.21.0",
+    "analyticsServiceVersion": "0.22.0",
     "productionDeployed": false,
     "masterAuthorized": false,
     "fullAcceptance": false,
@@ -17513,7 +17533,7 @@
           "enabled": false,
           "ci": "pending"
         },
-        "allOtherSources": "pending except partial Operations, Pricing, CRM, Config/SRM, Dynamics, AI and DataExtraction producers",
+        "allOtherSources": "pending except partial Operations, Pricing, CRM, Config/SRM, Dynamics, AI, DataExtraction, Storage, Agent and Content producers",
         "pricing": {
           "status": "partial-dirty-record-only",
           "version": "1.36.0",
@@ -17601,12 +17621,52 @@
           ],
           "ownerAcl": false,
           "ci": "pending"
+        },
+        "storage": {
+          "status": "partial-dirty-record-only",
+          "version": "1.8.0",
+          "sha": "10082d82801e567e1659d8d0f0d5079637e6a6af",
+          "pr": 29,
+          "enabled": false,
+          "entities": [
+            "file"
+          ],
+          "ownerAcl": false,
+          "ci": "pending"
+        },
+        "agent": {
+          "status": "partial-dirty-record-only",
+          "version": "1.7.0",
+          "sha": "2e3a78430cec206d8de597657cad802145e15f4a",
+          "pr": 184,
+          "enabled": false,
+          "entities": [
+            "execution",
+            "definition",
+            "schedule"
+          ],
+          "ownerAcl": false,
+          "ci": "pending"
+        },
+        "content": {
+          "status": "partial-dirty-record-only",
+          "version": "1.6.0",
+          "sha": "d52287d6886545b2e44028f61d6b9c0904d0acee",
+          "pr": 49,
+          "enabled": false,
+          "entities": [
+            "item",
+            "menu",
+            "campaign"
+          ],
+          "ownerAcl": false,
+          "ci": "pending"
         }
       },
       "task2": {
         "status": "partial-consumer-candidate",
-        "version": "0.21.0",
-        "sha": "ae34b8d0df0f3cf6f20e885cd2eedba84aa5fb56",
+        "version": "0.22.0",
+        "sha": "997a67443b14178586ddc9f66fae26df83ed3591",
         "enabled": false,
         "typedProjections": [
           "operations.cases",
@@ -17618,7 +17678,10 @@
           "Config/SRM",
           "Dynamics",
           "AI",
-          "DataExtraction"
+          "DataExtraction",
+          "Storage",
+          "Agent",
+          "Content"
         ],
         "ackAfterCommit": true,
         "reclaimsPending": true,
