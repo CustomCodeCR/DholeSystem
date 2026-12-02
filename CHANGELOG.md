@@ -1,3 +1,7 @@
+## [1.172.0] - 2026-12-02
+
+- Coordinate editable Origin shipment, transport, carrier and agent and remove repetitive shared panel; CI/staging pending.
+
 ## [1.171.1] - 2026-12-01
 
 - Coordinate shared operations read mode, explicit editing and legacy route hydration fix. CI and staging pending.
