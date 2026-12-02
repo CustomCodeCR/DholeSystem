@@ -1,3 +1,8 @@
+## [1.172.8] - 2026-12-02 · DH-20261202-ALL-IN-MULTIMODAL-ONLY
+
+- PATCH: ALL IN exclusivo de FCL multimodal; rutas directas conservan rubros y PDF desglosados aun con flags históricos incorrectos.
+- Release coordinado: System/Web 1.172.8 y Pricing 1.35.26. CI y staging pendientes; producción no autorizada.
+
 ## [1.172.7] - 2026-12-02 · DH-20261202-OPERATIONS-OPEN-REVIEW
 
 - PATCH: show existing open Operations/Pricing review even when operational changes modify the comparison fingerprint. Prevent competing requests and distinguish unsent evidence; retain existing review and ACLs.
