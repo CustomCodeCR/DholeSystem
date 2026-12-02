@@ -1,3 +1,12 @@
+## [1.172.9] - 2026-12-02 · DH-20261202-ALL-IN-MULTIMODAL-ONLY
+
+- PATCH: exigir POE Panamá y POD distinto de Panamá para ALL IN FCL, sin excepción por modalidad o etiqueta histórica; POE sintético de Panamá conserva la misma condición. CI y staging pendientes.
+
+## [1.172.8] - 2026-12-02 · DH-20261202-ALL-IN-MULTIMODAL-ONLY
+
+- PATCH: ALL IN exclusivo de FCL multimodal; rutas directas conservan rubros y PDF desglosados aun con flags históricos incorrectos.
+- Release coordinado: System/Web 1.172.8 y Pricing 1.35.26. CI y staging pendientes; producción no autorizada.
+
 ## [1.172.4] - 2026-12-02 · DH-20261202-SELLER-COMMERCIAL-CONTEXT-UNIT-WEIGHTS
 
 - PATCH: recuperar información logística de Ventas sin alterar la revisión publicada y guardar pesos individuales y agregados de FCL/FTL en creación, edición y modificación.
