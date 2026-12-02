@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261202-OPERATIONS-REALTIME-414",
+  "releaseId": "DH-20261202-OPERATIONS-OPEN-REVIEW",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.172.6",
+  "ecosystemVersion": "1.172.7",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/operations-review-version-conflict-20261202",
+    "develop": "fix/operations-open-review-20261202",
     "master": null
   },
-  "candidateBranch": "fix/operations-review-version-conflict-20261202",
+  "candidateBranch": "fix/operations-open-review-20261202",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.172.6",
-      "previousVersion": "1.172.4",
+      "version": "1.172.7",
+      "previousVersion": "1.172.6",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-review-version-conflict-20261202",
-      "developCandidateBranch": "fix/operations-review-version-conflict-20261202",
+      "candidateBranch": "fix/operations-open-review-20261202",
+      "developCandidateBranch": "fix/operations-open-review-20261202",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.172.4",
+      "observedDevelopVersion": "1.172.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -36,15 +36,15 @@
       "version": "1.12.12",
       "previousVersion": "1.12.11",
       "versionVerified": true,
-      "mergeState": "intermediate-only",
+      "mergeState": "develop-merged",
       "candidateBranch": "fix/operations-realtime-uri-414-20261202",
       "developCandidateBranch": "fix/operations-realtime-uri-414-20261202",
       "candidateSha": "a95013f079773f20a8f8ec0fbd79d8088fc557b2",
-      "developMergeSha": null,
+      "developMergeSha": "3a8fa458562daf8b67fe91cc5ad4f711fc66d2a3",
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.12.11",
+      "validationStatus": "develop-merge-verified; staging not reverified",
+      "observedDevelopVersion": "1.12.12",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -69,18 +69,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.172.6",
-      "previousVersion": "1.172.4",
+      "version": "1.172.7",
+      "previousVersion": "1.172.6",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-review-version-conflict-20261202",
-      "developCandidateBranch": "fix/operations-review-version-conflict-20261202",
-      "candidateSha": "4c25e35381511867073d456426457892e3a685c1",
+      "candidateBranch": "fix/operations-open-review-20261202",
+      "developCandidateBranch": "fix/operations-open-review-20261202",
+      "candidateSha": "083ee4b49ac5f8277844ab14b62f146ffc8bd57e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.172.4",
+      "observedDevelopVersion": "1.172.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -303,18 +303,18 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.52.1",
-      "previousVersion": "0.52.0",
+      "version": "0.52.2",
+      "previousVersion": "0.52.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-realtime-uri-414-20261202",
-      "developCandidateBranch": "fix/operations-realtime-uri-414-20261202",
-      "candidateSha": "ad2e523d2bb1edce53b97d16d4a92ad3b0603271",
+      "candidateBranch": "fix/operations-open-review-20261202",
+      "developCandidateBranch": "fix/operations-open-review-20261202",
+      "candidateSha": "74115744c7cc2444546875b2db4b0e4bac5adfe4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "0.52.0",
+      "observedDevelopVersion": "0.52.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -342,7 +342,7 @@
   "productionDeploymentAuthorized": false,
   "blockers": [
     "CI and authenticated staging validation pending",
-    "Backend ticket endpoint must deploy before Web client",
+    "Open requests retain immutable evidence; new differences are not submitted until current review closes",
     "Production not authorized"
   ],
   "validationEvidence": {
@@ -353,13 +353,12 @@
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
-    "DholeOperationsService",
-    "DholeApiGateway"
+    "DholeOperationsService"
   ],
   "changes": [
-    "Preserve commercial review version-conflict recovery from 1.172.5.",
-    "Exchange long JWT via POST Authorization header for opaque one-use 60-second Redis ticket; keep WebSocket URL under 200 characters and revalidate JWT in Operations.",
-    "Omit query credentials from gateway WebSocket logs."
+    "Expose open Pricing request independently of current fingerprint and bounded history.",
+    "Preserve unsent justification and show pending state; avoid competing POSTs and reconcile conflicts.",
+    "Retain 414 ticket and version conflict corrections."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -416,7 +415,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261202-OPERATIONS-REALTIME-414",
+  "businessReleaseId": "DH-20261202-OPERATIONS-OPEN-REVIEW",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1236,20 +1235,16 @@
   },
   "versionChanges": {
     "DholeSystem": {
-      "from": "1.172.4",
-      "to": "1.172.6"
+      "from": "1.172.6",
+      "to": "1.172.7"
     },
     "DholeWeb": {
-      "from": "1.172.4",
-      "to": "1.172.6"
+      "from": "1.172.6",
+      "to": "1.172.7"
     },
     "DholeOperationsService": {
-      "from": "0.52.0",
-      "to": "0.52.1"
-    },
-    "DholeApiGateway": {
-      "from": "1.12.11",
-      "to": "1.12.12"
+      "from": "0.52.1",
+      "to": "0.52.2"
     }
   },
   "pricingP7EditRelease": {
@@ -20031,5 +20026,29 @@
     "stagingVerified": false,
     "productionAuthorized": false,
     "rollback": "Revert coordinated release; legacy authentication retained for rollback."
+  },
+  "operationsOpenReviewRelease": {
+    "releaseId": "DH-20261202-OPERATIONS-OPEN-REVIEW",
+    "version": "1.172.7",
+    "pullRequests": {
+      "DholeWeb": 1305,
+      "DholeOperationsService": 120
+    },
+    "componentHeads": {
+      "DholeWeb": "083ee4b49ac5f8277844ab14b62f146ffc8bd57e",
+      "DholeOperationsService": "74115744c7cc2444546875b2db4b0e4bac5adfe4"
+    },
+    "previousDevelopMerges": {
+      "DholeWeb": "6bd18edee5b16146ad2935a05a6aa06d1c034e20",
+      "DholeSystem": "1413b933662dd1857b7a6269fb080132232bd4fe",
+      "DholeOperationsService": "41ba61f274dfce823b1a419884a6415d24c6c0f6",
+      "DholeApiGateway": "3a8fa458562daf8b67fe91cc5ad4f711fc66d2a3"
+    },
+    "restContract": "additive openReview metadata; existing conflict code retained",
+    "realtime": "refresh existing comparison on invalidation; preserve existing outbox and immutable review",
+    "databaseMigration": false,
+    "ciPassed": false,
+    "stagingVerified": false,
+    "productionAuthorized": false
   }
 }
