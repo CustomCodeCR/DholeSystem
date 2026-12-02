@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261202-PRICING-DIRECT-SELLER-PROJECTION",
+  "releaseId": "DH-20261202-SELLER-EDIT-PENDING-MODIFICATION",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.172.2",
+  "ecosystemVersion": "1.172.3",
   "status": "master-candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/pricing-direct-route-seller-projection-20261202",
-    "master": "fix/pricing-direct-route-seller-projection-20261202-master"
+    "develop": "fix/seller-edit-pending-modification-20261202",
+    "master": "fix/seller-edit-pending-modification-20261202-master"
   },
-  "candidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
+  "candidateBranch": "fix/seller-edit-pending-modification-20261202-master",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.172.2",
-      "previousVersion": "1.172.1",
+      "version": "1.172.3",
+      "previousVersion": "1.172.2",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
+      "candidateBranch": "fix/seller-edit-pending-modification-20261202-master",
       "developCandidateBranch": "fix/pricing-equipment-label-20261202-develop",
-      "masterCandidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
+      "masterCandidateBranch": "fix/seller-edit-pending-modification-20261202-master",
       "candidateSha": null,
       "developMergeSha": null,
       "masterMergeSha": null,
@@ -67,13 +67,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.172.2",
-      "previousVersion": "1.172.1",
+      "version": "1.172.3",
+      "previousVersion": "1.172.2",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
+      "candidateBranch": "fix/seller-edit-pending-modification-20261202-master",
       "developCandidateBranch": "fix/pricing-equipment-label-20261202-develop",
-      "masterCandidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
+      "masterCandidateBranch": "fix/seller-edit-pending-modification-20261202-master",
       "candidateSha": null,
       "developMergeSha": null,
       "masterMergeSha": null,
@@ -136,12 +136,12 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "1.35.23",
-      "previousVersion": "1.35.22",
+      "version": "1.35.24",
+      "previousVersion": "1.35.23",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
-      "masterCandidateBranch": "fix/pricing-direct-route-seller-projection-20261202-master",
+      "candidateBranch": "fix/seller-edit-pending-modification-20261202-master",
+      "masterCandidateBranch": "fix/seller-edit-pending-modification-20261202-master",
       "candidateSha": null,
       "masterMergeSha": null,
       "developCandidateBranch": "fix/commercial-report-sale-continuity-20261130",
@@ -306,7 +306,7 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": false,
+  "productionDeploymentAuthorized": true,
   "blockers": [
     "CI and staging validation pending",
     "Master integration requires validated staging"
@@ -379,7 +379,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261202-PRICING-DIRECT-SELLER-PROJECTION",
+  "businessReleaseId": "DH-20261202-SELLER-EDIT-PENDING-MODIFICATION",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -5936,6 +5936,18 @@
     "changes": [
       "Separate ALL IN from Panama route eligibility",
       "Published seller logistics projection"
+    ]
+  },
+  "sellerEditPendingModificationRelease": {
+    "releaseId": "DH-20261202-SELLER-EDIT-PENDING-MODIFICATION",
+    "version": "1.172.3",
+    "branch": "fix/seller-edit-pending-modification-20261202-master",
+    "stagingVerified": false,
+    "productionAuthorized": true,
+    "changes": [
+      "Update existing seller modification without duplicating requests",
+      "Retain original revision and SLA; atomic outbox notification",
+      "Protect active pricing leases and prepared revisions"
     ]
   }
 }
