@@ -1,3 +1,8 @@
+## [1.172.7] - 2026-12-02 · DH-20261202-OPERATIONS-OPEN-REVIEW
+
+- PATCH: show existing open Operations/Pricing review even when operational changes modify the comparison fingerprint. Prevent competing requests and distinguish unsent evidence; retain existing review and ACLs.
+- Coordinated release: System/Web 1.172.7 and Operations 0.52.2. CI and staging pending.
+
 ## [1.172.6] - 2026-12-02 · DH-20261202-OPERATIONS-REALTIME-414
 
 - PATCH: replace long Operations WebSocket JWT query with short one-use Redis ticket, JWT validation and existing case ACLs; redact query credentials in Gateway logs. Retains commercial review conflict recovery from candidate 1.172.5.
