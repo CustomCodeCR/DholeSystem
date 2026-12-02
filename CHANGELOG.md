@@ -1,3 +1,7 @@
+## [1.178.0] - 2026-12-02
+
+- Coordinate Analytics 0.20.0 durable fenced reconciliation queue. Analytics 0.19.2 real Redis/PostgreSQL CI passed. Owner adapters, atomic completion, new CI, staging and branch reconciliation pending. No activation, merge or deployment.
+
 ## [1.177.2] - 2026-12-02
 
 - Coordinate Analytics 0.19.2 isolated real Redis/PostgreSQL worker acceptance test. Dynamics 1.6.0 four CI workflows passed; new Analytics and System CI, staging and base reconciliation pending. No activation, merge or deployment.
