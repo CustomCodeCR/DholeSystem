@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.182.0",
+  "ecosystemVersion": "1.183.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.182.0",
+      "version": "1.183.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -291,18 +291,18 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.52.0",
+      "version": "0.53.0",
       "previousVersion": "0.49.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "a4fda417a39b4c0aabb3714cb4cc77492624bd01",
+      "candidateSha": "ddc6aa0ab050c5870bb5ec34de088a82a2d223a5",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-and-base-reconciliation-pending",
-      "observedDevelopVersion": "0.49.2",
+      "validationStatus": "candidate-ci-staging-pending",
+      "observedDevelopVersion": "0.52.1",
       "previousObservedDevelopVersion": "0.49.1"
     },
     {
@@ -341,7 +341,8 @@
     "Analytics intermediate branch is six commits behind develop (deployment optimizations). Reconciliation attempt was blocked by tool; preserve current develop changes and do not integrate until reconciled.",
     "User authorizes coordinated develop integration when complete; AI and DataExtraction owner reads, full write-path coverage, CI, other modules, branch reconciliation and staging validation remain outstanding. No production authorization.",
     "New owner feeds remain disabled pending CI, actual source-owner reads, complete write-path coverage, permissions and coordinated integration. Auth, AuditLogs, Notifications, Reports, Finance producers still outstanding.",
-    "Fifteen of sixteen logical modules have partial producers only. Finance facts, owner reconciliation, all write paths, permissions, current CI and coordinated staging remain outstanding."
+    "Fifteen of sixteen logical modules have partial producers only. Finance facts, owner reconciliation, all write paths, permissions, current CI and coordinated staging remain outstanding.",
+    "Operations baseline requires authorized company/run configuration, active realtime producer, consumer, CI and staging. Legacy rejected records and tombstones still require owner resolution."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -359,7 +360,8 @@
     },
     "operationsCandidateCI": {
       "status": "pending",
-      "sha": "a4fda417a39b4c0aabb3714cb4cc77492624bd01"
+      "sha": "ddc6aa0ab050c5870bb5ec34de088a82a2d223a5",
+      "previousSha": "a4fda417a39b4c0aabb3714cb4cc77492624bd01"
     },
     "observedDevelopVersions": {
       "DholeSystem": "1.162.4",
@@ -526,7 +528,8 @@
     "Add opt-in AI and DataExtraction job change producers via existing transactional Outbox and isolated warehouse stream; Analytics allowlist expanded. No raw prompts, email bodies, documents or credentials.",
     "Add opt-in Storage, Agent and Content metadata-only transactional change hints via existing Outbox and isolated warehouse stream; Analytics allowlist expanded. Confidential entities excluded.",
     "Add opt-in Auth role/scope, AuditLogs create-only, Reports and Notifications metadata hints via transactional Outbox and isolated warehouse stream. No user/session, recipient, audit or tracking payloads.",
-    "Add four owner-authorized live Studio datasets for Agent, Content and Reports using verified existing API contracts and safe typed fields; not warehouse projections or historical backfill."
+    "Add four owner-authorized live Studio datasets for Agent, Content and Reports using verified existing API contracts and safe typed fields; not warehouse projections or historical backfill.",
+    "Add explicit-company resumable Operations baseline scan, transactional outbox checkpoints and rejection evidence. Scan is not confirmed warehouse delivery; no old revisions synthesized."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17554,8 +17557,8 @@
       "task1": {
         "status": "partial",
         "operations": {
-          "version": "0.52.0",
-          "sha": "a4fda417a39b4c0aabb3714cb4cc77492624bd01",
+          "version": "0.53.0",
+          "sha": "ddc6aa0ab050c5870bb5ec34de088a82a2d223a5",
           "entity": "cases",
           "enabled": false,
           "ci": "pending"
@@ -17787,6 +17790,20 @@
         "backoff": true,
         "ownerAdapters": false,
         "atomicCompletion": false,
+        "ci": "pending"
+      },
+      "task3": {
+        "status": "partial-operations-baseline",
+        "owner": "DholeOperationsService",
+        "version": "0.53.0",
+        "sha": "ddc6aa0ab050c5870bb5ec34de088a82a2d223a5",
+        "enabled": false,
+        "explicitCompany": true,
+        "checkpoint": true,
+        "atomicOutbox": true,
+        "rejectionEvidence": true,
+        "olderRevisionsReconstructed": false,
+        "actualImport": false,
         "ci": "pending"
       }
     },

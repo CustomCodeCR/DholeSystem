@@ -1,3 +1,7 @@
+## [1.183.0] - 2026-12-02
+
+- Coordinate Operations 0.53.0 resumable company-scoped baseline backfill. Analytics 0.24.0 retained. Owner-authorized activation, historical coverage, CI and staging pending. No integration or deployment.
+
 ## [1.182.0] - 2026-12-02
 
 - Coordinate Analytics 0.24.0 live Agent definitions/schedules, Content campaigns and Reports templates using existing owner-authorized APIs. CI, warehouse reconciliation, permissions acceptance, Finance and staging pending. No integration or deployment.
