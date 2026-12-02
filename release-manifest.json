@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.177.0",
+  "ecosystemVersion": "1.177.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.177.0",
+      "version": "1.177.1",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -308,13 +308,13 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.19.0",
+      "version": "0.19.1",
       "previousVersion": "0.10.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "a5e80bc7390075617664ea52b0c8eb60e1bb385e",
+      "candidateSha": "b7f0c189b2a7e3d15024671759934991ea0fa1d8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -337,7 +337,8 @@
     "CRM capture disabled by default; existing realtime publisher requires its own flags, dedicated consumer and owner ACL absent, full entity coverage and CI/staging pending.",
     "Config/SRM producer disabled; EF tracked-write coverage only, owner resolution and authorization, analytics consumer, actual Redis isolation and CI/staging pending.",
     "Warehouse consumer remains disabled; real end-to-end stream tests, producer ACL/isolation, stream retention and conflict/dead-letter handling, owner reconciliation and authorization pending. Dirty receipts are not data warehouse business facts.",
-    "Dynamics: owner-authorized connection/entity inventory, actual record import, company mapping, deletion handling and stream acceptance pending. Connection hints are not a financial dataset."
+    "Dynamics: owner-authorized connection/entity inventory, actual record import, company mapping, deletion handling and stream acceptance pending. Connection hints are not a financial dataset.",
+    "Warehouse rejection receipts implemented; end-to-end ACK tests, operator review/replay, stream retention and source authorization remain unverified. Analytics and System PRs reported non-mergeable; resolve concurrent bases before integration."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -345,10 +346,9 @@
     "developComponentVersionsVerified": 18,
     "analyticsCandidateCI": {
       "status": "pending",
-      "sha": "a5e80bc7390075617664ea52b0c8eb60e1bb385e",
-      "previousSha": "3e0fd251caae0fd87041cfff5c5cda9da3341901",
-      "previousStatus": "success",
-      "previousUrl": "https://github.com/CustomCodeCR/DholeAnalyticsService/actions/runs/46916980000/job/143587581875"
+      "sha": "b7f0c189b2a7e3d15024671759934991ea0fa1d8",
+      "previousSha": "a5e80bc7390075617664ea52b0c8eb60e1bb385e",
+      "previousStatus": "unverified"
     },
     "webCandidateCI": {
       "status": "pending",
@@ -450,7 +450,8 @@
     "Opt-in PostgreSQL CRM dirty-record capture for twelve entity tables including direct SQL; existing durable outbox, dedicated ingestion stream, no personal data or inferred tenant.",
     "Config/SRM opt-in transactional dirty-record capture for catalog groups/items, supplier routes, followups and route audits; bank records excluded; isolated ingestion and bounded retries.",
     "Analytics opt-in Redis consumer with typed projection dispatch, allowlisted dirty-record receipts, ACK after commit and pending reclaim; Config strict analyzer fix.",
-    "Dynamics transactional sync-connection change hints and Analytics allowlist integration; no Dataverse facts or tenant inference. Prior consumer and corrected Config CI passed."
+    "Dynamics transactional sync-connection change hints and Analytics allowlist integration; no Dataverse facts or tenant inference. Prior consumer and corrected Config CI passed.",
+    "Persist warehouse rejection evidence before terminal ACK; unsupported contracts and identity conflicts stay pending. No raw malformed payloads or business facts copied. Consumer remains disabled."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17351,7 +17352,7 @@
   },
   "analyticsCrossDomainStudio": {
     "status": "candidate",
-    "analyticsServiceVersion": "0.17.0",
+    "analyticsServiceVersion": "0.19.1",
     "productionDeployed": false,
     "masterAuthorized": false,
     "fullAcceptance": false,
@@ -17549,8 +17550,8 @@
       },
       "task2": {
         "status": "partial-consumer-candidate",
-        "version": "0.19.0",
-        "sha": "a5e80bc7390075617664ea52b0c8eb60e1bb385e",
+        "version": "0.19.1",
+        "sha": "b7f0c189b2a7e3d15024671759934991ea0fa1d8",
         "enabled": false,
         "typedProjections": [
           "operations.cases",
@@ -17566,7 +17567,13 @@
         "reclaimsPending": true,
         "ownerReconciliation": false,
         "realStreamAcceptance": false,
-        "ci": "pending"
+        "ci": "pending",
+        "durableRejectionEvidence": true,
+        "terminalAckAfterCommit": true,
+        "conflictsRemainPending": true,
+        "unsupportedRemainPending": true,
+        "rawPayloadRetained": false,
+        "operatorReplay": false
       }
     }
   }

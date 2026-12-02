@@ -1,3 +1,7 @@
+## [1.177.1] - 2026-12-02
+
+- Coordinate Analytics 0.19.1 durable warehouse rejection evidence and terminal ACK safety. Unsupported contracts, conflicts and transient failures remain pending. No activation, merge or deployment. CI, staging and coordinated base reconciliation pending.
+
 ## [1.177.0] - 2026-12-02
 
 - Coordinate Dynamics 1.6.0 connection-level sync hints and Analytics 0.19.0 receipt allowlist. Config 1.14.1 and prior Analytics 0.18.0 CI passed; current Analytics and Dynamics CI pending. No activation, integration, staging or deployment.
