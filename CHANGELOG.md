@@ -1,3 +1,8 @@
+## [1.172.2] - 2026-12-02 · DH-20261202-PRICING-DIRECT-SELLER-PROJECTION
+
+- PATCH: separar ALL IN de la ruta real vía Panamá y proyectar campos comerciales autorizados de la revisión publicada del vendedor.
+- Promoción selectiva del candidato 1.172.2; validación CI y staging requerida.
+
 ## [1.172.1] - 2026-12-02
 
 - PATCH: Pricing request equipment catalog labels; coordinated DholeWeb and DholeSystem release; CI/staging pending. Master backport preserves production baseline.
