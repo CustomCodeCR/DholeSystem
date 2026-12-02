@@ -1,3 +1,7 @@
+## [1.172.1] - 2026-12-02
+
+- PATCH: Pricing request equipment catalog labels; coordinated DholeWeb and DholeSystem release; CI/staging pending. Master backport preserves production baseline.
+
 ## [1.172.0] - 2026-12-02
 
 - Coordinate editable Origin shipment, transport, carrier and agent and remove repetitive shared panel; CI/staging pending.
