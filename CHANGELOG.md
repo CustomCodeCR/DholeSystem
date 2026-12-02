@@ -1,3 +1,7 @@
+## [1.185.1] - 2026-12-02
+
+- Correct Analytics scope: DHOLE has no independent Finance module. Keep CRM-owned credit and contract datasets, and existing commercial financial measures. Remove standalone accounting integration as an acceptance gate; retain existing-source reconciliation, permissions, CI and staging gates.
+
 ## [1.185.0] - 2026-12-02
 
 - Coordinate CRM 1.50.0 and Analytics 0.25.0 live owner-authorized credit limits and contracts. Currency-specific credit, current effective account access, no accounting balances inferred. CI, full warehouse reconciliation, Dynamics financial mapping and staging pending.

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.185.0",
+  "ecosystemVersion": "1.185.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.185.0",
+      "version": "1.185.1",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -377,7 +377,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Full BI acceptance incomplete: universal historical projections/backfill, full Finance/Dynamics and business field coverage, unsupported formula queries above 5,000 rows, lookup indexes above their bounded budget, universal one-to-many/many-to-many modeling, collaborative editing, scheduled reports and alerts, AI, and authenticated staging/realtime validation remain pending. Supported incremental queries have bounded row/time/cardinality budgets; million-row load testing and consistent cross-page snapshots remain unverified.",
+    "Full BI acceptance incomplete: universal historical projections/backfill, owner-authorized Dynamics and existing business field coverage, unsupported formula queries above 5,000 rows, lookup indexes above their bounded budget, universal one-to-many/many-to-many modeling, collaborative editing, scheduled reports and alerts, AI, and authenticated staging/realtime validation remain pending. Supported incremental queries have bounded row/time/cardinality budgets; million-row load testing and consistent cross-page snapshots remain unverified.",
     "Pricing event contract lacks owner-verified company and sale-version identity; do not invent historical financial facts.",
     "Auth and Config observed develop versions ahead of previous manifest; preserve previous declared versions for unchanged components per release gate.",
     "Develop versions advanced concurrently across all 18 components; reconcile branch bases and updated manifest declarations before integration. No force push or overwrite of existing changes.",
@@ -387,15 +387,11 @@
     "Config/SRM producer disabled; EF tracked-write coverage only, owner resolution and authorization, analytics consumer, actual Redis isolation and CI/staging pending.",
     "Warehouse consumer remains disabled; real end-to-end stream tests, producer ACL/isolation, stream retention and conflict/dead-letter handling, owner reconciliation and authorization pending. Dirty receipts are not data warehouse business facts.",
     "Dynamics: owner-authorized connection/entity inventory, actual record import, company mapping, deletion handling and stream acceptance pending. Connection hints are not a financial dataset.",
-    "Warehouse rejection receipts implemented; end-to-end ACK tests, operator review/replay, stream retention and source authorization remain unverified. Analytics and System PRs reported non-mergeable; resolve concurrent bases before integration.",
-    "Analytics intermediate branch is six commits behind develop (deployment optimizations). Reconciliation attempt was blocked by tool; preserve current develop changes and do not integrate until reconciled.",
     "User authorizes coordinated develop integration when complete; AI and DataExtraction owner reads, full write-path coverage, CI, other modules, branch reconciliation and staging validation remain outstanding. No production authorization.",
-    "New owner feeds remain disabled pending CI, actual source-owner reads, complete write-path coverage, permissions and coordinated integration. Auth, AuditLogs, Notifications, Reports, Finance producers still outstanding.",
-    "Fifteen of sixteen logical modules have partial producers only. Finance facts, owner reconciliation, all write paths, permissions, current CI and coordinated staging remain outstanding.",
     "Operations baseline requires authorized company/run configuration, active realtime producer, consumer, CI and staging. Legacy rejected records and tombstones still require owner resolution.",
-    "Reconciled Analytics and Operations on current develop in new intermediate branches; CI and staging unverified. Older or same-version divergent component candidates must be reconciled separately: DholeApiGateway, DholeWeb, DholeCRMService. No merge authorized for incomplete candidate.",
     "Web and CRM code reconciled; Gateway ancestry verified. CI, staging and functional source-owner work remain outstanding.",
-    "Finance CRM credit reads implemented in candidate; actual Dynamics ledger/invoice/receivables mapping and effective accounting ACL not yet verified. Historical warehouse materialization and cross-domain reconciliation remain incomplete."
+    "15 of 15 existing logical modules have partial producer candidates; full owner-authorized historical materialization, reconciliation, write-path coverage and effective record ACL remain incomplete.",
+    "Current candidate PRs: Analytics #12, CRM #212 and Web #1306 mergeable on last read; System #1067 and Operations #121 non-mergeable on last read. No current commit CI run confirmed; staging not validated. Do not bypass mandatory checks."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -586,7 +582,8 @@
     "Add explicit-company resumable Operations baseline scan, transactional outbox checkpoints and rejection evidence. Scan is not confirmed warehouse delivery; no old revisions synthesized.",
     "Preserve concurrent develop deployment and Operations security changes; update Analytics and Operations candidates without rewriting original branches. Preserve prior release evidence and component discrepancies.",
     "Reconcile Web dashboard studio and CRM capture against current develop; Gateway prior candidate is already an ancestor of develop. Preserve concurrent fixes and higher versions.",
-    "CRM owner-scoped approved credit limits and contracts available as four live Studio datasets, with currency segregation and effective account visibility. No accounting balance implied."
+    "CRM owner-scoped approved credit limits and contracts available as four live Studio datasets, with currency segregation and effective account visibility. No accounting balance implied.",
+    "Correct Analytics scope: no independent Finance module or accounting ledger requirement. Keep CRM-owned live credit datasets; require existing-module coverage, mandatory CI and coordinated staging."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17624,7 +17621,7 @@
           "enabled": false,
           "ci": "pending"
         },
-        "allOtherSources": "Finance pending; other fifteen logical modules have partial producer candidates only",
+        "allOtherSources": "All 15 existing logical modules have partial producer candidates; SRM is owned by Config. Standalone Finance is outside scope.",
         "pricing": {
           "status": "partial-dirty-record-only",
           "version": "1.36.0",
@@ -17641,8 +17638,8 @@
         },
         "crm": {
           "status": "partial-dirty-record-only",
-          "version": "1.48.0",
-          "sha": "7c5a42a094be7790ff256d3219e53f8182477309",
+          "version": "1.50.0",
+          "sha": "4a64633022c889a10808c32d1295643e1f6f9c10",
           "enabled": false,
           "entities": [
             "account",
@@ -17659,7 +17656,8 @@
             "account-assignment"
           ],
           "ownerAcl": false,
-          "ci": "pending"
+          "ci": "pending",
+          "creditReadAcl": "current effective CRM scopes and account visibility for live credit datasets only"
         },
         "configSrm": {
           "status": "partial-dirty-record-only",
@@ -17802,20 +17800,12 @@
           ],
           "ownerAcl": false,
           "ci": "pending"
-        },
-        "finance": {
-          "status": "partial-live-credit-and-contracts",
-          "source": "DholeCRMService",
-          "sha": "4a64633022c889a10808c32d1295643e1f6f9c10",
-          "ledger": "unverified",
-          "warehouseProducer": "credit hints already captured by CRM",
-          "ci": "pending"
         }
       },
       "task2": {
         "status": "partial-consumer-candidate",
-        "version": "0.23.0",
-        "sha": "0da2ee806f565416bb23aab7f30127aafaab8c51",
+        "version": "0.25.0",
+        "sha": "775bee777f2dea2ec79ebdf695fcdd9a1d3971b8",
         "enabled": false,
         "typedProjections": [
           "operations.cases",
@@ -17891,7 +17881,7 @@
     },
     "webVersion": "1.173.0",
     "financeLive": {
-      "status": "partial-candidate",
+      "status": "crm-owned-live-datasets-candidate",
       "owner": "DholeCRMService",
       "datasets": [
         "crm.credit.usd",
@@ -17903,7 +17893,16 @@
       "accountingBalance": false,
       "ledger": false,
       "warehouseBackfill": false,
-      "ci": "pending"
+      "ci": "pending",
+      "scope": "CRM credit limits and contracts only; not a separate service"
+    },
+    "scopeCorrection": {
+      "standaloneFinanceRequired": false,
+      "accountingLedgerRequired": false,
+      "existingModuleDataRequired": true,
+      "logicalModules": 15,
+      "reason": "User confirmed no standalone Finance module exists. Retain real owner-authorized CRM credit data and existing commercial financial data; no new accounting system requested.",
+      "developIntegrationRequested": true
     }
   },
   "previousDeploymentRunnerPoolBaseline": {

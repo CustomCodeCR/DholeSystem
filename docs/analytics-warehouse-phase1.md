@@ -27,3 +27,7 @@ Analytics 0.18.0 adds opt-in warehouse Redis consumer and durable change receipt
 ## Dynamics follow-up — 1.177.0
 
 Dynamics 1.6.0 adds a connection-level dirty hint only when a delta page inserts new sync_changes, in the same transaction as its checkpoint. It reuses the job outbox and protects pending rows from ordinary job purge. Analytics 0.19.0 accepts only the sync-connection hint; actual business data must come through owner-authorized connection/entity feeds. Both analytics and existing realtime flags are required. PR #37 is draft. Prior Analytics 0.18.0 and Config 1.14.1 CI passed; current CI and staging pending. No merge or deployment.
+
+## Scope correction — 1.185.1
+
+DHOLE has 15 existing logical source modules in this Analytics scope (SRM owned by Config). There is no standalone Finance module, and no new accounting ledger or independent Finance service is required. CRM credit and contract datasets remain CRM-owned, and Pricing commercial amounts remain Pricing-owned. Dynamics coverage is limited to existing owner-authorized business data; no accounting facts may be inferred. This scope correction does not mark warehouse tasks complete or waive CI, permissions, or staging validation.
