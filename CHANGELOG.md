@@ -1,3 +1,7 @@
+## [1.184.0] - 2026-12-02
+
+- Coordinate reconciled Web 1.173.0 and CRM 1.49.0; retain Gateway develop 1.12.12 without reverting newer changes. CI, warehouse completeness and staging pending.
+
 ## [1.183.1] - 2026-12-02
 
 - Reconcile Analytics 0.24.1 and Operations 0.53.1 against develop, preserving concurrent deployments and security fixes. Preserve prior release evidence and component discrepancies; CI, incomplete source adapters and staging still outstanding. No integration or deployment.
