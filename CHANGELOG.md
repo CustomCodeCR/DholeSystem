@@ -1,3 +1,7 @@
+## [1.172.1] - 2026-12-02
+
+- PATCH: Pricing request equipment catalog labels; coordinated DholeWeb and DholeSystem release; CI/staging pending. Master backport preserves production baseline.
+
 ## [1.162.5] - 2026-12-01
 
 - Prepare a selective production optimization candidate without promoting unrelated develop business features. Record actual staging evidence and partial backport status; preserve exclusive host lease and F10 production gate. No master integration or production deployment yet.
