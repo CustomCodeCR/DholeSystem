@@ -1,3 +1,99 @@
+## [1.183.1] - 2026-12-02
+
+- Reconcile Analytics 0.24.1 and Operations 0.53.1 against develop, preserving concurrent deployments and security fixes. Preserve prior release evidence and component discrepancies; CI, incomplete source adapters and staging still outstanding. No integration or deployment.
+
+## [1.183.0] - 2026-12-02
+
+- Coordinate Operations 0.53.0 resumable company-scoped baseline backfill. Analytics 0.24.0 retained. Owner-authorized activation, historical coverage, CI and staging pending. No integration or deployment.
+
+## [1.182.0] - 2026-12-02
+
+- Coordinate Analytics 0.24.0 live Agent definitions/schedules, Content campaigns and Reports templates using existing owner-authorized APIs. CI, warehouse reconciliation, permissions acceptance, Finance and staging pending. No integration or deployment.
+
+## [1.181.0] - 2026-12-02
+
+- Coordinate Auth 1.32.0, AuditLogs 1.7.0, Reports 1.9.0 and Notifications 1.10.0 metadata-only producers with Analytics 0.23.0. Finance, reconciliation, permissions, CI and staging pending. No activation or integration.
+
+## [1.180.0] - 2026-12-02
+
+- Coordinate Storage 1.8.0, Agent 1.7.0 and Content 1.6.0 transactional metadata-only change hints with Analytics 0.22.0. CI, remaining modules, owner reconciliation and staging pending. No activation or integration.
+
+## [1.179.0] - 2026-12-02
+
+- Coordinate AI 1.10.0 and DataExtraction 1.10.0 transactional metadata-only job change producers with Analytics 0.21.0 contract allowlist. CI, source-owner reconciliation, remaining modules and staging pending. No activation or integration.
+
+## [1.178.0] - 2026-12-02
+
+- Coordinate Analytics 0.20.0 durable fenced reconciliation queue. Analytics 0.19.2 real Redis/PostgreSQL CI passed. Owner adapters, atomic completion, new CI, staging and branch reconciliation pending. No activation, merge or deployment.
+
+## [1.177.2] - 2026-12-02
+
+- Coordinate Analytics 0.19.2 isolated real Redis/PostgreSQL worker acceptance test. Dynamics 1.6.0 four CI workflows passed; new Analytics and System CI, staging and base reconciliation pending. No activation, merge or deployment.
+
+## [1.177.1] - 2026-12-02
+
+- Coordinate Analytics 0.19.1 durable warehouse rejection evidence and terminal ACK safety. Unsupported contracts, conflicts and transient failures remain pending. No activation, merge or deployment. CI, staging and coordinated base reconciliation pending.
+
+## [1.177.0] - 2026-12-02
+
+- Coordinate Dynamics 1.6.0 connection-level sync hints and Analytics 0.19.0 receipt allowlist. Config 1.14.1 and prior Analytics 0.18.0 CI passed; current Analytics and Dynamics CI pending. No activation, integration, staging or deployment.
+
+## [1.176.0] - 2026-12-02
+
+- Coordinate Analytics 0.18.0 warehouse ingestion candidate and Config 1.14.1 strict test analyzer fix. Consumer and reconciliation receipts implemented, disabled by default; owner reconciliation, actual stream integration, CI and staging pending. No merge or deployment.
+
+## [1.175.0] - 2026-12-02
+
+- Coordinate Config 1.14.0 and SRM transactional analytics change capture; no banking payloads or authorization grants. Five logical modules with partial producers across four services. CI and staging pending; no activation, merge or deployment.
+
+## [1.174.0] - 2026-12-01
+
+- Coordinate CRM 1.48.0 opt-in transactional dirty-record capture for twelve tables. Pricing 1.36.0 CI passed (version, build-test, acceptance-continuity); CRM and System CI pending. No activation, consumer, owner ACL, historical reconciliation or staging acceptance. No merge or deployment.
+
+## [1.173.0] - 2026-12-01
+
+- Coordinate Pricing 1.36.0 opt-in rate/cost dirty-record producer with existing Operations 0.52.0 and Analytics 0.17.0 candidates. No financial projection, company inference or activation. CI, full producer coverage, consumer, owner ACL, historical reconciliation and staging pending. No merge or deployment.
+
+## [1.172.0] - 2026-12-01
+
+- Coordinate Operations 0.52.0 opt-in case snapshot producer with Analytics 0.17.0 persistence and Web 1.171.0 unchanged. Stable company/case/version event identity, transactional Outbox, isolated Redis routing; no consumer, historical backfill, deletion handling or publication enabled. CI, staging and prior manifest reconciliation pending. No merge or deployment.
+
+## [1.171.0] - 2026-12-01
+
+- Coordinate Analytics 0.17.0 Operations case warehouse persistence and Web metadata 1.171.0; Operations remains 0.51.0. Previous Analytics CI passed; new CI, owner producer/consumer, backfill, ACL, publication, staging and base reconciliation pending. No merge or deployment.
+
+## [1.170.0] - 2026-12-01
+
+- Coordinate Analytics 0.16.0 and Web 1.170.0 typed conditions; retain Operations 0.51.0 and the existing candidate scope. CI, staging, concurrent base reconciliation and universal warehouse remain pending. No merge or deployment.
+
+## [1.169.0] - 2026-12-01
+
+- Coordinate visual conditional formula builder: Web 1.169.0, Analytics 0.15.0, Operations 0.51.0. CI, full BI acceptance and staging remain pending. No merge or deployment.
+
+## [1.168.0] - 2026-12-01
+
+- Coordinate Analytics conditional statistics in both interpreter and incremental engine; Web 1.167.0, Analytics 0.15.0, Operations 0.51.0. CI, staging, base reconciliation and full BI acceptance pending; no merge or deployment.
+
+## [1.167.0] - 2026-12-01
+
+- Coordinate approved cross-domain streaming aggregation and read-only indicator drill-down. Web 1.167.0, Analytics 0.14.0, Operations 0.51.0. New commits require CI, staging, base reconciliation and full BI acceptance; no merge or production deployment.
+
+## [1.166.0] - 2026-12-01
+
+- Coordinate incremental Analytics engine, optional joins, DH resize and widget duplication, and operational duration SQL predicates. Web 1.166.0, Analytics 0.13.0, Operations 0.51.0. Verify observed develop versions for all 18 repositories; concurrent changes require reconciliation. Add compound and conditional aggregates, exact bounded distinct counting, commercial report aggregation, dense rank, percent of total, running totals, radar/polar charts and coverage-aware multi-sheet workbook export. Analytics candidate build-test passed; Web/Operations CI, staging, concurrent base reconciliation and full BI acceptance remain pending; no merge or deployment.
+
+## [1.165.0] - 2026-12-01
+
+- Coordinate Analytics Studio typed filters and guided builder: Web 1.165.0, Analytics 0.12.0, Operations 0.50.0. Full BI acceptance and CI/staging remain pending; no production or merge authorized.
+
+## [1.164.0] - 2026-12-01
+
+- Coordinate guided Analytics Studio candidate: Web 1.164.0, Analytics 0.11.0, Operations 0.50.0. No promotion; CI, full BI acceptance and staging validation remain pending.
+
+## [1.163.0] - 2026-12-01
+
+- Coordinate Analytics BI candidate with selectable relationships, owner-side Operations stage aggregation and live user/role shared views. Preserve concurrent deployment SLO changes and record outstanding history, source coverage and authenticated validation. User has not authorized integration.
+
 ## [1.172.6] - 2026-12-02 · DH-20261202-OPERATIONS-REALTIME-414
 
 - PATCH: replace long Operations WebSocket JWT query with short one-use Redis ticket, JWT validation and existing case ACLs; redact query credentials in Gateway logs. Retains commercial review conflict recovery from candidate 1.172.5.
