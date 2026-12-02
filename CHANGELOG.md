@@ -1,3 +1,7 @@
+## [1.176.0] - 2026-12-02
+
+- Coordinate Analytics 0.18.0 warehouse ingestion candidate and Config 1.14.1 strict test analyzer fix. Consumer and reconciliation receipts implemented, disabled by default; owner reconciliation, actual stream integration, CI and staging pending. No merge or deployment.
+
 ## [1.175.0] - 2026-12-02
 
 - Coordinate Config 1.14.0 and SRM transactional analytics change capture; no banking payloads or authorization grants. Five logical modules with partial producers across four services. CI and staging pending; no activation, merge or deployment.

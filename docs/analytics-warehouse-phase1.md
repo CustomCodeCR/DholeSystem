@@ -19,3 +19,7 @@ CRM 1.48.0 migration adds row-level INSERT/UPDATE/DELETE triggers on 12 owner ta
 ## Config/SRM follow-up — 1.175.0
 
 SRM is owned by DholeConfigService, not a standalone service. Config 1.14.0 captures tracked catalog group/item changes (including suppliers), route, followup and route-audit changes using the existing transactional Outbox. Supplier bank records are excluded. `Analytics__ChangeProducer__Enabled` defaults to false; the default ingestion destination is `dhole.analytics.ingestion.events`. Bounded retries do not prove recovery or idempotent application. PR #54 is draft; direct SQL coverage, owner-side reads/ACL, consumer, CI and staging remain pending. Task 1 is partial.
+
+## Consumer foundation — 1.176.0
+
+Analytics 0.18.0 adds opt-in warehouse Redis consumer and durable change receipts. Operations and Pricing typed snapshots use existing projection stores; Pricing/CRM/Config dirty hints are queued for owner reconciliation, not published as business facts. ACK follows committed effect, invalid/conflicting entries stay pending, abandoned entries can be reclaimed. `Analytics__WarehouseIngestion__Enabled=false` by default. No end-to-end stream or authorization acceptance yet. Config 1.14.1 fixes MSTEST0037; new CI pending. Tasks 1 and 2 are partial.

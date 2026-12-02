@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.175.0",
+  "ecosystemVersion": "1.176.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.175.0",
+      "version": "1.176.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -83,17 +83,17 @@
     {
       "repository": "CustomCodeCR/DholeConfigService",
       "component": "DholeConfigService",
-      "version": "1.14.0",
+      "version": "1.14.1",
       "previousVersion": "1.13.4",
       "versionVerified": true,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "5df75429107105ce5fd3acf31fcaaade35a00472",
+      "candidateSha": "9f7597dad053584620d46737e9d5126ab415fd3e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-and-owner-contract-pending",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.13.4",
       "previousObservedDevelopVersion": "1.13.3",
       "observedMasterVersion": "1.13.5"
@@ -307,13 +307,13 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.17.0",
+      "version": "0.18.0",
       "previousVersion": "0.10.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "b55d53833e7f404698e53c598de1606c1079d4bb",
+      "candidateSha": "3e0fd251caae0fd87041cfff5c5cda9da3341901",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -334,7 +334,8 @@
     "Operations producer disabled pending CI, exhaustive owner write-path/version validation, Redis ACL and consumer integration; deletions, historical reconciliation and owner ACL still pending.",
     "Pricing: RateHeader has no persisted company identity; existing commercial revision cannot be assumed to order all financial changes. Dirty-record producer remains disabled; authoritative company/sale/version, alternative policy, consumer and real write-path validation pending.",
     "CRM capture disabled by default; existing realtime publisher requires its own flags, dedicated consumer and owner ACL absent, full entity coverage and CI/staging pending.",
-    "Config/SRM producer disabled; EF tracked-write coverage only, owner resolution and authorization, analytics consumer, actual Redis isolation and CI/staging pending."
+    "Config/SRM producer disabled; EF tracked-write coverage only, owner resolution and authorization, analytics consumer, actual Redis isolation and CI/staging pending.",
+    "Warehouse consumer remains disabled; real end-to-end stream tests, producer ACL/isolation, stream retention and conflict/dead-letter handling, owner reconciliation and authorization pending. Dirty receipts are not data warehouse business facts."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -342,7 +343,7 @@
     "developComponentVersionsVerified": 18,
     "analyticsCandidateCI": {
       "status": "pending",
-      "sha": "b55d53833e7f404698e53c598de1606c1079d4bb"
+      "sha": "3e0fd251caae0fd87041cfff5c5cda9da3341901"
     },
     "webCandidateCI": {
       "status": "pending",
@@ -397,7 +398,9 @@
     },
     "configCandidateCI": {
       "status": "pending",
-      "sha": "5df75429107105ce5fd3acf31fcaaade35a00472"
+      "sha": "9f7597dad053584620d46737e9d5126ab415fd3e",
+      "previousFailure": "MSTEST0037 strict analyzer, corrected in 1.14.1",
+      "previousRun": "https://github.com/CustomCodeCR/DholeConfigService/actions/runs/46915783231/job/143583244269"
     }
   },
   "releaseComponents": [
@@ -431,7 +434,8 @@
     "Opt-in Operations case snapshot producer with transactional outbox and isolated Redis routing; not enabled or accepted.",
     "Opt-in Pricing rate/cost dirty-record producer (metadata only), transactional outbox and isolated Redis routing; no financial snapshots or tenant inference.",
     "Opt-in PostgreSQL CRM dirty-record capture for twelve entity tables including direct SQL; existing durable outbox, dedicated ingestion stream, no personal data or inferred tenant.",
-    "Config/SRM opt-in transactional dirty-record capture for catalog groups/items, supplier routes, followups and route audits; bank records excluded; isolated ingestion and bounded retries."
+    "Config/SRM opt-in transactional dirty-record capture for catalog groups/items, supplier routes, followups and route audits; bank records excluded; isolated ingestion and bounded retries.",
+    "Analytics opt-in Redis consumer with typed projection dispatch, allowlisted dirty-record receipts, ACK after commit and pending reclaim; Config strict analyzer fix."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17504,8 +17508,8 @@
         },
         "configSrm": {
           "status": "partial-dirty-record-only",
-          "version": "1.14.0",
-          "sha": "5df75429107105ce5fd3acf31fcaaade35a00472",
+          "version": "1.14.1",
+          "sha": "9f7597dad053584620d46737e9d5126ab415fd3e",
           "enabled": false,
           "entities": [
             "catalog-group",
@@ -17518,6 +17522,26 @@
           "ownerAcl": false,
           "ci": "pending"
         }
+      },
+      "task2": {
+        "status": "partial-consumer-candidate",
+        "version": "0.18.0",
+        "sha": "3e0fd251caae0fd87041cfff5c5cda9da3341901",
+        "enabled": false,
+        "typedProjections": [
+          "operations.cases",
+          "pricing.sales"
+        ],
+        "dirtyReceipts": [
+          "Pricing",
+          "CRM",
+          "Config/SRM"
+        ],
+        "ackAfterCommit": true,
+        "reclaimsPending": true,
+        "ownerReconciliation": false,
+        "realStreamAcceptance": false,
+        "ci": "pending"
       }
     }
   }
