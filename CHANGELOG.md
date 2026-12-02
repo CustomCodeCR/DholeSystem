@@ -1,3 +1,8 @@
+## [1.172.6] - 2026-12-02 · DH-20261202-OPERATIONS-REALTIME-414
+
+- PATCH: replace long Operations WebSocket JWT query with short one-use Redis ticket, JWT validation and existing case ACLs; redact query credentials in Gateway logs. Retains commercial review conflict recovery from candidate 1.172.5.
+- Coordinated release: System/Web 1.172.6, Operations 0.52.1, Gateway 1.12.12. CI/staging pending; no production authorization.
+
 ## [1.172.5] - 2026-12-02 · DH-20261202-OPERATIONS-REVIEW-VERSION-CONFLICT
 
 - PATCH: recuperar conflictos de versión en solicitudes de revisión de Operations hacia Pricing mediante comparación fresca y reintento limitado a la misma huella comercial; preservar justificación, permisos y deduplicación existente.
