@@ -23,3 +23,7 @@ SRM is owned by DholeConfigService, not a standalone service. Config 1.14.0 capt
 ## Consumer foundation — 1.176.0
 
 Analytics 0.18.0 adds opt-in warehouse Redis consumer and durable change receipts. Operations and Pricing typed snapshots use existing projection stores; Pricing/CRM/Config dirty hints are queued for owner reconciliation, not published as business facts. ACK follows committed effect, invalid/conflicting entries stay pending, abandoned entries can be reclaimed. `Analytics__WarehouseIngestion__Enabled=false` by default. No end-to-end stream or authorization acceptance yet. Config 1.14.1 fixes MSTEST0037; new CI pending. Tasks 1 and 2 are partial.
+
+## Dynamics follow-up — 1.177.0
+
+Dynamics 1.6.0 adds a connection-level dirty hint only when a delta page inserts new sync_changes, in the same transaction as its checkpoint. It reuses the job outbox and protects pending rows from ordinary job purge. Analytics 0.19.0 accepts only the sync-connection hint; actual business data must come through owner-authorized connection/entity feeds. Both analytics and existing realtime flags are required. PR #37 is draft. Prior Analytics 0.18.0 and Config 1.14.1 CI passed; current CI and staging pending. No merge or deployment.
