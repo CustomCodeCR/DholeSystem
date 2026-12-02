@@ -1,3 +1,7 @@
+## [1.171.0] - 2026-12-01
+
+- Coordinate Origin workspace parity candidates for Web and Operations, fixed equipment quantities, role-filtered CRM search reuse, route corrections and unified autosave. CI and staging pending.
+
 ## [1.170.0] - 2026-12-01
 
 - Coordinate maritime Origin candidates for Web, Operations and CRM: authorized cargo facts, multiple equipment, CRM account roles, Config warehouse and carrier catalogs, consolidation classification, legacy visibility and audited versioned persistence. CI and staging validation pending; no production authorization.
