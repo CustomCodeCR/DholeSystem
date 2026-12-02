@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.181.0",
+  "ecosystemVersion": "1.182.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.181.0",
+      "version": "1.182.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -308,13 +308,13 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "previousVersion": "0.10.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
       "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
-      "candidateSha": "0da2ee806f565416bb23aab7f30127aafaab8c51",
+      "candidateSha": "7abc03ca24fef671c77c5f1413907d99f6dd9163",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -349,8 +349,8 @@
     "developComponentVersionsVerified": 18,
     "analyticsCandidateCI": {
       "status": "pending",
-      "sha": "0da2ee806f565416bb23aab7f30127aafaab8c51",
-      "previousSha": "997a67443b14178586ddc9f66fae26df83ed3591",
+      "sha": "7abc03ca24fef671c77c5f1413907d99f6dd9163",
+      "previousSha": "0da2ee806f565416bb23aab7f30127aafaab8c51",
       "previousStatus": "unverified"
     },
     "webCandidateCI": {
@@ -525,7 +525,8 @@
     "Add source-specific durable reconciliation leases, atomic exclusive claims, lease expiry recovery, fenced retry and bounded backoff; owner adapter and atomic projection completion pending.",
     "Add opt-in AI and DataExtraction job change producers via existing transactional Outbox and isolated warehouse stream; Analytics allowlist expanded. No raw prompts, email bodies, documents or credentials.",
     "Add opt-in Storage, Agent and Content metadata-only transactional change hints via existing Outbox and isolated warehouse stream; Analytics allowlist expanded. Confidential entities excluded.",
-    "Add opt-in Auth role/scope, AuditLogs create-only, Reports and Notifications metadata hints via transactional Outbox and isolated warehouse stream. No user/session, recipient, audit or tracking payloads."
+    "Add opt-in Auth role/scope, AuditLogs create-only, Reports and Notifications metadata hints via transactional Outbox and isolated warehouse stream. No user/session, recipient, audit or tracking payloads.",
+    "Add four owner-authorized live Studio datasets for Agent, Content and Reports using verified existing API contracts and safe typed fields; not warehouse projections or historical backfill."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17426,7 +17427,7 @@
   },
   "analyticsCrossDomainStudio": {
     "status": "candidate",
-    "analyticsServiceVersion": "0.23.0",
+    "analyticsServiceVersion": "0.24.0",
     "productionDeployed": false,
     "masterAuthorized": false,
     "fullAcceptance": false,
@@ -17788,6 +17789,19 @@
         "atomicCompletion": false,
         "ci": "pending"
       }
+    },
+    "liveAdditionalDatasets": {
+      "status": "candidate",
+      "datasets": [
+        "agent.definitions",
+        "agent.schedules",
+        "content.campaigns",
+        "reports.templates"
+      ],
+      "authorization": "original caller bearer and explicit owner scope",
+      "rawConfidentialFields": false,
+      "warehouseBackfill": false,
+      "stagingValidated": false
     }
   }
 }

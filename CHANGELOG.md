@@ -1,3 +1,7 @@
+## [1.182.0] - 2026-12-02
+
+- Coordinate Analytics 0.24.0 live Agent definitions/schedules, Content campaigns and Reports templates using existing owner-authorized APIs. CI, warehouse reconciliation, permissions acceptance, Finance and staging pending. No integration or deployment.
+
 ## [1.181.0] - 2026-12-02
 
 - Coordinate Auth 1.32.0, AuditLogs 1.7.0, Reports 1.9.0 and Notifications 1.10.0 metadata-only producers with Analytics 0.23.0. Finance, reconciliation, permissions, CI and staging pending. No activation or integration.
