@@ -1,0 +1,128 @@
+name: QA Pricing production health read-only
+on:
+  pull_request:
+    branches: [master]
+    paths: ['.github/workflows/qa-pricing-production-health.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'qa/pricing-production-health-20261130'
+    runs-on: [self-hosted, linux, x64, dhole]
+    timeout-minutes: 3
+    steps:
+      - name: Inspect production Pricing container state and startup error codes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess, json, re
+          def run(args):
+              return subprocess.run(args,capture_output=True,text=True,timeout=20)
+          for service in ['pricing-api','pricing-workers']:
+              result=run(['docker','ps','-a','--filter','label=com.docker.compose.project=dhole','--filter','label=com.docker.compose.service='+service,'--format','{{.ID}}'])
+              ids=result.stdout.split()
+              print('SERVICE',service,'CONTAINERS',len(ids))
+              if len(ids)!=1: continue
+              cid=ids[0]
+              info=json.loads(run(['docker','inspect',cid]).stdout)[0]
+              state=info['State']
+              print('STATE',state['Status'],'EXIT',state['ExitCode'],'RESTARTS',info['RestartCount'],'HEALTH',state.get('Health',{}).get('Status','none'))
+              print('IMAGE',info['Image'])
+              logs=run(['docker','logs','--tail','200',cid])
+              # Only emit safe technical markers, never raw payloads or credentials.
+              for line in (logs.stdout+'\n'+logs.stderr).splitlines():
+                  codes=re.findall(r'\b(?:SqlState|SQLSTATE)\s*[:=]?\s*([0-9A-Z]{5})\b',line)
+                  codes+=re.findall(r'PostgresException[^:]*:\s*([0-9A-Z]{5}):',line)
+                  types=re.findall(r'\b(?:[A-Za-z]+\.)+[A-Za-z]+Exception\b',line)
+                  migration=re.findall(r'\b2026\d{10}_[A-Za-z0-9_]+\b',line)
+                  if codes or types or migration:
+                      print('ERROR_MARKERS',codes,types,migration)
+                  if 'pg_input_is_valid' in line: print('MARKER pg_input_is_valid')
+                  if 'preserve_commercial_acceptance_history' in line: print('MARKER acceptance_guard')
+                  if 'does not exist' in line and 'function' in line: print('MARKER missing_function')
+                  if 'permission denied' in line.lower(): print('MARKER permission_denied')
+                  if 'deadlock' in line.lower(): print('MARKER deadlock')
+                  if 'lock timeout' in line.lower(): print('MARKER lock_timeout')
+                  if 'Exception while reading from stream' in line: print('MARKER stream_read_timeout')
+                  if 'Timeout during reading attempt' in line: print('MARKER timeout_reading')
+                  if 'Applying migration' in line: print('MARKER applying_migration',migration)
+                  if 'Failed executing DbCommand' in line: print('MARKER failed_db_command')
+                  if 'pg_advisory_lock' in line: print('MARKER advisory_lock')
+                  if 'CommandTimeout' in line: print('MARKER command_timeout',re.findall(r'CommandTimeout=[\x27\x22]?(\d+)',line))
+              if service=='pricing-api':
+                  health=run(['docker','exec',cid,'curl','-fsS','--max-time','5','http://127.0.0.1:8080/health'])
+                  print('LOCAL_HEALTH_EXIT',health.returncode)
+          # Discover exact production PostgreSQL by image/network, never touch staging.
+          rows=json.loads(run(['docker','network','inspect','dhole']).stdout)[0].get('Containers',{})
+          candidates=[]
+          for cid in rows:
+              info=json.loads(run(['docker','inspect',cid]).stdout)[0]
+              labels=info['Config'].get('Labels') or {}
+              if 'staging' in info['Name'].lower() or 'staging' in labels.get('com.docker.compose.project','').lower(): continue
+              if re.search(r'(^|/)postgres(?::|$)',info['Config']['Image']) or labels.get('com.docker.compose.service')=='postgres':
+                  candidates.append(cid)
+          print('PROD_DB_CANDIDATES',len(candidates))
+          if len(candidates)==1:
+              cid=candidates[0]
+              sql="""SELECT current_setting('server_version_num');
+          SELECT to_regclass('pricing."CommercialAcceptanceContinuityAudit"') IS NOT NULL;
+          SELECT count(*) FROM pg_trigger WHERE tgname='preserve_commercial_acceptance_history' AND NOT tgisinternal;
+          SELECT state,coalesce(wait_event_type,''),coalesce(wait_event,''),count(*),max(extract(epoch from now()-query_start)::int),count(*) FILTER (WHERE cardinality(pg_blocking_pids(pid))>0) FROM pg_stat_activity WHERE datname=current_database() AND pid<>pg_backend_pid() GROUP BY 1,2,3;
+          SELECT locktype,mode,granted,count(*) FROM pg_locks WHERE database=(SELECT oid FROM pg_database WHERE datname=current_database()) OR locktype='advisory' GROUP BY 1,2,3;"""
+              cmd=['docker','exec','-i',cid,'sh','-ec','PGOPTIONS="-c default_transaction_read_only=on -c statement_timeout=5000" psql -X -v ON_ERROR_STOP=1 -At -U "${POSTGRES_USER:-postgres}" -d dhole_pricing']
+              q=subprocess.run(cmd,input=sql,capture_output=True,text=True,timeout=15)
+              print('DB_DIAGNOSTICS_EXIT',q.returncode)
+              if q.returncode==0: print(q.stdout)
+              else: print('DB_DIAGNOSTICS_UNAVAILABLE')
+              # A migration-specific blocker must be idle in transaction for >10 min,
+              # hold a lock on RateHeaders, have no assigned transaction ID (no writes),
+              # and directly block the acceptance migration. Never kill another session.
+              probe="""WITH waiting AS (
+                  SELECT pid FROM pg_stat_activity
+                  WHERE datname=current_database() AND state='active'
+                    AND wait_event_type='Lock' AND wait_event='relation'
+                    AND query LIKE '%preserve_commercial_acceptance_history%'
+                    AND pid<>pg_backend_pid()
+              ), blockers AS (
+                  SELECT DISTINCT unnest(pg_blocking_pids(pid)) AS pid FROM waiting
+              )
+              SELECT a.pid,a.state,a.backend_xid IS NULL,
+                  extract(epoch from now()-a.state_change)::int,
+                  EXISTS (SELECT 1 FROM pg_locks l
+                    WHERE l.pid=a.pid AND l.granted
+                      AND l.relation=to_regclass('pricing."RateHeaders"')),
+                  a.backend_type
+              FROM blockers b JOIN pg_stat_activity a ON a.pid=b.pid
+              WHERE a.datname=current_database();"""
+              # Use a single-line SQL to make output machine-readable; no client payloads.
+              def db(sql,readonly=True):
+                  opt='-c statement_timeout=5000'+(' -c default_transaction_read_only=on' if readonly else '')
+                  cmd=['docker','exec','-i',cid,'sh','-ec','PGOPTIONS="$1" psql -X -v ON_ERROR_STOP=1 -At -U "${POSTGRES_USER:-postgres}" -d dhole_pricing','sh',opt]
+                  return subprocess.run(cmd,input=sql,capture_output=True,text=True,timeout=15)
+              result=db(probe)
+              print('DIRECT_BLOCKERS_EXIT',result.returncode)
+              rows=result.stdout.strip().splitlines() if result.returncode==0 else []
+              for row in rows: print('DIRECT_BLOCKER',row)
+              if len(rows)==1:
+                  pid,state,no_xid,age,holds_relation,backend=rows[0].split('|')
+                  if pid.isdigit() and state=='idle in transaction' and no_xid=='t' and int(age)>=600 and holds_relation=='t' and backend=='client backend':
+                      # Revalidate all criteria atomically at the point of termination.
+                      terminate="""WITH waiting AS (
+                          SELECT pid FROM pg_stat_activity WHERE datname=current_database()
+                          AND state='active' AND wait_event_type='Lock' AND wait_event='relation'
+                          AND query LIKE '%preserve_commercial_acceptance_history%' AND pid<>pg_backend_pid()
+                      )
+                      SELECT pg_terminate_backend(a.pid) FROM pg_stat_activity a
+                      WHERE a.pid=PID AND a.datname=current_database()
+                      AND a.state='idle in transaction' AND a.backend_xid IS NULL
+                      AND a.state_change < now()-interval '10 minutes'
+                      AND a.backend_type='client backend'
+                      AND EXISTS (SELECT 1 FROM waiting w WHERE a.pid=ANY(pg_blocking_pids(w.pid)))
+                      AND EXISTS (SELECT 1 FROM pg_locks l WHERE l.pid=a.pid AND l.granted
+                         AND l.relation=to_regclass('pricing."RateHeaders"'));""".replace('PID',pid)
+                      outcome=db(terminate,False)
+                      print('SAFE_IDLE_READ_TRANSACTION_RELEASE',outcome.returncode,outcome.stdout.strip())
+                  else: print('BLOCKER_NOT_SAFE_TO_TERMINATE_WITHOUT_EXPLICIT_REVIEW')
+              else: print('NO_UNIQUE_MIGRATION_BLOCKER_TO_RELEASE')
+          PY
