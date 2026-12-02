@@ -75,7 +75,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/origin-workspace-parity-20261201",
       "developCandidateBranch": "feature/origin-workspace-parity-20261201",
-      "candidateSha": "6d19e12e755338940543b7841bd1e499c0799b30",
+      "candidateSha": "22e0cd32ef13201f9ac497733631cd6a26d5cae8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -309,7 +309,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/origin-workspace-parity-20261201",
       "developCandidateBranch": "feature/origin-workspace-parity-20261201",
-      "candidateSha": "68c3e7b206ded0eb8200b1410368f40f7ac93331",
+      "candidateSha": "91ca90fdd6db7fc370fc2f2aa869ae58749b91a7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -342,7 +342,7 @@
   "productionDeploymentAuthorized": false,
   "blockers": [
     "Final CI and authenticated staging validation pending",
-    "Cross-country route/itinerary reassignment and additional Dynamics reference fields not included"
+    "Cross-country route/itinerary reassignment and remaining department-specific workflows require implementation and testing"
   ],
   "validationEvidence": {
     "status": "pending",
@@ -358,7 +358,9 @@
     "Use opening equipment quantities and type; forbid extra equipment",
     "Reuse client CRM picker for party role lookup",
     "Editable catalog route within existing country and itinerary boundaries; retain accepted QUO",
-    "One versioned save for planning and weight; debounced autosave"
+    "One versioned save for planning and weight; debounced autosave",
+    "One canonical operational case across departments with lazy legacy Origin migration and derived backward-compatible API projection",
+    "Summary, document generation and commercial comparison consume the current case; team permissions and immutable QUO preserved"
   ],
   "stagingValidation": {
     "status": "pending",
@@ -6174,7 +6176,7 @@
     ],
     "status": "candidate-ci-staging-pending"
   },
-  "scope": "Origin workspace parity: equipment, route, CRM search, unified save",
+  "scope": "Shared operational case across authorized teams, Origin workspace parity, equipment, route, CRM search, unified save",
   "excludedScope": [
     "Automatic HOLD rules and recotization",
     "General pool extension",
@@ -18621,9 +18623,11 @@
     "releaseId": "DH-20261201-ORIGIN-WORKSPACE-PARITY",
     "operationsPullRequest": 117,
     "componentHeads": {
-      "DholeWeb": "6d19e12e755338940543b7841bd1e499c0799b30",
-      "DholeOperationsService": "68c3e7b206ded0eb8200b1410368f40f7ac93331"
+      "DholeWeb": "22e0cd32ef13201f9ac497733631cd6a26d5cae8",
+      "DholeOperationsService": "91ca90fdd6db7fc370fc2f2aa869ae58749b91a7"
     },
-    "productionDeploymentAuthorized": false
+    "productionDeploymentAuthorized": false,
+    "webPullRequest": 1293,
+    "sharedOperationalCase": true
   }
 }

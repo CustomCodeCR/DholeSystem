@@ -1,5 +1,7 @@
 ## [1.171.0] - 2026-12-01
 
+- Enforce a single shared case-data source across departments, with compatibility projection, versioned mutations, document generation and comparison against the immutable QUO.
+
 - Coordinate Origin workspace parity candidates for Web and Operations, fixed equipment quantities, role-filtered CRM search reuse, route corrections and unified autosave. CI and staging pending.
 
 ## [1.170.0] - 2026-12-01
