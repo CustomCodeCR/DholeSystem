@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261201-ANALYTICS-CROSS-DOMAIN",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.173.0",
+  "ecosystemVersion": "1.174.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/analytics-cross-domain-studio-20261201",
@@ -15,7 +15,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.173.0",
+      "version": "1.174.0",
       "previousVersion": "1.162.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
@@ -144,7 +144,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-and-owner-contract-pending",
+      "validationStatus": "candidate-ci-passed-staging-and-owner-contract-pending",
       "observedDevelopVersion": "1.35.21",
       "previousObservedDevelopVersion": "1.35.20",
       "observedMasterVersion": "1.35.22"
@@ -271,19 +271,20 @@
     {
       "repository": "CustomCodeCR/DholeCRMService",
       "component": "DholeCRMService",
-      "version": "1.47.1",
-      "previousVersion": "1.47.1",
-      "versionVerified": false,
-      "mergeState": "prior-manifest-discrepancy",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
-      "developMergeSha": "cd22ad76fc9e38d9e31b33dafcc8b3f08f5c9d42",
+      "version": "1.48.0",
+      "previousVersion": "1.47.2",
+      "versionVerified": true,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "developCandidateBranch": "feature/analytics-cross-domain-studio-20261201",
+      "candidateSha": "7c5a42a094be7790ff256d3219e53f8182477309",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "observed-develop-ahead-of-prior-manifest",
+      "validationStatus": "candidate-ci-staging-and-owner-contract-pending",
       "observedDevelopVersion": "1.47.2",
-      "previousObservedDevelopVersion": "1.47.1"
+      "previousObservedDevelopVersion": "1.47.1",
+      "observedMasterVersion": "1.47.3"
     },
     {
       "repository": "CustomCodeCR/DholeOperationsService",
@@ -330,7 +331,8 @@
     "User explicitly prohibits merge or deployment.",
     "Develop versions advanced concurrently across all 18 components; reconcile branch bases and updated manifest declarations before integration. No force push or overwrite of existing changes.",
     "Operations producer disabled pending CI, exhaustive owner write-path/version validation, Redis ACL and consumer integration; deletions, historical reconciliation and owner ACL still pending.",
-    "Pricing: RateHeader has no persisted company identity; existing commercial revision cannot be assumed to order all financial changes. Dirty-record producer remains disabled; authoritative company/sale/version, alternative policy, consumer and real write-path validation pending."
+    "Pricing: RateHeader has no persisted company identity; existing commercial revision cannot be assumed to order all financial changes. Dirty-record producer remains disabled; authoritative company/sale/version, alternative policy, consumer and real write-path validation pending.",
+    "CRM capture disabled by default; existing realtime publisher requires its own flags, dedicated consumer and owner ACL absent, full entity coverage and CI/staging pending."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -378,8 +380,18 @@
       "url": "https://github.com/CustomCodeCR/DholeAnalyticsService/actions/runs/46754913646/job/143027748749"
     },
     "pricingCandidateCI": {
+      "status": "success",
+      "sha": "653f48a1e87c37104acf873fefe44e61c3358d22",
+      "checks": [
+        "Dhole semantic version gate",
+        "build-test",
+        "acceptance-continuity"
+      ],
+      "url": "https://github.com/CustomCodeCR/DholePricingService/actions/runs/46773230527/job/143091916387"
+    },
+    "crmCandidateCI": {
       "status": "pending",
-      "sha": "653f48a1e87c37104acf873fefe44e61c3358d22"
+      "sha": "7c5a42a094be7790ff256d3219e53f8182477309"
     }
   },
   "releaseComponents": [
@@ -387,7 +399,8 @@
     "DholeWeb",
     "DholeAnalyticsService",
     "DholeOperationsService",
-    "DholePricingService"
+    "DholePricingService",
+    "DholeCRMService"
   ],
   "changes": [
     "Cross-domain owner-authorized relationships with user-selectable approved edges.",
@@ -409,7 +422,8 @@
     "Typed conditional quantity thresholds and Costa Rica calendar-day comparisons in interpreter, incremental conditions and guided builder.",
     "Add typed Operations case current/history/receipt warehouse persistence, tenant-qualified indexes and atomic Inbox/Outbox invalidation. No production consumer or published warehouse dataset yet.",
     "Opt-in Operations case snapshot producer with transactional outbox and isolated Redis routing; not enabled or accepted.",
-    "Opt-in Pricing rate/cost dirty-record producer (metadata only), transactional outbox and isolated Redis routing; no financial snapshots or tenant inference."
+    "Opt-in Pricing rate/cost dirty-record producer (metadata only), transactional outbox and isolated Redis routing; no financial snapshots or tenant inference.",
+    "Opt-in PostgreSQL CRM dirty-record capture for twelve entity tables including direct SQL; existing durable outbox, dedicated ingestion stream, no personal data or inferred tenant."
   ],
   "stagingValidation": {
     "status": "not-run",
@@ -17443,7 +17457,7 @@
           "enabled": false,
           "ci": "pending"
         },
-        "allOtherSources": "pending except Operations case and Pricing dirty-record producers",
+        "allOtherSources": "pending except partial Operations, Pricing and CRM producers",
         "pricing": {
           "status": "partial-dirty-record-only",
           "version": "1.36.0",
@@ -17456,6 +17470,28 @@
           "financialSnapshots": false,
           "tenantMapping": false,
           "ownerVersion": false,
+          "ci": "success"
+        },
+        "crm": {
+          "status": "partial-dirty-record-only",
+          "version": "1.48.0",
+          "sha": "7c5a42a094be7790ff256d3219e53f8182477309",
+          "enabled": false,
+          "entities": [
+            "account",
+            "lead",
+            "contact",
+            "division",
+            "opportunity",
+            "activity",
+            "followup",
+            "opportunity-quote",
+            "credit-profile",
+            "credit-contract",
+            "account-viewer-grant",
+            "account-assignment"
+          ],
+          "ownerAcl": false,
           "ci": "pending"
         }
       }

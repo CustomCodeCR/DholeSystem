@@ -1,3 +1,7 @@
+## [1.174.0] - 2026-12-01
+
+- Coordinate CRM 1.48.0 opt-in transactional dirty-record capture for twelve tables. Pricing 1.36.0 CI passed (version, build-test, acceptance-continuity); CRM and System CI pending. No activation, consumer, owner ACL, historical reconciliation or staging acceptance. No merge or deployment.
+
 ## [1.173.0] - 2026-12-01
 
 - Coordinate Pricing 1.36.0 opt-in rate/cost dirty-record producer with existing Operations 0.52.0 and Analytics 0.17.0 candidates. No financial projection, company inference or activation. CI, full producer coverage, consumer, owner ACL, historical reconciliation and staging pending. No merge or deployment.

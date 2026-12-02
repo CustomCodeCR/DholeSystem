@@ -11,3 +11,7 @@ Status: partial candidate, not accepted. Operations case producer only. All seve
 ## Pricing follow-up — 1.173.0
 
 Pricing 1.36.0 emits internal dirty-record signals for tracked rate/cost changes in the existing transactional Outbox. `Analytics__ChangeProducer__Enabled` remains false/unset. The dedicated stream is shared with the candidate Operations producer. No tenant, amounts or synthetic aggregate versions are emitted; the signals must not be treated as financial facts. The authoritative company association, canonical alternative identity and monotonic financial revision remain unresolved. PR #428 is draft. Task 1 remains partial; tasks 2–7 not accepted.
+
+## CRM follow-up — 1.174.0
+
+CRM 1.48.0 migration adds row-level INSERT/UPDATE/DELETE triggers on 12 owner tables. No raw records or company inference. Capture is disabled by default; PostgreSQL session setting `dhole.analytics_crm_capture=on` is required, and the existing CRM realtime outbox publisher still requires its original release flags. The fixed destination is `dhole.analytics.ingestion.events`. Rollback removes triggers but retains committed outbox history. PR #211 is draft. Pricing candidate CI passed; CRM CI and staging pending. No activation authorized.
