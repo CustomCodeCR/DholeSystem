@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261203-OPENING-EXPLICIT-SAVE",
+  "releaseId": "DH-20261203-OPENING-FORCE-EXPLICIT-PATCH",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.187.2",
+  "ecosystemVersion": "1.187.3",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/opening-explicit-save-20261203",
+    "develop": "fix/opening-force-explicit-patch-20261203",
     "master": null
   },
-  "candidateBranch": "fix/opening-explicit-save-20261203",
+  "candidateBranch": "fix/opening-force-explicit-patch-20261203",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.187.2",
-      "previousVersion": "1.187.1",
+      "version": "1.187.3",
+      "previousVersion": "1.187.2",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/opening-explicit-save-20261203",
-      "developCandidateBranch": "fix/opening-explicit-save-20261203",
+      "candidateBranch": "fix/opening-force-explicit-patch-20261203",
+      "developCandidateBranch": "fix/opening-force-explicit-patch-20261203",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.187.1",
+      "observedDevelopVersion": "1.187.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -69,18 +69,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.187.2",
-      "previousVersion": "1.187.1",
+      "version": "1.187.3",
+      "previousVersion": "1.187.2",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/opening-explicit-save-20261203",
-      "developCandidateBranch": "fix/opening-explicit-save-20261203",
-      "candidateSha": "e4b0dce4909f4e14114824e6eeec3952267ef9c1",
+      "candidateBranch": "fix/opening-force-explicit-patch-20261203",
+      "developCandidateBranch": "fix/opening-force-explicit-patch-20261203",
+      "candidateSha": "2cc2ffe0252803a0141e4d63b7ad94f5c1697a4b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.187.1",
+      "observedDevelopVersion": "1.187.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -341,7 +341,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI, authenticated staging, and realtime validation pending"
+    "CI, authenticated staging and realtime validation pending"
   ],
   "validationEvidence": {
     "status": "pending",
@@ -353,7 +353,7 @@
     "DholeSystem"
   ],
   "changes": [
-    "Unify existing opening save validation with review; explicit save confirms persisted changes or reports invalid fields; keep versioned PATCH and permissions."
+    "Explicit existing opening save always issues a versioned PATCH, including a clean autosaved snapshot; success only after server response; background autosave still skips unchanged snapshots."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -410,7 +410,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261203-OPENING-EXPLICIT-SAVE",
+  "businessReleaseId": "DH-20261203-OPENING-FORCE-EXPLICIT-PATCH",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -23718,6 +23718,17 @@
     "releaseId": "DH-20261203-OPENING-EXPLICIT-SAVE",
     "version": "1.187.2",
     "webCandidateSha": "e4b0dce4909f4e14114824e6eeec3952267ef9c1",
+    "restContractChanged": false,
+    "realtimeContractChanged": false,
+    "databaseMigration": false,
+    "ciPassed": false,
+    "stagingVerified": false,
+    "productionDeploymentAuthorized": false
+  },
+  "openingForceExplicitPatchRelease": {
+    "releaseId": "DH-20261203-OPENING-FORCE-EXPLICIT-PATCH",
+    "version": "1.187.3",
+    "webCandidateSha": "2cc2ffe0252803a0141e4d63b7ad94f5c1697a4b",
     "restContractChanged": false,
     "realtimeContractChanged": false,
     "databaseMigration": false,
