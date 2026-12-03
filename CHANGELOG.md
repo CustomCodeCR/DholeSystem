@@ -1,3 +1,7 @@
+## [1.186.1] - 2026-12-02 · DH-20261202-SELLER-EXPIRED-MODIFICATION-500
+
+- PATCH: alineación del release global por corrección de edición de solicitudes de modificación y renovación en Pricing, preservando la documentación de Operations. CI/staging pendientes.
+
 ## [1.186.0] - 2026-12-02
 
 - Documentación de Operaciones: comentarios persistentes, filtro por tipo y búsqueda transversal, referencias originales de adjuntos QUO. DholeWeb 1.185.8 → 1.186.0; DholeOperationsService 0.53.5 → 0.54.0; DholeSystem 1.185.8 → 1.186.0. 18 componentes verificados en develop; migración aditiva, CI y staging pendientes. No se autoriza producción.
