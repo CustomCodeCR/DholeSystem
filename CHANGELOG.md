@@ -1,6 +1,6 @@
 ## [Courier 0.3.2 candidate] - 2026-12-03
 
-- Preserve the original #A90E19 SVG browser favicon; remove theme-driven favicon mutation without changing in-app branding. Global release allocation pending.
+- Preserve the original #A90E19 SVG browser favicon; remove theme-driven favicon mutation without changing in-app branding; align title separator and square favicon framing with ERP. Global release allocation pending.
 
 ## [1.188.5] - 2026-12-03 · DH-20261203-APERTURE-REVIEW-AUTHORITY-1885
 
