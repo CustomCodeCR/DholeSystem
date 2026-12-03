@@ -1,3 +1,7 @@
+## [1.188.0] - 2026-12-03 · DH-20261203-AUTH-USER-PROFILE
+
+- MINOR: perfil personal persistente en Auth (1.32.0) y sincronización en Web (1.188.0). Incluye avatar, mascota, fondos, tema, colores y preferencias de interfaz. Candidato coordinado; CI, reconciliación con develop actual y staging pendientes. Sin despliegue.
+
 ## [1.187.2] - 2026-12-03 · DH-20261203-OPENING-EXPLICIT-SAVE
 
 - PATCH: DholeWeb 1.187.2, confirmación explícita y validación coherente del guardado de apertura existente. API y eventos sin cambios. CI y staging pendientes.
