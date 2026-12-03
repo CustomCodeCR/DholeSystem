@@ -1,3 +1,7 @@
+## [1.188.4] - 2026-12-03 · DH-20261203-APERTURE-REVIEW-AUTHORITY
+
+- PATCH: corregir acceso a aprobación de Aperturas sin campos bloqueantes; autorización explícita y auditoría, diagnósticos de permiso y separación del estado comercial. Operations 0.55.2 y Web 1.188.4; CI pendiente.
+
 ## [1.188.3] - 2026-12-03 · DH-20261203-OPENING-SAVE-APPROVE-SUMMARY-1883
 
 - PATCH: guardado explícito continúa con aprobación de Aperturas autorizada, asignación de Origen existente y retorno al resumen; preserva compatibilidad realtime de Auth 1.188.2. CI y staging pendientes.
