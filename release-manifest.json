@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261203-OPENING-EXPLICIT-SAVE",
+  "releaseId": "DH-20261203-COURIER-CORE-SETTINGS",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.187.2",
-  "status": "candidate-ci-staging-pending",
+  "ecosystemVersion": "1.189.0",
+  "status": "candidate-staging-pending",
   "branches": {
-    "develop": "fix/opening-explicit-save-20261203",
+    "develop": "feature/courier-core-settings-20261203",
     "master": null
   },
-  "candidateBranch": "fix/opening-explicit-save-20261203",
-  "expectedRepositories": 18,
+  "candidateBranch": "feature/courier-core-settings-20261203",
+  "expectedRepositories": 19,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.187.2",
-      "previousVersion": "1.187.1",
+      "version": "1.189.0",
+      "previousVersion": "1.187.2",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/opening-explicit-save-20261203",
-      "developCandidateBranch": "fix/opening-explicit-save-20261203",
+      "candidateBranch": "feature/courier-core-settings-20261203",
+      "developCandidateBranch": "feature/courier-core-settings-20261203",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "candidate-staging-pending",
       "observedDevelopVersion": "1.187.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
@@ -70,9 +70,9 @@
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
       "version": "1.187.2",
-      "previousVersion": "1.187.1",
-      "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "previousVersion": "1.187.2",
+      "mergeState": "unchanged-develop-verified",
+      "versionVerified": true,
       "candidateBranch": "fix/opening-explicit-save-20261203",
       "developCandidateBranch": "fix/opening-explicit-save-20261203",
       "candidateSha": "e4b0dce4909f4e14114824e6eeec3952267ef9c1",
@@ -335,22 +335,39 @@
       "observedDevelopVersion": "0.10.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
+    },
+    {
+      "repository": "CustomCodeCR/GalagoWeb",
+      "component": "GalagoWeb",
+      "version": "0.2.0",
+      "previousVersion": "0.1.3",
+      "versionVerified": true,
+      "developMergeSha": "ff67ebce7c6665a23aaeb7aaa6c33c03ced6bac8",
+      "observedMasterVersion": "0.1.3",
+      "mergeState": "develop-merged",
+      "candidateBranch": "feature/courier-core-settings",
+      "candidateSha": "8536d5a0696089fb93c4721651859f72805d86b7",
+      "validationStatus": "ci-passed-staging-pending",
+      "stagingRunId": 47183928225
     }
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI, authenticated staging, and realtime validation pending"
+    "DholeSystem central integration must be coordinated with active unrelated releases.",
+    "Staging and production promotion not yet verified for 0.2.0."
   ],
   "validationEvidence": {
-    "status": "pending",
-    "productionMutation": false,
-    "observedDevelopVersions": 18
+    "frontendCI": 47183749775,
+    "frontendPRCI": 47183779308,
+    "stagingRun": 47183928225,
+    "previousProductionRun": 47181662448,
+    "previousProductionStatus": "success"
   },
   "releaseComponents": [
-    "DholeWeb",
-    "DholeSystem"
+    "DholeSystem",
+    "GalagoWeb"
   ],
   "changes": [
     "Unify existing opening save validation with review; explicit save confirms persisted changes or reports invalid fields; keep versioned PATCH and permissions."
@@ -410,7 +427,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261203-OPENING-EXPLICIT-SAVE",
+  "businessReleaseId": "DH-20261203-COURIER-CORE-SETTINGS",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -23724,5 +23741,263 @@
     "ciPassed": false,
     "stagingVerified": false,
     "productionDeploymentAuthorized": false
+  },
+  "previousCourierCoreSettingsBaseline": {
+    "releaseId": "DH-20261203-OPENING-EXPLICIT-SAVE",
+    "ecosystemVersion": "1.187.2",
+    "status": "candidate-ci-staging-pending",
+    "components": [
+      {
+        "repository": "CustomCodeCR/DholeSystem",
+        "component": "DholeSystem",
+        "version": "1.187.2",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeApiGateway",
+        "component": "DholeApiGateway",
+        "version": "1.12.12",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeAuthService",
+        "component": "DholeAuthService",
+        "version": "1.31.3",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeWeb",
+        "component": "DholeWeb",
+        "version": "1.187.2",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeConfigService",
+        "component": "DholeConfigService",
+        "version": "1.13.4",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeAuditLogsService",
+        "component": "DholeAuditLogsService",
+        "version": "1.6.3",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeDataExtractionService",
+        "component": "DholeDataExtractionService",
+        "version": "1.9.3",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholePricingService",
+        "component": "DholePricingService",
+        "version": "1.35.34",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeAIService",
+        "component": "DholeAIService",
+        "version": "1.9.3",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeStorageService",
+        "component": "DholeStorageService",
+        "version": "1.7.3",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeReportsService",
+        "component": "DholeReportsService",
+        "version": "1.8.5",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeNotificationsService",
+        "component": "DholeNotificationsService",
+        "version": "1.9.4",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeContentService",
+        "component": "DholeContentService",
+        "version": "1.5.3",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeAgentService",
+        "component": "DholeAgentService",
+        "version": "1.6.2",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeDynamicsConnectorService",
+        "component": "DholeDynamicsConnectorService",
+        "version": "1.5.2",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeCRMService",
+        "component": "DholeCRMService",
+        "version": "1.48.0",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeOperationsService",
+        "component": "DholeOperationsService",
+        "version": "0.55.1",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeAnalyticsService",
+        "component": "DholeAnalyticsService",
+        "version": "0.10.2",
+        "versionVerified": true
+      }
+    ]
+  },
+  "courierCoreSettingsRelease": {
+    "schemaVersion": 1,
+    "releaseId": "DH-20261203-COURIER-CORE-SETTINGS",
+    "ecosystem": "Dhole",
+    "ecosystemVersion": "1.189.0",
+    "previousEcosystemVersion": "1.187.2",
+    "previousCourierCandidate": "1.188.0 (not integrated)",
+    "status": "candidate-staging-pending",
+    "scope": "Courier core settings and workspace, no ERP business modules or global admin",
+    "components": [
+      {
+        "repository": "CustomCodeCR/DholeSystem",
+        "component": "DholeSystem",
+        "version": "1.189.0",
+        "versionVerified": false,
+        "previousVersion": "1.187.2"
+      },
+      {
+        "repository": "CustomCodeCR/DholeApiGateway",
+        "component": "DholeApiGateway",
+        "version": "1.12.12",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeAuthService",
+        "component": "DholeAuthService",
+        "version": "1.31.3",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeWeb",
+        "component": "DholeWeb",
+        "version": "1.187.2",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeConfigService",
+        "component": "DholeConfigService",
+        "version": "1.13.4",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeAuditLogsService",
+        "component": "DholeAuditLogsService",
+        "version": "1.6.3",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeDataExtractionService",
+        "component": "DholeDataExtractionService",
+        "version": "1.9.3",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholePricingService",
+        "component": "DholePricingService",
+        "version": "1.35.34",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeAIService",
+        "component": "DholeAIService",
+        "version": "1.9.3",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeStorageService",
+        "component": "DholeStorageService",
+        "version": "1.7.3",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeReportsService",
+        "component": "DholeReportsService",
+        "version": "1.8.5",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeNotificationsService",
+        "component": "DholeNotificationsService",
+        "version": "1.9.4",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeContentService",
+        "component": "DholeContentService",
+        "version": "1.5.3",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeAgentService",
+        "component": "DholeAgentService",
+        "version": "1.6.2",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeDynamicsConnectorService",
+        "component": "DholeDynamicsConnectorService",
+        "version": "1.5.2",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeCRMService",
+        "component": "DholeCRMService",
+        "version": "1.48.0",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeOperationsService",
+        "component": "DholeOperationsService",
+        "version": "0.55.1",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/DholeAnalyticsService",
+        "component": "DholeAnalyticsService",
+        "version": "0.10.2",
+        "versionVerified": true
+      },
+      {
+        "repository": "CustomCodeCR/GalagoWeb",
+        "component": "GalagoWeb",
+        "version": "0.2.0",
+        "previousVersion": "0.1.3",
+        "versionVerified": true,
+        "developMergeSha": "ff67ebce7c6665a23aaeb7aaa6c33c03ced6bac8",
+        "observedMasterVersion": "0.1.3",
+        "mergeState": "develop-merged"
+      }
+    ],
+    "validationEvidence": {
+      "frontendCI": 47183749775,
+      "frontendPRCI": 47183779308,
+      "stagingRun": 47183928225,
+      "previousProductionRun": 47181662448,
+      "previousProductionStatus": "success"
+    },
+    "productionDeploymentAuthorized": false,
+    "blockers": [
+      "DholeSystem central integration must be coordinated with active unrelated releases.",
+      "Staging and production promotion not yet verified for 0.2.0."
+    ]
   }
 }

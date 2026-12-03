@@ -1,3 +1,7 @@
+## [1.189.0] - 2026-12-03 · DH-20261203-COURIER-CORE-SETTINGS
+
+- MINOR candidato: GalagoWeb 0.2.0 recupera preferencias, avatar, mascota, atajos, buscador, notificaciones Courier, título versionado y favicon independiente. 18 componentes existentes verificados en develop. CI aprobado, staging y coordinación central pendientes.
+
 ## [1.187.2] - 2026-12-03 · DH-20261203-OPENING-EXPLICIT-SAVE
 
 - PATCH: DholeWeb 1.187.2, confirmación explícita y validación coherente del guardado de apertura existente. API y eventos sin cambios. CI y staging pendientes.
