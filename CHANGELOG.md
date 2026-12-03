@@ -1,3 +1,7 @@
+## [1.185.7] - 2026-12-02 · DH-20261202-SELLER-MODIFICATION-RETRY
+
+- PATCH candidate: promote isolated seller modification retry fix (Pricing 1.35.31), Web/System 1.185.7, preserving production-only changes. Staging and master CI pending.
+
 ## [1.185.3] - 2026-12-02 · DH-20261202-PRICING-LOW-MARGIN-NOTIFICATION-ACL
 
 - PATCH: aislar notificaciones de margen bajo de vendedores; Pricing 1.35.28, versión Web/System sincronizada. Promoción solicitada, condicionada a CI y staging.
