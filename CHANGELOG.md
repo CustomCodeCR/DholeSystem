@@ -1,3 +1,7 @@
+## [1.188.6] - 2026-12-03 · DH-20261203-DYNAMICS-REVISION-RECONCILIATION-1886
+
+- PATCH: conciliación histórica de QUO Dynamics por revisión explícita; Pricing 1.35.35, Web 1.188.6 y System 1.188.6. Connector sin cambios; conservar bloqueo ante escrituras ambiguas. CI, staging y conciliación real pendientes. No hay despliegue autorizado por este candidato.
+
 ## [1.188.5] - 2026-12-03 · DH-20261203-APERTURE-REVIEW-AUTHORITY-1885
 
 - PATCH: corregir acceso a aprobación de Aperturas sin campos bloqueantes; autorización explícita y auditoría, diagnósticos y separación del estado comercial. Operations 0.55.2 y Web 1.188.5; conserva caché de perfil 1.188.4. CI pendiente.
