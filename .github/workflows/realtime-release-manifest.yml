@@ -41,7 +41,8 @@ jobs:
           assert manifest['mergeState'] in ('intermediate-only','intermediate-master-backport','develop-16-merged-staging-f9-hotfix-pending')
           assert next(x for x in manifest['components'] if x['component']=='DholeSystem')['version']==version['version']
           for component in manifest['components']:
-              assert component['repository'].startswith('CustomCodeCR/Dhole')
+              assert (component['repository'].startswith('CustomCodeCR/Dhole') or
+                      (component['repository']=='CustomCodeCR/GalagoWeb' and component['component']=='GalagoWeb'))
               assert re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+', component['version'])
               assert component.get('mergeState'), component
           if expected>16:

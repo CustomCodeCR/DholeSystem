@@ -1,3 +1,7 @@
+## [1.188.4] - 2026-12-03 · DH-20261203-PROFILE-LOCAL-CACHE
+
+- PATCH: caché local por usuario de preferencias Auth en DholeWeb 1.188.4; GalagoWeb 0.3.0 incorpora perfil compartido y caché de imágenes por versión. Auth 1.32.1 y Notifications 1.9.6 conservan sus contratos. CI y staging pendientes.
+
 ## [1.188.3] - 2026-12-03 · DH-20261203-OPENING-SAVE-APPROVE-SUMMARY-1883
 
 - PATCH: guardado explícito continúa con aprobación de Aperturas autorizada, asignación de Origen existente y retorno al resumen; preserva compatibilidad realtime de Auth 1.188.2. CI y staging pendientes.
