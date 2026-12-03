@@ -1,3 +1,7 @@
+## [Courier 0.3.2 candidate] - 2026-12-03
+
+- Preserve the original #A90E19 SVG browser favicon; remove theme-driven favicon mutation without changing in-app branding. Global release allocation pending.
+
 ## [1.188.5] - 2026-12-03 · DH-20261203-APERTURE-REVIEW-AUTHORITY-1885
 
 - PATCH: corregir acceso a aprobación de Aperturas sin campos bloqueantes; autorización explícita y auditoría, diagnósticos y separación del estado comercial. Operations 0.55.2 y Web 1.188.5; conserva caché de perfil 1.188.4. CI pendiente.
