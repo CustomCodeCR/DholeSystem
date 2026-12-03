@@ -5,7 +5,7 @@
   "ecosystemVersion": "1.189.1",
   "previousEcosystemVersion": "1.187.2",
   "previousCourierCandidate": "1.188.0 (not integrated)",
-  "status": "version-notices-develop-merged-staging-pending",
+  "status": "courier-master-merged-production-pending",
   "scope": "Courier core settings and workspace, no ERP business modules or global admin",
   "components": [
     {
@@ -125,13 +125,14 @@
       "previousVersion": "0.2.0",
       "versionVerified": true,
       "developMergeSha": "b98aa18b395fc625073bca1f2d0e9fff08327fc9",
-      "observedMasterVersion": "0.1.3",
-      "mergeState": "develop-merged",
-      "validationStatus": "version-notices-develop-merged-staging-pending",
+      "observedMasterVersion": "0.2.1",
+      "mergeState": "develop-master-merged",
+      "validationStatus": "staging-passed-production-pending",
       "stagingRunId": 47185498093,
       "candidateBranch": "fix/courier-version-notices",
       "candidateSha": "9e398e4ece48ec92d8e3820e354e95c96cf67364",
-      "observedDevelopVersion": "0.2.1"
+      "observedDevelopVersion": "0.2.1",
+      "masterMergeSha": "6ba08a53eeb4796681a1496346d51bb7d82f0b50"
     }
   ],
   "validationEvidence": {
@@ -146,20 +147,26 @@
       "pr": 8,
       "ciRun": 47184776867,
       "commit": "9e398e4ece48ec92d8e3820e354e95c96cf67364",
-      "status": "ci-passed-develop-merged",
+      "status": "staging-passed-master-merged",
       "prCI": 47184810366,
       "stagingRun": 47185498093,
-      "developCI": 47185498137
+      "developCI": 47185498137,
+      "stagingStatus": "success",
+      "developCIStatus": "success",
+      "promotionPRCI": 47185533469,
+      "masterCI": 47185801150,
+      "productionRun": 47185801028
     }
   },
   "productionDeploymentAuthorized": true,
   "blockers": [
     "DholeSystem central integration must be coordinated with active unrelated releases.",
-    "Courier 0.2.1 staging and production verification pending; authenticated visual QA not performed."
+    "Courier production verification pending; authenticated visual QA not performed."
   ],
   "previousCandidateEcosystemVersion": "1.189.0",
   "production": {
     "promotionPR": 9,
-    "status": "staging-pending"
+    "status": "in-progress",
+    "run": 47185801028
   }
 }
