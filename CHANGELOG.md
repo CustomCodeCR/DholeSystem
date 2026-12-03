@@ -1,3 +1,7 @@
+## [1.185.8] - 2026-12-02 · DH-20261202-SELLER-EXPIRED-MODIFICATION-500
+
+- PATCH: alineación del release global por corrección de la edición de solicitudes de modificación y renovación en Pricing. CI/staging pendientes.
+
 ## [1.185.7] - 2026-12-02 · DH-20261202-SELLER-MODIFICATION-RETRY
 
 - PATCH candidate: Pricing 1.35.31; ejecutar edición de modificaciones y Outbox con estrategia de reintentos EF/Npgsql, conservar concurrencia y reconciliar commits ambiguos. Web/System 1.185.7 por política de versión global. Versiones base de los 18 repositorios verificadas; CI y staging pendientes, producción no autorizada.
