@@ -1,3 +1,7 @@
+## [1.186.8] - 2026-12-03 · DH-20261203-PRICING-EXW-PICKUP-LABEL
+
+- PATCH: EXW selecciona PICKUP automáticamente, editor único Ubicación de recolección. Web/System 1.186.7 → 1.186.8. Staging desplegado; backport aislado sobre master actual.
+
 ## [1.186.7] - 2026-12-03 · DH-20261203-PRICING-HAULAGE-EDIT-RECONCILE
 
 - PATCH: promoción aislada de la corrección Naviera/Merchant. Web/System 1.186.4 → 1.186.7; 17 versiones master verificadas, Analytics sin version.json en master. Develop integrado, CI de promoción y staging pendientes. Sin cambios backend ni autorización expresa de despliegue de producción.
