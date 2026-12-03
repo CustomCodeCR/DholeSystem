@@ -1,3 +1,7 @@
+## [1.187.3] - 2026-12-03 · DH-20261203-OPENING-FORCE-EXPLICIT-PATCH
+
+- PATCH: guardado manual de apertura existente con PATCH explícito y confirmación del servidor. DholeWeb 1.187.3; API y eventos sin cambios. CI y staging pendientes.
+
 ## [1.187.2] - 2026-12-03 · DH-20261203-OPENING-EXPLICIT-SAVE
 
 - PATCH: DholeWeb 1.187.2, confirmación explícita y validación coherente del guardado de apertura existente. API y eventos sin cambios. CI y staging pendientes.
