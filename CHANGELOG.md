@@ -1,3 +1,7 @@
+## [1.185.9] - 2026-12-02 · DH-20261202-SELLER-EXPIRED-MODIFICATION-500
+
+- PATCH: alineación del release global por corrección de edición de solicitudes de modificación y renovación en Pricing, preservando el release FCA/EXW anterior. CI/staging pendientes.
+
 ## [1.185.8] - 2026-12-02 · DH-20261202-OPERATIONS-FCA-EXW
 
 - PATCH candidate: Web 1.185.8, Operations 0.53.5, System 1.185.8. WHS FCA aéreo y todas las modalidades FCA; recolección EXW automática y editor único. Reconciliado sin sobrescribir 1.185.7; versiones develop de los 18 componentes verificadas. CI y staging pendientes.
