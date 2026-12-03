@@ -1,3 +1,7 @@
+## [1.185.7] - 2026-12-02 · DH-20261202-OPERATIONS-FCA-EXW
+
+- PATCH candidate: DholeWeb 1.185.7, DholeOperationsService 0.53.5, DholeSystem 1.185.7. WHS FCA aéreo y de cualquier modalidad; recolección EXW automática de catálogo y editor único. Política de aperturas V9 compatible con revisiones históricas. Verificadas las versiones develop de los 18 repositorios. CI y staging pendientes; producción no autorizada.
+
 ## [1.185.6] - 2026-12-02 · DH-20261202-OPERATIONS-ORIGIN-LAYOUT
 
 - PATCH candidate: DholeWeb y DholeSystem 1.185.6. Reorganización responsive de Coordinación Origen, peso y tránsito estimado integrados, documentación y controles operativos en panel lateral. Las versiones develop de los 18 repositorios se comprobaron. No cambia backend, permisos, REST ni realtime. CI y staging pendientes; producción no autorizada.
