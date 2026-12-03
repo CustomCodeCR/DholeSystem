@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261203-OPENING-SAVE-APPROVE-SUMMARY-1883",
+  "releaseId": "DH-20261203-APERTURE-REVIEW-AUTHORITY",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.188.3",
+  "ecosystemVersion": "1.188.4",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/opening-save-approve-summary-1883",
+    "develop": "fix/aperture-review-authority-20261203",
     "master": null
   },
-  "candidateBranch": "fix/opening-save-approve-summary-1883",
+  "candidateBranch": "fix/aperture-review-authority-20261203",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.188.3",
-      "previousVersion": "1.188.2",
+      "version": "1.188.4",
+      "previousVersion": "1.188.3",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/opening-save-approve-summary-1883",
-      "developCandidateBranch": "fix/opening-save-approve-summary-1883",
+      "candidateBranch": "fix/aperture-review-authority-20261203",
+      "developCandidateBranch": "fix/aperture-review-authority-20261203",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -72,13 +72,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.188.3",
-      "previousVersion": "1.188.2",
+      "version": "1.188.4",
+      "previousVersion": "1.188.3",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/opening-save-approve-summary-1883",
-      "developCandidateBranch": "fix/opening-save-approve-summary-1883",
-      "candidateSha": "4e71ddb5ec68f72b841a7bbc81273e076ecf346d",
+      "candidateBranch": "fix/aperture-review-authority-20261203",
+      "developCandidateBranch": "fix/aperture-review-authority-20261203",
+      "candidateSha": "ba40e40dbdde52cadbc6f4a079b9d747fb88c38d",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -319,17 +319,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.55.1",
+      "version": "0.55.2",
       "previousVersion": "0.55.1",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/aperture-review-authority-20261203",
+      "developCandidateBranch": "fix/aperture-review-authority-20261203",
+      "candidateSha": "8784d1679dbb343d26ff6f712b9e62083f3d14c0",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "0.55.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -359,7 +359,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated staging handoff validation pending; parallel Office documents candidate must reconcile new base"
+    "CI and authenticated staging approval/handoff validation pending; actual IDTRA12976 assignment and token unverified; Office document candidate must reconcile current release"
   ],
   "validationEvidence": {
     "status": "pending",
@@ -367,10 +367,11 @@
   },
   "releaseComponents": [
     "DholeWeb",
-    "DholeSystem"
+    "DholeSystem",
+    "DholeOperationsService"
   ],
   "changes": [
-    "Explicit opening save continues to existing authorized validation endpoint, checks blockers and navigates back to summary; existing assignment pool and outbox retained. Reapplied over Auth realtime compatibility release."
+    "Explicit review by assigned active reviewer, system administrator or same-team authorized Aperturas supervisor; real decision actor audited; explain review permissions independently of completeness and commercial pending fields; optional expected version."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -427,7 +428,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261203-OPENING-SAVE-APPROVE-SUMMARY-1883",
+  "businessReleaseId": "DH-20261203-APERTURE-REVIEW-AUTHORITY",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -24449,6 +24450,30 @@
     "version": "1.188.3",
     "webCandidateSha": "4e71ddb5ec68f72b841a7bbc81273e076ecf346d",
     "restContractChanged": false,
+    "realtimeContractChanged": false,
+    "databaseMigration": false,
+    "ciPassed": false,
+    "stagingVerified": false,
+    "productionDeploymentAuthorized": false
+  },
+  "apertureReviewAuthorityRelease": {
+    "releaseId": "DH-20261203-APERTURE-REVIEW-AUTHORITY",
+    "version": "1.188.4",
+    "components": {
+      "DholeWeb": {
+        "version": "1.188.4",
+        "sha": "ba40e40dbdde52cadbc6f4a079b9d747fb88c38d"
+      },
+      "DholeSystem": {
+        "version": "1.188.4",
+        "sha": null
+      },
+      "DholeOperationsService": {
+        "version": "0.55.2",
+        "sha": "8784d1679dbb343d26ff6f712b9e62083f3d14c0"
+      }
+    },
+    "restContractChanged": "additive",
     "realtimeContractChanged": false,
     "databaseMigration": false,
     "ciPassed": false,
