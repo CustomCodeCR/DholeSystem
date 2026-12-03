@@ -1,3 +1,7 @@
+## [1.186.4] - 2026-12-02 · DH-20261202-SELLER-MODIFICATION-EDIT-NO-REAUTH
+
+- PATCH: el PUT de solicitud de modificación existente no vuelve a exigir autorización de vigencia; el POST conserva el control. Pricing 1.35.33 → 1.35.34; Web/System 1.186.3 → 1.186.4. 18 versiones develop verificadas; CI y staging pendientes.
+
 ## [1.186.2] - 2026-12-02 · DH-20261202-SELLER-MODIFICATION-HISTORICAL-EXPIRY
 
 - PATCH: corrección de aprobación retroactiva al editar solicitudes de modificación creadas durante la vigencia de la QUO. Pricing 1.35.32 → 1.35.33; Web/System 1.186.1 → 1.186.2. 18 versiones develop verificadas; CI y staging pendientes.
