@@ -1,3 +1,7 @@
+## [1.186.9] - 2026-12-03 · DH-20261203-PRICING-RECOVER-CONTRACTED-COSTS
+
+- PATCH: recuperación contextual de cargos faltantes en P7; se conservan importes históricos y exclusiones. Web/System 1.186.8 → 1.186.9. Promoción aislada; 17 componentes de master verificados; Analytics no registrado en master.
+
 ## [1.186.8] - 2026-12-03 · DH-20261203-PRICING-EXW-PICKUP-LABEL
 
 - PATCH: EXW selecciona PICKUP automáticamente, editor único Ubicación de recolección. Web/System 1.186.7 → 1.186.8. Staging desplegado; backport aislado sobre master actual.
