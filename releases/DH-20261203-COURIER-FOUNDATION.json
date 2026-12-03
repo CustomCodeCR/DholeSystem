@@ -163,10 +163,10 @@
       "candidateSha": "4d94007aaed7846db6559bf0d65d431885d75094",
       "observedDevelopVersion": "0.1.3",
       "stagingRunId": 47181440338,
-      "validationStatus": "ci-passed-staging-pending",
-      "masterMergeSha": "aa429cee856fb0782a987801e3f2e78632db03b6",
-      "observedMasterVersion": "0.1.2",
-      "mergeState": "develop-merged"
+      "validationStatus": "staging-ingress-passed-production-pending",
+      "masterMergeSha": "eb6f35828cd3ce54af5d43cbd31deccf78ba7612",
+      "observedMasterVersion": "0.1.3",
+      "mergeState": "develop-master-merged"
     }
   ],
   "designSource": {
@@ -202,8 +202,10 @@
       "commit": "4d94007aaed7846db6559bf0d65d431885d75094",
       "pr": 5,
       "ciRun": 47181225113,
-      "status": "develop-merged-ci-passed",
-      "stagingRun": 47181440338
+      "status": "staging-passed-master-merged",
+      "stagingRun": 47181440338,
+      "stagingStatus": "success",
+      "productionRun": 47181662448
     }
   },
   "production": {
@@ -212,7 +214,8 @@
     "host": "courier.logisticacastrofallas.com",
     "ingress": "existing Traefik localhost:80",
     "api": "api.logisticacastrofallas.com",
-    "status": "blocked-pending-ingress-validation"
+    "status": "in-progress",
+    "run": 47181662448
   },
   "blockers": [
     "Previous global Operations release must be coordinated without promoting unvalidated unrelated changes.",
