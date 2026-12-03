@@ -1,3 +1,7 @@
+## [1.185.8] - 2026-12-02 · DH-20261202-OPERATIONS-FCA-EXW
+
+- PATCH candidate: Web 1.185.8, Operations 0.53.5, System 1.185.8. WHS FCA aéreo y todas las modalidades FCA; recolección EXW automática y editor único. Reconciliado sin sobrescribir 1.185.7; versiones develop de los 18 componentes verificadas. CI y staging pendientes.
+
 ## [1.185.7] - 2026-12-02 · DH-20261202-SELLER-MODIFICATION-RETRY
 
 - PATCH candidate: Pricing 1.35.31; ejecutar edición de modificaciones y Outbox con estrategia de reintentos EF/Npgsql, conservar concurrencia y reconciliar commits ambiguos. Web/System 1.185.7 por política de versión global. Versiones base de los 18 repositorios verificadas; CI y staging pendientes, producción no autorizada.
