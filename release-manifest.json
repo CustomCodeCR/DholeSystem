@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261203-AUTH-USER-PROFILE",
+  "releaseId": "DH-20261203-OPENING-FORCE-EXPLICIT-PATCH-1881",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.188.0",
+  "ecosystemVersion": "1.188.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "feature/auth-user-profile-20261203",
+    "develop": "fix/opening-explicit-patch-1.188.1",
     "master": null
   },
-  "candidateBranch": "feature/auth-user-profile-20261203",
+  "candidateBranch": "fix/opening-explicit-patch-1.188.1",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.188.0",
-      "previousVersion": "1.187.2",
+      "version": "1.188.1",
+      "previousVersion": "1.188.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/auth-user-profile-20261203",
-      "developCandidateBranch": "feature/auth-user-profile-20261203",
+      "candidateBranch": "fix/opening-explicit-patch-1.188.1",
+      "developCandidateBranch": "fix/opening-explicit-patch-1.188.1",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.187.2",
+      "observedDevelopVersion": "1.188.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -52,35 +52,35 @@
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
       "version": "1.32.0",
-      "previousVersion": "1.31.3",
-      "versionVerified": false,
-      "mergeState": "intermediate-only",
-      "candidateBranch": "feature/auth-user-profile-20261203",
-      "developCandidateBranch": "feature/auth-user-profile-20261203",
-      "candidateSha": "529af893843f0f81361c3456e50a6e1221b350e5",
+      "previousVersion": "1.32.0",
+      "versionVerified": true,
+      "mergeState": "unchanged-develop-verified",
+      "candidateBranch": null,
+      "developCandidateBranch": null,
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.31.3",
+      "validationStatus": "unchanged-develop-verified",
+      "observedDevelopVersion": "1.32.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.188.0",
-      "previousVersion": "1.187.2",
+      "version": "1.188.1",
+      "previousVersion": "1.188.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/auth-user-profile-20261203",
-      "developCandidateBranch": "feature/auth-user-profile-20261203",
-      "candidateSha": "b19ea1514321976ce5b8b643133200e8ffe0216c",
+      "candidateBranch": "fix/opening-explicit-patch-1.188.1",
+      "developCandidateBranch": "fix/opening-explicit-patch-1.188.1",
+      "candidateSha": "9d7d8ae2f5c4152fb0f4464b9113868fc88c6a50",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.187.2",
+      "observedDevelopVersion": "1.188.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -341,7 +341,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Final Web CI, authenticated staging, profile migration, image upload and realtime validation pending"
+    "CI on rebased candidate, authenticated staging and realtime validation pending"
   ],
   "validationEvidence": {
     "status": "pending",
@@ -349,13 +349,11 @@
     "observedDevelopVersions": 18
   },
   "releaseComponents": [
-    "DholeAuthService",
     "DholeWeb",
     "DholeSystem"
   ],
   "changes": [
-    "Auth-owned user profile preferences, avatar, mascot and background storage, transactional profile invalidation",
-    "Web profile synchronization, private image endpoints, legacy preference import and theme isolation"
+    "Reapply explicit opening PATCH fix over Auth user profiles release 1.188.0 without reverting that release. Manual save issues PATCH even for clean snapshot; server confirmation required."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -412,7 +410,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261203-AUTH-USER-PROFILE",
+  "businessReleaseId": "DH-20261203-OPENING-FORCE-EXPLICIT-PATCH-1881",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -24086,5 +24084,16 @@
         "stagingWorkflowSeconds": null
       }
     ]
+  },
+  "openingForceExplicitPatchRelease": {
+    "releaseId": "DH-20261203-OPENING-FORCE-EXPLICIT-PATCH-1881",
+    "version": "1.188.1",
+    "webCandidateSha": "9d7d8ae2f5c4152fb0f4464b9113868fc88c6a50",
+    "restContractChanged": false,
+    "realtimeContractChanged": false,
+    "databaseMigration": false,
+    "ciPassed": false,
+    "stagingVerified": false,
+    "productionDeploymentAuthorized": false
   }
 }
