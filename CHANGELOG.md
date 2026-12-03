@@ -1,3 +1,7 @@
+## [1.186.10] - 2026-12-03 · DH-20261203-PRICING-OWN-LCL-INCOTERM-RECONCILE
+
+- PATCH: recalcular la matriz LCL propia al cambiar Incoterm; no recuperar cargos de catálogo genérico; regenerar términos comerciales, distinguir recolección EXW automática y preservar líneas independientes. CI y staging pendientes.
+
 ## [1.186.9] - 2026-12-03 · DH-20261203-PRICING-RECOVER-CONTRACTED-COSTS
 
 - PATCH: recuperación contextual de cargos faltantes en P7 de cotizaciones existentes, sin revalorizar líneas históricas. Web/System 1.186.8 → 1.186.9; 18 versiones develop verificadas. CI/staging pendientes.
