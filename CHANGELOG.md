@@ -1,3 +1,7 @@
+## [1.187.2] - 2026-12-03 · DH-20261203-OPENING-EXPLICIT-SAVE
+
+- PATCH: DholeWeb 1.187.2, confirmación explícita y validación coherente del guardado de apertura existente. API y eventos sin cambios. CI y staging pendientes.
+
 ## [1.187.1] - 2026-12-03 · DH-20261203-OPENING-PRICING-PROJECTION
 
 - PATCH: corrección coordinada de apertura de cotizaciones aceptadas. Web 1.187.1 y Operations 0.55.1. Validación CI y staging pendiente.
