@@ -1,3 +1,7 @@
+## [1.188.4] - 2026-12-03
+
+- Promote shared Auth profile cache for DholeWeb 1.188.4 and GalagoWeb 0.3.0; preserve unrelated production baseline. Staging and CI validation required.
+
 ## [1.188.2] - 2026-12-03 · DH-20261203-AUTH-PROFILE-REALTIME-COMPAT
 
 - PATCH: perfil persistente en Auth 1.32.1, Notifications 1.9.6, Web 1.188.2, compatible con el canal SignalR de ambos entornos. CI y staging autenticado pendientes; sin despliegue de producción.
