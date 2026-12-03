@@ -1,3 +1,7 @@
+## [1.186.8] - 2026-12-03 · DH-20261203-PRICING-EXW-PICKUP-LABEL
+
+- PATCH: EXW selecciona PICKUP y conserva únicamente el editor Ubicación de recolección. Web/System 1.186.4 → 1.186.8. Promoción aislada; CI y staging pendientes.
+
 ## [1.186.4] - 2026-12-02 · DH-20261202-SELLER-MODIFICATION-EDIT-NO-REAUTH
 
 - PATCH: el PUT de solicitud de modificación existente no vuelve a exigir autorización de vigencia; el POST conserva el control. Pricing 1.35.33 → 1.35.34; Web/System 1.186.3 → 1.186.4. 18 versiones develop verificadas; CI y staging pendientes.
