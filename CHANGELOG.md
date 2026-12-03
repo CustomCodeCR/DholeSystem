@@ -1,3 +1,7 @@
+## [1.186.3] - 2026-12-02 · DH-20261202-OPERATIONS-SUMMARY-CONTROL-CENTER
+
+- PATCH: resumen operativo compacto en DholeWeb; Web/System 1.186.2 → 1.186.3. Versiones develop de los 18 componentes verificadas. Sin cambios backend ni autorización de producción. CI y staging pendientes.
+
 ## [1.186.2] - 2026-12-02 · DH-20261202-SELLER-MODIFICATION-HISTORICAL-EXPIRY
 
 - PATCH: corrección de aprobación retroactiva al editar solicitudes de modificación creadas durante la vigencia de la QUO. Pricing 1.35.32 → 1.35.33; Web/System 1.186.1 → 1.186.2. 18 versiones develop verificadas; CI y staging pendientes.
