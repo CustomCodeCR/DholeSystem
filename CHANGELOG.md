@@ -1,3 +1,7 @@
+## [Courier 0.3.1 candidate] - 2026-12-03
+
+- Refresh the browser favicon from the shared primary token, replacing the icon link and using a transparent PNG with SVG fallback. Global release assignment pending; no active component pins changed.
+
 ## [1.188.5] - 2026-12-03 · DH-20261203-APERTURE-REVIEW-AUTHORITY-1885
 
 - PATCH: corregir acceso a aprobación de Aperturas sin campos bloqueantes; autorización explícita y auditoría, diagnósticos y separación del estado comercial. Operations 0.55.2 y Web 1.188.5; conserva caché de perfil 1.188.4. CI pendiente.
