@@ -1,0 +1,45 @@
+name: Read-only seller modification error diagnosis
+on:
+  pull_request:
+    branches: [master]
+    paths: ['.github/workflows/diagnose-seller-modification-500.yml']
+permissions: {}
+jobs:
+  diagnose:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'diagnostics/pricing-modification-500-20261202'
+    runs-on: dhole-production
+    timeout-minutes: 3
+    steps:
+      - name: Read redacted exception signatures only
+        shell: bash
+        run: |
+          set -eu
+          set +x
+          python3 - <<'PY'
+          import collections, re, subprocess
+          names = subprocess.check_output(["docker","ps","--format","{{.Names}}"], text=True).splitlines()
+          names = [n for n in names if "pricing-api" in n.lower() and "staging" not in n.lower()]
+          print("PRICING_CONTAINER_COUNT", len(names))
+          for name in names:
+              proc = subprocess.run(["docker","logs","--since","3h","--tail","15000",name],capture_output=True,text=True,errors="replace")
+              lines = (proc.stdout + "\n" + proc.stderr).splitlines()
+              match = [i for i,s in enumerate(lines) if "ee1a4262-2781-4f26-9227-e850de8f1eea" in s or "0HNQGN1C989BH" in s or "UpdateMineAsync" in s]
+              print("MATCHES",len(match))
+              relevant = set(j for i in match for j in range(max(0,i-35),min(len(lines),i+45)))
+              if not relevant:
+                  relevant = set(range(max(0,len(lines)-3000),len(lines)))
+              patterns = {
+                "exception": r"\b(?:[A-Za-z_]\w*\.)*[A-Za-z_]\w*Exception\b",
+                "sqlstate": r"\b(?:SqlState|SQLSTATE)\s*[:=]?\s*([0-9A-Z]{5})\b",
+                "constraint": r'\b(?:ConstraintName|constraint)\s*[:=]?\s*["\']?([A-Za-z_]\w*)',
+                "frame": r"\bat ((?:Dhole\.Pricing|Microsoft\.EntityFrameworkCore|Npgsql|System\.Text\.Json)[A-Za-z0-9_.+<>`]+)",
+                "postgres": r"\b(22P02|22001|23502|23505|23514|42883|42P01|42703|40001|40P01)\b",
+              }
+              counts = collections.Counter()
+              for i in sorted(relevant):
+                  for key, pattern in patterns.items():
+                      for value in re.findall(pattern,lines[i]):
+                          counts[(key,value[:160])] += 1
+              for (key,value),count in counts.most_common(65):
+                  print("SIGNATURE",key,value,count)
+          PY
