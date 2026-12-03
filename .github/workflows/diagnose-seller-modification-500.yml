@@ -18,13 +18,18 @@ jobs:
           python3 - <<'PY'
           import collections, re, subprocess
           names = subprocess.check_output(["docker","ps","--format","{{.Names}}"], text=True).splitlines()
-          names = [n for n in names if "pricing-api" in n.lower() and "staging" not in n.lower()]
+          names = [n for n in names if ("pricing-api" in n.lower() or "gateway" in n.lower()) and "staging" not in n.lower()]
           print("PRICING_CONTAINER_COUNT", len(names))
           for name in names:
+              print("SERVICE", "pricing" if "pricing-api" in name.lower() else "gateway")
               proc = subprocess.run(["docker","logs","--since","3h","--tail","15000",name],capture_output=True,text=True,errors="replace")
               lines = (proc.stdout + "\n" + proc.stderr).splitlines()
               match = [i for i,s in enumerate(lines) if "ee1a4262-2781-4f26-9227-e850de8f1eea" in s or "0HNQGN1C989BH" in s or "UpdateMineAsync" in s]
               print("MATCHES",len(match))
+              for i in match:
+                  line = lines[i]
+                  status = re.findall(r"(?:HTTP/\d(?:\.\d)?[\s\S]{0,400}?|status(?: code)?[\s:=]+|StatusCode[\s:=]+)([1-5]\d\d)\b", line, re.I)
+                  print("REQUEST_STATUS", ",".join(status) or "not-logged", "PUT" if "PUT" in line else "GET" if "GET" in line else "other", "route" if "rate-requests/mine" in line else "no-route")
               for i in match:
                   block = "\n".join(lines[max(0,i-15):min(len(lines),i+30)])
                   print("MATCH_KIND", "request-id" if "ee1a4262-2781-4f26-9227-e850de8f1eea" in lines[i] else "trace" if "0HNQGN1C989BH" in lines[i] else "endpoint-frame",
