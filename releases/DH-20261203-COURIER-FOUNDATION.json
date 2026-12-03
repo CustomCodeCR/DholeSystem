@@ -163,7 +163,10 @@
       "candidateSha": "b52b7eeae58b184803cb521b4b1c622cd5cca363",
       "observedDevelopVersion": "0.1.2",
       "stagingRunId": 47179019871,
-      "validationStatus": "ci-passed-staging-pending"
+      "validationStatus": "staging-passed-production-pending",
+      "masterMergeSha": "aa429cee856fb0782a987801e3f2e78632db03b6",
+      "observedMasterVersion": "0.1.2",
+      "mergeState": "develop-master-merged"
     }
   ],
   "designSource": {
@@ -175,7 +178,7 @@
     "frontendCI": 47160335851,
     "initialDevelopCI": 47159899981,
     "stagingRun": 47179019871,
-    "stagingStatus": "queued",
+    "stagingStatus": "success",
     "stagingFailure": "AuthService calls Email.Trim() with missing Email; HTTP 500 on synthetic empty JSON. Corrected probe pending CI.",
     "correctedCandidate": {
       "version": "0.1.2",
@@ -183,7 +186,9 @@
       "pr": "https://github.com/CustomCodeCR/GalagoWeb/pull/4",
       "status": "develop-merged-ci-passed",
       "ciRun": 47161077908
-    }
+    },
+    "masterCI": 47179802792,
+    "productionRun": 47179802843
   },
   "production": {
     "authorized": true,
@@ -191,11 +196,10 @@
     "host": "courier.logisticacastrofallas.com",
     "ingress": "existing Traefik localhost:80",
     "api": "api.logisticacastrofallas.com",
-    "status": "blocked-by-staging"
+    "status": "in-progress"
   },
   "blockers": [
     "Previous global Operations release must be coordinated without promoting unvalidated unrelated changes.",
-    "Staging runner validation required before master.",
     "GalagoCourierService is intentionally not part of this release."
   ]
 }
