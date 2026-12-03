@@ -1,3 +1,7 @@
+## [1.188.5] - 2026-12-03 · DH-20261203-APERTURE-REVIEW-AUTHORITY-1885
+
+- PATCH: corregir acceso a aprobación de Aperturas sin campos bloqueantes; autorización explícita y auditoría, diagnósticos y separación del estado comercial. Operations 0.55.2 y Web 1.188.5; conserva caché de perfil 1.188.4. CI pendiente.
+
 ## [1.188.4] - 2026-12-03 · DH-20261203-PROFILE-LOCAL-CACHE
 
 - PATCH: caché local por usuario de preferencias Auth en DholeWeb 1.188.4; GalagoWeb 0.3.0 incorpora perfil compartido y caché de imágenes por versión. Auth 1.32.1 y Notifications 1.9.6 conservan sus contratos. CI y staging pendientes.
