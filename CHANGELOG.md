@@ -1,6 +1,10 @@
 ## [1.186.0] - 2026-12-02
 
-- Documentación de Operaciones: comentarios persistentes, filtro por tipo y búsqueda transversal, referencias originales de adjuntos QUO. DholeWeb 1.185.7 → 1.186.0; DholeOperationsService 0.53.4 → 0.54.0; DholeSystem 1.185.7 → 1.186.0. 18 componentes verificados en develop; migración aditiva, CI y staging pendientes. No se autoriza producción.
+- Documentación de Operaciones: comentarios persistentes, filtro por tipo y búsqueda transversal, referencias originales de adjuntos QUO. DholeWeb 1.185.8 → 1.186.0; DholeOperationsService 0.53.5 → 0.54.0; DholeSystem 1.185.8 → 1.186.0. 18 componentes verificados en develop; migración aditiva, CI y staging pendientes. No se autoriza producción.
+
+## [1.185.8] - 2026-12-02 · DH-20261202-OPERATIONS-FCA-EXW
+
+- PATCH candidate: Web 1.185.8, Operations 0.53.5, System 1.185.8. WHS FCA aéreo y todas las modalidades FCA; recolección EXW automática y editor único. Reconciliado sin sobrescribir 1.185.7; versiones develop de los 18 componentes verificadas. CI y staging pendientes.
 
 ## [1.185.7] - 2026-12-02 · DH-20261202-SELLER-MODIFICATION-RETRY
 
