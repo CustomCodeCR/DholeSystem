@@ -1,3 +1,7 @@
+## [1.186.8] - 2026-12-03 · DH-20261203-PRICING-EXW-PICKUP-LABEL
+
+- PATCH: EXW selecciona PICKUP y conserva únicamente el editor Ubicación de recolección. Web/System 1.186.7 → 1.186.8. Promoción aislada; CI y staging pendientes.
+
 ## [1.186.7] - 2026-12-03 · DH-20261203-PRICING-HAULAGE-EDIT-RECONCILE
 
 - PATCH: conciliación de cargos históricos Naviera/Merchant en Pricing. Web/System 1.186.6 → 1.186.7; 18 versiones develop verificadas. Sin cambios en contratos REST/realtime. CI y validación autenticada en staging pendientes.
