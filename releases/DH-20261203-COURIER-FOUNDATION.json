@@ -171,7 +171,14 @@
     "frontendCI": 47160335851,
     "initialDevelopCI": 47159899981,
     "stagingRun": 47160578914,
-    "stagingStatus": "queued"
+    "stagingStatus": "failed-auth-probe-malformed-input",
+    "stagingFailure": "AuthService calls Email.Trim() with missing Email; HTTP 500 on synthetic empty JSON. Corrected probe pending CI.",
+    "correctedCandidate": {
+      "version": "0.1.2",
+      "sha": "b52b7eeae58b184803cb521b4b1c622cd5cca363",
+      "pr": "https://github.com/CustomCodeCR/GalagoWeb/pull/4",
+      "status": "ci-pending"
+    }
   },
   "production": {
     "authorized": true,
@@ -179,7 +186,7 @@
     "host": "courier.logisticacastrofallas.com",
     "ingress": "existing Traefik localhost:80",
     "api": "api.logisticacastrofallas.com",
-    "status": "pending"
+    "status": "blocked-by-staging"
   },
   "blockers": [
     "Previous global Operations release must be coordinated without promoting unvalidated unrelated changes.",
