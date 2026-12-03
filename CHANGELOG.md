@@ -1,3 +1,7 @@
+## [1.186.0] - 2026-12-02
+
+- Documentación de Operaciones: comentarios persistentes, filtro por tipo y búsqueda transversal, referencias originales de adjuntos QUO. DholeWeb 1.185.7 → 1.186.0; DholeOperationsService 0.53.4 → 0.54.0; DholeSystem 1.185.7 → 1.186.0. 18 componentes verificados en develop; migración aditiva, CI y staging pendientes. No se autoriza producción.
+
 ## [1.185.7] - 2026-12-02 · DH-20261202-SELLER-MODIFICATION-RETRY
 
 - PATCH candidate: Pricing 1.35.31; ejecutar edición de modificaciones y Outbox con estrategia de reintentos EF/Npgsql, conservar concurrencia y reconciliar commits ambiguos. Web/System 1.185.7 por política de versión global. Versiones base de los 18 repositorios verificadas; CI y staging pendientes, producción no autorizada.
