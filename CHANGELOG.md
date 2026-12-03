@@ -1,3 +1,7 @@
+## [1.187.1] - 2026-12-03 · DH-20261203-OPENING-PRICING-PROJECTION
+
+- PATCH: corrección coordinada de apertura de cotizaciones aceptadas. Web 1.187.1 y Operations 0.55.1. Validación CI y staging pendiente.
+
 ## [1.187.0] - 2026-12-03 · DH-20261203-OPERATIONS-ORIGIN-LIVE-FIELDS
 
 - MINOR: candidato coordinado de Origen (Web 1.187.0, Operations 0.55.0). Versiones develop de 18 componentes consultadas; sin merge ni despliegue hasta validación.
