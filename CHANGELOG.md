@@ -1,3 +1,7 @@
+## [1.186.9] - 2026-12-03 · DH-20261203-PRICING-RECOVER-CONTRACTED-COSTS
+
+- PATCH: recuperación contextual de cargos faltantes en P7 de cotizaciones existentes, sin revalorizar líneas históricas. Web/System 1.186.8 → 1.186.9; 18 versiones develop verificadas. CI/staging pendientes.
+
 ## [1.186.8] - 2026-12-03 · DH-20261203-PRICING-EXW-PICKUP-LABEL
 
 - PATCH: EXW selecciona PICKUP y conserva únicamente el editor Ubicación de recolección. Web/System 1.186.7 → 1.186.8. Promoción aislada; CI y staging pendientes.
