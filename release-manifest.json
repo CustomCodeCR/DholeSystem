@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261203-OPENING-PRICING-PROJECTION",
+  "releaseId": "DH-20261203-OPENING-EXPLICIT-SAVE",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.187.1",
+  "ecosystemVersion": "1.187.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/opening-pricing-projection-20261203",
+    "develop": "fix/opening-explicit-save-20261203",
     "master": null
   },
-  "candidateBranch": "fix/opening-pricing-projection-20261203",
+  "candidateBranch": "fix/opening-explicit-save-20261203",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.187.1",
-      "previousVersion": "1.187.0",
+      "version": "1.187.2",
+      "previousVersion": "1.187.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/opening-pricing-projection-20261203",
-      "developCandidateBranch": "fix/opening-pricing-projection-20261203",
+      "candidateBranch": "fix/opening-explicit-save-20261203",
+      "developCandidateBranch": "fix/opening-explicit-save-20261203",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.187.0",
+      "observedDevelopVersion": "1.187.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -69,18 +69,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.187.1",
-      "previousVersion": "1.187.0",
+      "version": "1.187.2",
+      "previousVersion": "1.187.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/opening-pricing-projection-20261203",
-      "developCandidateBranch": "fix/opening-pricing-projection-20261203",
-      "candidateSha": "83b7fdbfa07cb5b9252cb7d4f61a7abc0ac8e57f",
+      "candidateBranch": "fix/opening-explicit-save-20261203",
+      "developCandidateBranch": "fix/opening-explicit-save-20261203",
+      "candidateSha": "0418ab634e3dee4891c02e8f42b50abbd779f5c4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.187.0",
+      "observedDevelopVersion": "1.187.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -304,17 +304,17 @@
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
       "version": "0.55.1",
-      "previousVersion": "0.55.0",
-      "mergeState": "intermediate-only",
-      "versionVerified": false,
-      "candidateBranch": "fix/opening-pricing-projection-20261203",
-      "developCandidateBranch": "fix/opening-pricing-projection-20261203",
-      "candidateSha": "48cbefee683bb9dd27d2b67d8ce084e31d609050",
+      "previousVersion": "0.55.1",
+      "mergeState": "unchanged-develop-verified",
+      "versionVerified": true,
+      "candidateBranch": null,
+      "developCandidateBranch": null,
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "0.55.0",
+      "validationStatus": "unchanged-develop-verified",
+      "observedDevelopVersion": "0.55.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -341,7 +341,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated staging verification pending"
+    "CI, authenticated staging, and realtime validation pending"
   ],
   "validationEvidence": {
     "status": "pending",
@@ -349,12 +349,11 @@
     "observedDevelopVersions": 18
   },
   "releaseComponents": [
-    "DholeSystem",
     "DholeWeb",
-    "DholeOperationsService"
+    "DholeSystem"
   ],
   "changes": [
-    "Replace DholeWeb brand lockup with supplied ERP modular-core SVG; apply matching compact mark and favicon; retain shared DH theme tokens and components. Develop only."
+    "Unify existing opening save validation with review; explicit save confirms persisted changes or reports invalid fields; keep versioned PATCH and permissions."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -411,7 +410,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261203-ERP-NUCLEO-LOGO",
+  "businessReleaseId": "DH-20261203-OPENING-EXPLICIT-SAVE",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -23708,6 +23707,17 @@
     "webCandidateSha": "820c4ce1daa1d4a99e219cc9a8677769bd8704f7",
     "webPullRequest": 1344,
     "svgSha256": "1d6bcd2800b218088d11764d5478a072c5c4ef6575edee2061148e416d08574c",
+    "restContractChanged": false,
+    "realtimeContractChanged": false,
+    "databaseMigration": false,
+    "ciPassed": false,
+    "stagingVerified": false,
+    "productionDeploymentAuthorized": false
+  },
+  "openingExplicitSaveRelease": {
+    "releaseId": "DH-20261203-OPENING-EXPLICIT-SAVE",
+    "version": "1.187.2",
+    "webCandidateSha": "0418ab634e3dee4891c02e8f42b50abbd779f5c4",
     "restContractChanged": false,
     "realtimeContractChanged": false,
     "databaseMigration": false,
