@@ -1,3 +1,7 @@
+## [1.188.1] - 2026-12-03 · DH-20261203-OPENING-FORCE-EXPLICIT-PATCH-1881
+
+- PATCH: guardado manual de apertura con PATCH explícito; integra sobre 1.188.0 sin revertir perfiles Auth. Versiones de 18 componentes verificadas; CI y staging pendientes.
+
 ## [1.188.0] - 2026-12-03 · DH-20261203-AUTH-USER-PROFILE
 
 - MINOR: perfil personal persistente en Auth (1.32.0) y sincronización en Web (1.188.0). Incluye avatar, mascota, fondos, tema, colores y preferencias de interfaz. Candidato coordinado; CI, reconciliación con develop actual y staging pendientes. Sin despliegue.
