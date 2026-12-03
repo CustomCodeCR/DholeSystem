@@ -1,3 +1,7 @@
+## [1.188.2] - 2026-12-03 · DH-20261203-OPENING-SAVE-APPROVE-SUMMARY
+
+- PATCH: guardado explícito continúa con aprobación de Aperturas autorizada, asignación de Origen existente y retorno al resumen. CI y staging pendientes.
+
 ## [1.188.1] - 2026-12-03 · DH-20261203-OPENING-FORCE-EXPLICIT-PATCH-1881
 
 - PATCH: guardado manual de apertura con PATCH explícito; integra sobre 1.188.0 sin revertir perfiles Auth. Versiones de 18 componentes verificadas; CI y staging pendientes.
