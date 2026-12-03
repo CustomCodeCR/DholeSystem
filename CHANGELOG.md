@@ -1,3 +1,7 @@
+## [1.188.6] - 2026-12-03 · DH-20261203-DYNAMICS-REVISION-RECONCILIATION-1886
+
+- PATCH: conciliación histórica de QUO Dynamics por revisión explícita; Pricing 1.35.35, Web 1.188.6 y System 1.188.6. Connector sin cambios; conservar bloqueo ante escrituras ambiguas. CI, staging y conciliación real pendientes. No hay despliegue autorizado por este candidato.
+
 ## [1.188.4] - 2026-12-03
 
 - Promote shared Auth profile cache for DholeWeb 1.188.4 and GalagoWeb 0.3.0; preserve unrelated production baseline. Staging and CI validation required.
