@@ -1,3 +1,7 @@
+## [1.185.6] - 2026-12-02 · DH-20261202-OPERATIONS-ORIGIN-LAYOUT
+
+- PATCH candidate: DholeWeb y DholeSystem 1.185.6. Reorganización responsive de Coordinación Origen, peso y tránsito estimado integrados, documentación y controles operativos en panel lateral. Las versiones develop de los 18 repositorios se comprobaron. No cambia backend, permisos, REST ni realtime. CI y staging pendientes; producción no autorizada.
+
 ## [1.185.5] - 2026-12-02 · DH-20261202-OPERATIONS-MODIFICATION-REAPPROVAL
 
 - PATCH candidate: Web 1.185.5, Operations 0.53.4, Pricing 1.35.30; verified weight and costs applied to draft, existing overweight rules, commercial send/reapproval required before reconciliation. Verified all 18 component versions; CI, migrations and authenticated staging pending. No master or production authorization.
