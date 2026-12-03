@@ -376,7 +376,22 @@
       "ciRun": 47161077908
     },
     "masterCI": 47179802792,
-    "productionRun": 47179802843
+    "productionRun": 47179802843,
+    "productionStatus": "failed-ingress-404-rollback-complete",
+    "ingressDiagnostic": {
+      "run": 47180995543,
+      "erpLocalStatus": 200,
+      "courierLocalStatus": 404,
+      "providerErrors": 0,
+      "likelyCause": "Docker startup health check and ingress readiness race"
+    },
+    "ingressFix": {
+      "version": "0.1.3",
+      "commit": "4d94007aaed7846db6559bf0d65d431885d75094",
+      "pr": 5,
+      "ciRun": 47181225113,
+      "status": "ci-pending"
+    }
   },
   "releaseComponents": [
     "DholeSystem",
@@ -24049,7 +24064,22 @@
         "ciRun": 47161077908
       },
       "masterCI": 47179802792,
-      "productionRun": 47179802843
+      "productionRun": 47179802843,
+      "productionStatus": "failed-ingress-404-rollback-complete",
+      "ingressDiagnostic": {
+        "run": 47180995543,
+        "erpLocalStatus": 200,
+        "courierLocalStatus": 404,
+        "providerErrors": 0,
+        "likelyCause": "Docker startup health check and ingress readiness race"
+      },
+      "ingressFix": {
+        "version": "0.1.3",
+        "commit": "4d94007aaed7846db6559bf0d65d431885d75094",
+        "pr": 5,
+        "ciRun": 47181225113,
+        "status": "ci-pending"
+      }
     },
     "production": {
       "authorized": true,
@@ -24057,7 +24087,7 @@
       "host": "courier.logisticacastrofallas.com",
       "ingress": "existing Traefik localhost:80",
       "api": "api.logisticacastrofallas.com",
-      "status": "in-progress"
+      "status": "failed-rolled-back"
     },
     "blockers": [
       "Previous global Operations release must be coordinated without promoting unvalidated unrelated changes.",
