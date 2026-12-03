@@ -1,3 +1,7 @@
+## [1.189.2] - 2026-12-03 · DH-20261203-COURIER-DYNAMIC-BRAND-COLOR
+
+- PATCH candidato: GalagoWeb 0.2.2 sincroniza el carrito, la O y el favicon con el color primario del sistema. 18 componentes existentes verificados en develop; CI y staging pendientes.
+
 ## [1.188.2] - 2026-12-03 · DH-20261203-AUTH-PROFILE-REALTIME-COMPAT
 
 - PATCH: perfil persistente en Auth 1.32.1, Notifications 1.9.6, Web 1.188.2, compatible con el canal SignalR de ambos entornos. CI y staging autenticado pendientes; sin despliegue de producción.
