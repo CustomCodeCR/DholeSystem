@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261202-OPERATIONS-ORIGIN-LAYOUT",
+  "releaseId": "DH-20261202-OPERATIONS-FCA-EXW",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.185.6",
+  "ecosystemVersion": "1.185.7",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/operations-origin-layout-20261202",
+    "develop": "fix/operations-fca-exw-20261202",
     "master": null
   },
-  "candidateBranch": "fix/operations-origin-layout-20261202",
+  "candidateBranch": "fix/operations-fca-exw-20261202",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.185.6",
-      "previousVersion": "1.185.5",
+      "version": "1.185.7",
+      "previousVersion": "1.185.6",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-origin-layout-20261202",
-      "developCandidateBranch": "fix/operations-origin-layout-20261202",
+      "candidateBranch": "fix/operations-fca-exw-20261202",
+      "developCandidateBranch": "fix/operations-fca-exw-20261202",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.185.5",
+      "observedDevelopVersion": "1.185.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -69,18 +69,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.185.6",
-      "previousVersion": "1.185.5",
+      "version": "1.185.7",
+      "previousVersion": "1.185.6",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-origin-layout-20261202",
-      "developCandidateBranch": "fix/operations-origin-layout-20261202",
-      "candidateSha": "6fa8fb526134f9d560df8a66c3ef5b8cb92b1bb8",
+      "candidateBranch": "fix/operations-fca-exw-20261202",
+      "developCandidateBranch": "fix/operations-fca-exw-20261202",
+      "candidateSha": "8f66547be2c1f38c391ff2c7e629792d70a38857",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.185.5",
+      "observedDevelopVersion": "1.185.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -141,8 +141,8 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "1.35.30",
-      "previousVersion": "1.35.30",
+      "version": "1.35.31",
+      "previousVersion": "1.35.31",
       "versionVerified": true,
       "mergeState": "unchanged-develop-verified",
       "candidateBranch": null,
@@ -152,7 +152,7 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "unchanged-develop-version-verified",
-      "observedDevelopVersion": "1.35.30",
+      "observedDevelopVersion": "1.35.31",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -303,17 +303,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.53.4",
+      "version": "0.53.5",
       "previousVersion": "0.53.4",
-      "mergeState": "unchanged-develop-verified",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/operations-fca-exw-20261202",
+      "developCandidateBranch": "fix/operations-fca-exw-20261202",
+      "candidateSha": "a2bf0b8eb4c20824be914dae1724dc2d1d9dae8f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-develop-version-verified",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "0.53.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
@@ -341,7 +341,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI, validación visual y staging autenticado pendientes",
+    "CI, pruebas .NET y Web y staging autenticado pendientes",
     "Producción no autorizada"
   ],
   "validationEvidence": {
@@ -351,12 +351,13 @@
   },
   "releaseComponents": [
     "DholeWeb",
+    "DholeOperationsService",
     "DholeSystem"
   ],
   "changes": [
-    "Consolidar planificación, fechas, tránsito estimado y peso dentro del espacio de Origen; conservar los campos y controles existentes.",
-    "Distribuir transferencia, documentación de embarque, tareas y estado de naviera en panel lateral responsive.",
-    "Conservar REST, SignalR, permisos, autoguardado y reglas operativas."
+    "WHS disponible y obligatorio para nuevas aperturas FCA de todas las modalidades (V9).",
+    "Recolección EXW automática con ID de catálogo activo y un único editor de ubicación; se conservan ubicaciones históricas.",
+    "Política V9 coordinada con Operations; revisiones anteriores, REST y realtime conservados."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -413,7 +414,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261202-OPERATIONS-ORIGIN-LAYOUT",
+  "businessReleaseId": "DH-20261202-OPERATIONS-FCA-EXW",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -20475,5 +20476,41 @@
     "productionAuthorized": false,
     "ciPassed": false,
     "stagingVerified": false
+  },
+  "operationsFcaExwRelease": {
+    "releaseId": "DH-20261202-OPERATIONS-FCA-EXW",
+    "version": "1.185.7",
+    "openingValidationVersion": 9,
+    "observedDevelopVersions": {
+      "DholeSystem": "1.185.6",
+      "DholeApiGateway": "1.12.12",
+      "DholeAuthService": "1.31.3",
+      "DholeWeb": "1.185.6",
+      "DholeConfigService": "1.13.4",
+      "DholeAuditLogsService": "1.6.3",
+      "DholeDataExtractionService": "1.9.3",
+      "DholePricingService": "1.35.31",
+      "DholeAIService": "1.9.3",
+      "DholeStorageService": "1.7.3",
+      "DholeReportsService": "1.8.5",
+      "DholeNotificationsService": "1.9.4",
+      "DholeContentService": "1.5.3",
+      "DholeAgentService": "1.6.2",
+      "DholeDynamicsConnectorService": "1.5.2",
+      "DholeCRMService": "1.48.0",
+      "DholeOperationsService": "0.53.4",
+      "DholeAnalyticsService": "0.10.2"
+    },
+    "componentHeads": {
+      "DholeWeb": "8f66547be2c1f38c391ff2c7e629792d70a38857",
+      "DholeOperationsService": "a2bf0b8eb4c20824be914dae1724dc2d1d9dae8f",
+      "DholeSystem": null
+    },
+    "restContractChanged": false,
+    "realtimeContractChanged": false,
+    "databaseMigration": false,
+    "ciPassed": false,
+    "stagingVerified": false,
+    "productionAuthorized": false
   }
 }
