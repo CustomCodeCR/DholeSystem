@@ -1,3 +1,7 @@
+## [1.186.6] - 2026-12-02 · DH-20261202-PRICING-EXW-SINGLE-PICKUP
+
+- PATCH: unificación de transporte de recolección EXW en Pricing. Web/System 1.186.5 → 1.186.6; 18 versiones develop verificadas. CI y staging pendientes; promoción master solicitada, sin despliegue de producción verificado.
+
 ## [1.186.5] - 2026-12-02 · DH-20261202-OPERATIONS-SUMMARY-VISUAL-FIDELITY
 
 - PATCH: fidelidad visual del resumen operativo. Web/System 1.186.4 → 1.186.5; versiones de 18 componentes verificadas. Sin cambios backend ni autorización de producción. CI y staging pendientes.
