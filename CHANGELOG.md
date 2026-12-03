@@ -1,3 +1,7 @@
+## [1.189.1] - 2026-12-03 · DH-20261203-COURIER-CORE-SETTINGS
+
+- PATCH candidato: GalagoWeb 0.2.1 publica versión y commit, añade pruebas de detección de actualizaciones y reconciliación realtime. CI y staging pendientes; sin modificar la política global ERP.
+
 ## [1.189.0] - 2026-12-03 · DH-20261203-COURIER-CORE-SETTINGS
 
 - MINOR candidato: GalagoWeb 0.2.0 recupera preferencias, avatar, mascota, atajos, buscador, notificaciones Courier, título versionado y favicon independiente. 18 componentes existentes verificados en develop. CI aprobado, staging y coordinación central pendientes.
