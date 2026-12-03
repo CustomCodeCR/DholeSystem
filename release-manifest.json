@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261203-OPENING-FORCE-EXPLICIT-PATCH-1881",
+  "releaseId": "DH-20261203-OPERATIONS-SAFE-OFFICE-DOCUMENTS",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.188.1",
+  "ecosystemVersion": "1.189.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/opening-explicit-patch-1.188.1",
+    "develop": "feature/operations-safe-office-documents-20261203",
     "master": null
   },
-  "candidateBranch": "fix/opening-explicit-patch-1.188.1",
+  "candidateBranch": "feature/operations-safe-office-documents-20261203",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.188.1",
-      "previousVersion": "1.188.0",
+      "version": "1.189.0",
+      "previousVersion": "1.188.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/opening-explicit-patch-1.188.1",
-      "developCandidateBranch": "fix/opening-explicit-patch-1.188.1",
+      "candidateBranch": "feature/operations-safe-office-documents-20261203",
+      "developCandidateBranch": "feature/operations-safe-office-documents-20261203",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -69,13 +69,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.188.1",
-      "previousVersion": "1.188.0",
+      "version": "1.189.0",
+      "previousVersion": "1.188.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/opening-explicit-patch-1.188.1",
-      "developCandidateBranch": "fix/opening-explicit-patch-1.188.1",
-      "candidateSha": "9d7d8ae2f5c4152fb0f4464b9113868fc88c6a50",
+      "candidateBranch": "feature/operations-safe-office-documents-20261203",
+      "developCandidateBranch": "feature/operations-safe-office-documents-20261203",
+      "candidateSha": "c1465c7042c401951c67c09b51ff17892e23e3f7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -177,17 +177,17 @@
     {
       "repository": "CustomCodeCR/DholeStorageService",
       "component": "DholeStorageService",
-      "version": "1.7.3",
+      "version": "1.8.0",
       "previousVersion": "1.7.3",
-      "versionVerified": true,
-      "mergeState": "unchanged-develop-verified",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "versionVerified": false,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/operations-safe-office-documents-20261203",
+      "developCandidateBranch": "feature/operations-safe-office-documents-20261203",
+      "candidateSha": "2d0a3cc06def835807f00455d5c367305c3b2866",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-develop-verified",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.7.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
@@ -303,17 +303,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.55.1",
+      "version": "0.56.0",
       "previousVersion": "0.55.1",
-      "mergeState": "unchanged-develop-verified",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "feature/operations-safe-office-documents-20261203",
+      "developCandidateBranch": "feature/operations-safe-office-documents-20261203",
+      "candidateSha": "0b862f88952dc309f898871a880a33ce1d8bbb00",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-develop-verified",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "0.55.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
@@ -341,7 +341,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI on rebased candidate, authenticated staging and realtime validation pending"
+    "Dependent opening PATCH release 1.188.1 integration; CI, authenticated staging, security and realtime validation pending"
   ],
   "validationEvidence": {
     "status": "pending",
@@ -349,11 +349,15 @@
     "observedDevelopVersions": 18
   },
   "releaseComponents": [
+    "DholeSystem",
     "DholeWeb",
-    "DholeSystem"
+    "DholeStorageService",
+    "DholeOperationsService"
   ],
   "changes": [
-    "Reapply explicit opening PATCH fix over Auth user profiles release 1.188.0 without reverting that release. Manual save issues PATCH even for clean snapshot; server confirmation required."
+    "Protected Operations case documents and note attachments accept macro-free DOCX/XLSX in addition to PDF and raster images.",
+    "Storage validates package MIME, signature, Open XML structure, limits and disallows active/embedded code parts; Operations validates registration MIME; existing ACL, REST and realtime contracts preserved.",
+    "Office files download only; PDF/images retain preview."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -410,7 +414,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261203-OPENING-FORCE-EXPLICIT-PATCH-1881",
+  "businessReleaseId": "DH-20261203-OPERATIONS-SAFE-OFFICE-DOCUMENTS",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -24092,6 +24096,35 @@
     "restContractChanged": false,
     "realtimeContractChanged": false,
     "databaseMigration": false,
+    "ciPassed": false,
+    "stagingVerified": false,
+    "productionDeploymentAuthorized": false
+  },
+  "operationsSafeOfficeDocumentsRelease": {
+    "releaseId": "DH-20261203-OPERATIONS-SAFE-OFFICE-DOCUMENTS",
+    "version": "1.189.0",
+    "components": {
+      "DholeSystem": {
+        "version": "1.189.0",
+        "sha": null
+      },
+      "DholeWeb": {
+        "version": "1.189.0",
+        "sha": "c1465c7042c401951c67c09b51ff17892e23e3f7"
+      },
+      "DholeStorageService": {
+        "version": "1.8.0",
+        "sha": "2d0a3cc06def835807f00455d5c367305c3b2866"
+      },
+      "DholeOperationsService": {
+        "version": "0.56.0",
+        "sha": "0b862f88952dc309f898871a880a33ce1d8bbb00"
+      }
+    },
+    "requiresOpeningPatch": "1.188.1",
+    "databaseMigration": false,
+    "restContractChanged": false,
+    "realtimeContractChanged": false,
     "ciPassed": false,
     "stagingVerified": false,
     "productionDeploymentAuthorized": false

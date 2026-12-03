@@ -1,3 +1,7 @@
+## [1.189.0] - 2026-12-03 · DH-20261203-OPERATIONS-SAFE-OFFICE-DOCUMENTS
+
+- MINOR: documentos operativos y adjuntos de anotaciones admiten PDF, imágenes raster, Word DOCX y Excel XLSX sin macros. Storage 1.8.0, Operations 0.56.0 y Web 1.189.0. Mantiene permisos y realtime; CI y staging pendientes.
+
 ## [1.188.1] - 2026-12-03 · DH-20261203-OPENING-FORCE-EXPLICIT-PATCH-1881
 
 - PATCH: guardado manual de apertura con PATCH explícito; integra sobre 1.188.0 sin revertir perfiles Auth. Versiones de 18 componentes verificadas; CI y staging pendientes.
