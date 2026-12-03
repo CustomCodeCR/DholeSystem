@@ -1,3 +1,7 @@
+## [1.188.2] - 2026-12-03 · DH-20261203-AUTH-PROFILE-REALTIME-COMPAT
+
+- PATCH: perfil persistente en Auth 1.32.1, Notifications 1.9.6, Web 1.188.2, compatible con el canal SignalR de ambos entornos. CI y staging autenticado pendientes; sin despliegue de producción.
+
 ## [1.186.12] - 2026-12-03 · DH-20261203-ERP-NUCLEO-LOGO
 
 - PATCH: promoción aislada del logo DHOLE ERP Núcleo modular a master tras CI y despliegue de staging exitosos (47142639305). DholeWeb y DholeSystem 1.186.11 → 1.186.12. Verificadas versiones de los 17 componentes del manifiesto de master. CI de master pendiente.
