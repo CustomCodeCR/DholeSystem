@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261203-ERP-NUCLEO-LOGO",
+  "releaseId": "DH-20261203-OPERATIONS-ORIGIN-LIVE-FIELDS",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.186.12",
+  "ecosystemVersion": "1.187.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/erp-nucleo-logo-20261203-r2",
+    "develop": "fix/origin-live-fields-20261203",
     "master": null
   },
-  "candidateBranch": "fix/erp-nucleo-logo-20261203-r2",
+  "candidateBranch": "fix/origin-live-fields-20261203",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.186.12",
-      "previousVersion": "1.186.11",
+      "version": "1.187.0",
+      "previousVersion": "1.186.12",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/erp-nucleo-logo-20261203-r2",
-      "developCandidateBranch": "fix/erp-nucleo-logo-20261203-r2",
+      "candidateBranch": "fix/origin-live-fields-20261203",
+      "developCandidateBranch": "fix/origin-live-fields-20261203",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.186.11",
+      "observedDevelopVersion": "1.186.12",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -69,18 +69,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.186.12",
-      "previousVersion": "1.186.11",
+      "version": "1.187.0",
+      "previousVersion": "1.186.12",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/erp-nucleo-logo-20261203-r2",
-      "developCandidateBranch": "fix/erp-nucleo-logo-20261203-r2",
-      "candidateSha": "820c4ce1daa1d4a99e219cc9a8677769bd8704f7",
+      "candidateBranch": "fix/origin-live-fields-20261203",
+      "developCandidateBranch": "fix/origin-live-fields-20261203",
+      "candidateSha": "1f219dbc2eaac65b4ca07c553e47fa77ce392451",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.186.11",
+      "observedDevelopVersion": "1.186.12",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -303,17 +303,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.54.0",
+      "version": "0.55.0",
       "previousVersion": "0.54.0",
-      "mergeState": "unchanged-develop-verified",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/origin-live-fields-20261203",
+      "developCandidateBranch": "fix/origin-live-fields-20261203",
+      "candidateSha": "dd255cadbade0816ccbee7bca9416b16b3457efa",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-develop-version-verified",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "0.54.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
@@ -341,7 +341,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated staging validation pending"
+    "CI, compilation, authenticated staging, realtime and concurrent-edit validation pending",
+    "Airline input is text; catalog-backed selection not verified"
   ],
   "validationEvidence": {
     "status": "pending",
@@ -349,8 +350,9 @@
     "observedDevelopVersions": 18
   },
   "releaseComponents": [
+    "DholeSystem",
     "DholeWeb",
-    "DholeSystem"
+    "DholeOperationsService"
   ],
   "changes": [
     "Replace DholeWeb brand lockup with supplied ERP modular-core SVG; apply matching compact mark and favicon; retain shared DH theme tokens and components. Develop only."

@@ -1,3 +1,7 @@
+## [1.187.0] - 2026-12-03 · DH-20261203-OPERATIONS-ORIGIN-LIVE-FIELDS
+
+- MINOR: candidato coordinado de Origen (Web 1.187.0, Operations 0.55.0). Versiones develop de 18 componentes consultadas; sin merge ni despliegue hasta validación.
+
 ## [1.186.12] - 2026-12-03 · DH-20261203-ERP-NUCLEO-LOGO
 
 - PATCH: actualización visual de DholeWeb con el SVG DHOLE ERP Núcleo modular; versiones develop de los 18 repositorios verificadas. DholeWeb y DholeSystem 1.186.11 → 1.186.12. Solo develop, CI y staging pendientes.
