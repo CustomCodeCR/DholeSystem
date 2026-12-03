@@ -1,3 +1,7 @@
+## [1.186.12] - 2026-12-03 · DH-20261203-ERP-NUCLEO-LOGO
+
+- PATCH: promoción aislada del logo DHOLE ERP Núcleo modular a master tras CI y despliegue de staging exitosos (47142639305). DholeWeb y DholeSystem 1.186.11 → 1.186.12. Verificadas versiones de los 17 componentes del manifiesto de master. CI de master pendiente.
+
 ## [1.186.11] - 2026-12-03 · DH-20261203-PRICING-OWN-LCL-INSURANCE-IDENTITY
 
 - PATCH: promoción aislada de la conservación del ID y los importes del seguro independiente en LCL propio; Web/System 1.186.10 → 1.186.11. CI de develop aprobado; staging y CI de master pendientes. 17 componentes de master verificados; Analytics sin baseline de producción.
