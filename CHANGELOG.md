@@ -1,3 +1,7 @@
+## [1.186.10] - 2026-12-03 · DH-20261203-PRICING-OWN-LCL-INCOTERM-RECONCILE
+
+- PATCH: promoción aislada del recálculo LCL propio por Incoterm y regeneración de términos comerciales; Web/System 1.186.9 → 1.186.10. CI de develop y despliegue staging aprobados; CI de master y validación autenticada pendientes. 17 componentes de master verificados; Analytics sin baseline de producción.
+
 ## [1.186.9] - 2026-12-03 · DH-20261203-PRICING-RECOVER-CONTRACTED-COSTS
 
 - PATCH: recuperación contextual de cargos faltantes en P7; se conservan importes históricos y exclusiones. Web/System 1.186.8 → 1.186.9. Promoción aislada; 17 componentes de master verificados; Analytics no registrado en master.
