@@ -1,3 +1,7 @@
+## [1.186.11] - 2026-12-03 · DH-20261203-PRICING-OWN-LCL-INSURANCE-IDENTITY
+
+- PATCH: promoción aislada de la conservación del ID y los importes del seguro independiente en LCL propio; Web/System 1.186.10 → 1.186.11. CI de develop aprobado; staging y CI de master pendientes. 17 componentes de master verificados; Analytics sin baseline de producción.
+
 ## [1.186.10] - 2026-12-03 · DH-20261203-PRICING-OWN-LCL-INCOTERM-RECONCILE
 
 - PATCH: promoción aislada del recálculo LCL propio por Incoterm y regeneración de términos comerciales; Web/System 1.186.9 → 1.186.10. CI de develop y despliegue staging aprobados; CI de master y validación autenticada pendientes. 17 componentes de master verificados; Analytics sin baseline de producción.
