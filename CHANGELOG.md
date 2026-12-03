@@ -1,3 +1,7 @@
+## [1.188.0] - 2026-12-03 · DH-20261203-COURIER-FOUNDATION
+
+- MINOR (candidato): registra GalagoWeb 0.1.1 como frontend independiente de Dhole Courier, sin módulos de negocio. 18 componentes existentes verificados en develop. CI del frontend aprobada; staging, promoción y coordinación del release global anterior pendientes.
+
 ## [1.187.0] - 2026-12-03 · DH-20261203-OPERATIONS-ORIGIN-LIVE-FIELDS
 
 - MINOR: candidato coordinado de Origen (Web 1.187.0, Operations 0.55.0). Versiones develop de 18 componentes consultadas; sin merge ni despliegue hasta validación.
