@@ -1,3 +1,7 @@
+## [1.186.1] - 2026-12-02 · DH-20261202-SELLER-EXPIRED-MODIFICATION-500
+
+- PATCH: alineación global del parche aislado de Pricing, preservando código de producción. CI/staging pendientes.
+
 ## [1.185.7] - 2026-12-02 · DH-20261202-SELLER-MODIFICATION-RETRY
 
 - PATCH candidate: promote isolated seller modification retry fix (Pricing 1.35.31), Web/System 1.185.7, preserving production-only changes. Staging and master CI pending.
