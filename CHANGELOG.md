@@ -1,3 +1,7 @@
+## [1.192.2] - 2026-12-04 · DH-20261204-COURIER-DASHBOARD-DNS-1922
+
+- Promote staged Courier routing, SJO, dashboard translations and remove retired staging website DNS probe. Preserve unrelated production code and existing health checks.
+
 ## [1.192.1] - 2026-12-04 · DH-20261204-PRICING-MIXED-FCL-1921
 
 - PATCH: isolated production candidate for the mixed FCL dashboard and seller handoff correction. Develop CI passed, staging deployment and master CI pending. Unchanged master component versions recorded; Analytics has no master version metadata.

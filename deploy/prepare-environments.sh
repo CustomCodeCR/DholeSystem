@@ -110,6 +110,15 @@ prepare_runtime_env() {
   append_if_missing "$file" OPERATIONS_DB "dhole_operations"
   append_if_missing "$file" OPERATIONS_HTTP_URL "http://operations-api:8080"
   append_if_missing "$file" OPERATIONS_GRPC_URL "http://operations-api:8081"
+  # Courier uses the same environment-isolated database and network. Explicit URL enables gateway routing.
+  append_if_missing "$file" COURIER_DB "galago_courier"
+  append_if_missing "$file" COURIER_DATABASE_APPLY_MIGRATIONS "true"
+  append_if_missing "$file" COURIER_HTTP_URL "http://courier-api:8080"
+  if [[ "$project" == "dhole" ]]; then
+    append_if_missing "$file" COURIER_WEB_ORIGIN "https://courier.logisticacastrofallas.com"
+  else
+    append_if_missing "$file" COURIER_WEB_ORIGIN "http://localhost:5173"
+  fi
   append_if_missing "$file" HERMES_GATEWAY_URL "http://hermes-agent:8642"
 
   # Default to active monitoring and the schema-gated Maersk circuit.
