@@ -1,3 +1,7 @@
+## [3.0.5] - 2026-12-04
+
+- Coordinate mandatory job title word-count layout in email signatures. Preserve export gating, source artwork and service contracts; CI and staging pending.
+
 ## [3.0.4] - 2026-12-04
 
 - Coordinate removal of redundant signature preview texts. Preserve export gating, template and service contracts; CI and staging pending.
