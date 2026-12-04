@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261204-SESSION-LOCALSTORAGE-1901",
+  "releaseId": "DH-20261204-DEVICE-APPEARANCE-1902",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.190.1",
+  "ecosystemVersion": "1.190.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/session-localstorage-1901",
+    "develop": "fix/device-appearance-1902",
     "master": null
   },
-  "candidateBranch": "fix/session-localstorage-1901",
+  "candidateBranch": "fix/device-appearance-1902",
   "expectedRepositories": 20,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.190.1",
-      "previousVersion": "1.190.0",
+      "version": "1.190.2",
+      "previousVersion": "1.190.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/session-localstorage-1901",
-      "developCandidateBranch": "fix/session-localstorage-1901",
+      "candidateBranch": "fix/device-appearance-1902",
+      "developCandidateBranch": "fix/device-appearance-1902",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.190.0",
+      "observedDevelopVersion": "1.190.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.189.1"
+      "observedMasterVersion": "1.190.1"
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -72,21 +72,21 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.190.1",
-      "previousVersion": "1.190.0",
+      "version": "1.190.2",
+      "previousVersion": "1.190.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/session-localstorage-1901",
-      "developCandidateBranch": "fix/session-localstorage-1901",
-      "candidateSha": "86e35d5aff8a7ddd30fce4e0f059004d9bd93863",
+      "candidateBranch": "fix/device-appearance-1902",
+      "developCandidateBranch": "fix/device-appearance-1902",
+      "candidateSha": "3c316f3bf614082357377aa13ba6958a6e29c0ab",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.190.0",
+      "observedDevelopVersion": "1.190.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.189.1"
+      "observedMasterVersion": "1.190.1"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -397,9 +397,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated staging session regression are pending",
-    "Previous Courier release retained in archived manifest; its pending validations are not certified by this patch",
-    "Production promotion requires verified staging"
+    "CI and staging validation pending; authenticated browser logout test not yet performed",
+    "Prior release manifest archived; other component versions unchanged."
   ],
   "validationEvidence": [],
   "releaseComponents": [
@@ -407,7 +406,7 @@
     "DholeSystem"
   ],
   "changes": [
-    "Single refresh coordinator with same-origin lock, preserve localStorage credentials on transient Auth/Gateway errors, reject stale refreshes, avoid navigation rewrites and test explicit Auth error codes."
+    "Port GalagoWeb device appearance and pending-profile journal into ERP. Restore non-identifying theme/color/locale at logout and startup; preserve private per-user profile, branding and image caches."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -463,7 +462,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261204-SESSION-LOCALSTORAGE-1901",
+  "businessReleaseId": "DH-20261204-DEVICE-APPEARANCE-1902",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26510,6 +26509,6 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261204-COURIER-REALTIME-1900",
-  "previousReleaseManifest": "docs/releases/DH-20261204-COURIER-REALTIME-1900-pre-session-1901.json"
+  "previousReleaseId": "DH-20261204-SESSION-LOCALSTORAGE-1901",
+  "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json"
 }
