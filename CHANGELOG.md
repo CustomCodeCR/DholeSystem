@@ -1,3 +1,7 @@
+## [1.191.0] - 2026-12-03
+
+- Coordinate Courier module 0.5.0, Courier API 0.4.0 and Auth 1.34.0, preserving concurrent session release 1.190.1. Metadata only for ERP/System.
+
 ## [1.190.1] - 2026-12-04 · DH-20261204-SESSION-LOCALSTORAGE-1901
 
 - PATCH: DholeWeb 1.190.1 coordinates authentication refresh and protects durable localStorage from temporary failures. DholeSystem 1.190.1 records both modified components and retains prior Courier release evidence. CI and staging pending; no production promotion.
