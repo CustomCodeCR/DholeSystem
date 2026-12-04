@@ -1,3 +1,7 @@
+## [1.195.2] - 2026-12-04
+
+- PATCH DH-20261204-PRICING-FCA-PICKUP-1952: FCA LCL sin recolecta automática; DholeWeb 1.195.1 → 1.195.2, DholePricingService 1.35.37 → 1.35.38, DholeSystem 1.195.1 → 1.195.2. CI, staging y master pendientes.
+
 ## [1.195.1] - 2026-12-04 · DH-20261204-AUTH-REUSE-1951
 
 - PATCH candidate: coordinate Auth 1.35.2 partial unique indexes for reusable deleted user identities. No infrastructure or frontend behavior changes. Auth merged to develop; staging validation required before authorized production promotion.
