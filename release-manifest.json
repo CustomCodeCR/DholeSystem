@@ -72,17 +72,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.188.8",
+      "version": "1.188.9",
       "previousVersion": "1.188.8",
-      "mergeState": "not-modified-by-this-release",
+      "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "fix/dynamics-historical-close-db-1889",
+      "developCandidateBranch": "fix/dynamics-historical-close-db-1889",
+      "candidateSha": "f410de123863fd052708beef5bbe1009cc8d05a4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-baseline-not-reverified",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.188.8",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -154,7 +154,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "fix/dynamics-historical-close-db-1889",
       "developCandidateBranch": "fix/dynamics-historical-close-db-1889",
-      "candidateSha": "0ce2153569cd6e55599ac46d6b14753e532bfbf3",
+      "candidateSha": "2b7542ea0ed46c615e654be672c43fe4c4cdec57",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -386,10 +386,12 @@
   },
   "releaseComponents": [
     "DholePricingService",
+    "DholeWeb",
     "DholeSystem"
   ],
   "changes": [
-    "Read physical PostgreSQL historical rate and job authority, verify connector read-only, revalidate under locks and close only exact historical job; stage/trace error reporting; no Dataverse writes."
+    "Read physical PostgreSQL historical rate and job authority, verify connector read-only, revalidate under locks and close only exact historical job; stage/trace error reporting; no Dataverse writes.",
+    "Align DholeWeb SemVer with DholeSystem; no functional UI change."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -26412,15 +26414,17 @@
       "DholePricingService": {
         "before": "1.35.36",
         "after": "1.35.37",
-        "sha": "0ce2153569cd6e55599ac46d6b14753e532bfbf3"
+        "sha": "2b7542ea0ed46c615e654be672c43fe4c4cdec57"
       },
       "DholeSystem": {
         "before": "1.188.8",
         "after": "1.188.9"
       },
       "DholeWeb": {
-        "version": "1.188.8",
-        "modified": false
+        "before": "1.188.8",
+        "after": "1.188.9",
+        "sha": "f410de123863fd052708beef5bbe1009cc8d05a4",
+        "change": "version-only"
       },
       "DholeDynamicsConnectorService": {
         "developVersion": "1.5.2",
