@@ -1,3 +1,7 @@
+## [3.0.4] - 2026-12-04
+
+- Coordinate removal of redundant signature preview texts. Preserve export gating, template and service contracts; CI and staging pending.
+
 ## [3.0.3] - 2026-12-04
 
 - Coordinate DholeWeb signature title wrapping, direct high-DPI PNG rendering and saved-revision export gating. Record candidate and component version baseline; CI and staging pending.
