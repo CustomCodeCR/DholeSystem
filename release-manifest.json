@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261204-PRICING-MIXED-FCL-1921",
+  "releaseId": "DH-20261204-COURIER-DASHBOARD-DNS-1922",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.192.1",
+  "ecosystemVersion": "1.192.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/pricing-mixed-fcl-request-summary-20261204",
+    "develop": "fix/courier-dashboard-dns-1922",
     "master": null
   },
-  "candidateBranch": "fix/pricing-mixed-fcl-request-summary-20261204",
+  "candidateBranch": "fix/courier-dashboard-dns-1922",
   "expectedRepositories": 20,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.192.1",
-      "previousVersion": "1.192.0",
+      "version": "1.192.2",
+      "previousVersion": "1.192.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/pricing-mixed-fcl-request-summary-20261204",
-      "developCandidateBranch": "fix/pricing-mixed-fcl-request-summary-20261204",
+      "candidateBranch": "fix/courier-dashboard-dns-1922",
+      "developCandidateBranch": "fix/courier-dashboard-dns-1922",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -72,13 +72,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.192.1",
-      "previousVersion": "1.192.0",
+      "version": "1.192.2",
+      "previousVersion": "1.192.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/pricing-mixed-fcl-request-summary-20261204",
-      "developCandidateBranch": "fix/pricing-mixed-fcl-request-summary-20261204",
-      "candidateSha": "70a8367d9953d008bf7bf187195dc8de3e2cedd0",
+      "candidateBranch": "fix/courier-dashboard-dns-1922",
+      "developCandidateBranch": "fix/courier-dashboard-dns-1922",
+      "candidateSha": "33f2c4d7a53d0d48982a4dd1b5c5b61cc4519c24",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -357,19 +357,19 @@
     {
       "repository": "CustomCodeCR/GalagoWeb",
       "component": "GalagoWeb",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "previousVersion": "0.6.0",
       "observedDevelopVersion": "0.5.0",
       "observedMasterVersion": "0.5.0",
-      "mergeState": "not-modified-by-this-release",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "fix/courier-dashboard-dns-1922",
+      "developCandidateBranch": "fix/courier-dashboard-dns-1922",
+      "candidateSha": "f7359194a3db79e3ce9cdea2a446635472d668b8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "versionVerified": false,
-      "validationStatus": "unchanged-baseline-not-reverified",
+      "validationStatus": "candidate-ci-staging-pending",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -397,16 +397,16 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Previous SJO release staging and acceptance not confirmed; do not promote unvalidated releases.",
-    "Mixed FCL regression CI, staging and full baseline version reconciliation pending."
+    "New staging run pending; authenticated Courier acceptance not verified."
   ],
   "validationEvidence": [],
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "GalagoWeb"
   ],
   "changes": [
-    "Preserve the full FCL allocation and quantities in the seller handoff and request dashboard."
+    "Restore Courier dashboard locale keys and remove retired public DNS probe; preserve ERP logic."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -462,7 +462,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261204-PRICING-MIXED-FCL-1921",
+  "businessReleaseId": "DH-20261204-COURIER-DASHBOARD-DNS-1922",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26509,7 +26509,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261204-COURIER-GATEWAY-404-1911",
+  "previousReleaseId": "DH-20261204-PRICING-MIXED-FCL-1921",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -26730,5 +26730,106 @@
     "webCandidateSha": "70a8367d9953d008bf7bf187195dc8de3e2cedd0",
     "productionDeploymentAuthorized": false,
     "validation": "CI, staging, and full baseline version reconciliation pending"
+  },
+  "courierDashboardDnsRelease": {
+    "previous": {
+      "releaseId": "DH-20261204-PRICING-MIXED-FCL-1921",
+      "ecosystemVersion": "1.192.1",
+      "components": [
+        {
+          "component": "DholeSystem",
+          "version": "1.192.1"
+        },
+        {
+          "component": "DholeApiGateway",
+          "version": "1.13.2"
+        },
+        {
+          "component": "DholeAuthService",
+          "version": "1.34.0"
+        },
+        {
+          "component": "DholeWeb",
+          "version": "1.192.1"
+        },
+        {
+          "component": "DholeConfigService",
+          "version": "1.13.4"
+        },
+        {
+          "component": "DholeAuditLogsService",
+          "version": "1.6.3"
+        },
+        {
+          "component": "DholeDataExtractionService",
+          "version": "1.9.3"
+        },
+        {
+          "component": "DholePricingService",
+          "version": "1.35.37"
+        },
+        {
+          "component": "DholeAIService",
+          "version": "1.9.3"
+        },
+        {
+          "component": "DholeStorageService",
+          "version": "1.7.3"
+        },
+        {
+          "component": "DholeReportsService",
+          "version": "1.8.5"
+        },
+        {
+          "component": "DholeNotificationsService",
+          "version": "1.10.0"
+        },
+        {
+          "component": "DholeContentService",
+          "version": "1.5.3"
+        },
+        {
+          "component": "DholeAgentService",
+          "version": "1.6.2"
+        },
+        {
+          "component": "DholeDynamicsConnectorService",
+          "version": "1.5.2"
+        },
+        {
+          "component": "DholeCRMService",
+          "version": "1.48.0"
+        },
+        {
+          "component": "DholeOperationsService",
+          "version": "0.55.2"
+        },
+        {
+          "component": "DholeAnalyticsService",
+          "version": "0.10.2"
+        },
+        {
+          "component": "GalagoWeb",
+          "version": "0.6.0"
+        },
+        {
+          "component": "GalagoCourierService",
+          "version": "0.5.0"
+        }
+      ]
+    },
+    "versions": {
+      "DholeSystem": "1.192.2",
+      "DholeWeb": "1.192.2",
+      "GalagoWeb": "0.6.1"
+    },
+    "retiredPublicHost": "website-castrofallas.customcodecr.com",
+    "activeHealthHosts": [
+      "dhole.customcodecr.com",
+      "dhole-api.customcodecr.com"
+    ],
+    "ciPassed": false,
+    "stagingVerified": false,
+    "productionRequested": true
   }
 }
