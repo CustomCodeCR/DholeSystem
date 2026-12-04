@@ -6,7 +6,8 @@
   "status": "master-candidate-staging-pending",
   "branches": {
     "develop": "fix/pricing-cargo-save-20261204",
-    "master": "promote/pricing-cargo-save-20261204-master"
+    "master": "promote/pricing-cargo-save-20261204-master",
+    "masterValidation": "release/DH-20261204-PRICING-CARGO-SAVE-1956-master"
   },
   "candidateBranch": "promote/pricing-cargo-save-20261204-master",
   "expectedRepositories": 20,
@@ -436,12 +437,16 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Authenticated staging validation and master candidate CI pending.",
+    "Master candidate CI pending.",
+    "Authenticated real quotation save not verified; automated regressions and staging health passed.",
     "DholeAnalyticsService master contains only README; retained existing manifest version without claiming verification."
   ],
   "validationEvidence": {
     "developCandidateCi": "passed",
-    "stagingRuntimeVerified": false
+    "stagingRuntimeVerified": true,
+    "stagingRunId": 47397190664,
+    "stagingJobId": 145266632185,
+    "authenticatedQuotationSaveVerified": false
   },
   "releaseComponents": [
     "DholeSystem",
@@ -455,8 +460,9 @@
     "Keep production 1.x line without unrelated major release."
   ],
   "stagingValidation": {
-    "status": "pending",
-    "verified": false
+    "status": "deployment-and-health-passed",
+    "verified": true,
+    "authenticatedQuotationSaveVerified": false
   },
   "f6F7F8": {
     "status": "pending"
@@ -508,7 +514,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261204-PRICING-CARGO-SAVE-2001",
+  "businessReleaseId": "DH-20261204-PRICING-CARGO-SAVE-1956",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -11225,7 +11231,7 @@
       "Production alert recipients must be verified separately."
     ],
     "scope": "Exact code/test backport of DholeWeb develop 2.0.1 cargo-only save correction; separate 1.x maintenance release to avoid deploying unrelated signature-only major changes",
-    "webMasterCandidateSha": "61c289629a43c31e673440f7cf110ee19940ae4e",
+    "webMasterCandidateSha": "b2a8857b570d880107f1e2b0c966c31f7065a9b0",
     "webDevelopMergeSha": "bd9f063534a38b73a5ad45df3db2d38d44cb6c8a",
     "systemDevelopMergeSha": "ae3b15d868744642601922bd6522fe915d319e0a",
     "manifestOnlyReconciliation": [
@@ -11233,8 +11239,10 @@
       "GalagoCourierService"
     ],
     "developCiPassed": true,
-    "stagingVerified": false,
+    "stagingVerified": true,
     "productionDeploymentAuthorized": false,
-    "rollback": "Revert coordinated PRs; no data migration."
+    "rollback": "Revert coordinated PRs; no data migration.",
+    "stagingAuthenticatedSaveVerified": false,
+    "stagingRunId": 47397190664
   }
 }
