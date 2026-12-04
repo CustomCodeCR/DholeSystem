@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261204-SIGNATURES-HIDPI-SAVE-303",
+  "releaseId": "DH-20261204-SIGNATURE-PREVIEW-CLEAN-304",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.0.3",
+  "ecosystemVersion": "3.0.4",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/signatures-hidpi-save-303",
+    "develop": "fix/signature-preview-clean-304",
     "master": null
   },
-  "candidateBranch": "fix/signatures-hidpi-save-303",
+  "candidateBranch": "fix/signature-preview-clean-304",
   "expectedRepositories": 20,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.0.3",
-      "previousVersion": "3.0.2",
+      "version": "3.0.4",
+      "previousVersion": "3.0.3",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/signatures-hidpi-save-303",
-      "developCandidateBranch": "fix/signatures-hidpi-save-303",
+      "candidateBranch": "fix/signature-preview-clean-304",
+      "developCandidateBranch": "fix/signature-preview-clean-304",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "3.0.2",
+      "observedDevelopVersion": "3.0.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "3.0.1",
+      "observedMasterVersion": "3.0.3",
       "observedVersion": "1.195.3",
       "masterCandidateSha": null,
       "masterPullRequest": null
@@ -81,21 +81,21 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.0.3",
-      "previousVersion": "3.0.2",
+      "version": "3.0.4",
+      "previousVersion": "3.0.3",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/signatures-hidpi-save-303",
-      "developCandidateBranch": "fix/signatures-hidpi-save-303",
-      "candidateSha": "2fbf29d3948905123313280c60c2e99105230dbc",
+      "candidateBranch": "fix/signature-preview-clean-304",
+      "developCandidateBranch": "fix/signature-preview-clean-304",
+      "candidateSha": "8f293374b6a4d1ece38ad6cf79cbb02acc68b4a8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "3.0.2",
+      "observedDevelopVersion": "3.0.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "3.0.1",
+      "observedMasterVersion": "3.0.3",
       "observedVersion": "1.195.3",
       "masterCandidateSha": null,
       "masterPullRequest": null
@@ -457,7 +457,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Candidate CI and staging verification pending; unchanged component versions retained from manifest baseline; no production deployment authorization recorded."
+    "Candidate CI and staging verification pending; unchanged component versions retained from manifest baseline."
   ],
   "validationEvidence": {
     "candidateCi": "pending",
@@ -468,9 +468,7 @@
     "DholeWeb"
   ],
   "changes": [
-    "Wrap long signature job titles using glyph metrics; render PNG vectors directly at doubled resolution.",
-    "Require confirmed saved revision with no unsaved changes before copy or download.",
-    "Keep REST, SignalR and DH components unchanged."
+    "Remove only the two signature preview informational paragraphs; preserve saved-revision export gating and existing template."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -528,7 +526,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261204-SIGNATURES-HIDPI-SAVE-303",
+  "businessReleaseId": "DH-20261204-SIGNATURE-PREVIEW-CLEAN-304",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26570,7 +26568,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261204-MARKETING-SIDEBAR-302",
+  "previousReleaseId": "DH-20261204-SIGNATURES-HIDPI-SAVE-303",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -27983,5 +27981,14 @@
     "stagingVerified": false,
     "productionVerified": false,
     "rollback": "Revert coordinated Web and System PRs using a new SemVer release if required."
+  },
+  "signaturePreviewCleanRelease": {
+    "releaseId": "DH-20261204-SIGNATURE-PREVIEW-CLEAN-304",
+    "previousVersion": "3.0.3",
+    "version": "3.0.4",
+    "webCandidate": "8f293374b6a4d1ece38ad6cf79cbb02acc68b4a8",
+    "ciPassed": false,
+    "stagingVerified": false,
+    "productionVerified": false
   }
 }
