@@ -1,3 +1,7 @@
+## [3.0.6] - 2026-12-04
+
+- PATCH DH-20261204-PRICING-CLIENT-REASSIGNMENT-306: actualizar manifiesto global para la corrección de cliente CRM en Pricing. CI y staging pendientes; producción no autorizada.
+
 ## [3.0.5] - 2026-12-04
 
 - Coordinate mandatory job title word-count layout in email signatures. Preserve export gating, source artwork and service contracts; CI and staging pending.
