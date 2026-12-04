@@ -37,17 +37,17 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "1.15.2",
+      "version": "1.15.3",
       "previousVersion": "1.15.2",
       "versionVerified": false,
-      "mergeState": "not-modified-by-this-release",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "fix/observer-independent-1954",
+      "developCandidateBranch": "fix/observer-independent-1954",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-baseline-not-reverified",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.15.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -81,17 +81,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.195.3",
+      "version": "1.195.4",
       "previousVersion": "1.195.3",
-      "mergeState": "not-modified-by-this-release",
+      "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
+      "candidateBranch": "fix/observer-independent-1954",
+      "developCandidateBranch": "fix/observer-independent-1954",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-baseline-not-reverified",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.195.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -464,10 +464,13 @@
     "stagingRuntimeVerified": false
   },
   "releaseComponents": [
-    "DholeSystem"
+    "DholeSystem",
+    "DholeWeb",
+    "DholeApiGateway"
   ],
   "changes": [
-    "Independent observer-only deployment, exact staged code gate, real Gateway mount and recurring snapshot validation; historical F10 unchanged."
+    "Independent observer-only deployment, exact staged code gate, real Gateway mount and recurring snapshot validation; historical F10 unchanged.",
+    "Coordinate mandatory DholeWeb SemVer and Gateway registry metadata, no functional change in either component."
   ],
   "stagingValidation": {
     "status": "pending",
