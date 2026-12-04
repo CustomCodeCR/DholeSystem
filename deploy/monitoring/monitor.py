@@ -134,6 +134,11 @@ def scan(config):
         if readiness["status"] != "unknown":
             readiness["verification"] = "health"
             checks["courier-workers"] = readiness
+    for key, service in WORKERS.items():
+        project = ("dhole-dynamics-staging" if config["project"] == "dhole-staging" else "dhole-dynamics-production") if key == "dynamics-connector-workers" else config["project"]
+        checks[key]["target"] = project + "/" + service
+    for key, origin in (("web", config.get("erpOrigin")), ("galago-web", config.get("courierOrigin")), ("fennec-web", config.get("fennecOrigin"))):
+        if origin: checks[key]["target"] = origin
     return checks
 
 def advance(state, checks, channels):

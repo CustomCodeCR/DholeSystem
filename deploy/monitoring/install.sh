@@ -3,6 +3,13 @@ set -euo pipefail
 project="$1"
 env_file="$2"
 case "$project" in dhole|dhole-staging) ;; *) exit 2;; esac
+# Persistent monitoring requires a user service that survives runner logout.
+if [[ "$(loginctl show-user "$(id -u)" -p Linger --value 2>/dev/null || true)" != yes ]]; then
+  loginctl enable-linger "$(id -u)" || { echo "::error::Enable lingering for the runner account before deploying monitoring"; exit 1; }
+fi
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
+systemctl --user show-environment >/dev/null
 root="$HOME/.local/share/dhole-monitoring/$project"
 mkdir -p "$root/public" "$HOME/.config/systemd/user"
 chmod 700 "$root"
@@ -71,4 +78,11 @@ systemctl --user daemon-reload
 systemctl --user enable --now "$unit.timer"
 systemctl --user start "$unit.service"
 test -s "$root/public/status.json"
+python3 - "$root/public/status.json" "$project" <<'PY'
+import json,sys,datetime
+p=json.load(open(sys.argv[1])); now=datetime.datetime.now(datetime.timezone.utc)
+assert p["environment"]==sys.argv[2] and 0<=(now-datetime.datetime.fromisoformat(p["checkedAt"])).total_seconds()<120
+assert len(p["checks"])==37, len(p["checks"])
+print("Verified fresh isolated monitoring snapshot with",len(p["checks"]),"components")
+PY
 systemctl --user is-active "$unit.timer"

@@ -398,6 +398,14 @@ jobs:
             fi
           done
 
+      - name: Install and verify independent monitoring observer
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
+          python3 -m unittest discover -s deploy/monitoring -p 'test_*.py'
+          bash deploy/monitoring/install.sh "$COMPOSE_PROJECT" "$DHOLE_ENV_FILE"
+
       - name: Record 300 second deployment SLO
         if: always()
         continue-on-error: true
