@@ -113,6 +113,9 @@ prepare_runtime_env() {
   # Analytics uses only the isolated database of the selected environment.
   append_if_missing "$file" ANALYTICS_DB "dhole_analytics"
   append_if_missing "$file" ANALYTICS_HTTP_URL "http://analytics-api:8080"
+  # Courier uses the same environment-isolated database and network. Explicit URL enables gateway routing.
+  append_if_missing "$file" COURIER_DB "galago_courier"
+  append_if_missing "$file" COURIER_DATABASE_APPLY_MIGRATIONS "true"
   append_if_missing "$file" HERMES_GATEWAY_URL "http://hermes-agent:8642"
 
   # Default to active monitoring and the schema-gated Maersk circuit.
