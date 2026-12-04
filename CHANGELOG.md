@@ -1,3 +1,7 @@
+## [1.195.0] - 2026-12-04 · DH-20261204-UNIFIED-MONITORING-1950
+
+- Coordinate unified monitoring with concurrently released Auth 1.35.1 and Galago 0.7.1; shared environment directories and cron fallback for service-only runner accounts. CI/staging pending.
+
 ## [1.194.0] - 2026-12-04 · DH-20261204-UNIFIED-MONITORING-1940
 
 - MINOR: independent environment-isolated host monitoring, durable alert outbox through Notifications Redis Streams, service/worker/web inventory, systemd user timer and read-only Gateway snapshot mount. CI/staging pending.
