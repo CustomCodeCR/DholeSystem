@@ -1,6 +1,7 @@
 import importlib.util
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 spec=importlib.util.spec_from_file_location("monitor",Path(__file__).with_name("monitor.py"))
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
@@ -28,6 +29,19 @@ class MonitorTests(unittest.TestCase):
         for _ in range(2): m.advance(state,{"auth":m.result("offline","http")},[])
         self.assertEqual(len(state["history"]),1)
         self.assertEqual(state["outbox"],[])
+    def test_data_extraction_uses_gateway_alias(self):
+        with patch.object(m,"http",return_value=(200,"application/json",b'{"status":"Healthy"}',10)) as call:
+            self.assertEqual(m.probe_api("https://example.test","dataExtraction")["status"],"online")
+            call.assert_called_once_with("https://example.test/api/health/data-extraction")
+    def test_subscriber_ids_are_validated(self):
+        with patch.object(m,"redis_container",return_value="redis"), patch.object(m,"docker",return_value="invalid"):
+            with self.assertRaises(ValueError): m.subscribers({"project":"dhole"})
+    def test_unsubscribed_user_receives_no_old_event(self):
+        config={"project":"dhole","userIds":[]}
+        item={"incident":{"id":"test","status":"offline","key":"auth","at":"2026-12-04"},"channel":"System","recipients":["old"]}
+        with patch.object(m,"docker") as docker:
+            m.publish(config,item)
+            docker.assert_not_called()
     def test_worker_inventory(self):
         self.assertEqual(len(m.WORKERS),16)
         self.assertEqual(m.WORKERS["dynamics-connector-workers"],"dynamics-worker")

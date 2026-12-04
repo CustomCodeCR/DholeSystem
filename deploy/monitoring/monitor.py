@@ -59,7 +59,7 @@ def http(url, limit=4096):
         return None, "", b"", round((time.monotonic()-start)*1000)
 
 def probe_api(origin, key):
-    code, media, body, latency = http(origin + "/api/health/" + key)
+    code, media, body, latency = http(origin + "/api/health/" + ("data-extraction" if key == "dataExtraction" else key))
     if code in (401, 403, 424, 429):
         return result("unknown", "http", "probe_unavailable", code, latency)
     if code is None or not 200 <= code < 300 or media == "text/html":
@@ -93,7 +93,7 @@ def worker_status(states):
     if not states: return result("offline", "process", "container_missing")
     if any(not s.get("Running") or s.get("Restarting") for s in states):
         return result("offline", "process", "process_stopped")
-    health = [s.get("Health", {}).get("Status") for s in states]
+    health = [(s.get("Health") or {}).get("Status") for s in states]
     if "unhealthy" in health: return result("offline", "health", "unhealthy")
     if "starting" in health: return result("unknown", "health", "starting")
     if all(h == "healthy" for h in health): return result("online", "health")
@@ -166,18 +166,29 @@ def redis_container(config):
                      "--filter", "label=com.docker.compose.service=redis").splitlines()
     else:
         ids = ["redis"]
-    if len(ids) != 1: raise RuntimeError("Redis container ambiguous")
+    if len(ids) != 1 or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", ids[0]): raise RuntimeError("Redis container ambiguous or invalid")
     networks = json.loads(docker("inspect", "--format", "{{json .NetworkSettings.Networks}}", ids[0]))
     if config["project"] not in networks: raise RuntimeError("Redis environment mismatch")
-    if not re.fullmatch(r"[a-zA-Z0-9_.-]+", ids[0]): raise RuntimeError("Invalid Redis container")
     return ids[0]
+
+def subscribers(config):
+    output = docker("exec", redis_container(config), "redis-cli", "--raw", "SMEMBERS",
+                    "dhole.monitoring:subscribers:"+config["project"])
+    values = []
+    for value in output.splitlines():
+        if not value: continue
+        values.append(str(uuid.UUID(value)))
+    return sorted(set(values))
 
 def publish(config, item):
     event = item["incident"]
     channel = item["channel"]
-    recipients = ([{"userId": x, "address": ""} for x in config.get("userIds", [])]
-                  if channel == "System" else [{"address": x} for x in config.get("emails", [])])
-    if not recipients: raise RuntimeError("Alert recipient not configured")
+    allowed = set(config.get("userIds" if channel == "System" else "emails", []))
+    # Never deliver to a new subscriber retroactively or to an unsubscribed user.
+    target = sorted(allowed.intersection(item.get("recipients", [])))
+    recipients = ([{"userId": x, "address": ""} for x in target]
+                  if channel == "System" else [{"address": x} for x in target])
+    if not recipients: return
     recovered = event["status"] == "online"
     subject = ("Servicio recuperado" if recovered else "Servicio sin conexión") + ": " + event["key"]
     payload = {"notificationType": "monitoring.service.recovered" if recovered else "monitoring.service.down",
@@ -214,11 +225,21 @@ def run(config_path):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         state = json.loads(state_path.read_text()) if state_path.exists() else {}
         checks = scan(config)
+        try:
+            state["subscriberCache"] = subscribers(config)
+            subscriptions_available = True
+        except (OSError, subprocess.SubprocessError, ValueError, RuntimeError):
+            subscriptions_available = False
+        config["userIds"] = sorted(set(config.get("userIds", []) + state.get("subscriberCache", [])))
         channels = (["System"] if config.get("userIds") else []) + (["Email"] if config.get("emails") else [])
         advance(state, checks, channels)
+        for item in state.get("outbox", []):
+            if "recipients" not in item:
+                item["recipients"] = config.get("userIds" if item["channel"] == "System" else "emails", [])
         # Commit incident and outbox atomically before publishing. Retries retain idempotencyKey.
         atomic(state_path, state, 0o600)
         for item in list(state.get("outbox", []))[:20]:
+            if not subscriptions_available: break
             try: publish(config, item)
             except (OSError, subprocess.SubprocessError, ValueError, RuntimeError):
                 break
@@ -228,7 +249,7 @@ def run(config_path):
             check["incidentActive"] = state["states"][key]["active"]
         atomic(public / "status.json", {"schemaVersion": 1, "checkedAt": utc(), "environment": config["project"],
             "checks": checks, "incidents": state["history"][-50:],
-            "notificationConfigured": bool(channels), "pendingNotifications": len(state["outbox"])}, 0o644)
+            "notificationConfigured": bool(channels), "subscriptionAvailable": subscriptions_available, "pendingNotifications": len(state["outbox"])}, 0o644)
 
 if __name__ == "__main__":
     run(Path(sys.argv[1]))
