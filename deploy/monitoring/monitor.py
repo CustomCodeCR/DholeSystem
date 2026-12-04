@@ -237,9 +237,11 @@ def run(config_path):
         # prevent duplicate cycles and premature debounce transitions.
         if time.time() - state.get("lastScanStarted", 0) < 20 and (public / "status.json").exists(): return
         state["lastScanStarted"] = time.time()
-        state.get("states", {}).pop("fennec-web", None)
-        state["history"] = [event for event in state.get("history", []) if event.get("key") != "fennec-web"]
-        state["outbox"] = [item for item in state.get("outbox", []) if item.get("incident", {}).get("key") != "fennec-web"]
+        # Retain historical incident records; do not send alerts for a retired monitor.
+        retired = [item for item in state.get("outbox", []) if item.get("incident", {}).get("key") == "fennec-web"]
+        if retired:
+            state.setdefault("retiredOutbox", []).extend(retired)
+            state["outbox"] = [item for item in state["outbox"] if item not in retired]
         checks = scan(config)
         try:
             state["subscriberCache"] = subscribers(config)
@@ -264,7 +266,7 @@ def run(config_path):
         for key, check in checks.items():
             check["incidentActive"] = state["states"][key]["active"]
         atomic(public / "status.json", {"schemaVersion": 1, "checkedAt": utc(), "environment": config["project"],
-            "checks": checks, "incidents": state["history"][-50:],
+            "checks": checks, "incidents": [event for event in state["history"] if event.get("key") != "fennec-web"][-50:],
             "notificationConfigured": bool(channels), "subscriptionAvailable": subscriptions_available, "pendingNotifications": len(state["outbox"])}, 0o644)
 
 if __name__ == "__main__":

@@ -13,3 +13,5 @@ The observer uses a persistent systemd user manager if available, otherwise the 
 Two consecutive failures create an incident, two successes recover it; unknown does not resolve a pending incident. Failed publications remain queued; delivery depends on Redis/Notifications availability. Full host loss requires a monitor outside that host.
 
 Production Pangolin uses the WWW host https://www.logisticacastrofallas.com; no longer monitor the Fennec apex. Staging requires its own Pangolin origin. The existing production F10 gate must be satisfied before observer installation; an unavailable observer is not evidence that its workers are stopped or healthy.
+
+Set `DHOLE_MONITOR_PANGOLIN_STAGING_ORIGIN` only when a separate staging Pangolin deployment exists. Never infer it from production WWW.
