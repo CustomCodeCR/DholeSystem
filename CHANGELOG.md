@@ -1,3 +1,7 @@
+## [1.192.3] - 2026-12-04 · DH-20261204-COURIER-UPSTREAM-1923
+
+- Coordinate Courier frontend upstream error sanitization and query availability; preserve production approval gate and ERP functionality.
+
 ## [1.192.2] - 2026-12-04 · DH-20261204-COURIER-DASHBOARD-DNS-1922
 
 - Coordinate Courier dashboard translation fix (GalagoWeb 0.6.1) and remove retired public staging website DNS probe; preserve all active health checks and ERP business logic.
