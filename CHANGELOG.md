@@ -1,3 +1,7 @@
+## [1.195.1] - 2026-12-04 · DH-20261204-AUTH-REUSE-1951
+
+- Auth 1.35.2 selective production promotion after successful staging; Web and System metadata only. Preserve current master infrastructure and all unrelated component versions. Universal realtime approval remains fail-closed.
+
 ## [1.195.0] - 2026-12-04 · DH-20261204-UNIFIED-MONITORING-1950
 
 - Promote unified monitoring observer, preserving master-specific configuration and existing production gates. Staging deployment workflows passed; remaining production candidate checks pending.
