@@ -99,7 +99,7 @@ services:
       Gateway__Routes__16__StripPrefix: "false"
       Gateway__Routes__16__TimeoutSeconds: "120"
     volumes:
-      - "${DHOLE_MONITOR_SNAPSHOT_DIR:-/var/lib/dhole-monitoring/disabled}:/run/dhole-monitoring:ro"
+      - "${DHOLE_MONITOR_SNAPSHOT_DIR:-/var/lib/dhole-monitoring/disabled}:/run/dhole-monitoring:ro,Z"
     networks:
       - dhole-runtime
 

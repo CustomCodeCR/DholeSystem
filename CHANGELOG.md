@@ -1,3 +1,7 @@
+## [1.194.0] - 2026-12-04 · DH-20261204-UNIFIED-MONITORING-1940
+
+- MINOR: independent environment-isolated host monitoring, durable alert outbox through Notifications Redis Streams, service/worker/web inventory, systemd user timer and read-only Gateway snapshot mount. CI/staging pending.
+
 ## [1.193.0] - 2026-12-04 · DH-20261204-GALAGO-MONITORING-1930
 
 - MINOR: coordinate DholeWeb, Gateway and Courier worker monitoring with separate environment-specific website probes and registered versions. CI/staging and runtime checks pending.
