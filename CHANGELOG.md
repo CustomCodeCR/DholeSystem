@@ -1,3 +1,7 @@
+## [3.0.3] - 2026-12-04
+
+- Coordinate DholeWeb signature title wrapping, direct high-DPI PNG rendering and saved-revision export gating. Record candidate and component version baseline; CI and staging pending.
+
 ## [3.0.2] - 2026-12-04
 
 - PATCH: coordinate Web Marketing > Email signatures navigation restoration. No backend scope, realtime, deployment protection or infrastructure changes. CI and staging pending.
