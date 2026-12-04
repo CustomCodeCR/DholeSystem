@@ -15,3 +15,7 @@ Two consecutive failures create an incident, two successes recover it; unknown d
 Production Pangolin uses the WWW host https://www.logisticacastrofallas.com; no longer monitor the Fennec apex. Staging requires its own Pangolin origin. The existing production F10 gate must be satisfied before observer installation; an unavailable observer is not evidence that its workers are stopped or healthy.
 
 Set `DHOLE_MONITOR_PANGOLIN_STAGING_ORIGIN` only when a separate staging Pangolin deployment exists. Never infer it from production WWW.
+
+### Independent observer deployment
+
+The observer-only workflow validates the existing observer and historical F10 guard, runs the same code in staging, and requires an identical successful staging revision before production. It uses the existing host deployment lock, verifies the Gateway read-only mount, installs only the dedicated host monitor, and requires two fresh snapshots through the actual Gateway container plus Redis subscription access. No service restarts, Compose changes, database operations, or F10 approval changes are performed. The general infrastructure deployment still requires the historical F10 preflight. Alert delivery is not inferred from subscription access; actual recipients must be configured. No separate observer application or port is necessary.
