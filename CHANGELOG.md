@@ -1,3 +1,7 @@
+## [2.0.0] - 2026-12-04 · DH-20261204-SIGNATURES-ONLY-2000
+
+- Breaking candidate: retire the legacy CMS runtime and dedicate ContentService to corporate email signatures. Coordinate Web, Content, Notifications and System release metadata. Historical data and migrations retained for verified rollback; CI/staging pending.
+
 ## [1.195.5] - 2026-12-04 · DH-20261204-OBSERVER-EVIDENCE-1955
 
 - PATCH: verify pinned staging run and job directly; enforce identical observer code on master PR and deployment. Preserve general infrastructure F10.
