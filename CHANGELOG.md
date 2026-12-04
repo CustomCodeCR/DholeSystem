@@ -1,3 +1,7 @@
+## [2.0.2] - 2026-12-04
+
+- Coordinate signature API and worker image repair, runtime evidence and frontend failure-state correction.
+
 ## [2.0.1] - 2026-12-04 · DH-20261204-PRICING-CARGO-SAVE-2001
 
 - PATCH: coordinated DholeWeb cargo-only quotation save correction; preserve negotiated charges and retain dependent-tier/matrix validation. Reconcile all 20 component versions from develop; CI and staging pending.
