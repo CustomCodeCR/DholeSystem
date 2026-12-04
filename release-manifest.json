@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261204-SIGNATURE-PREVIEW-CLEAN-304",
+  "releaseId": "DH-20261204-SIGNATURE-JOB-WORD-LINES-305",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.0.4",
+  "ecosystemVersion": "3.0.5",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/signature-preview-clean-304",
-    "master": "fix/signature-preview-clean-304-master"
+    "develop": "fix/signature-job-word-lines-305",
+    "master": "fix/signature-job-word-lines-305-master"
   },
-  "candidateBranch": "fix/signature-preview-clean-304-master",
+  "candidateBranch": "fix/signature-job-word-lines-305-master",
   "expectedRepositories": 20,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.0.4",
-      "previousVersion": "3.0.3",
+      "version": "3.0.5",
+      "previousVersion": "3.0.4",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/signature-preview-clean-304",
-      "developCandidateBranch": "fix/signature-preview-clean-304",
-      "masterCandidateBranch": "fix/signature-preview-clean-304-master",
+      "candidateBranch": "fix/signature-job-word-lines-305",
+      "developCandidateBranch": "fix/signature-job-word-lines-305",
+      "masterCandidateBranch": "fix/signature-job-word-lines-305-master",
       "candidateSha": null,
       "developMergeSha": null,
       "masterMergeSha": null,
@@ -29,9 +29,9 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "stagingRunId": null,
-      "observedDevelopVersion": "3.0.3",
+      "observedDevelopVersion": "3.0.4",
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "3.0.3",
+      "observedMasterVersion": "3.0.4",
       "observedVersion": "1.195.3"
     },
     {
@@ -79,23 +79,23 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.0.4",
-      "previousVersion": "3.0.3",
+      "version": "3.0.5",
+      "previousVersion": "3.0.4",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/signature-preview-clean-304",
-      "developCandidateBranch": "fix/signature-preview-clean-304",
-      "masterCandidateBranch": "fix/signature-preview-clean-304-master",
-      "candidateSha": "8f293374b6a4d1ece38ad6cf79cbb02acc68b4a8",
+      "candidateBranch": "fix/signature-job-word-lines-305",
+      "developCandidateBranch": "fix/signature-job-word-lines-305",
+      "masterCandidateBranch": "fix/signature-job-word-lines-305-master",
+      "candidateSha": "105b34a557ee627b52534462300a2d8bd53da0f9",
       "developMergeSha": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "masterCandidateSha": "6aaab7471e2820aa7025d319faac16eb00841ee2",
-      "masterPullRequest": 1416,
+      "masterCandidateSha": "9555703d7ecdd7c305faa520d5f65be89e9af48f",
+      "masterPullRequest": 1418,
       "stagingRunId": null,
-      "observedDevelopVersion": "3.0.3",
+      "observedDevelopVersion": "3.0.4",
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "3.0.3",
+      "observedMasterVersion": "3.0.4",
       "observedVersion": "1.195.3"
     },
     {
@@ -450,7 +450,7 @@
     "DholeWeb"
   ],
   "changes": [
-    "Remove only the two signature preview informational paragraphs; preserve saved-revision export gating and existing template."
+    "Job titles with one or two words use one row; three or more words use two to four balanced rows with real glyph metrics, preserving whole words and shared preview/export rendering."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -507,7 +507,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261204-SIGNATURE-PREVIEW-CLEAN-304",
+  "businessReleaseId": "DH-20261204-SIGNATURE-JOB-WORD-LINES-305",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -10704,7 +10704,7 @@
     "databaseMigration": false,
     "liveQuoteReconciled": false
   },
-  "previousReleaseId": "DH-20261204-SIGNATURES-HIDPI-SAVE-303",
+  "previousReleaseId": "DH-20261204-SIGNATURE-PREVIEW-CLEAN-304",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "pricingMixedFclRequestSummaryRelease": {
     "releaseId": "DH-20261204-PRICING-MIXED-FCL-1921",
@@ -11748,5 +11748,16 @@
     "stagingVerified": false,
     "productionVerified": false,
     "masterWebCandidate": "6aaab7471e2820aa7025d319faac16eb00841ee2"
+  },
+  "signatureJobWordLinesRelease": {
+    "releaseId": "DH-20261204-SIGNATURE-JOB-WORD-LINES-305",
+    "previousVersion": "3.0.4",
+    "version": "3.0.5",
+    "templateVersion": "1.0.5",
+    "webCandidate": "105b34a557ee627b52534462300a2d8bd53da0f9",
+    "ciPassed": false,
+    "stagingVerified": false,
+    "productionVerified": false,
+    "masterWebCandidate": "9555703d7ecdd7c305faa520d5f65be89e9af48f"
   }
 }
