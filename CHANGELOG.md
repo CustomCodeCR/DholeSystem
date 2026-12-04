@@ -1,3 +1,7 @@
+## [1.191.1] - 2026-12-04 · DH-20261204-COURIER-GATEWAY-404-1911
+
+- PATCH: default Courier internal Gateway URL and explicit production browser origin; coordinate Gateway 1.13.2, preserve Courier 0.4.0 and GalagoWeb 0.5.0. Require Gateway CI and staging validation before production promotion.
+
 ## [1.190.2] - 2026-12-04 · DH-20261204-DEVICE-APPEARANCE-1902
 
 - PATCH: DholeWeb and DholeSystem 1.190.2; ERP login retains device color, mode and locale using GalagoWeb local profile persistence; no other component changes. CI/staging pending.
