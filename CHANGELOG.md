@@ -1,3 +1,7 @@
+## [3.0.2] - 2026-12-04
+
+- PATCH: coordinate Web Marketing > Email signatures navigation restoration. No backend scope, realtime, deployment protection or infrastructure changes. CI and staging pending.
+
 ## [3.0.1] - 2026-12-04
 
 - PATCH: coordinate Auth 2.0.1 retry-safe transactional signature scope migration and synchronize Web/System metadata. Existing deployment interlocks remain mandatory. CI and staging pending.
