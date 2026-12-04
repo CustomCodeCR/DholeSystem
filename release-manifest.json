@@ -78,7 +78,7 @@
       "versionVerified": true,
       "candidateBranch": "fix/pricing-fca-no-pickup-1952",
       "developCandidateBranch": "fix/pricing-fca-no-pickup-1952",
-      "candidateSha": "845e19d9cccce4fa511a9daad0a078d30d0f7441",
+      "candidateSha": "7601b734cc26272880e43dc3d1920422c90eb177",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -397,21 +397,20 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Pending Web monitoring PR #1390 integration and final CI; staging runtime validation."
+    "Candidate CI and staging runtime not yet verified."
   ],
   "validationEvidence": {
-    "authCandidateCi": "https://github.com/CustomCodeCR/DholeAuthService/actions/runs/47354739728",
-    "authVersionGate": "https://github.com/CustomCodeCR/DholeAuthService/actions/runs/47354739700",
-    "authStagingRun": "https://github.com/CustomCodeCR/DholeAuthService/actions/runs/47355849889",
-    "authRuntimeStagingVerified": false
+    "candidateCi": "pending",
+    "stagingRuntimeVerified": false
   },
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
-    "DholeAuthService"
+    "DholePricingService"
   ],
   "changes": [
-    "Auth soft-delete uniqueness fix; metadata-only Web and System coordination."
+    "FCA Wuhan sin recolecta automática; CFS y cargos de origen aplicables conservados.",
+    "API: referencia Guangzhou solo para POL de China con fallback explícito."
   ],
   "stagingValidation": {
     "verified": false
@@ -467,7 +466,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261204-AUTH-REUSE-1951",
+  "businessReleaseId": "DH-20261204-PRICING-FCA-PICKUP-1952",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -894,7 +893,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Shared Auth profile local-first cache across ERP and Courier",
+  "releaseSummary": "FCA LCL sin recolecta automática",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1057,7 +1056,7 @@
     "stagingValidation": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionAuthorization": "No explicit production deployment authorization",
+  "productionAuthorization": "Master integration requested; staging validation required before production.",
   "pricingRateRequestReturnPromotion": {
     "releaseId": "DH-20261119-PRICING-RETURN-PROMOTION-272",
     "description": "Pricing can return an incorrect seller request with a required reason, send system/email notification and allow seller correction and resubmission.",
@@ -1167,7 +1166,7 @@
     "productionDeploymentAuthorized": false
   },
   "releaseNotes": [
-    "Candidate for develop only; no master authorization."
+    "Candidate for develop; master after validated staging."
   ],
   "expiredRateAuthorizationRelease": {
     "releaseId": "DH-20261120-EXPIRED-RATE-APPROVAL-301",
@@ -1285,9 +1284,9 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
-    "DholeSystem": "1.195.1",
-    "DholeWeb": "1.195.1",
-    "DholeAuthService": "1.35.2"
+    "DholeSystem": "1.195.2",
+    "DholeWeb": "1.195.2",
+    "DholePricingService": "1.35.38"
   },
   "pricingP7EditRelease": {
     "releaseId": "DH-20261121-PRICING-P7-EDIT-380",
@@ -6216,7 +6215,7 @@
     ],
     "status": "candidate-ci-staging-pending"
   },
-  "scope": "Commercial presentation only; existing routing, prices and realtime contracts unchanged",
+  "scope": "FCA own-LCL calculation, editable wizard and explicit refresh; no changes to historical view or realtime contracts.",
   "excludedScope": [
     "Automatic HOLD rules and recotization",
     "General pool extension",
@@ -27138,5 +27137,11 @@
     "rollback": "Application rollback can retain the partial indexes; schema downgrade must fail transactionally when duplicate historical identities exist.",
     "authDevelopMergeSha": "55e71a8746ee22172e7b8bce146323271cab7b03",
     "authMasterCandidateSha": "3470892cab66b53f48406eaad2945c1e6e3a550d"
+  },
+  "pricingFcaNoPickupRelease": {
+    "releaseId": "DH-20261204-PRICING-FCA-PICKUP-1952",
+    "requestId": "9a8e6479-dde9-4339-af8c-14a7672c891b",
+    "status": "candidate",
+    "previousReleaseId": "DH-20261204-AUTH-REUSE-1951"
   }
 }
