@@ -1,3 +1,7 @@
+## [1.195.5] - 2026-12-04 · DH-20261204-OBSERVER-EVIDENCE-1955
+
+- PATCH: verify pinned staging run and job directly; enforce identical observer code on master PR and deployment. Preserve general infrastructure F10.
+
 ## [1.195.4] - 2026-12-04 · DH-20261204-OBSERVER-INDEPENDENT-1954
 
 - PATCH: independent observer-only deployment with staging identity gate, persistent scheduler and Gateway read-only snapshot verification. F10 remains mandatory for general infrastructure.
