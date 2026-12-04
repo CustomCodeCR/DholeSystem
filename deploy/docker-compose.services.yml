@@ -28,6 +28,8 @@ services:
       ThirdParty__ServiceTokens__config-catalog-container-types: "${THIRDPARTY_CONFIG_CATALOG_READ_TOKEN:-}"
       ThirdParty__ServiceTokens__config-catalog-trailer-sizes: "${THIRDPARTY_CONFIG_CATALOG_READ_TOKEN:-}"
       ThirdParty__ServiceTokens__config-catalog-trailer-types: "${THIRDPARTY_CONFIG_CATALOG_READ_TOKEN:-}"
+      COURIER_HTTP_URL: ${COURIER_HTTP_URL:-http://courier-api:8080}
+      COURIER_WEB_ORIGIN: ${COURIER_WEB_ORIGIN:-https://courier.logisticacastrofallas.com}
       CONTENT_HTTP_URL: http://content-api:8080
       # The prod2+ Compose projects also advertise the generic
       # dhole-agent-api DNS alias on the shared dhole network. Bind the
@@ -225,6 +227,36 @@ services:
     networks:
       - dhole-runtime
 
+
+  courier-api:
+    image: dhole/courier-api:${DHOLE_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ASPNETCORE_URLS: http://+:8080
+      TZ: America/Costa_Rica
+      Postgres__ConnectionString: "Host=${POSTGRES_HOST:-postgres};Port=${POSTGRES_PORT:-5432};Database=${COURIER_DB:-galago_courier};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      Auth__Jwt__Issuer: ${JWT_ISSUER:-DholeAuthService}
+      Auth__Jwt__Audience: ${JWT_AUDIENCE:-DholeEcosystem}
+      Auth__Jwt__SecretKey: ${AUTH_JWT_SECRET:-${JWT_SECRET:-}}
+      Auth__Jwt__RequireHttpsMetadata: ${JWT_REQUIRE_HTTPS_METADATA:-false}
+      Auth__Jwt__ExpirationMinutes: ${JWT_EXPIRATION_MINUTES:-30}
+      Database__ApplyMigrations: "${COURIER_DATABASE_APPLY_MIGRATIONS:-true}"
+    expose:
+      - "8080"
+    networks:
+      - dhole-runtime
+
+  courier-workers:
+    image: dhole/courier-workers:${DHOLE_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      DOTNET_ENVIRONMENT: ${DOTNET_ENVIRONMENT:-Production}
+      TZ: America/Costa_Rica
+      Postgres__ConnectionString: "Host=${POSTGRES_HOST:-postgres};Port=${POSTGRES_PORT:-5432};Database=${COURIER_DB:-galago_courier};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      Redis__ConnectionString: ${REDIS_CONNECTION_STRING:-redis:6379}
+    networks:
+      - dhole-runtime
 
 networks:
   dhole-runtime:
