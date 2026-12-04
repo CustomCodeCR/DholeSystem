@@ -1,3 +1,7 @@
+## [1.195.4] - 2026-12-04 · DH-20261204-OBSERVER-INDEPENDENT-1954
+
+- PATCH: independently deploy the verified staging observer; restore missing historical F10 preflight and tests without changing any approvals. Coordinated Web and Gateway version metadata.
+
 ## [1.195.3] - 2026-12-04 · DH-20261204-MONITORING-PANGOLIN-1953
 
 - PATCH: monitor Pangolin WWW instead of Fennec; configure independent website probes and validate shared snapshot path. Production observer still subject to F10. CI/staging pending.
