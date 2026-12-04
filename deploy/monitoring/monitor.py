@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -210,8 +211,9 @@ def publish(config, item):
     if not re.fullmatch(r"\d+-\d+", output): raise RuntimeError("Redis did not acknowledge notification")
 
 def atomic(path, data, mode):
-    temporary = path.with_name(path.name + ".tmp")
-    with open(temporary, "w", encoding="utf-8") as f:
+    # Unique temporary files avoid ownership conflicts after a runner changes.
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
+        temporary = f.name
         os.fchmod(f.fileno(), mode)
         json.dump(data, f, ensure_ascii=False)
         f.flush()
@@ -222,13 +224,19 @@ def atomic(path, data, mode):
     finally: os.close(directory)
 
 def run(config_path):
+    os.umask(0o007)
     config = json.loads(config_path.read_text())
     if config["project"] not in ("dhole", "dhole-staging"): raise ValueError("Invalid environment")
     public = Path(config["snapshotDir"])
     state_path = config_path.parent / "state.json"
     with open(config_path.parent / "lock", "a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError: return
         state = json.loads(state_path.read_text()) if state_path.exists() else {}
+        # Two runners may schedule the same environment. A shared lock and interval
+        # prevent duplicate cycles and premature debounce transitions.
+        if time.time() - state.get("lastScanStarted", 0) < 20 and (public / "status.json").exists(): return
+        state["lastScanStarted"] = time.time()
         checks = scan(config)
         try:
             state["subscriberCache"] = subscribers(config)
@@ -242,14 +250,14 @@ def run(config_path):
             if "recipients" not in item:
                 item["recipients"] = config.get("userIds" if item["channel"] == "System" else "emails", [])
         # Commit incident and outbox atomically before publishing. Retries retain idempotencyKey.
-        atomic(state_path, state, 0o600)
+        atomic(state_path, state, 0o660)
         for item in list(state.get("outbox", []))[:20]:
             if not subscriptions_available: break
             try: publish(config, item)
             except (OSError, subprocess.SubprocessError, ValueError, RuntimeError):
                 break
             state["outbox"].remove(item)
-            atomic(state_path, state, 0o600)
+            atomic(state_path, state, 0o660)
         for key, check in checks.items():
             check["incidentActive"] = state["states"][key]["active"]
         atomic(public / "status.json", {"schemaVersion": 1, "checkedAt": utc(), "environment": config["project"],
