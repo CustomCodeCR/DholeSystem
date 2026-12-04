@@ -1,3 +1,7 @@
+## [1.190.1] - 2026-12-04 · DH-20261204-SESSION-LOCALSTORAGE-1901
+
+- PATCH: DholeWeb 1.190.1 coordinates authentication refresh and protects durable localStorage from temporary failures. DholeSystem 1.190.1 records both modified components and retains prior Courier release evidence. CI and staging pending; no production promotion.
+
 ## [1.190.0] - 2026-12-04 · DH-20261204-COURIER-REALTIME-1900
 
 - MINOR: coordinate Courier 0.3.1, Notifications 1.10.0, GalagoWeb 0.4.0, Gateway 1.13.1 and Web/System 1.190.0. Add safe runtime-only default Courier route and browser origin preserving explicit environment values. Preserve Dynamics 1.189.1 baseline. Pending full staging verification and production promotion.
