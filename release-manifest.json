@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261204-COURIER-SJO-1920",
+  "releaseId": "DH-20261204-PRICING-MIXED-FCL-1921",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.192.0",
+  "ecosystemVersion": "1.192.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "feature/courier-sjo-account-1920",
+    "develop": "fix/pricing-mixed-fcl-request-summary-20261204",
     "master": null
   },
-  "candidateBranch": "feature/courier-sjo-account-1920",
+  "candidateBranch": "fix/pricing-mixed-fcl-request-summary-20261204",
   "expectedRepositories": 20,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.192.0",
-      "previousVersion": "1.191.1",
+      "version": "1.192.1",
+      "previousVersion": "1.192.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/courier-sjo-account-1920",
-      "developCandidateBranch": "feature/courier-sjo-account-1920",
+      "candidateBranch": "fix/pricing-mixed-fcl-request-summary-20261204",
+      "developCandidateBranch": "fix/pricing-mixed-fcl-request-summary-20261204",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.190.2",
+      "observedDevelopVersion": "1.192.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.190.2"
@@ -72,18 +72,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.192.0",
-      "previousVersion": "1.191.1",
+      "version": "1.192.1",
+      "previousVersion": "1.192.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/courier-sjo-account-1920",
-      "developCandidateBranch": "feature/courier-sjo-account-1920",
-      "candidateSha": "50cfadb9e188152ad2c4166a366942a0694c479e",
+      "candidateBranch": "fix/pricing-mixed-fcl-request-summary-20261204",
+      "developCandidateBranch": "fix/pricing-mixed-fcl-request-summary-20261204",
+      "candidateSha": "70a8367d9953d008bf7bf187195dc8de3e2cedd0",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.190.2",
+      "observedDevelopVersion": "1.192.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.190.2"
@@ -358,18 +358,18 @@
       "repository": "CustomCodeCR/GalagoWeb",
       "component": "GalagoWeb",
       "version": "0.6.0",
-      "previousVersion": "0.5.0",
+      "previousVersion": "0.6.0",
       "observedDevelopVersion": "0.5.0",
       "observedMasterVersion": "0.5.0",
-      "mergeState": "intermediate-only",
-      "candidateBranch": "feature/courier-sjo-account-1920",
-      "developCandidateBranch": "feature/courier-sjo-account-1920",
-      "candidateSha": "526e25ba13b14e56e2b4b115ccd9897addcab889",
+      "mergeState": "not-modified-by-this-release",
+      "candidateBranch": null,
+      "developCandidateBranch": null,
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "versionVerified": false,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "unchanged-baseline-not-reverified",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -377,16 +377,16 @@
       "repository": "CustomCodeCR/GalagoCourierService",
       "component": "GalagoCourierService",
       "version": "0.5.0",
-      "previousVersion": "0.4.0",
-      "mergeState": "intermediate-only",
+      "previousVersion": "0.5.0",
+      "mergeState": "not-modified-by-this-release",
       "versionVerified": false,
-      "candidateBranch": "feature/courier-sjo-account-1920",
-      "developCandidateBranch": "feature/courier-sjo-account-1920",
-      "candidateSha": "d34b0ce7da94eb4928e59ede8b437917e1dc3011",
+      "candidateBranch": null,
+      "developCandidateBranch": null,
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "unchanged-baseline-not-reverified",
       "observedDevelopVersion": "0.4.0",
       "observedMasterVersion": "0.4.0",
       "stagingRunId": null,
@@ -397,17 +397,16 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Prior System staging deploy failed; SJO CI, staging and authenticated acceptance pending."
+    "Previous SJO release staging and acceptance not confirmed; do not promote unvalidated releases.",
+    "Mixed FCL regression CI, staging and full baseline version reconciliation pending."
   ],
   "validationEvidence": [],
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb",
-    "GalagoWeb",
-    "GalagoCourierService"
+    "DholeWeb"
   ],
   "changes": [
-    "Independent SJO account in Courier, migration and PDF/email suite; CF untouched; ERP version-only."
+    "Preserve the full FCL allocation and quantities in the seller handoff and request dashboard."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -463,7 +462,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261204-COURIER-SJO-1920",
+  "businessReleaseId": "DH-20261204-PRICING-MIXED-FCL-1921",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26719,5 +26718,17 @@
     "ciPassed": false,
     "stagingVerified": false,
     "productionRequested": true
+  },
+  "pricingMixedFclRequestSummaryRelease": {
+    "releaseId": "DH-20261204-PRICING-MIXED-FCL-1921",
+    "previousReleaseId": "DH-20261204-COURIER-SJO-1920",
+    "previousReleaseStatus": "candidate-ci-staging-pending",
+    "previousReleaseBlockers": [
+      "Prior System staging deploy failed; SJO CI, staging and authenticated acceptance pending."
+    ],
+    "scope": "DholeWeb seller handoff and dashboard read-only projection; existing request payload, REST and realtime unchanged",
+    "webCandidateSha": "70a8367d9953d008bf7bf187195dc8de3e2cedd0",
+    "productionDeploymentAuthorized": false,
+    "validation": "CI, staging, and full baseline version reconciliation pending"
   }
 }

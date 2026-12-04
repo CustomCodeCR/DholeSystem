@@ -1,3 +1,7 @@
+## [1.192.1] - 2026-12-04 · DH-20261204-PRICING-MIXED-FCL-1921
+
+- PATCH: DholeWeb and DholeSystem 1.192.1; correct read-only mixed FCL request presentation in dashboard and seller summary. All other components unchanged from recorded baseline; verification and staging pending.
+
 ## [1.192.0] - 2026-12-04 · DH-20261204-COURIER-SJO-1920
 
 - Coordinate Galago Courier 0.5.0 and GalagoWeb 0.6.0 with independent SJO account; no ERP runtime changes. CI/staging pending.
