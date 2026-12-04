@@ -1,3 +1,7 @@
+## [1.192.4] - 2026-12-04 · DH-20261204-COURIER-PRODUCTION-1924
+
+- Coordinate isolated Courier production promotion, exact staged tree gate and public readiness checks; retain GalagoWeb 0.6.2, existing production environment approval and ERP functionality.
+
 ## [1.192.3] - 2026-12-04 · DH-20261204-COURIER-UPSTREAM-1923
 
 - Coordinate Courier frontend upstream error sanitization and query availability; preserve production approval gate and ERP functionality.
