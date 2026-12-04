@@ -1,3 +1,7 @@
+## [1.195.4] - 2026-12-04 · DH-20261204-OBSERVER-INDEPENDENT-1954
+
+- PATCH: independent observer-only deployment with staging identity gate, persistent scheduler and Gateway read-only snapshot verification. F10 remains mandatory for general infrastructure.
+
 ## [1.195.3] - 2026-12-04 · DH-20261204-MONITORING-PANGOLIN-1953
 
 - PATCH: monitor Pangolin WWW instead of Fennec; configure independent website probes and validate shared snapshot path. Production observer still subject to F10. CI/staging pending.

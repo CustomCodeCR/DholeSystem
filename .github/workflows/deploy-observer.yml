@@ -1,0 +1,69 @@
+name: Deploy independent Dhole observer
+on:
+  pull_request:
+    branches: [develop, master]
+  push:
+    branches: [develop, master]
+    paths:
+      - '.github/workflows/deploy-observer.yml'
+      - 'scripts/monitoring/**'
+      - 'deploy/monitoring/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dhole-observer-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate observer and intact F10 guard
+        run: |
+          python3 -m unittest discover -s deploy/monitoring -p 'test_*.py'
+          python3 -m unittest discover -s scripts/realtime -p 'test_verify_f10_production_preflight.py'
+          bash -n deploy/monitoring/install.sh scripts/monitoring/deploy-observer.sh
+  staging:
+    if: github.repository == 'CustomCodeCR/DholeSystem' && github.ref == 'refs/heads/develop' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: dhole-staging
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and verify staging observer only
+        run: bash scripts/monitoring/deploy-observer.sh
+  staged-code:
+    if: github.repository == 'CustomCodeCR/DholeSystem' && github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require successful staging run of identical observer code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          runs="$(gh api 'repos/CustomCodeCR/DholeSystem/actions/workflows/deploy-observer.yml/runs?branch=develop&status=success&per_page=30' --jq '.workflow_runs[] | select(.event=="push" or .event=="workflow_dispatch") | .head_sha')"
+          test -n "$runs"
+          for sha in $runs; do
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || continue
+            git fetch --no-tags --depth=1 origin "$sha"
+            if git diff --quiet "$sha" HEAD -- deploy/monitoring scripts/monitoring/deploy-observer.sh .github/workflows/deploy-observer.yml scripts/realtime/verify_f10_production_preflight.py scripts/realtime/test_verify_f10_production_preflight.py; then
+              echo "Identical observer code passed staging: $sha"
+              exit 0
+            fi
+          done
+          echo "No successful staging run of identical observer code" >&2
+          exit 1
+  production:
+    if: github.repository == 'CustomCodeCR/DholeSystem' && github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: [validate, staged-code]
+    runs-on: dhole-production
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and verify production observer only
+        run: bash scripts/monitoring/deploy-observer.sh
