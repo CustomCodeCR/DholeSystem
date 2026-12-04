@@ -1,6 +1,6 @@
 ## [1.195.1] - 2026-12-04 · DH-20261204-AUTH-REUSE-1951
 
-- PATCH candidate: coordinate Auth 1.35.2 partial unique indexes for reusable deleted user identities. No changes to infrastructure or frontend behavior. Depends on independent monitoring 1.195.0 validation; no production authorization.
+- PATCH candidate: coordinate Auth 1.35.2 partial unique indexes for reusable deleted user identities. No infrastructure or frontend behavior changes. Auth merged to develop; staging validation required before authorized production promotion.
 
 ## [1.195.0] - 2026-12-04 · DH-20261204-UNIFIED-MONITORING-1950
 

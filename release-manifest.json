@@ -34,8 +34,8 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "1.15.0",
-      "previousVersion": "1.15.0",
+      "version": "1.15.1",
+      "previousVersion": "1.15.1",
       "versionVerified": false,
       "mergeState": "not-modified-by-this-release",
       "candidateBranch": null,
@@ -55,17 +55,17 @@
       "component": "DholeAuthService",
       "version": "1.35.2",
       "previousVersion": "1.35.1",
-      "versionVerified": false,
-      "mergeState": "intermediate-only",
+      "versionVerified": true,
+      "mergeState": "develop-merged",
       "candidateBranch": "fix/auth-reuse-deleted-identities-20261204",
       "developCandidateBranch": "fix/auth-reuse-deleted-identities-20261204",
       "candidateSha": "ad7bf2f2502b3d3c7dec3fe332f83c4e1f9d5466",
-      "developMergeSha": null,
-      "masterCandidateBranch": null,
+      "developMergeSha": "55e71a8746ee22172e7b8bce146323271cab7b03",
+      "masterCandidateBranch": "fix/auth-reuse-deleted-identities-master-20261204",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.35.1",
-      "stagingRunId": null,
+      "stagingRunId": 47355849889,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.35.1"
     },
@@ -394,14 +394,15 @@
     }
   ],
   "policyCheck": "pending",
-  "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": false,
+  "mergeState": "partial-develop",
+  "productionDeploymentAuthorized": true,
   "blockers": [
-    "Pending independent monitoring release 1.195.0 integration; final candidate CI and runtime staging validation; production authorization."
+    "Pending Web monitoring PR #1390 integration and final CI; staging runtime validation."
   ],
   "validationEvidence": {
-    "authInitialCandidateCi": "https://github.com/CustomCodeCR/DholeAuthService/actions/runs/47354442517",
-    "authInitialVersionGate": "https://github.com/CustomCodeCR/DholeAuthService/actions/runs/47354442532",
+    "authCandidateCi": "https://github.com/CustomCodeCR/DholeAuthService/actions/runs/47354739728",
+    "authVersionGate": "https://github.com/CustomCodeCR/DholeAuthService/actions/runs/47354739700",
+    "authStagingRun": "https://github.com/CustomCodeCR/DholeAuthService/actions/runs/47355849889",
     "authRuntimeStagingVerified": false
   },
   "releaseComponents": [
@@ -1246,8 +1247,8 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "No production authorization for this release.",
-  "releaseMasterIntegrationRequested": false,
+  "productionAuthorizationScope": "Auth identity reuse hotfix only; stage validation required, no unrelated release promotion.",
+  "releaseMasterIntegrationRequested": true,
   "releaseProductionDeploymentPolicy": "Do not merge to master / deploy production before release validation and user approval.",
   "inlandStep67Release": {
     "releaseId": "DH-20261120-PRICING-INLAND-STEP67-357",
@@ -27040,7 +27041,7 @@
       },
       {
         "component": "DholeApiGateway",
-        "version": "1.15.0"
+        "version": "1.15.1"
       },
       {
         "component": "DholeAuthService",
@@ -27124,14 +27125,18 @@
       "DholeWeb": "161da89517a59102c1214a9a7ec42c39955b1799",
       "DholeAuthService": "ad7bf2f2502b3d3c7dec3fe332f83c4e1f9d5466"
     },
-    "dependency": "Independently validate and integrate monitoring 1.195.0 before retargeting/merging this release; verify exact branch versions.",
+    "dependency": "Monitoring 1.195.0 central manifest integrated; Web monitoring PR #1390 still must integrate independently before Web metadata PR #1391. No unrelated changes included in this release.",
     "pullRequests": {
       "DholeAuthService": 108,
-      "DholeWeb": 1391
+      "DholeAuthServiceMaster": 109,
+      "DholeWeb": 1391,
+      "DholeSystem": 1154
     },
     "migration": "20261204083000_ReuseDeletedUserIdentities",
-    "validation": "Initial code candidate Auth CI passed; final metadata commit CI and runtime staging pending.",
-    "productionAuthorized": false,
-    "rollback": "Application rollback can retain the partial indexes; schema downgrade must fail transactionally when duplicate historical identities exist."
+    "validation": "Auth candidate CI successful; runtime staging pending.",
+    "productionAuthorized": true,
+    "rollback": "Application rollback can retain the partial indexes; schema downgrade must fail transactionally when duplicate historical identities exist.",
+    "authDevelopMergeSha": "55e71a8746ee22172e7b8bce146323271cab7b03",
+    "authMasterCandidateSha": "3470892cab66b53f48406eaad2945c1e6e3a550d"
   }
 }
