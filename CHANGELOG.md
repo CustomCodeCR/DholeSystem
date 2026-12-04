@@ -1,3 +1,7 @@
+## [1.192.4] - 2026-12-04 · DH-20261204-COURIER-PRODUCTION-1924
+
+- Coordinate authorized isolated Courier production promotion and upstream error handling; retain global realtime approval gate and ERP runtime behavior.
+
 ## [1.192.2] - 2026-12-04 · DH-20261204-COURIER-DASHBOARD-DNS-1922
 
 - Promote staged Courier routing, SJO, dashboard translations and remove retired staging website DNS probe. Preserve unrelated production code and existing health checks.
