@@ -1,3 +1,7 @@
+## [1.189.1] - 2026-12-03 · DH-20261204-DYNAMICS-HISTORICAL-CLOSE-DB-1891
+
+- PATCH: Pricing 1.35.37 evita materialización EF en cierre histórico Dynamics; revalida autoridad y trabajo bajo bloqueo transaccional, mantiene evidencia y agrega diagnóstico por etapa. Web y System 1.189.1; conserva el release Courier. CI y staging pendientes; no reenvío a Dynamics.
+
 ## [1.189.0] - 2026-12-04 · DH-20261204-GALAGO-COURIER-GATEWAY
 
 - MINOR: Add internal Galago Courier API and worker, separate PostgreSQL database per environment, shared JWT/Redis and configurable Gateway origin. Coordinate Courier 0.3.0, Gateway 1.13.0, Auth 1.33.0, Web/System 1.189.0. CI, staging and realtime integration pending.
