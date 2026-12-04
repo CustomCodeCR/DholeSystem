@@ -1,3 +1,7 @@
+## [1.191.0] - 2026-12-03
+
+- Register candidate GalagoWeb locker module 0.5.0, GalagoCourierService scope enforcement 0.4.0 and DholeAuthService Courier roles 1.34.0. Web/System companion metadata only; no ERP UI or deployment changes. Staging authorization and runtime checks pending.
+
 ## [1.190.0] - 2026-12-04 · DH-20261204-COURIER-REALTIME-1900
 
 - MINOR: coordinate Courier 0.3.1, Notifications 1.10.0, GalagoWeb 0.4.0, Gateway 1.13.1 and Web/System 1.190.0. Add safe runtime-only default Courier route and browser origin preserving explicit environment values. Preserve Dynamics 1.189.1 baseline. Pending full staging verification and production promotion.
