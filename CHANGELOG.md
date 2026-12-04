@@ -1,3 +1,7 @@
+## [3.0.6] - 2026-12-04
+
+- PATCH DH-20261204-PRICING-CLIENT-REASSIGNMENT-306: promoción aislada del cambio de cliente CRM en Pricing; validación de staging y CI de master requerida.
+
 ## [3.0.5] - 2026-12-04
 
 - Coordinate mandatory job title word-count layout in email signatures. Preserve export gating, source artwork and service contracts; CI and staging pending.
