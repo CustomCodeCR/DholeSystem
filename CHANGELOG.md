@@ -1,3 +1,8 @@
+## [1.189.1] - 2026-12-03 · DH-20261204-DYNAMICS-HISTORICAL-CLOSE-DB-1891
+
+- PATCH: Pricing 1.35.37 evita materialización EF en cierre histórico Dynamics; revalida autoridad y trabajo bajo bloqueo transaccional, mantiene evidencia y agrega diagnóstico por etapa. Web y System 1.189.1; conserva el release Courier. CI y staging pendientes; no reenvío a Dynamics.
+
+
 ## [1.188.8] - 2026-12-03 · DH-20261203-DYNAMICS-CLOSE-SUPERSEDED-1888
 
 - PATCH: cierre comprobado de revisiones históricas sin efecto, separado del estado de venta completada; Pricing 1.35.36, Web y System 1.188.8. Sin reenvíos automáticos. CI, staging y caso real pendientes.
