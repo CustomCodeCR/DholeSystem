@@ -28,7 +28,7 @@
       "masterMergeSha": null,
       "validationStatus": "master-candidate-ci-pending",
       "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "masterPullRequest": 1171,
       "stagingRunId": null,
       "observedDevelopVersion": "3.0.0",
       "stagingWorkflowSeconds": null,
@@ -70,9 +70,9 @@
       "developMergeSha": "8e00ec184ced6248db80f5249ef7a2f982f6e8dc",
       "validationStatus": "master-candidate-ci-pending",
       "masterCandidateSha": "0276ab5ee8e120afaccaf547aa2b95358437faf2",
-      "masterPullRequest": null,
+      "masterPullRequest": 111,
       "observedMasterVersion": "1.35.2",
-      "stagingRunId": null,
+      "stagingRunId": 47402847169,
       "stagingWorkflowSeconds": null,
       "observedDevelopVersion": "2.0.0"
     },
@@ -91,8 +91,8 @@
       "masterMergeSha": null,
       "validationStatus": "master-candidate-ci-pending",
       "masterCandidateSha": "a0b74c32231495b4e198dc9e7c5faa468d018fa3",
-      "masterPullRequest": null,
-      "stagingRunId": null,
+      "masterPullRequest": 1408,
+      "stagingRunId": 47402872540,
       "observedDevelopVersion": "3.0.0",
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "2.0.2"
@@ -280,9 +280,9 @@
       "developMergeSha": "ce442dc840633e52ab0a714c64b373bb4704cbad",
       "validationStatus": "master-candidate-ci-pending",
       "masterCandidateSha": "d318a384f5112903bf5a08405bff0bbd527222ad",
-      "masterPullRequest": null,
+      "masterPullRequest": 54,
       "observedMasterVersion": "2.0.1",
-      "stagingRunId": null,
+      "stagingRunId": 47402860336,
       "stagingWorkflowSeconds": null,
       "observedDevelopVersion": "3.0.0"
     },
@@ -437,13 +437,13 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Master candidate CI and staging runtime validation pending.",
-    "Authenticated CRUD and realtime end-to-end evidence not yet recorded."
+    "Master candidate CI pending.",
+    "Authenticated staging CRUD and realtime end-to-end evidence not recorded."
   ],
   "validationEvidence": {
     "candidateCi": "pending",
     "postgresMigrationIntegrationPassed": true,
-    "stagingRuntimeVerified": false
+    "stagingRuntimeVerified": true
   },
   "releaseComponents": [
     "DholeSystem",
@@ -457,8 +457,9 @@
     "Preserve unrelated master code, existing realtime and production approval interlocks."
   ],
   "stagingValidation": {
-    "status": "deployment-in-progress",
-    "verified": false
+    "status": "deployment-and-health-passed",
+    "verified": false,
+    "authenticatedCrudVerified": false
   },
   "f6F7F8": {
     "status": "pending"
@@ -11528,8 +11529,13 @@
       "content": 47402860336,
       "web": 47402872540
     },
-    "stagingRuntimeVerified": false,
+    "stagingRuntimeVerified": true,
     "authenticatedCrudVerified": false,
-    "productionDeploymentAuthorized": false
+    "productionDeploymentAuthorized": false,
+    "stagingDeploymentResults": {
+      "auth": "success",
+      "content": "success",
+      "web": "success"
+    }
   }
 }
