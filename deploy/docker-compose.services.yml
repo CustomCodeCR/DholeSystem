@@ -4,6 +4,9 @@ include:
 services:
   api-gateway:
     environment:
+      DHOLE_MONITOR_ENVIRONMENT: ${DHOLE_MONITOR_ENVIRONMENT:-dhole}
+      DHOLE_MONITOR_SNAPSHOT_PATH: /run/dhole-monitoring/status.json
+      DHOLE_MONITOR_REDIS_CONNECTION: ${REDIS_CONNECTION_STRING:-redis:6379}
       # External API storage: compose interpolates source variables directly.
       # Avoid passing a nested ${...} value from .env (Compose does not expand it again).
       ThirdParty__ConnectionString: "Host=${POSTGRES_HOST:-postgres};Port=${POSTGRES_PORT:-5432};Database=${THIRDPARTY_DB:-dhole_integrations};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
@@ -30,6 +33,7 @@ services:
       ThirdParty__ServiceTokens__config-catalog-trailer-types: "${THIRDPARTY_CONFIG_CATALOG_READ_TOKEN:-}"
       COURIER_HTTP_URL: ${COURIER_HTTP_URL:-http://courier-api:8080}
       COURIER_WEB_ORIGIN: ${COURIER_WEB_ORIGIN:-https://courier.logisticacastrofallas.com}
+      COURIER_WEB_MONITOR_ORIGIN: ${COURIER_WEB_MONITOR_ORIGIN:-https://courier.logisticacastrofallas.com}
       CONTENT_HTTP_URL: http://content-api:8080
       # The prod2+ Compose projects also advertise the generic
       # dhole-agent-api DNS alias on the shared dhole network. Bind the
@@ -66,6 +70,8 @@ services:
       Gateway__Routes__16__Destination: "${OPERATIONS_HTTP_URL:-http://operations-api:8080}"
       Gateway__Routes__16__StripPrefix: "false"
       Gateway__Routes__16__TimeoutSeconds: "120"
+    volumes:
+      - "${DHOLE_MONITOR_SNAPSHOT_DIR:-/var/lib/dhole-monitoring/disabled}:/run/dhole-monitoring:ro,z"
     networks:
       - dhole-runtime
 
@@ -255,6 +261,8 @@ services:
       TZ: America/Costa_Rica
       Postgres__ConnectionString: "Host=${POSTGRES_HOST:-postgres};Port=${POSTGRES_PORT:-5432};Database=${COURIER_DB:-galago_courier};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
       Redis__ConnectionString: ${REDIS_CONNECTION_STRING:-redis:6379}
+    expose:
+      - "8081"
     networks:
       - dhole-runtime
 

@@ -1,0 +1,13 @@
+# Unified service monitoring
+
+The observer runs on the existing deployment runner host, independently of browser and Gateway. It inspects the expected worker inventory via Docker CLI (no Docker socket in Gateway), probes APIs and public pages, stores incidents/outbox atomically and publishes to the existing Notifications stream with stable idempotency keys.
+
+Worker process-only evidence does not prove queue pump or dependency health. Courier also has its functional readiness endpoint. Workers with native Docker healthchecks use those checks.
+
+Gateway reads a sanitized, environment-bound, freshness-checked snapshot from a read-only bind mount. The monitoring scope is required. No protected environment values, recipients or Docker credentials are returned.
+
+Users with monitoring access may subscribe to their own system alerts. Configured email and system recipients may be provided in protected environment files: DHOLE_MONITOR_ALERT_USER_IDS (comma-separated Auth user UUIDs), DHOLE_MONITOR_ALERT_EMAILS (comma-separated approved addresses). No recipients are hardcoded.
+
+The observer uses a persistent systemd user manager if available, otherwise the existing active crond service. Different runner accounts share only a dedicated /opt/dhole/monitoring environment directory owned by the existing Docker group. Shared locking and minimum sampling intervals prevent duplicates. Deployment fails if scheduling, Redis or fresh snapshot cannot be verified. DHOLE_MONITOR_REDIS_CONTAINER can override the environment's Redis container name; its network must match. COURIER_WEB_MONITOR_ORIGIN and DHOLE_MONITOR_FENNEC_ORIGIN are environment-specific, never production fallbacks in staging.
+
+Two consecutive failures create an incident, two successes recover it; unknown does not resolve a pending incident. Failed publications remain queued; delivery depends on Redis/Notifications availability. Full host loss requires a monitor outside that host.

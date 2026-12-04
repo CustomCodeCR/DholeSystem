@@ -119,6 +119,10 @@ prepare_runtime_env() {
   else
     append_if_missing "$file" COURIER_WEB_ORIGIN "http://localhost:5173"
   fi
+  # The host observer and Gateway share only the sanitized snapshot directory.
+  local monitor_root="/opt/dhole/monitoring/$project"
+  append_if_missing "$file" DHOLE_MONITOR_SNAPSHOT_DIR "$monitor_root/public"
+  append_if_missing "$file" DHOLE_MONITOR_ENVIRONMENT "$project"
   append_if_missing "$file" HERMES_GATEWAY_URL "http://hermes-agent:8642"
 
   # Default to active monitoring and the schema-gated Maersk circuit.
