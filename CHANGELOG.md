@@ -1,3 +1,7 @@
+## [1.190.2] - 2026-12-04 · DH-20261204-DEVICE-APPEARANCE-1902
+
+- PATCH: DholeWeb and DholeSystem 1.190.2; ERP login retains device color, mode and locale using GalagoWeb local profile persistence; no other component changes. CI/staging pending.
+
 ## [1.190.1] - 2026-12-04 · DH-20261204-SESSION-LOCALSTORAGE-1901
 
 - PATCH: isolated master candidate for durable Auth localStorage refresh. Web and System 1.190.1, unchanged production components retain baseline versions. Staging validation and production promotion pending.

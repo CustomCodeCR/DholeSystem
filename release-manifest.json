@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261204-SESSION-LOCALSTORAGE-1901",
+  "releaseId": "DH-20261204-DEVICE-APPEARANCE-1902",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.190.1",
+  "ecosystemVersion": "1.190.2",
   "status": "master-candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/session-localstorage-1901",
-    "master": "fix/session-localstorage-1901-master"
+    "develop": "fix/device-appearance-1902",
+    "master": "fix/device-appearance-1902-master"
   },
-  "candidateBranch": "fix/session-localstorage-1901-master",
+  "candidateBranch": "fix/device-appearance-1902-master",
   "expectedRepositories": 18,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.190.1",
-      "previousVersion": "1.189.1",
+      "version": "1.190.2",
+      "previousVersion": "1.190.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/session-localstorage-1901-master",
-      "developCandidateBranch": "fix/session-localstorage-1901",
-      "masterCandidateBranch": "fix/session-localstorage-1901-master",
+      "candidateBranch": "fix/device-appearance-1902-master",
+      "developCandidateBranch": "fix/device-appearance-1902",
+      "masterCandidateBranch": "fix/device-appearance-1902-master",
       "candidateSha": null,
       "developMergeSha": null,
       "masterMergeSha": null,
@@ -29,9 +29,9 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "stagingRunId": null,
-      "observedDevelopVersion": "1.190.0",
+      "observedDevelopVersion": "1.190.1",
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.189.1"
+      "observedMasterVersion": "1.190.1"
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -78,23 +78,23 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.190.1",
-      "previousVersion": "1.189.1",
+      "version": "1.190.2",
+      "previousVersion": "1.190.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/session-localstorage-1901-master",
-      "developCandidateBranch": "fix/session-localstorage-1901",
-      "masterCandidateBranch": "fix/session-localstorage-1901-master",
-      "candidateSha": "60c0d6d88ac7a5a5b1d4b9ebcf06dc9c8199b439",
+      "candidateBranch": "fix/device-appearance-1902-master",
+      "developCandidateBranch": "fix/device-appearance-1902",
+      "masterCandidateBranch": "fix/device-appearance-1902-master",
+      "candidateSha": "dc9a1d40893ddd1d3ceaea72dee7e8e028f3e350",
       "developMergeSha": null,
       "masterMergeSha": null,
       "validationStatus": "master-candidate-ci-staging-pending",
       "masterCandidateSha": "24d28a46b6bfba6836d6772d28319a911808a2df",
       "masterPullRequest": null,
       "stagingRunId": null,
-      "observedDevelopVersion": "1.190.0",
+      "observedDevelopVersion": "1.190.1",
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.189.1"
+      "observedMasterVersion": "1.190.1"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -393,9 +393,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated staging session regression are pending",
-    "Isolated master candidate preserves existing production versions and excludes unrelated Courier changes",
-    "Production promotion requires verified staging"
+    "CI and staging validation pending; authenticated browser logout test not yet performed",
+    "Prior release manifest archived; other component versions unchanged."
   ],
   "validationEvidence": [],
   "releaseComponents": [
@@ -403,7 +402,7 @@
     "DholeSystem"
   ],
   "changes": [
-    "Single refresh coordinator with same-origin lock, preserve localStorage credentials on transient Auth/Gateway errors, reject stale refreshes, avoid navigation rewrites and test explicit Auth error codes."
+    "Port GalagoWeb device appearance and pending-profile journal into ERP. Restore non-identifying theme/color/locale at logout and startup; preserve private per-user profile, branding and image caches."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -458,7 +457,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261204-SESSION-LOCALSTORAGE-1901",
+  "businessReleaseId": "DH-20261204-DEVICE-APPEARANCE-1902",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -10663,6 +10662,6 @@
     "databaseMigration": false,
     "liveQuoteReconciled": false
   },
-  "previousReleaseId": "DH-20261204-DYNAMICS-HISTORICAL-CLOSE-DB-1891",
-  "previousReleaseManifest": "docs/releases/DH-20261204-DYNAMICS-HISTORICAL-CLOSE-DB-1891-pre-session-1901.json"
+  "previousReleaseId": "DH-20261204-SESSION-LOCALSTORAGE-1901",
+  "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json"
 }
