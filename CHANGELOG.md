@@ -1,6 +1,6 @@
 ## [1.191.1] - 2026-12-04 · DH-20261204-COURIER-GATEWAY-404-1911
 
-- PATCH: default Courier internal Gateway URL and explicit production browser origin; coordinate Gateway 1.13.2, preserve Courier 0.4.0 and GalagoWeb 0.5.0. Require Gateway CI and staging validation before production promotion.
+- PATCH: default Courier internal Gateway URL and explicit production browser origin; coordinate Gateway 1.13.2, preserve Courier 0.4.0 and GalagoWeb 0.5.0. DholeWeb 1.191.1 is version-only to satisfy Web/System SemVer policy; reconcile already-merged Auth 1.34.0, GalagoWeb 0.5.0 and Courier 0.4.0. Require Gateway CI and staging validation before production promotion.
 
 ## [1.190.2] - 2026-12-04 · DH-20261204-DEVICE-APPEARANCE-1902
 

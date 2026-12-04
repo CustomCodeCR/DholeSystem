@@ -40,7 +40,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "fix/courier-gateway-routing-1911",
       "developCandidateBranch": "fix/courier-gateway-routing-1911",
-      "candidateSha": "20c9aec1809f0eb5267426a1c00763aa9eed1721",
+      "candidateSha": "1647c9b55b19bad38ae07d882a6dae605a210cee",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -54,16 +54,16 @@
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
       "version": "1.34.0",
-      "previousVersion": "1.34.0",
+      "previousVersion": "1.33.0",
       "versionVerified": false,
-      "mergeState": "not-modified-by-this-release",
+      "mergeState": "previous-release-merged",
       "candidateBranch": null,
       "developCandidateBranch": null,
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-baseline-not-reverified",
+      "validationStatus": "observed-branch-version-runtime-not-reverified",
       "observedDevelopVersion": "1.34.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -72,21 +72,21 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.190.2",
+      "version": "1.191.1",
       "previousVersion": "1.190.2",
-      "mergeState": "not-modified-by-this-release",
+      "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "fix/courier-gateway-routing-1911",
+      "developCandidateBranch": "fix/courier-gateway-routing-1911",
+      "candidateSha": "95b17c67952b684b3ef381d6f4f3bf204ba87baf",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-baseline-not-reverified",
-      "observedDevelopVersion": "1.190.1",
+      "validationStatus": "candidate-ci-staging-pending",
+      "observedDevelopVersion": "1.190.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.190.1"
+      "observedMasterVersion": "1.190.2"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -358,10 +358,10 @@
       "repository": "CustomCodeCR/GalagoWeb",
       "component": "GalagoWeb",
       "version": "0.5.0",
-      "previousVersion": "0.5.0",
+      "previousVersion": "0.4.0",
       "observedDevelopVersion": "0.5.0",
       "observedMasterVersion": "0.5.0",
-      "mergeState": "not-modified-by-this-release",
+      "mergeState": "previous-release-merged",
       "candidateBranch": null,
       "developCandidateBranch": null,
       "candidateSha": null,
@@ -369,7 +369,7 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "versionVerified": false,
-      "validationStatus": "unchanged-baseline-not-reverified",
+      "validationStatus": "observed-branch-version-runtime-not-reverified",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null
     },
@@ -377,8 +377,8 @@
       "repository": "CustomCodeCR/GalagoCourierService",
       "component": "GalagoCourierService",
       "version": "0.4.0",
-      "previousVersion": "0.4.0",
-      "mergeState": "not-modified-by-this-release",
+      "previousVersion": "0.3.1",
+      "mergeState": "previous-release-merged",
       "versionVerified": false,
       "candidateBranch": null,
       "developCandidateBranch": null,
@@ -386,7 +386,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-baseline-not-reverified",
+      "validationStatus": "observed-branch-version-runtime-not-reverified",
       "observedDevelopVersion": "0.4.0",
       "observedMasterVersion": "0.4.0",
       "stagingRunId": null,
@@ -401,11 +401,16 @@
   ],
   "validationEvidence": [],
   "releaseComponents": [
+    "DholeSystem",
     "DholeApiGateway",
-    "DholeSystem"
+    "DholeWeb",
+    "DholeAuthService",
+    "GalagoWeb",
+    "GalagoCourierService"
   ],
   "changes": [
-    "Restore default Courier REST and health route when environment values are missing; retain override and JWT; validate actual Gateway path, not only direct API."
+    "Restore default Courier REST and health route when environment values are missing; retain override and JWT; validate actual Gateway path, not only direct API.",
+    "DholeWeb version-only synchronization required by existing manifest policy; reconcile already-merged Auth and Galago component versions from 1.191.0. No new changes to those three repositories."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -26603,12 +26608,18 @@
     "internalDefault": "http://courier-api:8080",
     "versions": {
       "DholeApiGateway": "1.13.2",
-      "DholeSystem": "1.191.1"
+      "DholeSystem": "1.191.1",
+      "DholeWeb": "1.191.1"
     },
-    "gatewayCandidateSha": "20c9aec1809f0eb5267426a1c00763aa9eed1721",
+    "gatewayCandidateSha": "1647c9b55b19bad38ae07d882a6dae605a210cee",
     "databaseMigration": false,
     "ciPassed": false,
     "stagingVerified": false,
-    "productionDeploymentAuthorized": false
+    "productionDeploymentAuthorized": false,
+    "reconciledAlreadyMergedComponents": [
+      "DholeAuthService",
+      "GalagoWeb",
+      "GalagoCourierService"
+    ]
   }
 }
