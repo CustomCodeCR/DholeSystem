@@ -1,3 +1,7 @@
+## [3.0.0] - 2026-12-04
+
+- Coordinate the dedicated corporate signature permission contract and retirement of CMS grants across Auth, Content and Web.
+
 ## [2.0.2] - 2026-12-04
 
 - Coordinate signature API and worker image repair, runtime evidence and frontend failure-state correction.
