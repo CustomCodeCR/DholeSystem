@@ -1,3 +1,7 @@
+## [1.188.8] - 2026-12-03 · DH-20261203-DYNAMICS-CLOSE-SUPERSEDED-1888
+
+- PATCH: cierre comprobado de revisiones históricas sin efecto, separado del estado de venta completada; Pricing 1.35.36, Web y System 1.188.8. Sin reenvíos automáticos. CI, staging y caso real pendientes.
+
 ## [1.188.7] - 2026-12-03 · DH-20261203-DYNAMICS-HISTORICAL-NO-EFFECT-1887
 
 - PATCH: DholeWeb y DholeSystem 1.188.7. Registro administrativo de evidencia de no aplicación histórica sin reenvío; Pricing 1.35.35 y Dynamics Connector sin cambios. CI, staging y verificación real de Dataverse pendientes.
