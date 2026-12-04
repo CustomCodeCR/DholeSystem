@@ -1,3 +1,7 @@
+## [1.195.0] - 2026-12-04 · DH-20261204-UNIFIED-MONITORING-1950
+
+- Promote unified monitoring observer, preserving master-specific configuration and existing production gates. Staging deployment workflows passed; remaining production candidate checks pending.
+
 ## [1.192.4] - 2026-12-04 · DH-20261204-COURIER-PRODUCTION-1924
 
 - Coordinate authorized isolated Courier production promotion and upstream error handling; retain global realtime approval gate and ERP runtime behavior.
