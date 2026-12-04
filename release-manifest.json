@@ -412,10 +412,10 @@
       "repository": "CustomCodeCR/GalagoWeb",
       "component": "GalagoWeb",
       "version": "0.8.0",
-      "previousVersion": "0.8.0",
+      "previousVersion": "0.7.1",
       "observedDevelopVersion": "0.8.0",
       "observedMasterVersion": "0.7.1",
-      "mergeState": "not-modified-by-this-release",
+      "mergeState": "already-integrated-develop",
       "candidateBranch": null,
       "developCandidateBranch": null,
       "candidateSha": null,
@@ -423,7 +423,7 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "versionVerified": true,
-      "validationStatus": "unchanged-develop-version-metadata-verified",
+      "validationStatus": "actual-develop-version-metadata-verified-manifest-reconciliation",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedVersion": "0.7.1",
@@ -434,8 +434,8 @@
       "repository": "CustomCodeCR/GalagoCourierService",
       "component": "GalagoCourierService",
       "version": "0.8.0",
-      "previousVersion": "0.8.0",
-      "mergeState": "not-modified-by-this-release",
+      "previousVersion": "0.7.1",
+      "mergeState": "already-integrated-develop",
       "versionVerified": true,
       "candidateBranch": null,
       "developCandidateBranch": null,
@@ -443,7 +443,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-develop-version-metadata-verified",
+      "validationStatus": "actual-develop-version-metadata-verified-manifest-reconciliation",
       "observedDevelopVersion": "0.8.0",
       "observedMasterVersion": "0.7.1",
       "stagingRunId": null,
@@ -466,12 +466,15 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "GalagoWeb",
+    "GalagoCourierService"
   ],
   "changes": [
     "Preserve negotiated and manual RateDetails when only cargo weight, package or pallet quantities change.",
     "Keep authoritative gate for changed services, routes, providers, known dependent tiers and own-matrix pricing.",
-    "Regression tests added; REST and realtime contracts unchanged."
+    "Regression tests added; REST and realtime contracts unchanged.",
+    "Reconcile independently integrated GalagoWeb and GalagoCourierService 0.8.0 in the manifest; no Galago code changes in this patch."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -27495,6 +27498,10 @@
     "ciPassed": false,
     "stagingVerified": false,
     "productionDeploymentAuthorized": false,
-    "rollback": "Revert coordinated PRs; no data migration."
+    "rollback": "Revert coordinated PRs; no data migration.",
+    "manifestOnlyReconciliation": [
+      "GalagoWeb",
+      "GalagoCourierService"
+    ]
   }
 }
