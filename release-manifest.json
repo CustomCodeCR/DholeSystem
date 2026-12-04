@@ -40,7 +40,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feat/galago-service-monitoring-1930",
       "developCandidateBranch": "feat/galago-service-monitoring-1930",
-      "candidateSha": "e593f77187834a92bbe70ae76ae2ca68e63a2bbd",
+      "candidateSha": "93f6b884b74a54e0f5099db5ddbc2a6a31eab978",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -78,7 +78,7 @@
       "versionVerified": false,
       "candidateBranch": "feat/galago-service-monitoring-1930",
       "developCandidateBranch": "feat/galago-service-monitoring-1930",
-      "candidateSha": "099babda79067468c868315d9bd177d97fa2c7c6",
+      "candidateSha": "9835e8018d803ad5eb0d876909841deb965303c7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -376,17 +376,17 @@
     {
       "repository": "CustomCodeCR/GalagoCourierService",
       "component": "GalagoCourierService",
-      "version": "0.5.1",
+      "version": "0.6.0",
       "previousVersion": "0.5.1",
-      "mergeState": "not-modified-by-this-release",
+      "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "feat/galago-service-monitoring-1930",
+      "developCandidateBranch": "feat/galago-service-monitoring-1930",
+      "candidateSha": "8fbf406d26105f327c1def46c3201e2b5031169a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-baseline-not-reverified",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "0.4.0",
       "observedMasterVersion": "0.4.0",
       "stagingRunId": null,
@@ -399,17 +399,17 @@
   "blockers": [
     "CI/staging and all component version verification pending.",
     "Staging GalagoWeb requires a reachable environment-specific COURIER_WEB_MONITOR_ORIGIN; no retired staging DNS or production fallback.",
-    "Courier worker does not currently expose independent readiness; not represented by API health.",
     "Previous Courier production promotion remains separately gated."
   ],
   "validationEvidence": [],
   "releaseComponents": [
     "DholeWeb",
     "DholeSystem",
-    "DholeApiGateway"
+    "DholeApiGateway",
+    "GalagoCourierService"
   ],
   "changes": [
-    "Add independent Courier API readiness and GalagoWeb version checks through Gateway; preserve existing services and shared DH components. Explicit staging web origin; no production authorization."
+    "Monitor Courier API, independent outbox worker readiness and GalagoWeb page/version through Gateway; preserve DH components and environment isolation."
   ],
   "stagingValidation": {
     "status": "pending"

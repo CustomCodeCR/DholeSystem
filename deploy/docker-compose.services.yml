@@ -345,6 +345,8 @@ services:
       TZ: America/Costa_Rica
       Postgres__ConnectionString: "Host=${POSTGRES_HOST:-postgres};Port=${POSTGRES_PORT:-5432};Database=${COURIER_DB:-galago_courier};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
       Redis__ConnectionString: ${REDIS_CONNECTION_STRING:-redis:6379}
+    expose:
+      - "8081"
     networks:
       - dhole-runtime
 
