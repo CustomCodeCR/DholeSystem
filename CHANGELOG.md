@@ -1,3 +1,7 @@
+## [2.0.2] - 2026-12-04
+
+- Prepare isolated master promotion of corporate signatures and runtime image repair; retain production approval gates and prior release history.
+
 ## [1.195.6] - 2026-12-04 · DH-20261204-PRICING-CARGO-SAVE-1956
 
 - PATCH: coordinated isolated production maintenance candidate for the DholeWeb cargo-only amendment fix from develop 2.0.1. Staging runtime and master CI pending; no unrelated major release.
