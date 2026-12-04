@@ -1,3 +1,7 @@
+## [1.195.5] - 2026-12-04 · DH-20261204-OBSERVER-EVIDENCE-1955
+
+- PATCH: pin successful observer staging run and SHA; require direct run/job validation on master PR and deployment. Historical F10 remains intact.
+
 ## [1.195.4] - 2026-12-04 · DH-20261204-OBSERVER-INDEPENDENT-1954
 
 - PATCH: independently deploy the verified staging observer; restore missing historical F10 preflight and tests without changing any approvals. Coordinated Web and Gateway version metadata.
