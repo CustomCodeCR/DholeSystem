@@ -1,3 +1,7 @@
+## [3.0.0] - 2026-12-04
+
+- Coordinate master promotion of dedicated signature permissions in Auth, Content and Web; retire CMS permission catalog and preserve equivalent role/user grants.
+
 ## [2.0.2] - 2026-12-04
 
 - Prepare isolated master promotion of corporate signatures and runtime image repair; retain production approval gates and prior release history.
