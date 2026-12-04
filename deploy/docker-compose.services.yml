@@ -5,6 +5,8 @@ services:
   api-gateway:
     environment:
       DHOLE_MONITOR_ENVIRONMENT: ${DHOLE_MONITOR_ENVIRONMENT:-dhole}
+      DHOLE_MONITOR_ERP_ORIGIN: ${DHOLE_MONITOR_ERP_ORIGIN:-https://sistema.logisticacastrofallas.com}
+      DHOLE_MONITOR_PANGOLIN_ORIGIN: ${DHOLE_MONITOR_PANGOLIN_ORIGIN:-https://www.logisticacastrofallas.com}
       DHOLE_MONITOR_SNAPSHOT_PATH: /run/dhole-monitoring/status.json
       DHOLE_MONITOR_REDIS_CONNECTION: ${REDIS_CONNECTION_STRING:-redis:6379}
       # External API storage: compose interpolates source variables directly.
