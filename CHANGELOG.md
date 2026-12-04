@@ -1,3 +1,7 @@
+## [1.193.0] - 2026-12-04 · DH-20261204-GALAGO-MONITORING-1930
+
+- MINOR: coordinate DholeWeb, Gateway and Courier worker monitoring with separate environment-specific website probes and registered versions. CI/staging and runtime checks pending.
+
 ## [1.192.4] - 2026-12-04 · DH-20261204-COURIER-PRODUCTION-1924
 
 - Coordinate isolated Courier production promotion, exact staged tree gate and public readiness checks; retain GalagoWeb 0.6.2, existing production environment approval and ERP functionality.
