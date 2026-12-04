@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261204-COURIER-PRODUCTION-1924",
+  "releaseId": "DH-20261204-GALAGO-MONITORING-1930",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "1.192.4",
+  "ecosystemVersion": "1.193.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/courier-production-promotion-1924",
+    "develop": "feat/galago-service-monitoring-1930",
     "master": null
   },
-  "candidateBranch": "fix/courier-production-promotion-1924",
+  "candidateBranch": "feat/galago-service-monitoring-1930",
   "expectedRepositories": 20,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "1.192.4",
-      "previousVersion": "1.192.3",
+      "version": "1.193.0",
+      "previousVersion": "1.192.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/courier-production-promotion-1924",
-      "developCandidateBranch": "fix/courier-production-promotion-1924",
+      "candidateBranch": "feat/galago-service-monitoring-1930",
+      "developCandidateBranch": "feat/galago-service-monitoring-1930",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -34,17 +34,17 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "1.13.2",
+      "version": "1.14.0",
       "previousVersion": "1.13.2",
       "versionVerified": false,
-      "mergeState": "not-modified-by-this-release",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feat/galago-service-monitoring-1930",
+      "developCandidateBranch": "feat/galago-service-monitoring-1930",
+      "candidateSha": "e593f77187834a92bbe70ae76ae2ca68e63a2bbd",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-baseline-not-reverified",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.13.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -72,13 +72,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "1.192.4",
-      "previousVersion": "1.192.3",
+      "version": "1.193.0",
+      "previousVersion": "1.192.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/courier-production-promotion-1924",
-      "developCandidateBranch": "fix/courier-production-promotion-1924",
-      "candidateSha": "f1b8bc1fa48afe821cd09f4a957a1abba70c8e79",
+      "candidateBranch": "feat/galago-service-monitoring-1930",
+      "developCandidateBranch": "feat/galago-service-monitoring-1930",
+      "candidateSha": "099babda79067468c868315d9bd177d97fa2c7c6",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -377,16 +377,16 @@
       "repository": "CustomCodeCR/GalagoCourierService",
       "component": "GalagoCourierService",
       "version": "0.5.1",
-      "previousVersion": "0.5.0",
-      "mergeState": "intermediate-only",
+      "previousVersion": "0.5.1",
+      "mergeState": "not-modified-by-this-release",
       "versionVerified": false,
-      "candidateBranch": "fix/courier-production-promotion-1924",
-      "developCandidateBranch": "fix/courier-production-promotion-1924",
-      "candidateSha": "9be4dc6d6bb7871670bd6e99b2e3e24b590fec30",
+      "candidateBranch": null,
+      "developCandidateBranch": null,
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "unchanged-baseline-not-reverified",
       "observedDevelopVersion": "0.4.0",
       "observedMasterVersion": "0.4.0",
       "stagingRunId": null,
@@ -397,16 +397,19 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Courier production 0.5.1 requires identical successful staging tree and production environment approval if configured; runtime verification pending. Infrastructure F10 issue remains separate."
+    "CI/staging and all component version verification pending.",
+    "Staging GalagoWeb requires a reachable environment-specific COURIER_WEB_MONITOR_ORIGIN; no retired staging DNS or production fallback.",
+    "Courier worker does not currently expose independent readiness; not represented by API health.",
+    "Previous Courier production promotion remains separately gated."
   ],
   "validationEvidence": [],
   "releaseComponents": [
-    "DholeSystem",
     "DholeWeb",
-    "GalagoCourierService"
+    "DholeSystem",
+    "DholeApiGateway"
   ],
   "changes": [
-    "Restore Courier isolated production promotion on authorized master merge with exact staged tree verification and public readiness probes; keep existing JWT scopes, data, migrations and ERP behavior. Carry forward staged GalagoWeb 0.6.2 error handling."
+    "Add independent Courier API readiness and GalagoWeb version checks through Gateway; preserve existing services and shared DH components. Explicit staging web origin; no production authorization."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -462,7 +465,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261204-COURIER-PRODUCTION-1924",
+  "businessReleaseId": "DH-20261204-GALAGO-MONITORING-1930",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",

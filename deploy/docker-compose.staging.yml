@@ -58,6 +58,7 @@ services:
 
   api-gateway:
     environment:
+      COURIER_WEB_MONITOR_ORIGIN: ${COURIER_WEB_MONITOR_ORIGIN:-}
       CONTENT_HTTP_URL: http://content-api:8080
       AGENT_HTTP_URL: http://dhole-agent-api:8080
       HERMES_HTTP_URL: http://hermes-agent:8642
