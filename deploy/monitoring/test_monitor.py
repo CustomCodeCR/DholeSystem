@@ -45,4 +45,12 @@ class MonitorTests(unittest.TestCase):
     def test_worker_inventory(self):
         self.assertEqual(len(m.WORKERS),16)
         self.assertEqual(m.WORKERS["dynamics-connector-workers"],"dynamics-worker")
+    def test_pangolin_probes_www_not_legacy_site(self):
+        from unittest.mock import patch
+        config={"project":"dhole","apiOrigin":"https://api.example.test","erpOrigin":"https://erp.example.test","courierOrigin":"https://courier.example.test","pangolinOrigin":"https://www.example.test"}
+        with patch.object(m,"probe_api",return_value=m.result("online","http")), patch.object(m,"probe_worker",side_effect=lambda *a:m.result("online","process")), patch.object(m,"probe_web",side_effect=lambda *a:m.result("online","http")):
+            checks=m.scan(config)
+        self.assertEqual(checks["pangolin-web"]["target"],"https://www.example.test")
+        self.assertNotIn("fennec-web",checks)
+        self.assertEqual(len(checks),37)
 if __name__=="__main__": unittest.main()

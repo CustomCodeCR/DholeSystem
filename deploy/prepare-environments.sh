@@ -124,8 +124,10 @@ prepare_runtime_env() {
   fi
   # The host observer and Gateway share only the sanitized snapshot directory.
   local monitor_root="/opt/dhole/monitoring/$project"
-  append_if_missing "$file" DHOLE_MONITOR_SNAPSHOT_DIR "$monitor_root/public"
-  append_if_missing "$file" DHOLE_MONITOR_ENVIRONMENT "$project"
+  # This file is a generated deployment copy, not the protected source .env.
+  # Force the same isolated directory used by the observer; migrate stale paths.
+  sed -i '/^DHOLE_MONITOR_SNAPSHOT_DIR=/d; /^DHOLE_MONITOR_ENVIRONMENT=/d' "$file"
+  printf 'DHOLE_MONITOR_SNAPSHOT_DIR=%s\nDHOLE_MONITOR_ENVIRONMENT=%s\n' "$monitor_root/public" "$project" >> "$file"
   append_if_missing "$file" HERMES_GATEWAY_URL "http://hermes-agent:8642"
 
   # Default to active monitoring and the schema-gated Maersk circuit.
