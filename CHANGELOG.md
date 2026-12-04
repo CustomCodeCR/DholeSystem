@@ -1,3 +1,7 @@
+## [1.190.0] - 2026-12-04 · DH-20261204-COURIER-REALTIME-1900
+
+- MINOR: coordinate Courier 0.3.1, Notifications 1.10.0, GalagoWeb 0.4.0, Gateway 1.13.1 and Web/System 1.190.0. Add safe runtime-only default Courier route and browser origin preserving explicit environment values. Preserve Dynamics 1.189.1 baseline. Pending full staging verification and production promotion.
+
 ## [1.189.1] - 2026-12-03 · DH-20261204-DYNAMICS-HISTORICAL-CLOSE-DB-1891
 
 - PATCH: Pricing 1.35.37 evita materialización EF en cierre histórico Dynamics; revalida autoridad y trabajo bajo bloqueo transaccional, mantiene evidencia y agrega diagnóstico por etapa. Web y System 1.189.1; conserva el release Courier. CI y staging pendientes; no reenvío a Dynamics.
