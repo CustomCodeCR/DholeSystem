@@ -1,3 +1,7 @@
+## [1.188.7] - 2026-12-03 · DH-20261203-DYNAMICS-HISTORICAL-NO-EFFECT-1887
+
+- PATCH: DholeWeb y DholeSystem 1.188.7. Registro administrativo de evidencia de no aplicación histórica sin reenvío; Pricing 1.35.35 y Dynamics Connector sin cambios. CI, staging y verificación real de Dataverse pendientes.
+
 ## [1.188.6] - 2026-12-03 · DH-20261203-DYNAMICS-REVISION-RECONCILIATION-1886
 
 - PATCH: conciliación histórica de QUO Dynamics por revisión explícita; Pricing 1.35.35, Web 1.188.6 y System 1.188.6. Connector sin cambios; conservar bloqueo ante escrituras ambiguas. CI, staging y conciliación real pendientes. No hay despliegue autorizado por este candidato.
