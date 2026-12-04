@@ -125,7 +125,7 @@ def scan(config):
                 checks[key] = result("unknown", "http", "gateway_unavailable")
         for key, origin, version in (("web", config.get("erpOrigin"), True),
                                       ("galago-web", config.get("courierOrigin"), True),
-                                      ("fennec-web", config.get("fennecOrigin"), False)):
+                                      ("pangolin-web", config.get("pangolinOrigin"), False)):
             tasks[pool.submit(probe_web, origin, version)] = key
         for task in concurrent.futures.as_completed(tasks):
             checks[tasks[task]] = task.result()
@@ -138,7 +138,7 @@ def scan(config):
     for key, service in WORKERS.items():
         project = ("dhole-dynamics-staging" if config["project"] == "dhole-staging" else "dhole-dynamics-production") if key == "dynamics-connector-workers" else config["project"]
         checks[key]["target"] = project + "/" + service
-    for key, origin in (("web", config.get("erpOrigin")), ("galago-web", config.get("courierOrigin")), ("fennec-web", config.get("fennecOrigin"))):
+    for key, origin in (("web", config.get("erpOrigin")), ("galago-web", config.get("courierOrigin")), ("pangolin-web", config.get("pangolinOrigin"))):
         if origin: checks[key]["target"] = origin
     return checks
 
@@ -237,6 +237,9 @@ def run(config_path):
         # prevent duplicate cycles and premature debounce transitions.
         if time.time() - state.get("lastScanStarted", 0) < 20 and (public / "status.json").exists(): return
         state["lastScanStarted"] = time.time()
+        state.get("states", {}).pop("fennec-web", None)
+        state["history"] = [event for event in state.get("history", []) if event.get("key") != "fennec-web"]
+        state["outbox"] = [item for item in state.get("outbox", []) if item.get("incident", {}).get("key") != "fennec-web"]
         checks = scan(config)
         try:
             state["subscriberCache"] = subscribers(config)

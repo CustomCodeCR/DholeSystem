@@ -125,6 +125,11 @@ prepare_runtime_env() {
   # The host observer and Gateway share only the sanitized snapshot directory.
   local monitor_root="/opt/dhole/monitoring/$project"
   append_if_missing "$file" DHOLE_MONITOR_SNAPSHOT_DIR "$monitor_root/public"
+  # Reject a stale custom mount rather than read a different observer directory.
+  if [[ "$(grep -m1 '^DHOLE_MONITOR_SNAPSHOT_DIR=' "$file" | cut -d= -f2- | tr -d '\r')" != "$monitor_root/public" ]]; then
+    echo "Monitoring snapshot directory mismatch for $project" >&2
+    return 1
+  fi
   append_if_missing "$file" DHOLE_MONITOR_ENVIRONMENT "$project"
   append_if_missing "$file" HERMES_GATEWAY_URL "http://hermes-agent:8642"
 

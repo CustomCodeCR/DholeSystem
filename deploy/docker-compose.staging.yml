@@ -59,6 +59,8 @@ services:
   api-gateway:
     environment:
       DHOLE_MONITOR_ENVIRONMENT: dhole-staging
+      DHOLE_MONITOR_ERP_ORIGIN: ${DHOLE_MONITOR_ERP_ORIGIN:-https://dhole.customcodecr.com}
+      DHOLE_MONITOR_PANGOLIN_ORIGIN: ${DHOLE_MONITOR_PANGOLIN_ORIGIN:-}
       COURIER_WEB_MONITOR_ORIGIN: ${COURIER_WEB_MONITOR_ORIGIN:-}
       CONTENT_HTTP_URL: http://content-api:8080
       AGENT_HTTP_URL: http://dhole-agent-api:8080
