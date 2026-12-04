@@ -1,0 +1,17 @@
+name: Unified monitoring candidate
+on:
+  pull_request:
+    branches: [develop, master]
+  push:
+    branches: [develop, master]
+permissions:
+  contents: read
+jobs:
+  monitoring:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Observer unit tests and shell validation
+        run: |
+          python3 -m unittest discover -s deploy/monitoring -p 'test_*.py'
+          bash -n deploy/monitoring/install.sh deploy/prepare-environments.sh

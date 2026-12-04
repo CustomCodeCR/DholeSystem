@@ -29,6 +29,9 @@ services:
 
   api-gateway:
     environment:
+      DHOLE_MONITOR_ENVIRONMENT: ${DHOLE_MONITOR_ENVIRONMENT:-dhole}
+      DHOLE_MONITOR_SNAPSHOT_PATH: /run/dhole-monitoring/status.json
+      DHOLE_MONITOR_REDIS_CONNECTION: ${REDIS_CONNECTION_STRING:-redis:6379}
       # External API storage: compose interpolates source variables directly.
       # Avoid passing a nested ${...} value from .env (Compose does not expand it again).
       ThirdParty__ConnectionString: "Host=${POSTGRES_HOST:-postgres};Port=${POSTGRES_PORT:-5432};Database=${THIRDPARTY_DB:-dhole_integrations};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
@@ -95,6 +98,8 @@ services:
       Gateway__HealthChecks__analytics: "${ANALYTICS_HTTP_URL:-http://analytics-api:8080}"
       Gateway__Routes__16__StripPrefix: "false"
       Gateway__Routes__16__TimeoutSeconds: "120"
+    volumes:
+      - "${DHOLE_MONITOR_SNAPSHOT_DIR:-/var/lib/dhole-monitoring/disabled}:/run/dhole-monitoring:ro,Z"
     networks:
       - dhole-runtime
 
