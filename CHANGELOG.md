@@ -1,3 +1,7 @@
+## [1.190.1] - 2026-12-04 · DH-20261204-SESSION-LOCALSTORAGE-1901
+
+- PATCH: isolated master candidate for durable Auth localStorage refresh. Web and System 1.190.1, unchanged production components retain baseline versions. Staging validation and production promotion pending.
+
 ## [1.189.1] - 2026-12-03 · DH-20261204-DYNAMICS-HISTORICAL-CLOSE-DB-1891
 
 - PATCH: Pricing 1.35.37 evita materialización EF en cierre histórico Dynamics; revalida autoridad y trabajo bajo bloqueo transaccional, mantiene evidencia y agrega diagnóstico por etapa. Web y System 1.189.1; conserva el release Courier. CI y staging pendientes; no reenvío a Dynamics.
