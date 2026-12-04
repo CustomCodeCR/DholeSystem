@@ -1,3 +1,7 @@
+## [1.195.2] - 2026-12-04
+
+- PATCH DH-20261204-PRICING-FCA-PICKUP-1952: FCA LCL sin recolecta automática; DholeWeb 1.195.0 → 1.195.2, DholePricingService 1.35.37 → 1.35.38, DholeSystem 1.195.1 → 1.195.2. Promoción condicionada a CI y staging.
+
 ## [1.195.1] - 2026-12-04 · DH-20261204-AUTH-REUSE-1951
 
 - Auth 1.35.2 selective production promotion after successful staging; Web and System metadata only. Preserve current master infrastructure and all unrelated component versions. Universal realtime approval remains fail-closed.
