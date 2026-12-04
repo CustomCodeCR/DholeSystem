@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261204-SIGNATURES-RUNTIME-2002",
+  "releaseId": "DH-20261204-SIGNATURE-SCOPES-3000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "2.0.2",
+  "ecosystemVersion": "3.0.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/signatures-runtime-20261204",
+    "develop": "feature/signature-scopes-20261204",
     "master": null
   },
-  "candidateBranch": "fix/signatures-runtime-20261204",
+  "candidateBranch": "feature/signature-scopes-20261204",
   "expectedRepositories": 20,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "2.0.2",
-      "previousVersion": "2.0.1",
+      "version": "3.0.0",
+      "previousVersion": "2.0.2",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/signatures-runtime-20261204",
-      "developCandidateBranch": "fix/signatures-runtime-20261204",
+      "candidateBranch": "feature/signature-scopes-20261204",
+      "developCandidateBranch": "feature/signature-scopes-20261204",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "2.0.1",
+      "observedDevelopVersion": "2.0.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.195.1",
@@ -59,17 +59,17 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "1.35.2",
+      "version": "2.0.0",
       "previousVersion": "1.35.2",
       "versionVerified": true,
-      "mergeState": "not-modified-by-this-release",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/signature-scopes-20261204",
+      "developCandidateBranch": "feature/signature-scopes-20261204",
+      "candidateSha": "8c88a47a3b8b0d94ece99626ea9488fb65c714a4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-manifest-baseline-not-reverified",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.35.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -81,18 +81,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "2.0.2",
-      "previousVersion": "2.0.1",
+      "version": "3.0.0",
+      "previousVersion": "2.0.2",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/signatures-runtime-20261204",
-      "developCandidateBranch": "fix/signatures-runtime-20261204",
-      "candidateSha": "2d4c7c9cfed98355f62957663a13dbf594cbfbce",
+      "candidateBranch": "feature/signature-scopes-20261204",
+      "developCandidateBranch": "feature/signature-scopes-20261204",
+      "candidateSha": "cc9614d8bac51ddadbab69dd3909bcd03094ab02",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "2.0.1",
+      "observedDevelopVersion": "2.0.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.195.0",
@@ -279,18 +279,18 @@
     {
       "repository": "CustomCodeCR/DholeContentService",
       "component": "DholeContentService",
-      "version": "2.0.1",
-      "previousVersion": "2.0.0",
+      "version": "3.0.0",
+      "previousVersion": "2.0.1",
       "versionVerified": true,
       "mergeState": "intermediate-only",
-      "candidateBranch": "fix/signatures-runtime-20261204",
-      "developCandidateBranch": "fix/signatures-runtime-20261204",
-      "candidateSha": "fd6e03758c91a6e5c725cbb86f7a236dc12db02a",
+      "candidateBranch": "feature/signature-scopes-20261204",
+      "developCandidateBranch": "feature/signature-scopes-20261204",
+      "candidateSha": "16d1c4a66bde6980c911fc6ff107c65198c648f3",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "2.0.0",
+      "observedDevelopVersion": "2.0.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.5.4",
@@ -457,8 +457,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated staging CRUD/realtime validation pending.",
-    "Master lacks prior signature release realtime dependencies; isolated promotion required."
+    "CI, staging permission migration and authorized CRUD/realtime verification pending.",
+    "Production deployment and realtime approval gates remain in force."
   ],
   "validationEvidence": {
     "candidateCi": "pending",
@@ -467,12 +467,13 @@
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
-    "DholeContentService"
+    "DholeContentService",
+    "DholeAuthService"
   ],
   "changes": [
-    "Correct Content API and worker image names and exact runtime verification.",
-    "Distinguish missing signature API from empty records; monitor runtime version.",
-    "Preserve legacy database and existing authentication."
+    "Replace CMS scope catalog with four signature-specific scopes.",
+    "Migrate existing equivalent grants transactionally and remove retired CMS permissions.",
+    "Enforce new permissions on REST, Web and existing realtime owner ACL."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -529,7 +530,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261204-SIGNATURES-RUNTIME-2002",
+  "businessReleaseId": "DH-20261204-SIGNATURE-SCOPES-3000",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -27638,6 +27639,147 @@
     "webPullRequest": 1405,
     "ciPassed": false,
     "stagingVerified": false,
+    "productionDeploymentAuthorized": false
+  },
+  "signatureScopesRelease": {
+    "releaseId": "DH-20261204-SIGNATURE-SCOPES-3000",
+    "previousReleaseId": "DH-20261204-SIGNATURES-RUNTIME-2002",
+    "previousEcosystemVersion": "2.0.2",
+    "previousComponents": [
+      {
+        "component": "DholeSystem",
+        "version": "2.0.2",
+        "mergeState": "intermediate-only",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeApiGateway",
+        "version": "1.15.4",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeAuthService",
+        "version": "1.35.2",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeWeb",
+        "version": "2.0.2",
+        "mergeState": "intermediate-only",
+        "candidateSha": "2d4c7c9cfed98355f62957663a13dbf594cbfbce"
+      },
+      {
+        "component": "DholeConfigService",
+        "version": "1.13.4",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeAuditLogsService",
+        "version": "1.6.3",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeDataExtractionService",
+        "version": "1.9.3",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholePricingService",
+        "version": "1.35.38",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeAIService",
+        "version": "1.9.3",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeStorageService",
+        "version": "1.7.3",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeReportsService",
+        "version": "1.8.5",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeNotificationsService",
+        "version": "1.11.0",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeContentService",
+        "version": "2.0.1",
+        "mergeState": "intermediate-only",
+        "candidateSha": "fd6e03758c91a6e5c725cbb86f7a236dc12db02a"
+      },
+      {
+        "component": "DholeAgentService",
+        "version": "1.6.2",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeDynamicsConnectorService",
+        "version": "1.5.2",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeCRMService",
+        "version": "1.48.0",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeOperationsService",
+        "version": "0.55.2",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "DholeAnalyticsService",
+        "version": "0.10.2",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "GalagoWeb",
+        "version": "0.8.0",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      },
+      {
+        "component": "GalagoCourierService",
+        "version": "0.8.0",
+        "mergeState": "not-modified-by-this-release",
+        "candidateSha": null
+      }
+    ],
+    "previousBlockers": [
+      "CI and authenticated staging CRUD/realtime validation pending.",
+      "Master lacks prior signature release realtime dependencies; isolated promotion required."
+    ],
+    "scopes": [
+      "content.signatures.view",
+      "content.signatures.create",
+      "content.signatures.edit",
+      "content.signatures.delete"
+    ],
+    "retirePrefix": "cms.",
+    "migration": "Preserve equivalent direct/role grants, remove all obsolete CMS grants; refresh affected permission caches; require session refresh.; queue existing durable permission-refresh events for affected users.",
+    "realtime": "Existing Notifications owner REST ACL calls signature realtime-access, no Notifications code change needed.",
     "productionDeploymentAuthorized": false
   }
 }
