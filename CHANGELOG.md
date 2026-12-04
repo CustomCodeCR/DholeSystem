@@ -1,3 +1,7 @@
+## [3.0.1] - 2026-12-04
+
+- PATCH: coordinate Auth 2.0.1 retry-safe transactional signature scope migration and synchronize Web/System metadata. Existing deployment interlocks remain mandatory. CI and staging pending.
+
 ## [3.0.0] - 2026-12-04
 
 - Coordinate master promotion of dedicated signature permissions in Auth, Content and Web; retire CMS permission catalog and preserve equivalent role/user grants.
