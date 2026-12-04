@@ -1,3 +1,7 @@
+## [1.188.9] - 2026-12-03 · DH-20261203-DYNAMICS-HISTORICAL-CLOSE-DB-1889
+
+- PATCH: Pricing 1.35.37 elimina la materialización EF del cierre de revisiones históricas Dynamics, bloquea y revalida filas antes de persistir, conserva el ledger y agrega diagnóstico por etapa. Web 1.188.8 y Connector sin cambios. CI, PostgreSQL real, staging y conciliación real pendientes.
+
 ## [1.188.8] - 2026-12-03 · DH-20261203-DYNAMICS-CLOSE-SUPERSEDED-1888
 
 - PATCH: cierre comprobado de revisiones históricas sin efecto, separado del estado de venta completada; Pricing 1.35.36, Web y System 1.188.8. Sin reenvíos automáticos. CI, staging y caso real pendientes.
