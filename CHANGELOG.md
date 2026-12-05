@@ -1,3 +1,7 @@
+## [3.1.0] - 2026-12-05
+
+- MINOR: promote independent Courier assignment test before sequence activation. GalagoWeb and GalagoCourierService 0.9.0, ERP/System metadata 3.1.0. Preserve production-specific files and F10; no sequence mutation.
+
 ## [3.0.8] - 2026-12-05
 
 - PATCH: isolated Courier promotion for the simplified locker list and CargaloTodo assignment HTML email. GalagoWeb 0.8.4, GalagoCourierService 0.8.3; metadata-only DholeWeb/System 3.0.8. Preserve production-specific files and F10; staging and master CI required.
