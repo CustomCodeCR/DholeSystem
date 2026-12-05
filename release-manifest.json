@@ -3,7 +3,7 @@
   "releaseId": "DH-20261205-COURIER-ASSIGNMENT-LAYOUT-307",
   "ecosystem": "Dhole",
   "ecosystemVersion": "3.0.7",
-  "status": "master-candidate-ci-staging-pending",
+  "status": "master-candidate-ci-pending",
   "branches": {
     "develop": "fix/courier-assignment-layout-307",
     "master": "fix/courier-assignment-layout-307-master"
@@ -25,9 +25,9 @@
       "candidateSha": null,
       "developMergeSha": "e324f5ba881f07b17d844b2d71f00e9d1e878b4a",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-success-staging-pending",
+      "validationStatus": "candidate-ci-and-staging-workflow-success-master-ci-pending",
       "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "masterPullRequest": 1185,
       "stagingRunId": null,
       "observedDevelopVersion": "3.0.7",
       "stagingWorkflowSeconds": null,
@@ -91,12 +91,12 @@
       "candidateBranch": "fix/courier-assignment-layout-307-master",
       "developCandidateBranch": "fix/courier-assignment-layout-307",
       "masterCandidateBranch": "fix/courier-assignment-layout-307-master",
-      "candidateSha": null,
+      "candidateSha": "ebc4131149453006cdfed2d377609adeb3e54c16",
       "developMergeSha": "2a13b8db3a83bc45c034ca9bb752ad501c2d7daf",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-success-staging-pending",
-      "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "validationStatus": "candidate-ci-and-staging-workflow-success-master-ci-pending",
+      "masterCandidateSha": "ebc4131149453006cdfed2d377609adeb3e54c16",
+      "masterPullRequest": 1422,
       "stagingRunId": 47551547029,
       "observedDevelopVersion": "3.0.7",
       "stagingWorkflowSeconds": null,
@@ -405,7 +405,7 @@
       "developMergeSha": "5ab967867fb49280eb7ffcc8a166766ad76ae8d7",
       "masterMergeSha": null,
       "versionVerified": true,
-      "validationStatus": "staging-workflow-success-master-ci-pending",
+      "validationStatus": "candidate-ci-and-staging-workflow-success-master-ci-pending",
       "stagingRunId": 47551512499,
       "developCandidateBranch": "fix/courier-assignment-layout-307",
       "stagingWorkflowSeconds": null,
@@ -430,7 +430,7 @@
       "masterCandidateSha": "443d1d616dd2a139881c69583d9143ed1f1699b4",
       "masterMergeSha": null,
       "masterPullRequest": 19,
-      "validationStatus": "candidate-ci-success-staging-pending",
+      "validationStatus": "candidate-ci-and-staging-workflow-success-master-ci-pending",
       "stagingRunId": 47551540181,
       "stagingWorkflowSeconds": null,
       "observedDevelopVersion": "0.8.2",
@@ -464,15 +464,22 @@
   "mergeState": "master-candidate-only",
   "productionDeploymentAuthorized": true,
   "blockers": [
-    "Courier service staging and DholeWeb metadata staging verification pending; master PRs remain draft until verified."
+    "Master candidate CI and ordered promotion pending.",
+    "Authenticated interactive browser/SignalR verification was not available in this session; automated CI and staging API/worker/Gateway readiness passed."
   ],
   "validationEvidence": {
     "candidateCi": "success",
-    "stagingRuntimeVerified": false,
+    "stagingRuntimeVerified": true,
     "approvedTemplateBlobVerified": true,
     "galagoWebStagingRunId": 47551512499,
     "galagoCourierServiceStagingRunId": 47551540181,
-    "dholeWebStagingRunId": 47551547029
+    "dholeWebStagingRunId": 47551547029,
+    "stagingWorkflowConclusions": {
+      "GalagoWeb": "success",
+      "GalagoCourierService": "success",
+      "DholeWeb": "success",
+      "DholeSystem": "metadata-policy-success"
+    }
   },
   "releaseComponents": [
     "DholeSystem",
@@ -484,8 +491,8 @@
     "Promote exact approved CargaloTodo v2 assignment PDF and compact locker list. Only version metadata for DholeWeb and DholeSystem; preserve REST, scopes, realtime and database."
   ],
   "stagingValidation": {
-    "status": "partial",
-    "verified": false,
+    "status": "workflow-and-readiness-success",
+    "verified": true,
     "authenticatedCrudVerified": false
   },
   "f6F7F8": {
@@ -12010,15 +12017,15 @@
         "develop": "e324f5ba881f07b17d844b2d71f00e9d1e878b4a",
         "pr": 1184,
         "master": null,
-        "masterPr": null
+        "masterPr": 1185
       },
       "DholeWeb": {
         "previous": "3.0.6",
         "version": "3.0.7",
         "develop": "2a13b8db3a83bc45c034ca9bb752ad501c2d7daf",
         "pr": 1421,
-        "master": null,
-        "masterPr": null
+        "master": "ebc4131149453006cdfed2d377609adeb3e54c16",
+        "masterPr": 1422
       },
       "GalagoWeb": {
         "previous": "0.8.2",
@@ -12045,7 +12052,7 @@
     "productionPromotionRequested": true,
     "productionDeploymentAuthorized": true,
     "ciPassed": true,
-    "stagingVerified": false,
+    "stagingVerified": true,
     "productionVerified": false
   }
 }
