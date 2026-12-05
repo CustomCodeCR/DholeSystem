@@ -1,3 +1,7 @@
+## [3.0.8] - 2026-12-05
+
+- PATCH: isolated Courier promotion for the simplified locker list and CargaloTodo assignment HTML email. GalagoWeb 0.8.4, GalagoCourierService 0.8.3; metadata-only DholeWeb/System 3.0.8. Preserve production-specific files and F10; staging and master CI required.
+
 ## [3.0.7] - 2026-12-05
 
 - PATCH: isolated Courier promotion for the approved CargaloTodo v2 assignment and compact locker list. GalagoWeb 0.8.3, GalagoCourierService 0.8.2 and metadata-only DholeWeb/System 3.0.7. Preserve production-specific files and F10; staging and master CI required.
