@@ -1,3 +1,7 @@
+## [3.0.8] - 2026-12-05
+
+- PATCH: coordinate GalagoWeb 0.8.4 and GalagoCourierService 0.8.3; hide Hacienda list column and send branded HTML assignment email with approved PDF. DholeWeb/System version metadata only. CI and staging pending.
+
 ## [3.0.7] - 2026-12-05
 
 - PATCH: coordinate GalagoWeb 0.8.3 and GalagoCourierService 0.8.2 for the approved CargaloTodo v2 assignment template and compact locker list. DholeWeb 3.0.7 metadata only; retain production safeguards, no infrastructure changes. CI and staging pending.
