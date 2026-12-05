@@ -1,3 +1,7 @@
+## [3.0.7] - 2026-12-05
+
+- PATCH: coordinate GalagoWeb 0.8.3 and GalagoCourierService 0.8.2 for the approved CargaloTodo v2 assignment template and compact locker list. DholeWeb 3.0.7 metadata only; retain production safeguards, no infrastructure changes. CI and staging pending.
+
 ## [3.0.6] - 2026-12-04
 
 - PATCH DH-20261204-PRICING-CLIENT-REASSIGNMENT-306: actualizar manifiesto global para la corrección de cliente CRM en Pricing. CI y staging pendientes; producción no autorizada.
