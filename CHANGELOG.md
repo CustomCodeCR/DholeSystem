@@ -1,3 +1,7 @@
+## [3.1.0] - 2026-12-05
+
+- MINOR: coordinate GalagoWeb and GalagoCourierService 0.9.0 with independent assignment test before sequence activation. ERP/System metadata only. CI and staging required; production authorization pending.
+
 ## [3.0.8] - 2026-12-05
 
 - PATCH: coordinate GalagoWeb 0.8.4 and GalagoCourierService 0.8.3; hide Hacienda list column and send branded HTML assignment email with approved PDF. DholeWeb/System version metadata only. CI and staging pending.
