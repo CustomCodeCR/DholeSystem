@@ -1,3 +1,7 @@
+## [3.0.7] - 2026-12-05
+
+- PATCH: isolated Courier promotion for the approved CargaloTodo v2 assignment and compact locker list. GalagoWeb 0.8.3, GalagoCourierService 0.8.2 and metadata-only DholeWeb/System 3.0.7. Preserve production-specific files and F10; staging and master CI required.
+
 ## [3.0.6] - 2026-12-04
 
 - PATCH DH-20261204-PRICING-CLIENT-REASSIGNMENT-306: promoción aislada del cambio de cliente CRM en Pricing; validación de staging y CI de master requerida.
