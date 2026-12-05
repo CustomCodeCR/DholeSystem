@@ -424,13 +424,13 @@
       "versionVerified": true,
       "candidateBranch": "fix/courier-test-assignment-310-master",
       "developCandidateBranch": "fix/courier-test-assignment-309",
-      "candidateSha": "3499d5b2a7cf29d948637687daee200fe88a4344",
+      "candidateSha": "1376e835da6282171a7100d8cd64e28461c3a3f2",
       "developMergeSha": "494152600555260ff7ffabab039ebe5d38015624",
       "masterCandidateBranch": "fix/courier-test-assignment-310-master",
-      "masterCandidateSha": "3499d5b2a7cf29d948637687daee200fe88a4344",
+      "masterCandidateSha": "1376e835da6282171a7100d8cd64e28461c3a3f2",
       "masterMergeSha": null,
       "masterPullRequest": 23,
-      "validationStatus": "candidate-ci-success-master-ci-staging-pending",
+      "validationStatus": "authorized-candidate-ci-and-exact-tree-staging-pending",
       "stagingRunId": 47556354879,
       "stagingWorkflowSeconds": null,
       "observedDevelopVersion": "0.9.0",
@@ -464,14 +464,21 @@
   "mergeState": "master-candidate-only",
   "productionDeploymentAuthorized": true,
   "blockers": [
-    "Courier service staging runtime and master candidate CI must pass before promotion."
+    "Authorized service candidate PR #24 and exact-tree staging deployment must pass before production; no deployment gate bypass."
   ],
   "validationEvidence": {
     "candidateCi": "success",
     "stagingRuntimeVerified": false,
     "galagoWebStagingRunId": 47556098330,
     "galagoCourierServiceStagingRunId": 47556354879,
-    "dholeWebStagingRunId": 47556150182
+    "dholeWebStagingRunId": 47556150182,
+    "firstStagingWorkflowConclusions": {
+      "GalagoWeb": "success",
+      "GalagoCourierService": "success",
+      "DholeWeb": "success"
+    },
+    "authorizedServiceTree": "aafcee47f919037e02aa9c5dad203af5f0b671a1",
+    "authorizedServiceStagingVerified": false
   },
   "releaseComponents": [
     "DholeSystem",
@@ -12336,8 +12343,10 @@
         "version": "0.9.0",
         "develop": "494152600555260ff7ffabab039ebe5d38015624",
         "pr": 22,
-        "master": "3499d5b2a7cf29d948637687daee200fe88a4344",
-        "masterPr": 23
+        "master": "1376e835da6282171a7100d8cd64e28461c3a3f2",
+        "masterPr": 23,
+        "authorizationPullRequest": 24,
+        "authorizedCandidate": "22a03b075c15cea2f1256450928baa42c33dc67e"
       }
     },
     "notificationDependency": {
