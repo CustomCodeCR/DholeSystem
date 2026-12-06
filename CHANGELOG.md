@@ -1,3 +1,7 @@
+## [3.2.0] - 2026-12-05
+
+- Draft MINOR: isolated universal webhook foundation (0.1.0 scaffold), candidate Web/System version coordination. No public endpoint, deploy or master merge; provider and staging validation pending.
+
 ## [3.1.2] - 2026-12-05
 
 - PATCH: Courier 0.9.1 removes the email row and emits validated PDF attachments; Notifications 1.11.1 enforces actual PDF MIME attachment. ERP/System metadata coordinated. CI and staging required.
