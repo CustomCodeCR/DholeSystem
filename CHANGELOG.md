@@ -1,3 +1,7 @@
+## [3.3.0] - 2026-12-06
+
+- Coordinate the authenticated Webhooks operational console across Web, Auth, Gateway and Integrations; preserve isolated runtime provisioning and disabled public carrier ingress.
+
 ## [3.2.4] - 2026-12-06
 
 - PATCH: coordinate Integrations Docker DNS identity correction for standalone PostgreSQL and Redis containers; retain network isolation.
