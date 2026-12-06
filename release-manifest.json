@@ -16,7 +16,7 @@
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
       "version": "3.2.0",
-      "previousVersion": "3.1.2",
+      "previousVersion": "3.1.3",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/universal-carrier-webhooks",
@@ -25,15 +25,15 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "draft-ci-staging-pending",
-      "observedDevelopVersion": "3.1.2",
+      "validationStatus": "candidate-ci-staging-pending",
+      "observedDevelopVersion": "3.1.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "3.1.2",
-      "observedVersion": "3.1.2",
+      "observedMasterVersion": "3.1.3",
+      "observedVersion": "3.1.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 1194
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -85,24 +85,24 @@
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
       "version": "3.2.0",
-      "previousVersion": "3.1.2",
+      "previousVersion": "3.1.3",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/universal-carrier-webhooks",
       "developCandidateBranch": "feature/universal-carrier-webhooks",
-      "candidateSha": "d972ea185ea95e6902e8e927161b03f502cb3362",
+      "candidateSha": "84a318ac256b3fe07a874292763559bc17bb032e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "draft-ci-staging-pending",
-      "observedDevelopVersion": "3.1.2",
+      "validationStatus": "candidate-ci-staging-pending",
+      "observedDevelopVersion": "3.1.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "3.1.2",
-      "observedVersion": "3.1.2",
+      "observedMasterVersion": "3.1.3",
+      "observedVersion": "3.1.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 1431
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -452,8 +452,8 @@
     {
       "repository": "CustomCodeCR/GalagoCourierService",
       "component": "GalagoCourierService",
-      "version": "0.9.1",
-      "previousVersion": "0.9.1",
+      "version": "0.9.2",
+      "previousVersion": "0.9.2",
       "mergeState": "not-modified-by-this-release",
       "versionVerified": false,
       "candidateBranch": null,
@@ -475,17 +475,17 @@
     {
       "repository": "CustomCodeCR/DholeIntegrationsService",
       "component": "DholeIntegrationsService",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "previousVersion": null,
       "versionVerified": true,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/universal-carrier-webhooks",
       "developCandidateBranch": "feature/universal-carrier-webhooks",
-      "candidateSha": "057d1b4a86d687e4555638aa39b44c52ef2f810a",
+      "candidateSha": "a98c84a230eff76e45bb9828f6eeefb90dea138f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "0.1.1-build-unit-postgres-docker-runtime-redis-passed",
+      "validationStatus": "0.1.1-ci-passed-0.1.2-staging-workflow-candidate-pending",
       "observedDevelopVersion": null,
       "observedMasterVersion": null,
       "observedVersion": null,
@@ -498,21 +498,24 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "0.1.1 CI, container and Redis publication passed; staging preflight pending",
+    "0.1.2 CI and isolated staging deploy validation pending",
     "OAuth issuance and provider-specific authentication contract pending",
     "Gateway, Web UI, Operations and SignalR integration pending",
     "Coordinated staging verification pending",
-    "Staging instance isolation passed on prior candidate; strict canonical database name revalidation and runtime provisioning pending"
+    "Canonical staging configuration and cluster isolation passed; actual service runtime pending"
   ],
-  "validationEvidence": {},
+  "validationEvidence": {
+    "candidateCi": "pending",
+    "stagingRuntimeVerified": false,
+    "authenticatedMailboxDeliveryVerified": false
+  },
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
     "DholeIntegrationsService"
   ],
   "changes": [
-    "Remove shipping email row; retain support contact.",
-    "Courier nested validated PDF payload; Notifications requires one actual PDF MIME attachment for assignment mail."
+    "Add ventas2@cargalotodousa.com as CC in assignment notification payload; existing Notifications contract; preserve PDF and numbering isolation."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -534,7 +537,11 @@
     "productionDeploymentAuthorized": false,
     "validation": "CI and staging pending"
   },
-  "realtimeReleaseComponents": [],
+  "realtimeReleaseComponents": [
+    "DholeOperationsService",
+    "DholeWeb",
+    "DholeStorageService"
+  ],
   "stagingCatalogPilot": {
     "enabledOnlyInStaging": true,
     "scope": "config.catalog-list,pricing.cost-list,pricing.rate-list,crm.accountlist,crm.leadlist",
@@ -976,7 +983,9 @@
     "backendUnchanged": true,
     "productionDeploymentAuthorized": false
   },
-  "productionDeployment": "not-authorized",
+  "productionDeployment": {
+    "status": "not-started"
+  },
   "crmAgendaNotesRelease": {
     "releaseId": "DH-20261113-CRM-AGENDA-NOTES-FILTERS-136",
     "webFrom": "1.48.4",
@@ -990,7 +999,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Draft dedicated integrations service 0.1.0 and Web/System metadata; no production activation",
+  "releaseSummary": "Isolated integrations foundation candidate; preserve concurrent Courier 3.1.3 changes. No public activation.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1153,7 +1162,7 @@
     "stagingValidation": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionAuthorization": false,
+  "productionAuthorization": "Master integration requested; staging validation required before production.",
   "pricingRateRequestReturnPromotion": {
     "releaseId": "DH-20261119-PRICING-RETURN-PROMOTION-272",
     "description": "Pricing can return an incorrect seller request with a required reason, send system/email notification and allow seller correction and resubmission.",
@@ -1342,8 +1351,8 @@
     "pricingAutomaticIntegration": "pending",
     "legacyDynamicsBackfill": "pending"
   },
-  "businessReleaseMasterPromotionRequested": true,
-  "productionAuthorizationScope": "Business patch promotion requested by user; global realtime production authorization remains false and all deployment gates remain enforced.",
+  "businessReleaseMasterPromotionRequested": false,
+  "productionAuthorizationScope": "Business assignment notification follow-up; global realtime production approval remains false. Preserve all staging and deployment gates.",
   "releaseMasterIntegrationRequested": true,
   "releaseProductionDeploymentPolicy": "Do not merge to master / deploy production before release validation and user approval.",
   "inlandStep67Release": {
@@ -26605,7 +26614,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261205-COURIER-PDF-ATTACHMENT-312",
+  "previousReleaseId": "DH-20261206-COURIER-ASSIGNMENT-CC-313",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -28824,6 +28833,118 @@
     "stagingVerified": false,
     "productionVerified": false
   },
+  "courierAssignmentCcRelease": {
+    "releaseId": "DH-20261206-COURIER-ASSIGNMENT-CC-313",
+    "previousReleaseId": "DH-20261205-COURIER-PDF-ATTACHMENT-312",
+    "previousEcosystemVersion": "3.1.2",
+    "previousComponents": [
+      {
+        "component": "DholeSystem",
+        "version": "3.1.2"
+      },
+      {
+        "component": "DholeApiGateway",
+        "version": "1.15.4"
+      },
+      {
+        "component": "DholeAuthService",
+        "version": "2.0.1"
+      },
+      {
+        "component": "DholeWeb",
+        "version": "3.1.2"
+      },
+      {
+        "component": "DholeConfigService",
+        "version": "1.13.4"
+      },
+      {
+        "component": "DholeAuditLogsService",
+        "version": "1.6.3"
+      },
+      {
+        "component": "DholeDataExtractionService",
+        "version": "1.9.3"
+      },
+      {
+        "component": "DholePricingService",
+        "version": "1.35.39"
+      },
+      {
+        "component": "DholeAIService",
+        "version": "1.9.3"
+      },
+      {
+        "component": "DholeStorageService",
+        "version": "1.7.3"
+      },
+      {
+        "component": "DholeReportsService",
+        "version": "1.8.5"
+      },
+      {
+        "component": "DholeNotificationsService",
+        "version": "1.11.1"
+      },
+      {
+        "component": "DholeContentService",
+        "version": "3.0.0"
+      },
+      {
+        "component": "DholeAgentService",
+        "version": "1.6.2"
+      },
+      {
+        "component": "DholeDynamicsConnectorService",
+        "version": "1.5.2"
+      },
+      {
+        "component": "DholeCRMService",
+        "version": "1.48.0"
+      },
+      {
+        "component": "DholeOperationsService",
+        "version": "0.55.2"
+      },
+      {
+        "component": "DholeAnalyticsService",
+        "version": "0.10.2"
+      },
+      {
+        "component": "GalagoWeb",
+        "version": "0.9.1"
+      },
+      {
+        "component": "GalagoCourierService",
+        "version": "0.9.1"
+      }
+    ],
+    "components": {
+      "DholeSystem": {
+        "previousVersion": "3.1.2",
+        "version": "3.1.3",
+        "sha": null,
+        "pr": null
+      },
+      "DholeWeb": {
+        "previousVersion": "3.1.2",
+        "version": "3.1.3",
+        "sha": "a1d080189a33f48b1e309e91bdfb0c03057f7c4f",
+        "pr": 1432
+      },
+      "GalagoCourierService": {
+        "previousVersion": "0.9.1",
+        "version": "0.9.2",
+        "sha": "d37f2955834f152aafc2bdc93dd0f7d35458c1a0",
+        "pr": 27
+      }
+    },
+    "scope": "Assignment CC only. Existing PDF, SMTP, Outbox/Inbox and realtime contracts reused.",
+    "productionPromotionRequested": true,
+    "ciPassed": false,
+    "stagingVerified": false,
+    "productionVerified": false
+  },
   "universalCarrierWebhooks": {
     "status": "draft",
     "plannedService": "DholeIntegrationsService",
@@ -28835,7 +28956,7 @@
     "masterPromotionBlocked": true,
     "priorManifestCommit": "8da428036be278026c50d6605a9d1dc09ff59bff",
     "repository": "CustomCodeCR/DholeIntegrationsService",
-    "candidateSha": "057d1b4a86d687e4555638aa39b44c52ef2f810a",
+    "candidateSha": "a98c84a230eff76e45bb9828f6eeefb90dea138f",
     "pullRequest": 1,
     "versionGate": "passed-on-133a7b6",
     "ciRunId": null,
@@ -28853,9 +28974,12 @@
     "containerValidationRunId": 47663349697,
     "priorCandidatePushVersionGate": "failed-no-increment-corrected-in-0.1.1",
     "productionDeploymentRequested": true,
-    "stagingPreflight": "canonical-name-only revalidation pending",
+    "stagingPreflight": "canonical-name-and-isolation-passed",
     "databaseIsolation": "separate PostgreSQL instances, Redis, Docker networks and persistent volumes; same canonical database name",
     "priorStagingPreflightRunId": 47664672460,
-    "priorStagingPreflightResult": "passed"
+    "priorStagingPreflightResult": "passed",
+    "canonicalStagingPreflightRunId": 47665771791,
+    "stagingRuntimeValidation": "pending",
+    "previousReleasePreserved": "DH-20261206-COURIER-ASSIGNMENT-CC-313"
   }
 }

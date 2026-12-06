@@ -1,7 +1,10 @@
-## [3.2.0] - 2026-12-05
+## [3.2.0] - 2026-12-06
 
-- Enforce canonical `dhole_webhooks` database name in both environments; isolate by instance, network and persistent volume, not by database suffix.
-- Draft MINOR: dedicated DholeIntegrationsService 0.1.0 repository with layered .NET 10/CQRS, transactional PostgreSQL and Redis Streams worker. Candidate Web/System version coordination. No public endpoint, deploy or master merge; provider and staging validation pending.
+- Candidate: isolated integrations foundation 0.1.2, canonical database dhole_webhooks in both clusters. Preserve concurrent 3.1.3 release. Public activation remains blocked.
+
+## [3.1.3] - 2026-12-06
+
+- PATCH: Courier 0.9.2 adds sales CC to assignment notifications while preserving customer recipient, PDF and sequence behavior. ERP/System metadata coordinated; Notifications unchanged.
 
 ## [3.1.2] - 2026-12-05
 
