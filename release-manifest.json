@@ -3,7 +3,7 @@
   "releaseId": "DH-20261205-COURIER-PDF-ATTACHMENT-312",
   "ecosystem": "Dhole",
   "ecosystemVersion": "3.1.2",
-  "status": "master-candidate-ci-staging-pending",
+  "status": "master-candidate-ci-pending",
   "branches": {
     "develop": "fix/courier-pdf-attachment-312",
     "master": "fix/courier-pdf-attachment-312-master"
@@ -94,7 +94,7 @@
       "candidateSha": "2b6323967ad4b80cb24e9144afe692682db7a322",
       "developMergeSha": "91b6f17bf105e15ef195b79cc6d7cdfffe58b447",
       "masterMergeSha": null,
-      "validationStatus": "develop-ci-success-staging-master-ci-pending",
+      "validationStatus": "develop-ci-staging-success-master-ci-pending",
       "masterCandidateSha": "2b6323967ad4b80cb24e9144afe692682db7a322",
       "masterPullRequest": 1430,
       "stagingRunId": 47592952133,
@@ -430,7 +430,7 @@
       "masterCandidateSha": "9b2ae273343382f8ed2756d63b6b5adecd2883bd",
       "masterMergeSha": null,
       "masterPullRequest": 26,
-      "validationStatus": "develop-ci-success-staging-master-ci-pending",
+      "validationStatus": "develop-ci-staging-success-master-ci-pending",
       "stagingRunId": 47592931727,
       "stagingWorkflowSeconds": null,
       "observedDevelopVersion": "0.9.1",
@@ -464,16 +464,25 @@
   "mergeState": "master-candidate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Master candidate CI and remaining staging deployments required; authenticated mailbox delivery not yet verified."
+    "Master candidate CI required; authenticated real mailbox delivery not verified."
   ],
   "validationEvidence": {
     "candidateCi": "success",
-    "stagingRuntimeVerified": false,
+    "stagingRuntimeVerified": true,
     "galagoCourierServiceStagingRunId": 47592931727,
     "dholeNotificationsServiceStagingRunId": 47592868442,
     "dholeWebStagingRunId": 47592952133,
     "dholeSystemValidationRunId": 47592897961,
-    "authenticatedMailboxDeliveryVerified": false
+    "authenticatedMailboxDeliveryVerified": false,
+    "stagingWorkflowConclusions": {
+      "GalagoCourierService": "success",
+      "DholeNotificationsService": "success",
+      "DholeWeb": "success",
+      "DholeSystem": "success"
+    },
+    "courierExactStagedTree": "cf256559404fdadeadad157b6990488c94423773",
+    "courierTestsPassed": 12,
+    "notificationsTestsPassed": 31
   },
   "releaseComponents": [
     "DholeSystem",
@@ -486,8 +495,8 @@
     "Courier nested validated PDF payload; Notifications requires one actual PDF MIME attachment for assignment mail."
   ],
   "stagingValidation": {
-    "status": "partial",
-    "verified": false,
+    "status": "workflow-success",
+    "verified": true,
     "authenticatedCrudVerified": false
   },
   "f6F7F8": {
@@ -12648,7 +12657,7 @@
     "productionPromotionRequested": true,
     "productionDeploymentAuthorized": true,
     "ciPassed": true,
-    "stagingVerified": false,
+    "stagingVerified": true,
     "productionVerified": false
   }
 }
