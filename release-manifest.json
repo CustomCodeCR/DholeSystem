@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261206-INTEGRATIONS-MONITORING-321",
+  "releaseId": "DH-20261206-INTEGRATIONS-READINESS-322",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.2.1",
+  "ecosystemVersion": "3.2.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "fix/integrations-observer-inventory-321",
@@ -15,11 +15,11 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.2.1",
-      "previousVersion": "3.2.0",
+      "version": "3.2.2",
+      "previousVersion": "3.2.1",
       "mergeState": "intermediate-only",
-      "versionVerified": true,
-      "candidateBranch": "feature/integrations-monitoring-release",
+      "versionVerified": false,
+      "candidateBranch": "fix/service-monitoring-322",
       "developCandidateBranch": "feature/integrations-monitoring-release",
       "candidateSha": null,
       "developMergeSha": null,
@@ -84,11 +84,11 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.2.1",
-      "previousVersion": "3.2.0",
+      "version": "3.2.2",
+      "previousVersion": "3.2.1",
       "mergeState": "intermediate-only",
-      "versionVerified": true,
-      "candidateBranch": "feature/universal-carrier-webhooks",
+      "versionVerified": false,
+      "candidateBranch": "fix/service-monitoring-322",
       "developCandidateBranch": "feature/universal-carrier-webhooks",
       "candidateSha": "1c426aeacdcdb71cb2b9c76d428c12623886a69e",
       "developMergeSha": null,
@@ -475,23 +475,23 @@
     {
       "repository": "CustomCodeCR/DholeIntegrationsService",
       "component": "DholeIntegrationsService",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "previousVersion": "0.1.2",
-      "versionVerified": true,
-      "mergeState": "develop-and-master-merged",
-      "candidateBranch": "feature/universal-carrier-webhooks",
+      "versionVerified": false,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "fix/monitoring-readiness-013",
       "developCandidateBranch": "feature/universal-carrier-webhooks",
       "candidateSha": "a98c84a230eff76e45bb9828f6eeefb90dea138f",
-      "developMergeSha": "5b56cbb5778827c56e0004c9804d731b5653ee29",
+      "developMergeSha": null,
       "masterCandidateBranch": "develop",
-      "masterMergeSha": "dcfc0c9e3824b0a12370ed6fc8c09f122f3ef501",
-      "validationStatus": "staging-runtime-passed-master-merged-production-not-deployed",
+      "masterMergeSha": null,
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "0.1.2",
       "observedMasterVersion": "0.1.2",
       "observedVersion": null,
       "developPullRequest": 1,
       "masterPullRequest": 2,
-      "stagingRunId": 47666204647,
+      "stagingRunId": null,
       "masterCandidateSha": "5b56cbb5778827c56e0004c9804d731b5653ee29"
     }
   ],
@@ -499,7 +499,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Observer deployment validation must confirm 39 checks including 17 workers. Carrier ingress stays disabled."
+    "CI and staging validation pending; production Integrations provisioning not authorized by existing infrastructure gates; Analytics not promoted to master."
   ],
   "validationEvidence": {
     "candidateCi": "pending",
@@ -508,13 +508,15 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeIntegrationsService"
   ],
   "changes": [
-    "Add ventas2@cargalotodousa.com as CC in assignment notification payload; existing Notifications contract; preserve PDF and numbering isolation."
+    "Correct Integrations readiness JSON and discover active Agent generation without crossing environments."
   ],
   "stagingValidation": {
     "status": "pending",
+    "verified": false,
     "evidence": null
   },
   "f6F7F8": {
@@ -568,7 +570,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261206-INTEGRATIONS-MONITORING-321",
+  "businessReleaseId": "DH-20261206-INTEGRATIONS-READINESS-322",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26610,7 +26612,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261206-COURIER-ASSIGNMENT-CC-313",
+  "previousReleaseId": "DH-20261206-INTEGRATIONS-MONITORING-321",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -27247,12 +27249,12 @@
     "previousReleaseId": "DH-20261204-AUTH-REUSE-1951"
   },
   "observerIndependentRelease": {
-    "releaseId": "DH-20261206-INTEGRATIONS-MONITORING-321",
-    "scope": "monitoring-only: exact staging observer evidence; no F10 attestation change",
-    "productionObserverVerified": false,
-    "previousSuccessfulStagingRunId": 47376412270,
+    "releaseId": "DH-20261206-INTEGRATIONS-READINESS-322",
+    "scope": "observer-only Agent generation discovery; F10 unchanged",
     "stagingRunId": null,
-    "stagingSha": null
+    "stagingSha": null,
+    "previousSuccessfulStagingRunId": 47669116021,
+    "productionObserverVerified": false
   },
   "emailSignaturesOnlyRelease": {
     "releaseId": "DH-20261204-SIGNATURES-ONLY-2000",

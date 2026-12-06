@@ -1,3 +1,7 @@
+## [3.2.2] - 2026-12-06
+
+- PATCH: Identify the single active production Agent worker across numbered generation projects; retain staging isolation and report actual process health. Track Integrations readiness correction.
+
 ## [3.2.1] - 2026-12-06
 
 - PATCH: update both persistent observer installation and staged snapshot verification to require the expanded 39-component / 17-worker inventory and explicit Integrations keys.

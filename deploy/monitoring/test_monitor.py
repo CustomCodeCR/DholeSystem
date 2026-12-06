@@ -61,5 +61,17 @@ class MonitorTests(unittest.TestCase):
         with patch.object(m,"docker",return_value="") as docker:
             self.assertEqual(m.probe_worker("dhole-staging","integrations-workers","integrations-workers")["status"],"offline")
             docker.assert_called_once_with("ps","-aq","--filter","label=com.docker.compose.project=dhole-staging-integrations","--filter","label=com.docker.compose.service=integrations-workers")
+    def test_agent_active_prod3_and_no_staging_cross_read(self):
+        row = 'abc|dhole-agent-prod3|dhole-agent-workers'
+        details = '[{"State":{"Running":true},"NetworkSettings":{"Networks":{"dhole":{}}}}]'
+        with patch.object(m,"docker",side_effect=[row,details]):
+            check=m.probe_worker("dhole","agent-workers","dhole-agent-workers")
+            self.assertEqual(check["status"],"online")
+            self.assertEqual(check["target"],"dhole-agent-prod3/dhole-agent-workers")
+        with patch.object(m,"docker",return_value=row+'\nxyz|dhole-agent-prod2|dhole-agent-workers'):
+            self.assertEqual(m.probe_worker("dhole","agent-workers","dhole-agent-workers")["status"],"unknown")
+        with patch.object(m,"docker",return_value="") as docker:
+            self.assertEqual(m.probe_worker("dhole-staging","agent-workers","dhole-agent-workers")["status"],"offline")
+            docker.assert_called_once_with("ps","-aq","--filter","label=com.docker.compose.project=dhole-staging","--filter","label=com.docker.compose.service=dhole-agent-workers")
 if __name__=="__main__": unittest.main()
 
