@@ -1,3 +1,7 @@
+## [3.2.0] - 2026-12-06
+
+- MINOR: register the Integrations API and isolated worker in the existing monitor, observer and version inventory. Carrier ingress remains disabled; no OAuth or webhook route activation. Preserve 3.1.3 changes.
+
 ## [3.1.3] - 2026-12-06
 
 - PATCH: Courier 0.9.2 adds sales CC to assignment notifications while preserving customer recipient, PDF and sequence behavior. ERP/System metadata coordinated; Notifications unchanged.
