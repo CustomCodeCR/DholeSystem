@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261205-UNIVERSAL-WEBHOOKS-320",
+  "releaseId": "DH-20261206-INTEGRATIONS-MONITORING-321",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.2.0",
+  "ecosystemVersion": "3.2.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "feature/integrations-monitoring-release",
+    "develop": "fix/integrations-observer-inventory-321",
     "master": null
   },
-  "candidateBranch": "feature/integrations-monitoring-release",
+  "candidateBranch": "fix/integrations-observer-inventory-321",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.2.0",
-      "previousVersion": "3.1.3",
+      "version": "3.2.1",
+      "previousVersion": "3.2.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/integrations-monitoring-release",
@@ -39,7 +39,7 @@
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
       "version": "1.15.5",
-      "previousVersion": "1.15.4",
+      "previousVersion": "1.15.5",
       "versionVerified": true,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/integrations-monitoring",
@@ -84,8 +84,8 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.2.0",
-      "previousVersion": "3.1.3",
+      "version": "3.2.1",
+      "previousVersion": "3.2.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
       "candidateBranch": "feature/universal-carrier-webhooks",
@@ -476,7 +476,7 @@
       "repository": "CustomCodeCR/DholeIntegrationsService",
       "component": "DholeIntegrationsService",
       "version": "0.1.2",
-      "previousVersion": null,
+      "previousVersion": "0.1.2",
       "versionVerified": true,
       "mergeState": "develop-and-master-merged",
       "candidateBranch": "feature/universal-carrier-webhooks",
@@ -499,7 +499,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Monitoring staging runtime and coordinated promotion pending; carrier ingress intentionally disabled and excluded from this release"
+    "Observer deployment validation must confirm 39 checks including 17 workers. Carrier ingress stays disabled."
   ],
   "validationEvidence": {
     "candidateCi": "pending",
@@ -508,9 +508,7 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb",
-    "DholeIntegrationsService",
-    "DholeApiGateway"
+    "DholeWeb"
   ],
   "changes": [
     "Add ventas2@cargalotodousa.com as CC in assignment notification payload; existing Notifications contract; preserve PDF and numbering isolation."
@@ -570,7 +568,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261205-UNIVERSAL-WEBHOOKS-320",
+  "businessReleaseId": "DH-20261206-INTEGRATIONS-MONITORING-321",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -27249,7 +27247,7 @@
     "previousReleaseId": "DH-20261204-AUTH-REUSE-1951"
   },
   "observerIndependentRelease": {
-    "releaseId": "DH-20261205-UNIVERSAL-WEBHOOKS-320",
+    "releaseId": "DH-20261206-INTEGRATIONS-MONITORING-321",
     "scope": "monitoring-only: exact staging observer evidence; no F10 attestation change",
     "productionObserverVerified": false,
     "previousSuccessfulStagingRunId": 47376412270,
