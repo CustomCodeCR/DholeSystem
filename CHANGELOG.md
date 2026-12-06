@@ -1,6 +1,6 @@
 ## [3.2.0] - 2026-12-05
 
-- Draft MINOR: isolated universal webhook foundation (0.1.0 scaffold), candidate Web/System version coordination. No public endpoint, deploy or master merge; provider and staging validation pending.
+- Draft MINOR: dedicated DholeIntegrationsService 0.1.0 repository with layered .NET 10/CQRS, transactional PostgreSQL and Redis Streams worker. Candidate Web/System version coordination. No public endpoint, deploy or master merge; provider and staging validation pending.
 
 ## [3.1.2] - 2026-12-05
 

@@ -9,7 +9,7 @@
     "master": null
   },
   "candidateBranch": "feature/universal-carrier-webhooks",
-  "expectedRepositories": 20,
+  "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
@@ -471,21 +471,43 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null
+    },
+    {
+      "repository": "CustomCodeCR/DholeIntegrationsService",
+      "component": "DholeIntegrationsService",
+      "version": "0.1.0",
+      "previousVersion": null,
+      "versionVerified": true,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/universal-carrier-webhooks",
+      "developCandidateBranch": "feature/universal-carrier-webhooks",
+      "candidateSha": "133a7b66afd656103e88793b1842794148910ab1",
+      "developMergeSha": null,
+      "masterCandidateBranch": null,
+      "masterMergeSha": null,
+      "validationStatus": "version-gate-passed-build-staging-pending",
+      "observedDevelopVersion": null,
+      "observedMasterVersion": null,
+      "observedVersion": null,
+      "developPullRequest": 1,
+      "masterPullRequest": null,
+      "stagingRunId": null
     }
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Dedicated service repository not provisioned",
-    "OAuth and provider-specific HMAC contract pending",
-    "No Gateway, Web UI, Operations or Redis worker integration yet",
-    "CI and staging verification pending"
+    "Dedicated repository initialized; CI build/test pending",
+    "OAuth issuance and provider-specific authentication contract pending",
+    "Gateway, Web UI, Operations and SignalR integration pending",
+    "Coordinated staging verification pending"
   ],
   "validationEvidence": {},
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeIntegrationsService"
   ],
   "changes": [
     "Remove shipping email row; retain support contact.",
@@ -967,7 +989,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Draft webhook core scaffold only; no production activation",
+  "releaseSummary": "Draft dedicated integrations service 0.1.0 and Web/System metadata; no production activation",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -28805,11 +28827,16 @@
     "status": "draft",
     "plannedService": "DholeIntegrationsService",
     "scaffoldVersion": "0.1.0",
-    "registered": false,
+    "registered": true,
     "publicEndpointEnabled": false,
     "maerskConnectivityValidated": false,
     "stagingValidated": false,
     "masterPromotionBlocked": true,
-    "priorManifestCommit": "8da428036be278026c50d6605a9d1dc09ff59bff"
+    "priorManifestCommit": "8da428036be278026c50d6605a9d1dc09ff59bff",
+    "repository": "CustomCodeCR/DholeIntegrationsService",
+    "candidateSha": "133a7b66afd656103e88793b1842794148910ab1",
+    "pullRequest": 1,
+    "versionGate": "passed",
+    "ciRunId": 47597471797
   }
 }
