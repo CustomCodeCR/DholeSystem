@@ -1,0 +1,79 @@
+name: Integrations staging environment preflight (read only)
+on:
+  push:
+    branches: [feature/universal-carrier-webhooks]
+    paths:
+      - '.github/workflows/integrations-staging-preflight.yml'
+      - 'deploy/docker-compose.integrations.yml'
+permissions:
+  contents: read
+jobs:
+  staging-preflight:
+    if: github.repository == 'CustomCodeCR/DholeSystem' && github.ref == 'refs/heads/feature/universal-carrier-webhooks'
+    runs-on: dhole-staging
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate protected staging environment without printing secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -r /opt/dhole/.env.staging
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          env = {}
+          keys = {'INTEGRATIONS_DB','INTEGRATIONS_HTTP_URL','INTEGRATIONS_WEBHOOKS_ENABLED','INTEGRATIONS_WEBHOOKS_ISSUER','INTEGRATIONS_WEBHOOKS_AUDIENCE','INTEGRATIONS_WEBHOOKS_SIGNING_KEY_BASE64','DHOLE_NETWORK','POSTGRES_HOST','POSTGRES_PORT','REDIS_CONNECTION_STRING'}
+          for line in Path('/opt/dhole/.env.staging').read_text().splitlines():
+              key, sep, val = line.partition('=')
+              if sep and key in keys:
+                  if key in env:
+                      raise SystemExit('Duplicate required environment variable: '+key)
+                  env[key] = val.strip().strip('"').strip("'")
+          for key in keys - {'DHOLE_NETWORK','POSTGRES_HOST','POSTGRES_PORT','REDIS_CONNECTION_STRING'}:
+              if not env.get(key):
+                  raise SystemExit('Missing required staging environment variable: '+key)
+          assert env['INTEGRATIONS_DB'] == 'dhole_webhooks', 'INTEGRATIONS_DB must be dhole_webhooks in every environment'
+          assert env['INTEGRATIONS_HTTP_URL'] == 'http://integrations-api:8080', 'Wrong internal API address'
+          assert env['INTEGRATIONS_WEBHOOKS_ENABLED'].lower() == 'false', 'Ingress must remain disabled'
+          assert env['INTEGRATIONS_WEBHOOKS_ISSUER'] == 'DholeAuthService'
+          assert env['INTEGRATIONS_WEBHOOKS_AUDIENCE'] == 'DholeWebhooks'
+          try:
+              valid = len(base64.b64decode(env['INTEGRATIONS_WEBHOOKS_SIGNING_KEY_BASE64'],validate=True)) >= 32
+          except Exception:
+              valid = False
+          assert valid, 'Invalid webhook signing key format'
+          assert env.get('DHOLE_NETWORK','dhole-staging') == 'dhole-staging', 'Wrong staging network'
+          assert env.get('POSTGRES_HOST','postgres') == 'postgres', 'Unexpected staging PostgreSQL host'
+          assert env.get('POSTGRES_PORT','5432') == '5432', 'Unexpected staging PostgreSQL port'
+          assert env.get('REDIS_CONNECTION_STRING','redis:6379') == 'redis:6379', 'Unexpected staging Redis address'
+          print('PASS: dedicated webhook database name, internal addresses, disabled ingress and signing key format.')
+          PY
+          python3 - <<'PY'
+          import json, subprocess
+          def docker(*args):
+              return subprocess.check_output(['docker',*args],text=True,timeout=20).strip()
+          network=json.loads(docker('network','inspect','dhole-staging'))[0]
+          for service, mount in [('postgres','/var/lib/postgresql/data'),('redis','/data')]:
+              ids=docker('ps','-q','--filter','label=com.docker.compose.project=dhole-staging-infra','--filter','label=com.docker.compose.service='+service).splitlines()
+              assert len(ids)==1, 'Expected exactly one staging '+service
+              data=json.loads(docker('inspect',ids[0]))[0]
+              nets=data['NetworkSettings']['Networks']
+              assert set(nets)=={'dhole-staging'}, 'Unexpected network for staging '+service
+              assert service in (nets['dhole-staging'].get('Aliases') or []), 'Missing internal staging alias'
+              volumes=[x for x in data['Mounts'] if x['Destination']==mount]
+              expected='dhole-staging-infra_dhole-staging-'+service
+              assert len(volumes)==1 and volumes[0]['Type']=='volume' and volumes[0]['Name']==expected, 'Unexpected staging volume for '+service
+              # Reject another running endpoint with the same service DNS alias.
+              for cid in (network.get('Containers') or {}):
+                  if cid==data['Id']: continue
+                  other=json.loads(docker('inspect',cid))[0]
+                  aliases=other['NetworkSettings']['Networks'].get('dhole-staging',{}).get('Aliases') or []
+                  assert service not in aliases, 'Conflicting staging DNS alias: '+service
+          print('PASS: distinct staging PostgreSQL and Redis network, DNS aliases and persistent volumes.')
+          PY
+          python3 scripts/realtime/verify_staging_redis_before_compose.py
+          DHOLE_NETWORK=dhole-staging DHOLE_IMAGE_TAG=staging docker compose --env-file /opt/dhole/.env.staging -f deploy/docker-compose.integrations.yml --profile integrations config --quiet
+          echo 'PASS: staging network and Compose configuration. No containers or databases changed.'

@@ -1,0 +1,54 @@
+name: Universal webhook draft foundation
+on:
+  pull_request:
+    branches: [develop, master]
+    paths:
+      - 'scaffolds/dhole-integrations-service/**'
+      - '.github/workflows/webhooks-foundation.yml'
+  push:
+    branches: [feature/universal-carrier-webhooks]
+    paths:
+      - 'scaffolds/dhole-integrations-service/**'
+      - '.github/workflows/webhooks-foundation.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-webhook-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: webhook_ci
+          POSTGRES_PASSWORD: webhook_ci_fixture_only
+          POSTGRES_DB: webhook_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U webhook_ci -d webhook_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and execute isolated core smoke tests
+        run: dotnet run --configuration Release --project scaffolds/dhole-integrations-service/tests/Dhole.Integrations.Core.SmokeTests
+      - name: Verify schema and transactional duplicate handling on ephemeral PostgreSQL
+        env:
+          PGPASSWORD: webhook_ci_fixture_only
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          psql -h 127.0.0.1 -U webhook_ci -d webhook_ci -v ON_ERROR_STOP=1 -f scaffolds/dhole-integrations-service/sql/001_initial.sql
+          psql -h 127.0.0.1 -U webhook_ci -d webhook_ci -v ON_ERROR_STOP=1 -f scaffolds/dhole-integrations-service/tests/receipt.sql
+      - name: Prevent accidental promotion of incomplete draft
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          candidate = json.loads(Path("release-manifest.json").read_text())["universalCarrierWebhooks"]
+          if candidate["status"] == "draft" or not candidate["stagingValidated"]:
+              raise SystemExit("Draft only: complete integration and staging evidence before merge.")
+          PY

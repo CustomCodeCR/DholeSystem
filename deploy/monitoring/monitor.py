@@ -17,7 +17,7 @@ from pathlib import Path
 
 APIS = ("gateway", "auth", "crm", "operations", "analytics", "config", "auditlogs",
         "pricing", "dataExtraction", "ai", "agent", "hermes", "dynamics-connector",
-        "reports", "notifications", "storage", "content", "courier")
+        "reports", "notifications", "storage", "content", "courier", "integrations")
 WORKERS = {
     "auth-workers": "auth-workers", "crm-workers": "crm-workers",
     "operations-workers": "operations-workers", "analytics-workers": "analytics-workers",
@@ -27,6 +27,7 @@ WORKERS = {
     "dynamics-connector-workers": "dynamics-worker", "reports-workers": "reports-workers",
     "notifications-workers": "notifications-workers", "storage-workers": "storage-workers",
     "content-workers": "content-workers", "courier-workers": "courier-workers",
+    "integrations-workers": "integrations-workers",
 }
 VERSION = re.compile(r"^v?(\d+\.\d+\.\d+)(?:[-+][0-9A-Za-z.-]+)?$")
 EVENT = "notifications.notification.requested"
@@ -100,9 +101,15 @@ def worker_status(states):
     if all(h == "healthy" for h in health): return result("online", "health")
     return result("online", "process", "process_only")
 
-def probe_worker(project, key, service):
+def worker_project(project, key):
     if key == "dynamics-connector-workers":
-        project = "dhole-dynamics-staging" if project == "dhole-staging" else "dhole-dynamics-production"
+        return "dhole-dynamics-staging" if project == "dhole-staging" else "dhole-dynamics-production"
+    if key == "integrations-workers":
+        return "dhole-staging-integrations" if project == "dhole-staging" else "dhole-integrations"
+    return project
+
+def probe_worker(project, key, service):
+    project = worker_project(project, key)
     try:
         ids = docker("ps", "-aq", "--filter", "label=com.docker.compose.project="+project,
                      "--filter", "label=com.docker.compose.service="+service).splitlines()
@@ -136,7 +143,7 @@ def scan(config):
             readiness["verification"] = "health"
             checks["courier-workers"] = readiness
     for key, service in WORKERS.items():
-        project = ("dhole-dynamics-staging" if config["project"] == "dhole-staging" else "dhole-dynamics-production") if key == "dynamics-connector-workers" else config["project"]
+        project = worker_project(config["project"], key)
         checks[key]["target"] = project + "/" + service
     for key, origin in (("web", config.get("erpOrigin")), ("galago-web", config.get("courierOrigin")), ("pangolin-web", config.get("pangolinOrigin"))):
         if origin: checks[key]["target"] = origin

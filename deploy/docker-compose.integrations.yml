@@ -1,0 +1,37 @@
+# Candidate overlay: explicit profile and explicit -f selection required.
+# No public port, no gateway routes, no env_file (avoid injecting unrelated secrets).
+# Canonical DB name in both environments; isolation is by PostgreSQL instance/network/volume.
+services:
+  integrations-api:
+    profiles: [integrations]
+    image: dhole/integrations-api:${DHOLE_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ASPNETCORE_HTTP_PORTS: "8080"
+      TZ: ${TZ:-America/Costa_Rica}
+      Postgres__ConnectionString: "Host=${POSTGRES_HOST:-postgres};Port=${POSTGRES_PORT:-5432};Database=dhole_webhooks;Username=${POSTGRES_USER:?POSTGRES_USER is required};Password=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}"
+      Webhooks__Enabled: "${INTEGRATIONS_WEBHOOKS_ENABLED:-false}"
+      Webhooks__Issuer: ${INTEGRATIONS_WEBHOOKS_ISSUER:-DholeAuthService}
+      Webhooks__Audience: ${INTEGRATIONS_WEBHOOKS_AUDIENCE:-DholeWebhooks}
+      Webhooks__SigningKeyBase64: ${INTEGRATIONS_WEBHOOKS_SIGNING_KEY_BASE64:-}
+    expose: ["8080"]
+    networks: [dhole-runtime]
+
+  integrations-workers:
+    profiles: [integrations]
+    image: dhole/integrations-workers:${DHOLE_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      DOTNET_ENVIRONMENT: ${DOTNET_ENVIRONMENT:-Production}
+      TZ: ${TZ:-America/Costa_Rica}
+      Postgres__ConnectionString: "Host=${POSTGRES_HOST:-postgres};Port=${POSTGRES_PORT:-5432};Database=dhole_webhooks;Username=${POSTGRES_USER:?POSTGRES_USER is required};Password=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}"
+      Redis__ConnectionString: ${REDIS_CONNECTION_STRING:-redis:6379}
+      Redis__Streams__SourceService: DholeIntegrationsService
+      Redis__Streams__DefaultStreamName: dhole.integrations.events.v1
+    networks: [dhole-runtime]
+
+networks:
+  dhole-runtime:
+    external: true
+    name: ${DHOLE_NETWORK:?DHOLE_NETWORK is required}
