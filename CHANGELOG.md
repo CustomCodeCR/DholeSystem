@@ -1,3 +1,7 @@
+## [3.1.2] - 2026-12-05
+
+- PATCH: Courier 0.9.1 removes shipping email row and sends a validated PDF payload; Notifications 1.11.1 requires PDF MIME attachment. ERP/System metadata only. Staging and master CI gates preserved.
+
 ## [3.1.1] - 2026-12-05
 
 - PATCH: GalagoWeb 0.9.1 fixes test email dispatch blocked by overlapping confirmation; direct POST with stable retry key. Courier service 0.9.0 unchanged. ERP/System metadata synchronized; develop CI and staging succeeded, master CI required.
