@@ -1,3 +1,7 @@
+## [3.2.3] - 2026-12-06
+
+- PATCH: coordinate independent Integrations and Analytics runtime provisioning, preserve existing environment isolation, register Analytics health-only production scope. Keep carrier ingress and unaccepted Analytics business routes disabled.
+
 ## [3.2.2] - 2026-12-06
 
 - PATCH: Identify the single active production Agent worker across numbered generation projects; retain staging isolation and report actual process health. Track Integrations readiness correction.

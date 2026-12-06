@@ -305,6 +305,7 @@ services:
       Auth__Jwt__Audience: ${JWT_AUDIENCE:-DholeEcosystem}
       Auth__Jwt__SecretKey: ${AUTH_JWT_SECRET:-${JWT_SECRET:-}}
       Auth__Jwt__RequireHttpsMetadata: ${JWT_REQUIRE_HTTPS_METADATA:-false}
+      Analytics__RuntimeOnly: "${ANALYTICS_RUNTIME_ONLY:-false}"
       Redis__Streams__Consumer__Enabled: "false"
     expose:
       - "8080"
