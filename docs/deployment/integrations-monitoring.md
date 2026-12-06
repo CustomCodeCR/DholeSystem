@@ -1,0 +1,3 @@
+# Integrations service monitoring
+
+The existing DH monitor lists the API and worker using keys integrations and integrations-workers. The API uses the Gateway health-only check against /ready. The worker uses exact Compose project dhole-staging-integrations in staging and dhole-integrations in production, with process-only verification unless health evidence is available. A missing container is offline; the version registry is a registered version, not runtime evidence. The carrier webhook endpoints and OAuth issuance are outside this monitoring release and remain disabled. The validated foundation is 0.1.2; actual production provisioning is a separate gated operation. Both clusters use the canonical database dhole_webhooks.
