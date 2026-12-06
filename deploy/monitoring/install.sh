@@ -109,7 +109,8 @@ python3 - "$root/public/status.json" "$project" <<'PY'
 import json,sys,datetime
 p=json.load(open(sys.argv[1])); now=datetime.datetime.now(datetime.timezone.utc)
 assert p["environment"]==sys.argv[2] and 0<=(now-datetime.datetime.fromisoformat(p["checkedAt"])).total_seconds()<120
-assert len(p["checks"])==37, len(p["checks"])
+assert len(p["checks"])==39, len(p["checks"])
+assert {"integrations", "integrations-workers"} <= p["checks"].keys()
 assert p["subscriptionAvailable"], "Observer cannot reach this environment's Redis subscriptions"
 print("Verified fresh isolated monitoring snapshot with",len(p["checks"]),"components and Redis access")
 PY

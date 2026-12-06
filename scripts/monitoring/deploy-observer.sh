@@ -39,7 +39,8 @@ try:
     workers=[c for k,c in checks.items() if k.endswith("-workers")]
     assert p["environment"]==sys.argv[2] and p["schemaVersion"]==1
     assert int(sys.argv[3])<=stamp and 0<=time.time()-stamp<120
-    assert len(checks)==37 and len(workers)==16 and p["subscriptionAvailable"] is True
+    assert len(checks)==39 and len(workers)==17 and p["subscriptionAvailable"] is True
+    assert {"integrations", "integrations-workers"} <= checks.keys()
     assert "pangolin-web" in checks and "fennec-web" not in checks
     assert all(c.get("reason")!="observer_unavailable" for c in workers)
     print(stamp)

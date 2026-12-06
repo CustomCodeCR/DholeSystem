@@ -1,3 +1,7 @@
+## [3.2.1] - 2026-12-06
+
+- PATCH: validate 39 components, 17 workers and explicit Integrations keys in observer deployment.
+
 ## [3.2.0] - 2026-12-06
 
 - MINOR: register Integrations monitoring API and worker; retain production-specific versions and keep webhook ingress disabled.
