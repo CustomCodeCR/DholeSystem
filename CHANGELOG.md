@@ -1,3 +1,7 @@
+## [3.2.4] - 2026-12-06
+
+- PATCH: coordinate Integrations Docker DNS identity correction; recognize standalone dependencies without weakening isolation.
+
 ## [3.2.3] - 2026-12-06
 
 - PATCH: register isolated Analytics API and worker in production Compose with business routes disabled by default, and coordinate independent Integrations runtime provisioning. No general infrastructure migration.
