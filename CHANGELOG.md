@@ -1,3 +1,7 @@
+## [3.3.0] - 2026-12-06
+
+- Coordinate the authenticated operational Webhooks console, without exposing public carrier ingress.
+
 ## [3.2.4] - 2026-12-06
 
 - PATCH: coordinate Integrations Docker DNS identity correction; recognize standalone dependencies without weakening isolation.
