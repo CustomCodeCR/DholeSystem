@@ -1,3 +1,7 @@
+## [3.1.3] - 2026-12-06
+
+- PATCH: Courier 0.9.2 adds sales CC to assignment notifications; customer recipient, PDF, realtime and sequence behavior preserved. ERP/System metadata only.
+
 ## [3.1.2] - 2026-12-05
 
 - PATCH: Courier 0.9.1 removes shipping email row and sends a validated PDF payload; Notifications 1.11.1 requires PDF MIME attachment. ERP/System metadata only. Staging and master CI gates preserved.
