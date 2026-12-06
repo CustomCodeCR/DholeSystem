@@ -17,22 +17,22 @@
       "component": "DholeSystem",
       "version": "3.2.1",
       "previousVersion": "3.2.0",
-      "mergeState": "intermediate-only",
+      "mergeState": "develop-and-master-merged",
       "versionVerified": true,
       "candidateBranch": "feature/integrations-monitoring-release",
       "developCandidateBranch": "feature/integrations-monitoring-release",
       "candidateSha": null,
-      "developMergeSha": null,
+      "developMergeSha": "6d34043d3a048c38ffa9c061089bfed70f112765",
       "masterCandidateBranch": null,
-      "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "3.1.3",
-      "stagingRunId": null,
+      "masterMergeSha": "5e2f008e0b5cc90257b66372ae86c29ae9227606",
+      "validationStatus": "observer-staging-and-master-ci-success-production-pending",
+      "observedDevelopVersion": "3.2.1",
+      "stagingRunId": 47669116021,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "3.1.3",
+      "observedMasterVersion": "3.2.1",
       "observedVersion": "3.1.3",
-      "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "masterCandidateSha": "c2d54c3ece42b52ec7521f4f9af5418d56ee00be",
+      "masterPullRequest": 1198,
       "developPullRequest": null
     },
     {
@@ -41,18 +41,18 @@
       "version": "1.15.5",
       "previousVersion": "1.15.5",
       "versionVerified": true,
-      "mergeState": "intermediate-only",
+      "mergeState": "develop-and-master-merged",
       "candidateBranch": "feature/integrations-monitoring",
       "developCandidateBranch": "feature/integrations-monitoring",
       "candidateSha": "6c1f37a5de35532e0388c747fe782c3a1a4fda09",
-      "developMergeSha": null,
+      "developMergeSha": "10ac7401f5f87fac99bb56ebfee543dfb61e5272",
       "masterCandidateBranch": null,
-      "masterMergeSha": null,
-      "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": null,
-      "stagingRunId": null,
+      "masterMergeSha": "bbddfc972d30dd98c148ab93b45beb7cdd77dc1d",
+      "validationStatus": "staging-and-production-deployment-success",
+      "observedDevelopVersion": "1.15.5",
+      "stagingRunId": 47668594449,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": null,
+      "observedMasterVersion": "1.15.5",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -86,23 +86,23 @@
       "component": "DholeWeb",
       "version": "3.2.1",
       "previousVersion": "3.2.0",
-      "mergeState": "intermediate-only",
+      "mergeState": "develop-merged-master-candidate",
       "versionVerified": true,
       "candidateBranch": "feature/universal-carrier-webhooks",
       "developCandidateBranch": "feature/universal-carrier-webhooks",
       "candidateSha": "1c426aeacdcdb71cb2b9c76d428c12623886a69e",
-      "developMergeSha": null,
+      "developMergeSha": "1958006dd060e5bd473c42ae04eccaaa8c29098e",
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "3.1.3",
-      "stagingRunId": null,
+      "validationStatus": "develop-3.2.1-staging-pending-3.2.0-staging-success",
+      "observedDevelopVersion": "3.2.1",
+      "stagingRunId": 47678531653,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.1.3",
       "observedVersion": "3.1.3",
-      "masterCandidateSha": null,
-      "masterPullRequest": null,
-      "developPullRequest": 1431
+      "masterCandidateSha": "27496c1fa97f016177ab3eb8de93b79a2583ecae",
+      "masterPullRequest": 1434,
+      "developPullRequest": 1435
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -499,7 +499,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Observer deployment validation must confirm 39 checks including 17 workers. Carrier ingress stays disabled."
+    "Web 3.2.1 staging and production deployment pending; observer production verification pending; carrier ingress remains disabled."
   ],
   "validationEvidence": {
     "candidateCi": "pending",
@@ -508,10 +508,12 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeIntegrationsService",
+    "DholeApiGateway"
   ],
   "changes": [
-    "Add ventas2@cargalotodousa.com as CC in assignment notification payload; existing Notifications contract; preserve PDF and numbering isolation."
+    "Register Integrations API and worker in the existing monitor; verify 39 components and 17 workers without enabling webhook ingress."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -27251,8 +27253,10 @@
     "scope": "monitoring-only: exact staging observer evidence; no F10 attestation change",
     "productionObserverVerified": false,
     "previousSuccessfulStagingRunId": 47376412270,
-    "stagingRunId": null,
-    "stagingSha": null
+    "stagingRunId": 47669116021,
+    "stagingSha": "6d34043d3a048c38ffa9c061089bfed70f112765",
+    "stagingWorkersOnline": 17,
+    "stagingComponents": 39
   },
   "emailSignaturesOnlyRelease": {
     "releaseId": "DH-20261204-SIGNATURES-ONLY-2000",
@@ -28960,7 +28964,7 @@
       "workerKey": "integrations-workers",
       "stagingProject": "dhole-staging-integrations",
       "productionProject": "dhole-integrations",
-      "stagingValidated": false
+      "stagingValidated": true
     },
     "excludedDraftPullRequest": 1194
   }
