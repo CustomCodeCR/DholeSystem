@@ -1,3 +1,7 @@
+## [3.1.1] - 2026-12-05
+
+- PATCH: GalagoWeb 0.9.1 fixes the test email button blocked by overlapping confirmation; direct POST with stable retry key. Courier service 0.9.0 unchanged. ERP/System metadata synchronized. CI/staging required.
+
 ## [3.1.0] - 2026-12-05
 
 - MINOR: coordinate GalagoWeb and GalagoCourierService 0.9.0 with independent assignment test before sequence activation. ERP/System metadata only. CI and staging required; production authorization pending.
