@@ -1,3 +1,7 @@
+## [3.4.0] - 2026-12-06
+
+- Candidate: coordinate scoped webhook subscription draft management in Integrations, Auth and Web. Public ingress, credential issuance and end-to-end realtime remain blocked pending implementation and validation.
+
 ## [3.3.0] - 2026-12-06
 
 - Coordinate the authenticated operational Webhooks console, without exposing public carrier ingress.
