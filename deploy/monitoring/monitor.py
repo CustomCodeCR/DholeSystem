@@ -108,7 +108,35 @@ def worker_project(project, key):
         return "dhole-staging-integrations" if project == "dhole-staging" else "dhole-integrations"
     return project
 
+def probe_active_agent():
+    # Same generation selection as the production Agent orchestrator. Never probe staging.
+    candidates = []
+    for line in docker("ps", "--format", '{{.ID}}|{{.Label "com.docker.compose.project"}}|{{.Label "com.docker.compose.service"}}').splitlines():
+        cid, project, service = line.split("|", 2)
+        if project == "dhole" and service == "dhole-agent-workers":
+            candidates.append((cid, project, service))
+        elif re.fullmatch(r"dhole-agent-prod[1-9][0-9]*", project):
+            expected = "dhole-agent-workers-prod1" if project == "dhole-agent-prod1" else "dhole-agent-workers"
+            if service == expected:
+                candidates.append((cid, project, service))
+    if not candidates:
+        return worker_status([])
+    if len(candidates) != 1:
+        return result("unknown", "process", "observer_unavailable")
+    cid, project, service = candidates[0]
+    inspected = json.loads(docker("inspect", cid))[0]
+    if "dhole" not in inspected["NetworkSettings"]["Networks"]:
+        return result("unknown", "process", "observer_unavailable")
+    check = worker_status([inspected["State"]])
+    check["target"] = project + "/" + service
+    return check
+
 def probe_worker(project, key, service):
+    if project == "dhole" and key == "agent-workers":
+        try:
+            return probe_active_agent()
+        except (OSError, subprocess.SubprocessError, ValueError, KeyError, IndexError, TypeError):
+            return result("unknown", "process", "observer_unavailable")
     project = worker_project(project, key)
     try:
         ids = docker("ps", "-aq", "--filter", "label=com.docker.compose.project="+project,
@@ -144,7 +172,7 @@ def scan(config):
             checks["courier-workers"] = readiness
     for key, service in WORKERS.items():
         project = worker_project(config["project"], key)
-        checks[key]["target"] = project + "/" + service
+        checks[key].setdefault("target", project + "/" + service)
     for key, origin in (("web", config.get("erpOrigin")), ("galago-web", config.get("courierOrigin")), ("pangolin-web", config.get("pangolinOrigin"))):
         if origin: checks[key]["target"] = origin
     return checks

@@ -1,3 +1,7 @@
+## [3.2.2] - 2026-12-06
+
+- PATCH: Identify the single active production Agent worker across numbered generation projects; retain staging isolation and report actual process health. Track Integrations readiness correction.
+
 ## [3.2.1] - 2026-12-06
 
 - PATCH: validate 39 components, 17 workers and explicit Integrations keys in observer deployment.
