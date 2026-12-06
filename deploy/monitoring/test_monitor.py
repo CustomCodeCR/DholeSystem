@@ -43,7 +43,7 @@ class MonitorTests(unittest.TestCase):
             m.publish(config,item)
             docker.assert_not_called()
     def test_worker_inventory(self):
-        self.assertEqual(len(m.WORKERS),16)
+        self.assertEqual(len(m.WORKERS),17)
         self.assertEqual(m.WORKERS["dynamics-connector-workers"],"dynamics-worker")
     def test_pangolin_probes_www_not_legacy_site(self):
         from unittest.mock import patch
@@ -52,5 +52,14 @@ class MonitorTests(unittest.TestCase):
             checks=m.scan(config)
         self.assertEqual(checks["pangolin-web"]["target"],"https://www.example.test")
         self.assertNotIn("fennec-web",checks)
-        self.assertEqual(len(checks),37)
+        self.assertEqual(len(checks),39)
+    def test_integrations_worker_is_environment_specific(self):
+        self.assertIn("integrations",m.APIS)
+        self.assertEqual(m.WORKERS["integrations-workers"],"integrations-workers")
+        self.assertEqual(m.worker_project("dhole-staging","integrations-workers"),"dhole-staging-integrations")
+        self.assertEqual(m.worker_project("dhole","integrations-workers"),"dhole-integrations")
+        with patch.object(m,"docker",return_value="") as docker:
+            self.assertEqual(m.probe_worker("dhole-staging","integrations-workers","integrations-workers")["status"],"offline")
+            docker.assert_called_once_with("ps","-aq","--filter","label=com.docker.compose.project=dhole-staging-integrations","--filter","label=com.docker.compose.service=integrations-workers")
 if __name__=="__main__": unittest.main()
+

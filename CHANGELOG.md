@@ -1,3 +1,7 @@
+## [3.2.0] - 2026-12-06
+
+- MINOR: register Integrations monitoring API and worker; retain production-specific versions and keep webhook ingress disabled.
+
 ## [3.1.3] - 2026-12-06
 
 - PATCH: Courier 0.9.2 adds sales CC to assignment notifications; customer recipient, PDF, realtime and sequence behavior preserved. ERP/System metadata only.
