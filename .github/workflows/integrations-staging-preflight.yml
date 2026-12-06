@@ -1,0 +1,53 @@
+name: Integrations staging environment preflight (read only)
+on:
+  push:
+    branches: [feature/universal-carrier-webhooks]
+    paths:
+      - '.github/workflows/integrations-staging-preflight.yml'
+      - 'deploy/docker-compose.integrations.yml'
+permissions:
+  contents: read
+jobs:
+  staging-preflight:
+    if: github.repository == 'CustomCodeCR/DholeSystem' && github.ref == 'refs/heads/feature/universal-carrier-webhooks'
+    runs-on: dhole-staging
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate protected staging environment without printing secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -r /opt/dhole/.env.staging
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          env = {}
+          keys = {'INTEGRATIONS_DB','INTEGRATIONS_HTTP_URL','INTEGRATIONS_WEBHOOKS_ENABLED','INTEGRATIONS_WEBHOOKS_ISSUER','INTEGRATIONS_WEBHOOKS_AUDIENCE','INTEGRATIONS_WEBHOOKS_SIGNING_KEY_BASE64','DHOLE_NETWORK'}
+          for line in Path('/opt/dhole/.env.staging').read_text().splitlines():
+              key, sep, val = line.partition('=')
+              if sep and key in keys:
+                  if key in env:
+                      raise SystemExit('Duplicate required environment variable: '+key)
+                  env[key] = val.strip().strip('"').strip("'")
+          for key in keys - {'DHOLE_NETWORK'}:
+              if not env.get(key):
+                  raise SystemExit('Missing required staging environment variable: '+key)
+          assert env['INTEGRATIONS_DB'] == 'dhole_webhooks_staging', 'Wrong staging database'
+          assert env['INTEGRATIONS_HTTP_URL'] == 'http://integrations-api:8080', 'Wrong internal API address'
+          assert env['INTEGRATIONS_WEBHOOKS_ENABLED'].lower() == 'false', 'Ingress must remain disabled'
+          assert env['INTEGRATIONS_WEBHOOKS_ISSUER'] == 'DholeAuthService'
+          assert env['INTEGRATIONS_WEBHOOKS_AUDIENCE'] == 'DholeWebhooks'
+          try:
+              valid = len(base64.b64decode(env['INTEGRATIONS_WEBHOOKS_SIGNING_KEY_BASE64'],validate=True)) >= 32
+          except Exception:
+              valid = False
+          assert valid, 'Invalid webhook signing key format'
+          assert env.get('DHOLE_NETWORK','dhole-staging') == 'dhole-staging', 'Wrong staging network'
+          print('PASS: staging database, internal address, disabled ingress and signing key format.')
+          PY
+          docker network inspect dhole-staging >/dev/null
+          DHOLE_NETWORK=dhole-staging DHOLE_IMAGE_TAG=staging docker compose --env-file /opt/dhole/.env.staging -f deploy/docker-compose.integrations.yml --profile integrations config --quiet
+          echo 'PASS: staging network and Compose configuration. No containers or databases changed.'
