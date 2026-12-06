@@ -1,3 +1,7 @@
+## [3.2.3] - 2026-12-06
+
+- PATCH: register isolated Analytics API and worker in production Compose with business routes disabled by default, and coordinate independent Integrations runtime provisioning. No general infrastructure migration.
+
 ## [3.2.2] - 2026-12-06
 
 - PATCH: Identify the single active production Agent worker across numbered generation projects; retain staging isolation and report actual process health. Track Integrations readiness correction.
