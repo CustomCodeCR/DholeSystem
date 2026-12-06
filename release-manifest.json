@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261206-INTEGRATIONS-RUNTIME-323",
+  "releaseId": "DH-20261206-INTEGRATIONS-DNS-324",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.2.3",
+  "ecosystemVersion": "3.2.4",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/service-runtime-323",
+    "develop": "fix/integrations-dns-324",
     "master": null
   },
-  "candidateBranch": "fix/service-runtime-323",
+  "candidateBranch": "fix/integrations-dns-324",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.2.3",
-      "previousVersion": "3.2.2",
+      "version": "3.2.4",
+      "previousVersion": "3.2.3",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/service-runtime-323",
-      "developCandidateBranch": "fix/service-runtime-323",
+      "candidateBranch": "fix/integrations-dns-324",
+      "developCandidateBranch": "fix/integrations-dns-324",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -84,12 +84,12 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.2.3",
-      "previousVersion": "3.2.2",
+      "version": "3.2.4",
+      "previousVersion": "3.2.3",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/service-runtime-323",
-      "developCandidateBranch": "fix/service-runtime-323",
+      "candidateBranch": "fix/integrations-dns-324",
+      "developCandidateBranch": "fix/integrations-dns-324",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -475,13 +475,13 @@
     {
       "repository": "CustomCodeCR/DholeIntegrationsService",
       "component": "DholeIntegrationsService",
-      "version": "0.1.4",
-      "previousVersion": "0.1.3",
+      "version": "0.1.5",
+      "previousVersion": "0.1.4",
       "versionVerified": false,
       "mergeState": "intermediate-only",
-      "candidateBranch": "fix/integrations-production-runtime-014",
-      "developCandidateBranch": "fix/integrations-production-runtime-014",
-      "candidateSha": "c97a66ebe53f3dca460a2f9575c0dd82c806d769",
+      "candidateBranch": "fix/integrations-docker-dns-015",
+      "developCandidateBranch": "fix/integrations-docker-dns-015",
+      "candidateSha": "a12ee0416c2c38eaf02c1be2dc921d669791fc27",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -489,7 +489,7 @@
       "observedDevelopVersion": "0.1.3",
       "observedMasterVersion": "0.1.2",
       "observedVersion": null,
-      "developPullRequest": 5,
+      "developPullRequest": 7,
       "masterPullRequest": null,
       "stagingRunId": null,
       "masterCandidateSha": null
@@ -499,7 +499,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Exact staging deployment and candidate CI required. Analytics authenticated business publication is outside scope."
+    "Integrations 0.1.5 staging and production validation pending."
   ],
   "validationEvidence": {
     "candidateCi": "pending",
@@ -509,12 +509,10 @@
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
-    "DholeApiGateway",
-    "DholeIntegrationsService",
-    "DholeAnalyticsService"
+    "DholeIntegrationsService"
   ],
   "changes": [
-    "Independent Integrations runtime with canonical dhole_webhooks and disabled carrier ingress; Analytics internal runtime with business routes disabled in production; Gateway health check and coordinated versions."
+    "Correct Integrations standalone Docker DNS identity preflight; preserve existing runtime recovery scope."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -572,7 +570,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261206-INTEGRATIONS-RUNTIME-323",
+  "businessReleaseId": "DH-20261206-INTEGRATIONS-DNS-324",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26614,7 +26612,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261206-INTEGRATIONS-READINESS-322",
+  "previousReleaseId": "DH-20261206-INTEGRATIONS-RUNTIME-323",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {

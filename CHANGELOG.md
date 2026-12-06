@@ -1,3 +1,7 @@
+## [3.2.4] - 2026-12-06
+
+- PATCH: coordinate Integrations Docker DNS identity correction for standalone PostgreSQL and Redis containers; retain network isolation.
+
 ## [3.2.3] - 2026-12-06
 
 - PATCH: coordinate independent Integrations and Analytics runtime provisioning, preserve existing environment isolation, register Analytics health-only production scope. Keep carrier ingress and unaccepted Analytics business routes disabled.
