@@ -1,3 +1,7 @@
+## [3.2.1] - 2026-12-06
+
+- PATCH: update both persistent observer installation and staged snapshot verification to require the expanded 39-component / 17-worker inventory and explicit Integrations keys.
+
 ## [3.2.0] - 2026-12-06
 
 - MINOR: register the Integrations API and isolated worker in the existing monitor, observer and version inventory. Carrier ingress remains disabled; no OAuth or webhook route activation. Preserve 3.1.3 changes.
