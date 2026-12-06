@@ -18,7 +18,7 @@
       "version": "3.4.0",
       "previousVersion": "3.3.0",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feature/webhooks-management-340",
       "developCandidateBranch": "feature/webhooks-management-340",
       "candidateSha": null,
@@ -33,7 +33,7 @@
       "observedVersion": "3.1.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 1209
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -63,7 +63,7 @@
       "component": "DholeAuthService",
       "version": "2.2.0",
       "previousVersion": "2.1.0",
-      "versionVerified": false,
+      "versionVerified": true,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/webhooks-management-340",
       "developCandidateBranch": "feature/webhooks-management-340",
@@ -71,7 +71,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "candidate-ci-passed-staging-pending",
       "observedDevelopVersion": null,
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -87,14 +87,14 @@
       "version": "3.4.0",
       "previousVersion": "3.3.0",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feature/webhooks-management-340",
       "developCandidateBranch": "feature/webhooks-management-340",
       "candidateSha": "334118e81ca07d8a59c8e93fdeaa4f3fdbe237aa",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "candidate-ci-passed-staging-pending",
       "observedDevelopVersion": "3.2.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -477,7 +477,7 @@
       "component": "DholeIntegrationsService",
       "version": "0.3.0",
       "previousVersion": "0.2.0",
-      "versionVerified": false,
+      "versionVerified": true,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/webhooks-management-340",
       "developCandidateBranch": "feature/webhooks-management-340",
@@ -485,7 +485,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "candidate-ci-passed-staging-pending",
       "observedDevelopVersion": "0.1.3",
       "observedMasterVersion": "0.1.2",
       "observedVersion": null,
@@ -500,10 +500,10 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Credential issuance and rotation, public ingress provider contract validation, realtime bridge and end-to-end staging validation not complete. Candidate must not merge until coordinated release is complete."
+    "Production promotion requires successful coordinated staging deployment and authenticated management smoke tests. Full carrier credential issuance, public ingress and end-to-end SignalR are explicitly outside this limited release and remain pending."
   ],
   "validationEvidence": {
-    "candidateCi": "partial",
+    "candidateCi": "passed for application candidates; System manifest revision pending CI",
     "stagingRuntimeVerified": false,
     "authenticatedMailboxDeliveryVerified": false
   },
@@ -514,7 +514,7 @@
     "DholeIntegrationsService"
   ],
   "changes": [
-    "APIs > Webhooks read-only operational console, independent scope, paginated authenticated backend metadata and narrow Gateway route. No public carrier ingress."
+    "Authenticated create/edit of disabled OAuth webhook drafts in DH UI; separate read/manage authorization, server pagination, receipt history preserved. Public ingress and credentials remain disabled."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -999,7 +999,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Monitoring-only release: register staging-validated Integrations foundation API and worker; no activation of carrier ingress.",
+  "releaseSummary": "Scoped disabled OAuth subscription draft management release; no carrier activation or credential issuance.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -28997,7 +28997,13 @@
     "realtimeEndToEndVerified": false,
     "serverPagination": true,
     "productionPromotionRequested": true,
-    "productionDeploymentAuthorized": false,
-    "releaseComplete": false
+    "productionDeploymentAuthorized": true,
+    "releaseComplete": false,
+    "pendingFeatures": [
+      "credential issuance and rotation",
+      "public carrier ingress",
+      "end-to-end realtime"
+    ],
+    "stagingVerified": false
   }
 }
