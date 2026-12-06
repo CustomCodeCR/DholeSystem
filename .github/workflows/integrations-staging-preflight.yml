@@ -35,7 +35,7 @@ jobs:
           for key in keys - {'DHOLE_NETWORK','POSTGRES_HOST','POSTGRES_PORT','REDIS_CONNECTION_STRING'}:
               if not env.get(key):
                   raise SystemExit('Missing required staging environment variable: '+key)
-          assert env['INTEGRATIONS_DB'] in ('dhole_webhooks_staging','dhole_webhooks'), 'Staging database must be dedicated to webhooks'
+          assert env['INTEGRATIONS_DB'] == 'dhole_webhooks', 'INTEGRATIONS_DB must be dhole_webhooks in every environment'
           assert env['INTEGRATIONS_HTTP_URL'] == 'http://integrations-api:8080', 'Wrong internal API address'
           assert env['INTEGRATIONS_WEBHOOKS_ENABLED'].lower() == 'false', 'Ingress must remain disabled'
           assert env['INTEGRATIONS_WEBHOOKS_ISSUER'] == 'DholeAuthService'

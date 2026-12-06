@@ -1,5 +1,6 @@
 ## [3.2.0] - 2026-12-05
 
+- Enforce canonical `dhole_webhooks` database name in both environments; isolate by instance, network and persistent volume, not by database suffix.
 - Draft MINOR: dedicated DholeIntegrationsService 0.1.0 repository with layered .NET 10/CQRS, transactional PostgreSQL and Redis Streams worker. Candidate Web/System version coordination. No public endpoint, deploy or master merge; provider and staging validation pending.
 
 ## [3.1.2] - 2026-12-05

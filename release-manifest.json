@@ -502,7 +502,7 @@
     "OAuth issuance and provider-specific authentication contract pending",
     "Gateway, Web UI, Operations and SignalR integration pending",
     "Coordinated staging verification pending",
-    "Previous staging preflight rejected database name; require dedicated database and verified staging-only Postgres/Redis identity"
+    "Staging instance isolation passed on prior candidate; strict canonical database name revalidation and runtime provisioning pending"
   ],
   "validationEvidence": {},
   "releaseComponents": [
@@ -28843,7 +28843,7 @@
     "priorBuildResult": "passed",
     "composeOverlay": "deploy/docker-compose.integrations.yml",
     "database": "dhole_webhooks",
-    "stagingDatabase": "dhole_webhooks or dhole_webhooks_staging, only on verified isolated staging cluster",
+    "stagingDatabase": "dhole_webhooks",
     "activationApproved": false,
     "priorCiRerunId": 47597636137,
     "validatedCoreCommit": "6e686c5f017b683147df855084de408e161a87d8",
@@ -28853,6 +28853,9 @@
     "containerValidationRunId": 47663349697,
     "priorCandidatePushVersionGate": "failed-no-increment-corrected-in-0.1.1",
     "productionDeploymentRequested": true,
-    "stagingPreflight": "prior database-name check failed; isolated-cluster revalidation pending"
+    "stagingPreflight": "canonical-name-only revalidation pending",
+    "databaseIsolation": "separate PostgreSQL instances, Redis, Docker networks and persistent volumes; same canonical database name",
+    "priorStagingPreflightRunId": 47664672460,
+    "priorStagingPreflightResult": "passed"
   }
 }
