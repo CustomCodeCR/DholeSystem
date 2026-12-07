@@ -1,3 +1,7 @@
+## [3.5.3] - 2026-12-07
+
+- Coordinate correction of the actual ERP MainLayout sidebar and carrier Webhooks discovery regression coverage. No ingress or authorization changes.
+
 ## [3.5.2] - 2026-12-07
 
 - Coordinate Webhooks sidebar discovery and explicit permission feedback, preserving the prior login autofill patch.
