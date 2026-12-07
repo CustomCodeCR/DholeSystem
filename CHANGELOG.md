@@ -1,3 +1,7 @@
+## [3.7.0] - 2026-12-07 (candidate)
+
+- Register candidate DholeWeb/System 3.7.0 carrier catalog and separated API/webhook screens. IntegrationsService remains unchanged; preserve pending ingress and adapter safety gates. CI and staging pending.
+
 ## [3.6.0] - 2026-12-07 (partial candidate)
 
 - Register shared carrier credential management for Maersk, Hapag-Lloyd and future provider slugs, encrypted optional customer codes and provider-specific adapter guard. No carrier environment secrets or unregistered transport; new CI and staging pending.
