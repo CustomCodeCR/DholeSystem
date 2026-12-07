@@ -1,3 +1,7 @@
+## [3.5.0] - 2026-12-07 (candidate)
+
+- Promote coordinated system access, profile preferences and corporate credentials email from develop; preserve unrelated production component versions. Staging deployment and smoke checks passed; master candidate CI and authenticated functional validation remain pending.
+
 ## [3.4.1] - 2026-12-07
 
 - Coordinate administrator Webhooks scope repair and stale session refresh. Reinstall existing, unchanged production observer; verify two fresh Gateway snapshots with 17 online workers and Redis access. Long-term observer persistence and authenticated browser verification remain pending.
