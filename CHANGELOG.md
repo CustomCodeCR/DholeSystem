@@ -1,3 +1,7 @@
+## [3.10.1] - 2026-12-07 · DH-20261207-IDTRA-CLOSURE-PANEL-3101
+
+- PATCH: synchronize DholeWeb closure panel removal. No backend or feature activation changes. Prior workflow validation, CI and staging remain pending; production not authorized.
+
 ## [3.10.0] - 2026-12-07 · DH-20261207-OPERATIONS-2027-3100
 
 - MINOR (partial candidate): record coordinated first-slice Operations, Auth, Web and Pricing versions; preserve prior manifest baseline and unchanged component versions. Explicitly prohibit production promotion pending completion and authenticated staging validation.
