@@ -1,3 +1,7 @@
+## [3.4.1] - 2026-12-07
+
+- Coordinate administrator Webhooks scope repair and stale session refresh. Reinstall existing, unchanged production observer; verify two fresh Gateway snapshots with 17 online workers and Redis access. Long-term observer persistence and authenticated browser verification remain pending.
+
 ## [3.4.0] - 2026-12-06
 
 - Candidate: coordinate scoped webhook subscription draft management in Integrations, Auth and Web. Public ingress, credential issuance and end-to-end realtime remain blocked pending implementation and validation.
