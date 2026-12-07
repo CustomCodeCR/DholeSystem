@@ -1,3 +1,7 @@
+## [3.5.5] - 2026-12-07 (candidate)
+
+- Coordinate Courier 0.9.3 customer-only assignment notifications; retain PDF, HTML and durable messaging. No production authorization; candidate CI and staging required.
+
 ## [3.5.4] - 2026-12-07
 
 - Coordinate correction of the actual ERP MainLayout sidebar and carrier Webhooks discovery regression coverage, preserving the Dynamics 3.5.3 release. No ingress or authorization changes.
