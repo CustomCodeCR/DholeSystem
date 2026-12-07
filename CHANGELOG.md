@@ -1,3 +1,7 @@
+## [3.5.3] - 2026-12-07
+
+- Coordinate Dynamics quote revision-order correction in Pricing 1.35.40 and version-only DholeWeb 3.5.3. Preserve prior release evidence and production deployment protections. CI, staging and live QUO verification pending.
+
 ## [3.5.2] - 2026-12-07
 
 - Coordinate Webhooks sidebar discovery and explicit permission feedback, preserving the prior login autofill patch.
