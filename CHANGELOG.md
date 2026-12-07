@@ -1,3 +1,7 @@
+## [3.5.1] - 2026-12-07
+
+- Coordinate Webhooks sidebar discovery and explicit permission feedback; keep the separate system access release pending its own validation and promotion.
+
 ## [3.5.0] - 2026-12-07 (candidate)
 
 - Coordinate Auth user system grants and saved profile administration, ERP and Courier sign-in/first-password flow, Gateway authorization checks and corporate Notifications email. Keep the 21-component registry and existing release protections. Pending CI and staging; no production validation claimed.
