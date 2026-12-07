@@ -90,7 +90,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/carrier-hapag-tracking-360",
       "developCandidateBranch": "feature/carrier-hapag-tracking-360",
-      "candidateSha": "2c530d5b3926ff9d728e4215c937d94793646ac8",
+      "candidateSha": "eeb0fa69a41728ea957ef0e7dd7c001cae66b95b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -481,7 +481,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/carrier-hapag-tracking-360",
       "developCandidateBranch": "feature/carrier-hapag-tracking-360",
-      "candidateSha": "73539b3ddc30680481ca3018c003a097293c62b6",
+      "candidateSha": "df9abf9af1fe7eff8a3b9e138defde6e675adbed",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -501,23 +501,15 @@
   "productionDeploymentAuthorized": false,
   "blockers": [
     "Track and Trace v2 and actual webhook delivery contracts not supplied; OVS operation server ambiguity and Prices vs Offers entitlement unresolved.",
-    "Staging secret provisioning with distinct carrier credentials and live test not verified.",
-    "Full schedule/track data normalization, secure credential rotation and Operations/SignalR consumer, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
-    "New candidate CI and coordinated staging required; no production promotion from this partial candidate."
+    "Dedicated encryption key volume must be provisioned separately for each environment; verify log redaction and authenticated staging credential roundtrip/live carrier connectivity.",
+    "Full data normalization, Operations/SignalR consumer, key rotation procedure, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
+    "New candidate CI and coordinated staging required; no production promotion from partial candidate."
   ],
   "validationEvidence": {
     "candidateCi": "pending-new-heads",
     "stagingRuntimeVerified": false,
     "authenticatedBrowserEndToEndVerified": false,
-    "liveCarrierVerified": false,
-    "priorCandidate": {
-      "serviceRun": 47861918092,
-      "serviceConclusion": "success",
-      "systemRun": 47862074829,
-      "systemConclusion": "success",
-      "webRun": 47861987690,
-      "webConclusion": "failure-large-manifest-read"
-    }
+    "liveCarrierVerified": false
   },
   "releaseComponents": [
     "DholeSystem",
@@ -525,8 +517,8 @@
     "DholeWeb"
   ],
   "changes": [
-    "Hapag-Lloyd Commercial Schedules staging-only explicit connection probe with restricted outbound transport and PostgreSQL rolling quota; disabled by default and in production.",
-    "DholeWeb DH connectivity card, explicit staff-authorized probe and raw manifest version check repair.",
+    "Hapag-Lloyd outbound credential pair encrypted in PostgreSQL AES-256-GCM; dedicated environment-specific mounted master key, write-only rotation with optimistic revision and actor audit. Remove carrier credential environment variables.",
+    "DH credential configuration modal with masked inputs and metadata-only status; explicit staging-only connectivity probe with persistent Tryout quota.",
     "Existing webhook receipt/outbox architecture unchanged; no public ingress or Operations mutations."
   ],
   "stagingValidation": {
@@ -30005,7 +29997,7 @@
   },
   "carrierHapagTrackingCandidate": {
     "releaseId": "DH-20261207-CARRIER-HAPAG-360",
-    "serviceCommit": "73539b3ddc30680481ca3018c003a097293c62b6",
+    "serviceCommit": "df9abf9af1fe7eff8a3b9e138defde6e675adbed",
     "servicePullRequest": 13,
     "officialContractVerified": false,
     "liveProviderVerified": false,
@@ -30013,11 +30005,11 @@
     "productionDeploymentAuthorized": false,
     "remaining": [
       "Track and Trace v2 and actual webhook delivery contracts not supplied; OVS operation server ambiguity and Prices vs Offers entitlement unresolved.",
-      "Staging secret provisioning with distinct carrier credentials and live test not verified.",
-      "Full schedule/track data normalization, secure credential rotation and Operations/SignalR consumer, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
-      "New candidate CI and coordinated staging required; no production promotion from this partial candidate."
+      "Dedicated encryption key volume must be provisioned separately for each environment; verify log redaction and authenticated staging credential roundtrip/live carrier connectivity.",
+      "Full data normalization, Operations/SignalR consumer, key rotation procedure, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
+      "New candidate CI and coordinated staging required; no production promotion from partial candidate."
     ],
-    "webCommit": "2c530d5b3926ff9d728e4215c937d94793646ac8",
+    "webCommit": "eeb0fa69a41728ea957ef0e7dd7c001cae66b95b",
     "webPullRequest": 1462,
     "commercialScheduleContractVerified": true,
     "trackAndTraceContractVerified": false,
@@ -30028,7 +30020,12 @@
     ],
     "stagingConnectivityProbeImplemented": true,
     "stagingConnectivityProbeVerified": false,
-    "credentialSource": "isolated server environment variables; never browser or repository",
-    "rollingQuotaReservationImplemented": true
+    "credentialSource": "PostgreSQL dhole_webhooks encrypted credential pair; separate mounted key; no carrier .env values",
+    "rollingQuotaReservationImplemented": true,
+    "credentialEncryption": "AES-256-GCM",
+    "credentialReplacementImplemented": true,
+    "credentialAuditImplemented": true,
+    "credentialKeyProvisioned": false,
+    "credentialRotationVerified": false
   }
 }

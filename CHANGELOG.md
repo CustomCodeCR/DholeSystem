@@ -1,5 +1,7 @@
 ## [3.6.0] - 2026-12-07 (partial candidate)
 
+- Register encrypted database carrier credentials and DH write-only administration. Separate mounted key, audit and optimistic rotation; no carrier environment secrets. New CI and key provisioning required; ingress unchanged.
+
 - Register staging-only Hapag-Lloyd connectivity probe and DH UI, server-held credentials, persistent rolling Tryout quota and fixed outbound host. No public ingress or production carrier activation. New CI, live connection, full normalization and realtime remain pending.
 
 - Register contract-derived Commercial Schedules request factories and synchronize DholeWeb 3.6.0 metadata. Tracking and webhook contract verification, runtime transport, credentials, quota enforcement, UI and staging remain pending.
