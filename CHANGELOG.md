@@ -1,3 +1,7 @@
+## [3.5.4] - 2026-12-07
+
+- Coordinate correction of the actual ERP MainLayout sidebar and carrier Webhooks discovery regression coverage, preserving the Dynamics 3.5.3 release. No ingress or authorization changes.
+
 ## [3.5.3] - 2026-12-07
 
 - Coordinate Dynamics quote revision-order correction in Pricing 1.35.40 and version-only DholeWeb 3.5.3. Preserve prior release evidence and production deployment protections. CI, staging and live QUO verification pending.
