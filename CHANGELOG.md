@@ -1,3 +1,7 @@
+## [3.8.0] - 2026-12-07 (master candidate)
+
+- Register isolated promotion of manual ALL IN release, DholeWeb 3.8.0 and DholePricingService 1.36.0. Staging and master candidate CI must pass before integration. No production deployment authorized.
+
 ## [3.6.0] - 2026-12-07 (partial candidate)
 
 - Register shared carrier credential management for Maersk, Hapag-Lloyd and future provider slugs, encrypted optional customer codes and provider-specific adapter guard. No carrier environment secrets or unregistered transport; new CI and staging pending.
