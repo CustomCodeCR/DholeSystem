@@ -90,7 +90,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/carrier-hapag-tracking-360",
       "developCandidateBranch": "feature/carrier-hapag-tracking-360",
-      "candidateSha": "07c33292dd7081dfa78af8fd9d9df06f73232f30",
+      "candidateSha": "2c530d5b3926ff9d728e4215c937d94793646ac8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -481,7 +481,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/carrier-hapag-tracking-360",
       "developCandidateBranch": "feature/carrier-hapag-tracking-360",
-      "candidateSha": "da8a832b507eeb89c188285b7ec9b99c77109149",
+      "candidateSha": "73539b3ddc30680481ca3018c003a097293c62b6",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -500,16 +500,24 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Track and Trace v2 and webhook delivery contracts not supplied; actual entitlements and staging connectivity unverified.",
-    "Outbound transport, distributed quota enforcement, secure credentials, full schedule integration and DH UI incomplete.",
-    "Inbound OAuth issuance, public ingress, provider connectivity and authorized Operations/SignalR delivery remain incomplete.",
+    "Track and Trace v2 and actual webhook delivery contracts not supplied; OVS operation server ambiguity and Prices vs Offers entitlement unresolved.",
+    "Staging secret provisioning with distinct carrier credentials and live test not verified.",
+    "Full schedule/track data normalization, secure credential rotation and Operations/SignalR consumer, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
     "New candidate CI and coordinated staging required; no production promotion from this partial candidate."
   ],
   "validationEvidence": {
-    "candidateCi": "pending",
+    "candidateCi": "pending-new-heads",
     "stagingRuntimeVerified": false,
     "authenticatedBrowserEndToEndVerified": false,
-    "liveCarrierVerified": false
+    "liveCarrierVerified": false,
+    "priorCandidate": {
+      "serviceRun": 47861918092,
+      "serviceConclusion": "success",
+      "systemRun": 47862074829,
+      "systemConclusion": "success",
+      "webRun": 47861987690,
+      "webConclusion": "failure-large-manifest-read"
+    }
   },
   "releaseComponents": [
     "DholeSystem",
@@ -517,8 +525,9 @@
     "DholeWeb"
   ],
   "changes": [
-    "Preliminary tracking request factory and contract-derived Commercial Schedules route and vessel request factories; no runtime transport, public ingress or UI changes.",
-    "Synchronize Web metadata with global 3.6.0."
+    "Hapag-Lloyd Commercial Schedules staging-only explicit connection probe with restricted outbound transport and PostgreSQL rolling quota; disabled by default and in production.",
+    "DholeWeb DH connectivity card, explicit staff-authorized probe and raw manifest version check repair.",
+    "Existing webhook receipt/outbox architecture unchanged; no public ingress or Operations mutations."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -29996,19 +30005,19 @@
   },
   "carrierHapagTrackingCandidate": {
     "releaseId": "DH-20261207-CARRIER-HAPAG-360",
-    "serviceCommit": "da8a832b507eeb89c188285b7ec9b99c77109149",
+    "serviceCommit": "73539b3ddc30680481ca3018c003a097293c62b6",
     "servicePullRequest": 13,
     "officialContractVerified": false,
     "liveProviderVerified": false,
     "publicIngressEnabled": false,
     "productionDeploymentAuthorized": false,
     "remaining": [
-      "Track and Trace v2 and webhook delivery contracts not supplied; actual entitlements and staging connectivity unverified.",
-      "Outbound transport, distributed quota enforcement, secure credentials, full schedule integration and DH UI incomplete.",
-      "Inbound OAuth issuance, public ingress, provider connectivity and authorized Operations/SignalR delivery remain incomplete.",
+      "Track and Trace v2 and actual webhook delivery contracts not supplied; OVS operation server ambiguity and Prices vs Offers entitlement unresolved.",
+      "Staging secret provisioning with distinct carrier credentials and live test not verified.",
+      "Full schedule/track data normalization, secure credential rotation and Operations/SignalR consumer, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
       "New candidate CI and coordinated staging required; no production promotion from this partial candidate."
     ],
-    "webCommit": "07c33292dd7081dfa78af8fd9d9df06f73232f30",
+    "webCommit": "2c530d5b3926ff9d728e4215c937d94793646ac8",
     "webPullRequest": 1462,
     "commercialScheduleContractVerified": true,
     "trackAndTraceContractVerified": false,
@@ -30016,6 +30025,10 @@
       "Commercial Schedules 1.0.2 (duplicate identical)",
       "OVS 3.0.7 (effective server unresolved)",
       "Prices 2.1.4 (not confirmed Offers v4)"
-    ]
+    ],
+    "stagingConnectivityProbeImplemented": true,
+    "stagingConnectivityProbeVerified": false,
+    "credentialSource": "isolated server environment variables; never browser or repository",
+    "rollingQuotaReservationImplemented": true
   }
 }
