@@ -500,8 +500,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "All candidate CI and coordinated staging validation required; Cloud/X4 access URLs not configured/verified; verify authorization and realtime session revocation across systems.",
-    "Webhooks discovery regression CI and coordinated staging pending; do not promote unrelated system access release without validation."
+    "Webhooks discovery regression CI and coordinated staging pending; previous system access release evidence preserved separately."
   ],
   "validationEvidence": {
     "candidateCi": "pending",
@@ -510,14 +509,9 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeAuthService",
-    "DholeWeb",
-    "GalagoWeb",
-    "DholeNotificationsService",
-    "DholeApiGateway"
+    "DholeWeb"
   ],
   "changes": [
-    "Per-account system access, persisted preferences administration, system-specific first-login flow and shared corporate credential email.",
     "Discover Webhooks under existing APIs menu; protect actual data and actions by explicit webhook scopes."
   ],
   "stagingValidation": {
@@ -1003,7 +997,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Scoped webhook administrative access correction; no carrier activation.",
+  "releaseSummary": "Webhooks sidebar visibility correction; prior system access release preserved in priorSystemAccessCandidate.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
