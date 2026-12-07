@@ -90,7 +90,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/carrier-hapag-tracking-360",
       "developCandidateBranch": "feature/carrier-hapag-tracking-360",
-      "candidateSha": "eeb0fa69a41728ea957ef0e7dd7c001cae66b95b",
+      "candidateSha": "9f23b719fca3e76a23474b7704d856542cd5d792",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -481,7 +481,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/carrier-hapag-tracking-360",
       "developCandidateBranch": "feature/carrier-hapag-tracking-360",
-      "candidateSha": "e78089e8f135e44a312f4976fd5e958156a094c0",
+      "candidateSha": "51dfab32605e5fb4fb5512b7c2b2071394b27bba",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -503,13 +503,19 @@
     "Track and Trace v2 and actual webhook delivery contracts not supplied; OVS operation server ambiguity and Prices vs Offers entitlement unresolved.",
     "Deployment key provisioning and restore guards require CI/staging verification; verify end-to-end request log redaction, credential roundtrip and live carrier connectivity.",
     "Full data normalization, Operations/SignalR consumer, key rotation procedure, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
-    "New candidate CI and coordinated staging required; no production promotion from partial candidate."
+    "New candidate CI and coordinated staging required; no production promotion from partial candidate.",
+    "Maersk-specific outbound adapter and product entitlement checks remain pending; credential storage alone does not activate provider APIs."
   ],
   "validationEvidence": {
     "candidateCi": "pending-new-heads",
     "stagingRuntimeVerified": false,
     "authenticatedBrowserEndToEndVerified": false,
-    "liveCarrierVerified": false
+    "liveCarrierVerified": false,
+    "priorCredentialCandidateCi": {
+      "integrations": "success",
+      "web": "success",
+      "system": "success"
+    }
   },
   "releaseComponents": [
     "DholeSystem",
@@ -520,7 +526,8 @@
     "Hapag-Lloyd outbound credential pair encrypted in PostgreSQL AES-256-GCM; dedicated environment-specific mounted master key, write-only rotation with optimistic revision and actor audit. Remove carrier credential environment variables.",
     "DH credential configuration modal with masked inputs and metadata-only status; explicit staging-only connectivity probe with persistent Tryout quota.",
     "Existing webhook receipt/outbox architecture unchanged; no public ingress or Operations mutations.",
-    "Deploy script prepares environment-isolated key volume once and rejects missing or mismatched keys for existing ciphertext; no secret in .env."
+    "Deploy script prepares environment-isolated key volume once and rejects missing or mismatched keys for existing ciphertext; no secret in .env.",
+    "Generalize encrypted credentials per provider/environment, Maersk Consumer Key/Secret and encrypted customer codes, generic provider slug and shared DH editor. No unregistered outbound transport."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -29998,7 +30005,7 @@
   },
   "carrierHapagTrackingCandidate": {
     "releaseId": "DH-20261207-CARRIER-HAPAG-360",
-    "serviceCommit": "e78089e8f135e44a312f4976fd5e958156a094c0",
+    "serviceCommit": "51dfab32605e5fb4fb5512b7c2b2071394b27bba",
     "servicePullRequest": 13,
     "officialContractVerified": false,
     "liveProviderVerified": false,
@@ -30008,9 +30015,10 @@
       "Track and Trace v2 and actual webhook delivery contracts not supplied; OVS operation server ambiguity and Prices vs Offers entitlement unresolved.",
       "Deployment key provisioning and restore guards require CI/staging verification; verify end-to-end request log redaction, credential roundtrip and live carrier connectivity.",
       "Full data normalization, Operations/SignalR consumer, key rotation procedure, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
-      "New candidate CI and coordinated staging required; no production promotion from partial candidate."
+      "New candidate CI and coordinated staging required; no production promotion from partial candidate.",
+      "Maersk-specific outbound adapter and product entitlement checks remain pending; credential storage alone does not activate provider APIs."
     ],
-    "webCommit": "eeb0fa69a41728ea957ef0e7dd7c001cae66b95b",
+    "webCommit": "9f23b719fca3e76a23474b7704d856542cd5d792",
     "webPullRequest": 1462,
     "commercialScheduleContractVerified": true,
     "trackAndTraceContractVerified": false,
@@ -30029,6 +30037,11 @@
     "credentialKeyProvisioned": false,
     "credentialRotationVerified": false,
     "keyProvisioningScriptImplemented": true,
-    "keyProvisioningVerified": false
+    "keyProvisioningVerified": false,
+    "genericProviderCredentialStorageImplemented": true,
+    "maerskConsumerKeyStorageImplemented": true,
+    "maerskCustomerCodesEncrypted": true,
+    "maerskOutboundAdapterImplemented": false,
+    "credentialPairsPerProviderPerEnvironment": 1
   }
 }

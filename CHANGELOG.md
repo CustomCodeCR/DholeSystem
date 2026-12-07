@@ -1,5 +1,7 @@
 ## [3.6.0] - 2026-12-07 (partial candidate)
 
+- Register shared carrier credential management for Maersk, Hapag-Lloyd and future provider slugs, encrypted optional customer codes and provider-specific adapter guard. No carrier environment secrets or unregistered transport; new CI and staging pending.
+
 - Register deployment-time isolated credential key volume initialization and restore guards; no manual carrier `.env` entries. Runtime validation pending.
 
 - Register encrypted database carrier credentials and DH write-only administration. Separate mounted key, audit and optimistic rotation; no carrier environment secrets. New CI and key provisioning required; ingress unchanged.
