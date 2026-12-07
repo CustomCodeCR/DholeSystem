@@ -481,7 +481,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/carrier-hapag-tracking-360",
       "developCandidateBranch": "feature/carrier-hapag-tracking-360",
-      "candidateSha": "df9abf9af1fe7eff8a3b9e138defde6e675adbed",
+      "candidateSha": "e78089e8f135e44a312f4976fd5e958156a094c0",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -501,7 +501,7 @@
   "productionDeploymentAuthorized": false,
   "blockers": [
     "Track and Trace v2 and actual webhook delivery contracts not supplied; OVS operation server ambiguity and Prices vs Offers entitlement unresolved.",
-    "Dedicated encryption key volume must be provisioned separately for each environment; verify log redaction and authenticated staging credential roundtrip/live carrier connectivity.",
+    "Deployment key provisioning and restore guards require CI/staging verification; verify end-to-end request log redaction, credential roundtrip and live carrier connectivity.",
     "Full data normalization, Operations/SignalR consumer, key rotation procedure, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
     "New candidate CI and coordinated staging required; no production promotion from partial candidate."
   ],
@@ -519,7 +519,8 @@
   "changes": [
     "Hapag-Lloyd outbound credential pair encrypted in PostgreSQL AES-256-GCM; dedicated environment-specific mounted master key, write-only rotation with optimistic revision and actor audit. Remove carrier credential environment variables.",
     "DH credential configuration modal with masked inputs and metadata-only status; explicit staging-only connectivity probe with persistent Tryout quota.",
-    "Existing webhook receipt/outbox architecture unchanged; no public ingress or Operations mutations."
+    "Existing webhook receipt/outbox architecture unchanged; no public ingress or Operations mutations.",
+    "Deploy script prepares environment-isolated key volume once and rejects missing or mismatched keys for existing ciphertext; no secret in .env."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -29997,7 +29998,7 @@
   },
   "carrierHapagTrackingCandidate": {
     "releaseId": "DH-20261207-CARRIER-HAPAG-360",
-    "serviceCommit": "df9abf9af1fe7eff8a3b9e138defde6e675adbed",
+    "serviceCommit": "e78089e8f135e44a312f4976fd5e958156a094c0",
     "servicePullRequest": 13,
     "officialContractVerified": false,
     "liveProviderVerified": false,
@@ -30005,7 +30006,7 @@
     "productionDeploymentAuthorized": false,
     "remaining": [
       "Track and Trace v2 and actual webhook delivery contracts not supplied; OVS operation server ambiguity and Prices vs Offers entitlement unresolved.",
-      "Dedicated encryption key volume must be provisioned separately for each environment; verify log redaction and authenticated staging credential roundtrip/live carrier connectivity.",
+      "Deployment key provisioning and restore guards require CI/staging verification; verify end-to-end request log redaction, credential roundtrip and live carrier connectivity.",
       "Full data normalization, Operations/SignalR consumer, key rotation procedure, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
       "New candidate CI and coordinated staging required; no production promotion from partial candidate."
     ],
@@ -30026,6 +30027,8 @@
     "credentialReplacementImplemented": true,
     "credentialAuditImplemented": true,
     "credentialKeyProvisioned": false,
-    "credentialRotationVerified": false
+    "credentialRotationVerified": false,
+    "keyProvisioningScriptImplemented": true,
+    "keyProvisioningVerified": false
   }
 }
