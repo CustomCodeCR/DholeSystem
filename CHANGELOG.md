@@ -1,3 +1,7 @@
+## [3.5.4] - 2026-12-07
+
+- Coordinate correction of the actual ERP MainLayout sidebar and carrier Webhooks discovery regression coverage, preserving the Dynamics 3.5.3 release. No ingress or authorization changes.
+
 ## [3.5.3] - 2026-12-07
 
 - Selective master promotion of the validated Dynamics revision-order patch (Pricing 1.35.40) and Web 3.5.3 metadata. Staging workflows 47850132931 and 47850169162 succeeded. Preserve all unrelated master component versions; master CI and live QUO verification pending.
