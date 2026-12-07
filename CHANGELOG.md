@@ -1,3 +1,7 @@
+## [3.10.0] - 2026-12-07 · DH-20261207-OPERATIONS-2027-3100
+
+- MINOR (partial candidate): record coordinated first-slice Operations, Auth, Web and Pricing versions; preserve prior manifest baseline and unchanged component versions. Explicitly prohibit production promotion pending completion and authenticated staging validation.
+
 ## [3.9.0] - 2026-12-07 (partial candidate)
 
 - Registra la consulta anticipada de Destino en DholeWeb; conserva ACL y restricciones de activación de la etapa. Formularios operativos, validación global, CI y staging pendientes. Sin autorización de producción.
