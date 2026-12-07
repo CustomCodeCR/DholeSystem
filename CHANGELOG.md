@@ -1,6 +1,10 @@
 ## [3.11.0] - 2026-12-07
 
-- Coordinated candidate manifest for inbound OAuth 2.0 webhooks: Web 3.11.0, Gateway 1.18.0, Integrations 0.5.0. No production authorization; CI/staging pending.
+- Coordinated OAuth 2.0 staging-only release candidate: Web 3.11.0, Gateway 1.18.1, Integrations 0.5.1. Retain IDTRA 3.10.1 baseline and production disabled. CI/staging verification pending.
+
+## [3.10.1] - 2026-12-07 · DH-20261207-IDTRA-CLOSURE-PANEL-3101
+
+- PATCH: synchronize DholeWeb closure panel removal. No backend or feature activation changes. Prior workflow validation, CI and staging remain pending; production not authorized.
 
 ## [3.10.0] - 2026-12-07 · DH-20261207-OPERATIONS-2027-3100
 
