@@ -1,3 +1,7 @@
+## [3.9.0] - 2026-12-07 (partial candidate)
+
+- Registra la consulta anticipada de Destino en DholeWeb; conserva ACL y restricciones de activación de la etapa. Formularios operativos, validación global, CI y staging pendientes. Sin autorización de producción.
+
 ## [3.8.0] - 2026-12-07 (candidate)
 
 - Register coordinated manual ALL IN release, DholeWeb 3.8.0 and DholePricingService 1.36.0. CI, migration, realtime and staging validation pending. No production promotion authorized.
