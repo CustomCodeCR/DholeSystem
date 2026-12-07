@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261207-CARRIER-HAPAG-360",
+  "releaseId": "DH-20261207-CARRIER-CONSOLE-370",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.6.0",
+  "ecosystemVersion": "3.7.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "feature/carrier-hapag-tracking-360",
+    "develop": "feature/carrier-integration-console-370",
     "master": null
   },
-  "candidateBranch": "feature/carrier-hapag-tracking-360",
+  "candidateBranch": "feature/carrier-integration-console-370",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.6.0",
-      "previousVersion": "3.5.5",
+      "version": "3.7.0",
+      "previousVersion": "3.6.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/carrier-hapag-tracking-360",
-      "developCandidateBranch": "feature/carrier-hapag-tracking-360",
+      "candidateBranch": "feature/carrier-integration-console-370",
+      "developCandidateBranch": "feature/carrier-integration-console-370",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "3.5.5",
+      "observedDevelopVersion": "3.6.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.5.3",
@@ -84,25 +84,25 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.6.0",
-      "previousVersion": "3.5.5",
+      "version": "3.7.0",
+      "previousVersion": "3.6.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/carrier-hapag-tracking-360",
-      "developCandidateBranch": "feature/carrier-hapag-tracking-360",
-      "candidateSha": "d22b240f3844f1cccbae6793ca7b45225386990b",
+      "candidateBranch": "feature/carrier-integration-console-370",
+      "developCandidateBranch": "feature/carrier-integration-console-370",
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "3.5.5",
+      "observedDevelopVersion": "3.6.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.5.3",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1462
+      "developPullRequest": null
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -504,31 +504,22 @@
     "Deployment key provisioning and restore guards require CI/staging verification; verify end-to-end request log redaction, credential roundtrip and live carrier connectivity.",
     "Full data normalization, Operations/SignalR consumer, key rotation procedure, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
     "New candidate CI and coordinated staging required; no production promotion from partial candidate.",
-    "Maersk-specific outbound adapter and product entitlement checks remain pending; credential storage alone does not activate provider APIs."
+    "Maersk-specific outbound adapter and product entitlement checks remain pending; credential storage alone does not activate provider APIs.",
+    "Carrier console candidate CI, browser visual validation and staging verification pending; actual webhook activation and additional provider adapters remain incomplete."
   ],
   "validationEvidence": {
-    "candidateCi": "pending-reconciled-heads",
+    "candidateCi": "pending",
     "stagingRuntimeVerified": false,
     "authenticatedBrowserEndToEndVerified": false,
-    "liveCarrierVerified": false,
-    "priorCandidateCi": {
-      "web": 47866650541,
-      "system": 47866731409,
-      "integrations": 47866506000,
-      "conclusion": "success"
-    }
+    "liveCarrierVerified": false
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb",
-    "DholeIntegrationsService"
+    "DholeWeb"
   ],
   "changes": [
-    "Hapag-Lloyd outbound credential pair encrypted in PostgreSQL AES-256-GCM; dedicated environment-specific mounted master key, write-only rotation with optimistic revision and actor audit. Remove carrier credential environment variables.",
-    "DH credential configuration modal with masked inputs and metadata-only status; explicit staging-only connectivity probe with persistent Tryout quota.",
-    "Existing webhook receipt/outbox architecture unchanged; no public ingress or Operations mutations.",
-    "Deploy script prepares environment-isolated key volume once and rejects missing or mismatched keys for existing ciphertext; no secret in .env.",
-    "Generalize encrypted credentials per provider/environment, Maersk Consumer Key/Secret and encrypted customer codes, generic provider slug and shared DH editor. No unregistered outbound transport."
+    "Separate carrier API credentials, OAuth webhook drafts and event history; load carrier master data through existing Config service and DH searchable selector. Existing backend and credential storage retained.",
+    "Do not activate unverified public ingress or claim additional carrier adapters are operational."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -586,7 +577,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261207-CARRIER-HAPAG-360",
+  "businessReleaseId": "DH-20261207-CARRIER-CONSOLE-370",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -30570,5 +30561,47 @@
     "productionDeployment": {
       "status": "not-started"
     }
+  },
+  "priorCarrierConsoleBaseline": {
+    "releaseId": "DH-20261207-CARRIER-HAPAG-360",
+    "ecosystemVersion": "3.6.0",
+    "releaseComponents": [
+      "DholeSystem",
+      "DholeWeb",
+      "DholeIntegrationsService"
+    ],
+    "validationEvidence": {
+      "candidateCi": "pending-reconciled-heads",
+      "stagingRuntimeVerified": false,
+      "authenticatedBrowserEndToEndVerified": false,
+      "liveCarrierVerified": false,
+      "priorCandidateCi": {
+        "web": 47866650541,
+        "system": 47866731409,
+        "integrations": 47866506000,
+        "conclusion": "success"
+      }
+    },
+    "blockers": [
+      "Track and Trace v2 and actual webhook delivery contracts not supplied; OVS operation server ambiguity and Prices vs Offers entitlement unresolved.",
+      "Deployment key provisioning and restore guards require CI/staging verification; verify end-to-end request log redaction, credential roundtrip and live carrier connectivity.",
+      "Full data normalization, Operations/SignalR consumer, key rotation procedure, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
+      "New candidate CI and coordinated staging required; no production promotion from partial candidate.",
+      "Maersk-specific outbound adapter and product entitlement checks remain pending; credential storage alone does not activate provider APIs."
+    ],
+    "changes": [
+      "Hapag-Lloyd outbound credential pair encrypted in PostgreSQL AES-256-GCM; dedicated environment-specific mounted master key, write-only rotation with optimistic revision and actor audit. Remove carrier credential environment variables.",
+      "DH credential configuration modal with masked inputs and metadata-only status; explicit staging-only connectivity probe with persistent Tryout quota.",
+      "Existing webhook receipt/outbox architecture unchanged; no public ingress or Operations mutations.",
+      "Deploy script prepares environment-isolated key volume once and rejects missing or mismatched keys for existing ciphertext; no secret in .env.",
+      "Generalize encrypted credentials per provider/environment, Maersk Consumer Key/Secret and encrypted customer codes, generic provider slug and shared DH editor. No unregistered outbound transport."
+    ]
+  },
+  "carrierConsoleRelease": {
+    "releaseId": "DH-20261207-CARRIER-CONSOLE-370",
+    "version": "3.7.0",
+    "backendVersion": "0.4.0",
+    "scope": "DH catalog-backed carrier API and webhook draft console",
+    "productionDeploymentAuthorized": false
   }
 }
