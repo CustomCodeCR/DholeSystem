@@ -1,3 +1,7 @@
+## [3.5.2] - 2026-12-07
+
+- Coordinate Webhooks sidebar discovery and explicit permission feedback, preserving the prior login autofill patch.
+
 ## [3.5.1] - 2026-12-07 (candidate)
 
 - Coordinate the ERP/Courier native credential submission hotfix; maintain existing Auth permission and password checks. Pending CI and staging validation.
