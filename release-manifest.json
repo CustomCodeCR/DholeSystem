@@ -1,39 +1,39 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261207-USER-SYSTEM-ACCESS-350",
+  "releaseId": "DH-20261207-WEBHOOKS-SIDEBAR-351",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.5.0",
-  "status": "candidate-master-ci-pending",
+  "ecosystemVersion": "3.5.1",
+  "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "feature/user-system-access-20261207",
-    "master": "release/user-system-access-350-master"
+    "develop": "fix/webhooks-sidebar-351",
+    "master": "release/webhooks-sidebar-351"
   },
-  "candidateBranch": "release/user-system-access-350-master",
+  "candidateBranch": "release/webhooks-sidebar-351",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.5.0",
-      "previousVersion": "3.4.1",
-      "mergeState": "develop-merged-master-candidate",
+      "version": "3.5.1",
+      "previousVersion": "3.5.0",
+      "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "release/user-system-access-350-master",
-      "developCandidateBranch": "feature/user-system-access-20261207",
-      "masterCandidateBranch": "release/user-system-access-350-master",
-      "candidateSha": null,
-      "developMergeSha": "d890fbb7b463485920c88d3139d220e6576a1ecf",
+      "candidateBranch": "release/webhooks-sidebar-351",
+      "developCandidateBranch": "fix/webhooks-sidebar-351",
+      "masterCandidateBranch": "release/webhooks-sidebar-351",
+      "candidateSha": "e2e6fc6ce2cb9f1a05d0a9f1fd05ec2e4d60ce6c",
+      "developMergeSha": null,
       "masterMergeSha": null,
-      "validationStatus": "staging-automated-passed-master-ci-pending",
+      "validationStatus": "candidate-ci-staging-pending",
       "masterCandidateSha": null,
-      "masterPullRequest": 1214,
-      "stagingRunId": 47830727013,
+      "masterPullRequest": null,
+      "stagingRunId": null,
       "observedDevelopVersion": "3.5.0",
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.4.1",
       "observedVersion": "3.1.3",
-      "developPullRequest": 1213
+      "developPullRequest": 1215
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -85,25 +85,25 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.5.0",
-      "previousVersion": "3.4.1",
-      "mergeState": "develop-merged-master-candidate",
+      "version": "3.5.1",
+      "previousVersion": "3.5.0",
+      "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "release/user-system-access-350-master",
-      "developCandidateBranch": "feature/user-system-access-20261207",
-      "masterCandidateBranch": "release/user-system-access-350-master",
-      "candidateSha": "27b58750e94c42a6b891307a8651953a6bba3b7d",
-      "developMergeSha": "5c96b2a7f9623462a9742cee13a519ec3e4ef905",
+      "candidateBranch": "release/webhooks-sidebar-351",
+      "developCandidateBranch": "fix/webhooks-sidebar-351",
+      "masterCandidateBranch": "release/webhooks-sidebar-351",
+      "candidateSha": "0edf64f6de916cb9a9eeb40a26da191e9885f847",
+      "developMergeSha": null,
       "masterMergeSha": null,
-      "validationStatus": "staging-automated-passed-master-ci-pending",
-      "masterCandidateSha": "27b58750e94c42a6b891307a8651953a6bba3b7d",
-      "masterPullRequest": 1449,
-      "stagingRunId": 47830964752,
+      "validationStatus": "candidate-ci-staging-pending",
+      "masterCandidateSha": "ad2fa9b12dcc5bc3b1447dcd1d0ad6586c55b5ea",
+      "masterPullRequest": 1453,
+      "stagingRunId": null,
       "observedDevelopVersion": "3.5.0",
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.4.1",
       "observedVersion": "3.1.3",
-      "developPullRequest": 1448
+      "developPullRequest": 1450
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -485,106 +485,28 @@
       "stagingWorkflowSeconds": null
     }
   ],
-  "policyCheck": "pending-master-ci",
-  "mergeState": "develop-merged-master-candidate",
-  "productionDeploymentAuthorized": false,
+  "policyCheck": "pending",
+  "mergeState": "intermediate-only",
+  "productionDeploymentAuthorized": true,
   "blockers": [
-    "Master candidate CI pending. Authenticated cross-system staging browser/email validation not verified; Cloud/X4 configured access URLs not available."
+    "Staging deployment and candidate checks required before master; Web master version synchronization requires System master first. Authenticated browser verification pending."
   ],
   "validationEvidence": {
-    "candidateCi": "develop-passed",
-    "stagingRuntimeVerified": true,
-    "authenticatedBrowserEndToEndVerified": false,
-    "stagingRuns": {
-      "DholeSystem": [
-        47830727013,
-        47830726936
-      ],
-      "DholeAuthService": [
-        47830738680
-      ],
-      "DholeNotificationsService": [
-        47830750810
-      ],
-      "DholeApiGateway": [
-        47830953275
-      ],
-      "DholeWeb": [
-        47830964752
-      ],
-      "GalagoWeb": [
-        47830974556
-      ]
-    },
-    "masterCandidateCi": {
-      "DholeSystem": [
-        47833573053,
-        47833573066
-      ],
-      "DholeApiGateway": [
-        47833617070,
-        47833617227
-      ],
-      "DholeNotificationsService": [
-        47833611095,
-        47833611339,
-        47833611184,
-        47833611227
-      ],
-      "DholeWeb": [
-        47833622680,
-        47833622676,
-        47833622599,
-        47833622841,
-        47833622568,
-        47833622570
-      ],
-      "GalagoWeb": [
-        47833633769
-      ],
-      "DholeAuthService": [
-        47833892790,
-        47833892745,
-        47833892646
-      ]
-    },
-    "masterCandidateCiStatus": "five passed, Auth recompilation pending"
+    "candidateCi": "pending",
+    "stagingRuntimeVerified": false,
+    "authenticatedBrowserEndToEndVerified": false
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeAuthService",
-    "DholeWeb",
-    "GalagoWeb",
-    "DholeNotificationsService",
-    "DholeApiGateway"
+    "DholeWeb"
   ],
   "changes": [
-    "Per-account system access, persisted preferences administration, system-specific first-login flow and shared corporate credential email. Preserve production-only component baselines and existing Auth outbox mechanism."
+    "Discover Webhooks under existing APIs menu; protect actual data and actions by explicit webhook scopes."
   ],
   "stagingValidation": {
-    "status": "automated-deployment-and-smoke-passed",
-    "verified": true,
-    "evidence": {
-      "DholeSystem": [
-        47830727013,
-        47830726936
-      ],
-      "DholeAuthService": [
-        47830738680
-      ],
-      "DholeNotificationsService": [
-        47830750810
-      ],
-      "DholeApiGateway": [
-        47830953275
-      ],
-      "DholeWeb": [
-        47830964752
-      ],
-      "GalagoWeb": [
-        47830974556
-      ]
-    }
+    "status": "pending",
+    "verified": false,
+    "evidence": null
   },
   "f6F7F8": {
     "status": "pending"
@@ -1063,7 +985,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Scoped webhook administrative access correction; no carrier activation.",
+  "releaseSummary": "Webhooks sidebar visibility correction; prior system access release preserved in priorSystemAccessCandidate.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -12998,5 +12920,264 @@
     "authenticatedBrowserEndToEndVerified": false,
     "productionVerified": false,
     "masterAdaptation": "Preserve existing Auth production Outbox and frontend production test list; exact release changes only.; retained staging realtime-access endpoint and added the required persistence namespace in production Auth."
+  },
+  "priorSystemAccessCandidate": {
+    "releaseId": "DH-20261207-USER-SYSTEM-ACCESS-350",
+    "ecosystemVersion": "3.5.0",
+    "status": "candidate-master-ci-pending",
+    "releaseComponents": [
+      "DholeSystem",
+      "DholeAuthService",
+      "DholeWeb",
+      "GalagoWeb",
+      "DholeNotificationsService",
+      "DholeApiGateway"
+    ],
+    "changes": [
+      "Per-account system access, persisted preferences administration, system-specific first-login flow and shared corporate credential email. Preserve production-only component baselines and existing Auth outbox mechanism."
+    ],
+    "blockers": [
+      "Master candidate CI pending. Authenticated cross-system staging browser/email validation not verified; Cloud/X4 configured access URLs not available."
+    ],
+    "validationEvidence": {
+      "candidateCi": "develop-passed",
+      "stagingRuntimeVerified": true,
+      "authenticatedBrowserEndToEndVerified": false,
+      "stagingRuns": {
+        "DholeSystem": [
+          47830727013,
+          47830726936
+        ],
+        "DholeAuthService": [
+          47830738680
+        ],
+        "DholeNotificationsService": [
+          47830750810
+        ],
+        "DholeApiGateway": [
+          47830953275
+        ],
+        "DholeWeb": [
+          47830964752
+        ],
+        "GalagoWeb": [
+          47830974556
+        ]
+      },
+      "masterCandidateCi": {
+        "DholeSystem": [
+          47833573053,
+          47833573066
+        ],
+        "DholeApiGateway": [
+          47833617070,
+          47833617227
+        ],
+        "DholeNotificationsService": [
+          47833611095,
+          47833611339,
+          47833611184,
+          47833611227
+        ],
+        "DholeWeb": [
+          47833622680,
+          47833622676,
+          47833622599,
+          47833622841,
+          47833622568,
+          47833622570
+        ],
+        "GalagoWeb": [
+          47833633769
+        ],
+        "DholeAuthService": [
+          47833892790,
+          47833892745,
+          47833892646
+        ]
+      },
+      "masterCandidateCiStatus": "five passed, Auth recompilation pending"
+    },
+    "stagingValidation": {
+      "status": "automated-deployment-and-smoke-passed",
+      "verified": true,
+      "evidence": {
+        "DholeSystem": [
+          47830727013,
+          47830726936
+        ],
+        "DholeAuthService": [
+          47830738680
+        ],
+        "DholeNotificationsService": [
+          47830750810
+        ],
+        "DholeApiGateway": [
+          47830953275
+        ],
+        "DholeWeb": [
+          47830964752
+        ],
+        "GalagoWeb": [
+          47830974556
+        ]
+      }
+    },
+    "productionDeployment": {
+      "status": "not-started"
+    },
+    "components": [
+      {
+        "repository": "CustomCodeCR/DholeSystem",
+        "component": "DholeSystem",
+        "version": "3.5.1",
+        "previousVersion": "3.5.0",
+        "mergeState": "intermediate-only",
+        "versionVerified": false,
+        "candidateBranch": "release/webhooks-sidebar-351",
+        "developCandidateBranch": "fix/webhooks-sidebar-351",
+        "masterCandidateBranch": "release/webhooks-sidebar-351",
+        "candidateSha": "e2e6fc6ce2cb9f1a05d0a9f1fd05ec2e4d60ce6c",
+        "developMergeSha": null,
+        "masterMergeSha": null,
+        "validationStatus": "candidate-ci-staging-pending",
+        "masterCandidateSha": null,
+        "masterPullRequest": null,
+        "stagingRunId": null,
+        "observedDevelopVersion": "3.5.0",
+        "stagingWorkflowSeconds": null,
+        "observedMasterVersion": "3.4.1",
+        "observedVersion": "3.1.3",
+        "developPullRequest": 1215
+      },
+      {
+        "repository": "CustomCodeCR/DholeApiGateway",
+        "component": "DholeApiGateway",
+        "version": "1.17.0",
+        "previousVersion": "1.16.0",
+        "mergeState": "develop-merged-master-candidate",
+        "versionVerified": false,
+        "candidateBranch": "release/user-system-access-350-master",
+        "masterCandidateBranch": "release/user-system-access-350-master",
+        "candidateSha": "c6e2813a8de6584dbe784c5d4e38a15169fab0fe",
+        "masterMergeSha": null,
+        "developCandidateBranch": "feature/user-system-access-20261207",
+        "developMergeSha": "1167e9c5296effb31384a42f51473668b02d29d6",
+        "validationStatus": "staging-automated-passed-master-ci-pending",
+        "masterCandidateSha": "c6e2813a8de6584dbe784c5d4e38a15169fab0fe",
+        "masterPullRequest": 96,
+        "observedMasterVersion": "1.16.0",
+        "stagingRunId": 47830953275,
+        "stagingWorkflowSeconds": null,
+        "observedDevelopVersion": "1.17.0",
+        "developPullRequest": 95,
+        "observedVersion": "1.15.4",
+        "productionRunId": 47689951235
+      },
+      {
+        "repository": "CustomCodeCR/DholeAuthService",
+        "component": "DholeAuthService",
+        "version": "2.3.0",
+        "previousVersion": "2.2.1",
+        "mergeState": "develop-merged-master-candidate",
+        "versionVerified": false,
+        "candidateBranch": "release/user-system-access-350-master",
+        "masterCandidateBranch": "release/user-system-access-350-master",
+        "candidateSha": "ff45b05a6beadfbd9dbf025b6a7a7261f3253591",
+        "masterMergeSha": null,
+        "developCandidateBranch": "feature/user-system-access-20261207",
+        "developMergeSha": "b773f4b31d2dff7ed193f10ff4e13ac45a7f3894",
+        "validationStatus": "staging-automated-passed-master-ci-pending",
+        "masterCandidateSha": "ff45b05a6beadfbd9dbf025b6a7a7261f3253591",
+        "masterPullRequest": 121,
+        "observedMasterVersion": "2.2.1",
+        "stagingRunId": 47830738680,
+        "stagingWorkflowSeconds": null,
+        "observedDevelopVersion": "2.3.0",
+        "developPullRequest": 120,
+        "observedVersion": "2.0.1"
+      },
+      {
+        "repository": "CustomCodeCR/DholeWeb",
+        "component": "DholeWeb",
+        "version": "3.5.1",
+        "previousVersion": "3.5.0",
+        "mergeState": "intermediate-only",
+        "versionVerified": false,
+        "candidateBranch": "release/webhooks-sidebar-351",
+        "developCandidateBranch": "fix/webhooks-sidebar-351",
+        "masterCandidateBranch": "release/webhooks-sidebar-351",
+        "candidateSha": "0edf64f6de916cb9a9eeb40a26da191e9885f847",
+        "developMergeSha": null,
+        "masterMergeSha": null,
+        "validationStatus": "candidate-ci-staging-pending",
+        "masterCandidateSha": "ad2fa9b12dcc5bc3b1447dcd1d0ad6586c55b5ea",
+        "masterPullRequest": 1453,
+        "stagingRunId": null,
+        "observedDevelopVersion": "3.5.0",
+        "stagingWorkflowSeconds": null,
+        "observedMasterVersion": "3.4.1",
+        "observedVersion": "3.1.3",
+        "developPullRequest": 1450
+      },
+      {
+        "repository": "CustomCodeCR/DholeNotificationsService",
+        "component": "DholeNotificationsService",
+        "version": "1.12.0",
+        "previousVersion": "1.11.1",
+        "mergeState": "develop-merged-master-candidate",
+        "versionVerified": false,
+        "candidateBranch": "release/user-system-access-350-master",
+        "masterCandidateBranch": "release/user-system-access-350-master",
+        "candidateSha": "c4245fb929f8881e4742877d3046587a56aa77d8",
+        "masterMergeSha": null,
+        "developCandidateBranch": "feature/user-system-access-20261207",
+        "developMergeSha": "0ebb106b031195b607679555e58367fac6ca8936",
+        "validationStatus": "staging-automated-passed-master-ci-pending",
+        "masterCandidateSha": "c4245fb929f8881e4742877d3046587a56aa77d8",
+        "masterPullRequest": 44,
+        "observedMasterVersion": "1.11.1",
+        "stagingRunId": 47830750810,
+        "stagingWorkflowSeconds": null,
+        "observedDevelopVersion": "1.12.0",
+        "developPullRequest": 43,
+        "observedVersion": "1.11.1"
+      },
+      {
+        "repository": "CustomCodeCR/GalagoWeb",
+        "component": "GalagoWeb",
+        "version": "0.10.0",
+        "previousVersion": "0.9.1",
+        "observedMasterVersion": "0.9.1",
+        "observedDevelopVersion": "0.10.0",
+        "mergeState": "develop-merged-master-candidate",
+        "candidateBranch": "release/user-system-access-350-master",
+        "masterCandidateBranch": "release/user-system-access-350-master",
+        "candidateSha": "b074f545cc9be828d2b70aeba02e2f24177c547a",
+        "developMergeSha": "2bd481c850a04d3ad88f124f8eddf3ef504048e9",
+        "masterMergeSha": null,
+        "versionVerified": false,
+        "validationStatus": "staging-automated-passed-master-ci-pending",
+        "stagingRunId": 47830974556,
+        "developCandidateBranch": "feature/user-system-access-20261207",
+        "stagingWorkflowSeconds": null,
+        "masterCandidateSha": "b074f545cc9be828d2b70aeba02e2f24177c547a",
+        "masterPullRequest": 49,
+        "developPullRequest": 48,
+        "observedVersion": "0.9.1"
+      }
+    ]
+  },
+  "webhooksSidebarRepair": {
+    "discoveryScopes": [
+      "integrations.webhooks.read",
+      "integrations.thirdparty.manage",
+      "dynamics.admin",
+      "dynamics.security.admin"
+    ],
+    "dataReadScope": "integrations.webhooks.read",
+    "dataManageScope": "integrations.webhooks.manage",
+    "unauthorizedRequestsBlocked": true,
+    "authenticatedBrowserVerified": false
   }
 }
