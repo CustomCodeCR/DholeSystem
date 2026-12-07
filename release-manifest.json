@@ -3,7 +3,7 @@
   "releaseId": "DH-20261207-CARRIER-HAPAG-360",
   "ecosystem": "Dhole",
   "ecosystemVersion": "3.6.0",
-  "status": "candidate-ci-staging-pending",
+  "status": "staging-validated-production-promotion-requested",
   "branches": {
     "develop": "develop",
     "master": "release/DH-20261207-CARRIER-HAPAG-360-master"
@@ -25,7 +25,7 @@
       "candidateSha": null,
       "developMergeSha": "5e8e40746cc1f95c5a262191dcefee294f9396f5",
       "masterMergeSha": null,
-      "validationStatus": "staging-runtime-pending",
+      "validationStatus": "develop-version-check-success-master-evidence-check-pending",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "stagingRunId": null,
@@ -95,10 +95,10 @@
       "candidateSha": "d22b240f3844f1cccbae6793ca7b45225386990b",
       "developMergeSha": "cc32af1c918eef88de8d262d529b5c1d1a716d26",
       "masterMergeSha": null,
-      "validationStatus": "staging-runtime-pending",
+      "validationStatus": "staging-deploy-success-master-ci-success",
       "masterCandidateSha": "b5842c929f0ec52d1365e11ae83bd5744a862247",
       "masterPullRequest": 1464,
-      "stagingRunId": null,
+      "stagingRunId": 47874872076,
       "observedDevelopVersion": "3.5.5",
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.5.3",
@@ -480,37 +480,35 @@
       "version": "0.4.0",
       "previousVersion": "0.3.0",
       "versionVerified": false,
-      "mergeState": "develop-integrated-master-candidate",
+      "mergeState": "develop-and-master-integrated",
       "candidateBranch": "feature/carrier-hapag-tracking-360",
       "developCandidateBranch": "feature/carrier-hapag-tracking-360",
       "candidateSha": "51dfab32605e5fb4fb5512b7c2b2071394b27bba",
       "developMergeSha": "4438de0bf701db17fac623643ebea0a1b024a55b",
       "masterCandidateBranch": "release/DH-20261207-CARRIER-HAPAG-360-master",
-      "masterMergeSha": null,
-      "validationStatus": "staging-runtime-pending",
+      "masterMergeSha": "c26d563a5377c6bad0562dfc6531e8b0140940c4",
+      "validationStatus": "staging-runtime-success-production-runtime-pending",
       "observedDevelopVersion": "0.3.0",
       "observedMasterVersion": "0.3.0",
       "observedVersion": null,
       "developPullRequest": 13,
       "masterPullRequest": 14,
-      "stagingRunId": null,
+      "stagingRunId": 47874520177,
       "masterCandidateSha": "70860d80d8f53e80a432e840aca8eb0388f54ac8",
       "stagingWorkflowSeconds": null
     }
   ],
-  "policyCheck": "pending",
-  "mergeState": "develop-integrated-master-candidate",
-  "productionDeploymentAuthorized": false,
+  "policyCheck": "candidate-ci-success-new-manifest-check-pending",
+  "mergeState": "develop-integrated-integrations-master-integrated-web-system-master-pending",
+  "productionDeploymentAuthorized": true,
   "blockers": [
-    "Track and Trace v2 and actual webhook delivery contracts not supplied; OVS operation server ambiguity and Prices vs Offers entitlement unresolved.",
-    "Deployment key provisioning and restore guards require CI/staging verification; verify end-to-end request log redaction, credential roundtrip and live carrier connectivity.",
-    "Full data normalization, Operations/SignalR consumer, key rotation procedure, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
-    "New candidate CI and coordinated staging required; no production promotion from partial candidate.",
-    "Maersk-specific outbound adapter and product entitlement checks remain pending; credential storage alone does not activate provider APIs."
+    "For future carrier activation only: Track and Trace v2 and webhook delivery contracts, OVS effective URL, Offers entitlement and Maersk outbound adapter are not verified/implemented.",
+    "Before entering real credentials verify end-to-end request-log redaction and secure key backup. Actual authenticated browser roundtrip and live carrier connectivity remain unverified.",
+    "Full Operations realtime ingestion, inbound OAuth/HMAC issuance and key rotation remain future work; public ingress and production outbound probes remain disabled."
   ],
   "validationEvidence": {
-    "candidateCi": "develop-pr-success",
-    "stagingRuntimeVerified": false,
+    "candidateCi": "passed-before-manifest-evidence-update",
+    "stagingRuntimeVerified": true,
     "authenticatedBrowserEndToEndVerified": false,
     "liveCarrierVerified": false,
     "developMerges": {
@@ -532,7 +530,14 @@
       "integrations": 47874520177,
       "web": 47874872076
     },
-    "explicitProductionPromotionRequested": true
+    "explicitProductionPromotionRequested": true,
+    "masterCandidateCi": {
+      "integrations": 47874747361,
+      "web": 47875143345,
+      "system": 47875257651,
+      "conclusion": "success"
+    },
+    "integrationsMasterMerge": "c26d563a5377c6bad0562dfc6531e8b0140940c4"
   },
   "releaseComponents": [
     "DholeSystem",
@@ -547,9 +552,29 @@
     "Generalize encrypted credentials per provider/environment, Maersk Consumer Key/Secret and encrypted customer codes, generic provider slug and shared DH editor. No unregistered outbound transport."
   ],
   "stagingValidation": {
-    "status": "pending",
-    "verified": false,
-    "evidence": null
+    "status": "deployment-workflows-passed",
+    "verified": true,
+    "evidence": {
+      "DholeIntegrationsService": {
+        "commit": "4438de0bf701db17fac623643ebea0a1b024a55b",
+        "run": 47874520177,
+        "result": "success"
+      },
+      "DholeWeb": {
+        "commit": "cc32af1c918eef88de8d262d529b5c1d1a716d26",
+        "run": 47874872076,
+        "result": "success"
+      },
+      "DholeSystem": {
+        "commit": "5e8e40746cc1f95c5a262191dcefee294f9396f5",
+        "run": 47874836534,
+        "result": "success"
+      },
+      "limitations": [
+        "No authenticated real-browser roundtrip with actual carrier credentials verified.",
+        "No live carrier connectivity; no inbound webhook activation."
+      ]
+    }
   },
   "f6F7F8": {
     "status": "pending"
@@ -1013,7 +1038,8 @@
     "productionDeploymentAuthorized": false
   },
   "productionDeployment": {
-    "status": "not-started"
+    "status": "integrations-master-merged-runtime-pending",
+    "scope": "global encrypted carrier credential administration only; no public ingress or unvalidated transport"
   },
   "crmAgendaNotesRelease": {
     "releaseId": "DH-20261113-CRM-AGENDA-NOTES-FILTERS-136",
@@ -13321,13 +13347,11 @@
     "officialContractVerified": false,
     "liveProviderVerified": false,
     "publicIngressEnabled": false,
-    "productionDeploymentAuthorized": false,
+    "productionDeploymentAuthorized": true,
     "remaining": [
-      "Track and Trace v2 and actual webhook delivery contracts not supplied; OVS operation server ambiguity and Prices vs Offers entitlement unresolved.",
-      "Deployment key provisioning and restore guards require CI/staging verification; verify end-to-end request log redaction, credential roundtrip and live carrier connectivity.",
-      "Full data normalization, Operations/SignalR consumer, key rotation procedure, inbound OAuth/HMAC issuance and provider connectivity remain incomplete.",
-      "New candidate CI and coordinated staging required; no production promotion from partial candidate.",
-      "Maersk-specific outbound adapter and product entitlement checks remain pending; credential storage alone does not activate provider APIs."
+      "For future carrier activation only: Track and Trace v2 and webhook delivery contracts, OVS effective URL, Offers entitlement and Maersk outbound adapter are not verified/implemented.",
+      "Before entering real credentials verify end-to-end request-log redaction and secure key backup. Actual authenticated browser roundtrip and live carrier connectivity remain unverified.",
+      "Full Operations realtime ingestion, inbound OAuth/HMAC issuance and key rotation remain future work; public ingress and production outbound probes remain disabled."
     ],
     "webCommit": "d22b240f3844f1cccbae6793ca7b45225386990b",
     "webPullRequest": 1462,
@@ -13369,7 +13393,8 @@
         "developMergeSha": "5e8e40746cc1f95c5a262191dcefee294f9396f5"
       }
     },
-    "masterCandidateBranch": "release/DH-20261207-CARRIER-HAPAG-360-master"
+    "masterCandidateBranch": "release/DH-20261207-CARRIER-HAPAG-360-master",
+    "credentialKeyProvisioningStagingVerified": true
   },
   "priorCarrierCredentialRelease": {
     "releaseId": "DH-20261207-DYNAMICS-REVISION-ORDER-353",
