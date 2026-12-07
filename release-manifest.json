@@ -33,7 +33,7 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 1235
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -67,7 +67,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/operations-workflow-2027",
       "developCandidateBranch": "feature/operations-workflow-2027",
-      "candidateSha": "751d2b5dcbb5eb61c4584fef2783e80e81748128",
+      "candidateSha": "cd61d459659cfd657b0c8b3e1c47122d6bf310e0",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -79,7 +79,7 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 123
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -90,7 +90,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-workflow-2027",
       "developCandidateBranch": "feature/operations-workflow-2027",
-      "candidateSha": "ea5df54227ddf25a2239ef826527bb395fa1784c",
+      "candidateSha": "9961ebfce83c9006289ab17082722b87c65de10b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -102,7 +102,7 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 1470
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -194,7 +194,7 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 466
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -389,7 +389,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-workflow-2027",
       "developCandidateBranch": "feature/operations-workflow-2027",
-      "candidateSha": "1cf53b4a9a1f2ad3bfa5c50771f3dea4e7f0b563",
+      "candidateSha": "bc7e282a598af4e907205a814a1b5c05b28a27fb",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -401,7 +401,7 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 136
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -500,8 +500,11 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Partial scope: actual user memberships, full stage routing, regional consolidation, destination execution, financial closure and cross-service consumer integration remain pending.",
-    "CI, authenticated staging and realtime validation required; earlier destination preview remains gated."
+    "Latest candidate compilation, unit/integration, TypeScript/lint and realtime validation not verified",
+    "Initial Auth, Web, Pricing and System workflow runs reported startup_failure with no jobs",
+    "Authenticated staging, migrations and feature enablement not validated",
+    "Staff identities and authorized team memberships not provisioned; portfolios, substitutes and ambiguous coverage require business configuration",
+    "Multimodal visual itinerary planner, full inventory/corporate workflows, SLA reporting and accounting integration remain incomplete"
   ],
   "validationEvidence": {
     "candidateCi": "pending",
@@ -518,9 +521,12 @@
     "DholeSystem"
   ],
   "changes": [
-    "Add country-scoped destination catalogs and membership sync for Colombia and Curaçao; preserve existing country queues.",
-    "Reuse existing Origin pools for manual Mexico FTL/LTL; initialize Transit assignment rule without overwriting existing rules.",
-    "Expose corresponding team labels in Web; add explicit-scope company-bound Pricing review status endpoint without commercial writes."
+    "2027 origin coverage policy and expanded local/regional team catalog",
+    "Country-specific destination scopes and independent operational/financial leadership approval scopes",
+    "Opt-in stage preparation, durable assignment receipts, chronological actuals and per-leg destination/documentation completion",
+    "Finance queue transition and versioned dual-approval closure with distinct actors and evidence",
+    "DH-based preparation, direct itinerary, actuals, destination, documentation and closure forms",
+    "Scoped commercial review read model"
   ],
   "stagingValidation": {
     "status": "pending",
@@ -1005,7 +1011,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Operations 2027 partial candidate: initial team catalog and routing",
+  "releaseSummary": "Operations 2027 coordinated partial candidate: stage execution, role-based assignment and dual closure; not integrated or runtime validated.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -31689,6 +31695,31 @@
     },
     "productionDeploymentAuthorized": false,
     "fullImplementation": false,
-    "teamMembershipProvisioned": false
+    "teamMembershipProvisioned": false,
+    "implementedScope": [
+      "2027 origin coverage policy and expanded local/regional team catalog",
+      "Country-specific destination scopes and independent operational/financial leadership approval scopes",
+      "Opt-in stage preparation, durable assignment receipts, chronological actuals and per-leg destination/documentation completion",
+      "Finance queue transition and versioned dual-approval closure with distinct actors and evidence",
+      "DH-based preparation, direct itinerary, actuals, destination, documentation and closure forms",
+      "Scoped commercial review read model"
+    ],
+    "pending": [
+      "Latest candidate compilation, unit/integration, TypeScript/lint and realtime validation not verified",
+      "Initial Auth, Web, Pricing and System workflow runs reported startup_failure with no jobs",
+      "Authenticated staging, migrations and feature enablement not validated",
+      "Staff identities and authorized team memberships not provisioned; portfolios, substitutes and ambiguous coverage require business configuration",
+      "Multimodal visual itinerary planner, full inventory/corporate workflows, SLA reporting and accounting integration remain incomplete"
+    ],
+    "executionFlags": {
+      "operationsWorkflow2027Enabled": false,
+      "operationsClosureEnabled": false
+    },
+    "priorOperationsCi": {
+      "sha": "1cf53b4a9a1f2ad3bfa5c50771f3dea4e7f0b563",
+      "runId": 47899896706,
+      "conclusion": "success",
+      "appliesToLatestCandidate": false
+    }
   }
 }
