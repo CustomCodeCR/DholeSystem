@@ -1,3 +1,7 @@
+## [3.12.1] - 2026-12-07
+
+- Coordinate OAuth proxy repair: Gateway 1.18.3, Integrations 0.6.1, Web 3.12.1. Direct/public staging diagnostics; no security bypass or production authorization. CI and staging pending.
+
 ## [3.12.0] - 2026-12-07
 
 - Coordinate carrier endpoint explorer Web 3.12.0, Integrations 0.6.0 and Gateway 1.18.2. Staging-only allowlisted queries and diagnostics; prior OAuth restrictions retained. CI and runtime validation pending. No production authorization.
