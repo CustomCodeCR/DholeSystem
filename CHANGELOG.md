@@ -1,3 +1,7 @@
+## [3.11.0] - 2026-12-07
+
+- Coordinated candidate manifest for inbound OAuth 2.0 webhooks: Web 3.11.0, Gateway 1.18.0, Integrations 0.5.0. No production authorization; CI/staging pending.
+
 ## [3.10.0] - 2026-12-07 · DH-20261207-OPERATIONS-2027-3100
 
 - MINOR (partial candidate): record coordinated first-slice Operations, Auth, Web and Pricing versions; preserve prior manifest baseline and unchanged component versions. Explicitly prohibit production promotion pending completion and authenticated staging validation.
