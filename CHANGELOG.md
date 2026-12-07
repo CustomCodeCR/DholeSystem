@@ -1,3 +1,7 @@
+## [3.5.0] - 2026-12-07 (candidate)
+
+- Coordinate Auth user system grants and saved profile administration, ERP and Courier sign-in/first-password flow, Gateway authorization checks and corporate Notifications email. Keep the 21-component registry and existing release protections. Pending CI and staging; no production validation claimed.
+
 ## [3.4.1] - 2026-12-07
 
 - Coordinate administrator Webhooks scope repair and stale session refresh. Reinstall existing, unchanged production observer; verify two fresh Gateway snapshots with 17 online workers and Redis access. Long-term observer persistence and authenticated browser verification remain pending.
