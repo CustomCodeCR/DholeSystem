@@ -1,3 +1,7 @@
+## [3.12.0] - 2026-12-07
+
+- Coordinate carrier endpoint explorer Web 3.12.0, Integrations 0.6.0 and Gateway 1.18.2. Staging-only allowlisted queries and diagnostics; prior OAuth restrictions retained. CI and runtime validation pending. No production authorization.
+
 ## [3.11.0] - 2026-12-07
 
 - Coordinated OAuth 2.0 staging-only release candidate: Web 3.11.0, Gateway 1.18.1, Integrations 0.5.1. Retain IDTRA 3.10.1 baseline and production disabled. CI/staging verification pending.
