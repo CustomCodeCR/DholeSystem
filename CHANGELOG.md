@@ -1,3 +1,10 @@
+## [3.10.0] - 2026-12-07 · DH-20261207-OPERATIONS-2027-3100
+
+- MINOR (partial candidate): record coordinated first-slice Operations, Auth, Web and Pricing versions; preserve prior manifest baseline and unchanged component versions. Explicitly prohibit production promotion pending completion and authenticated staging validation.
+- Expand the candidate with 2027 origin routing, country-scoped destination execution, durable stage assignments, actual transit milestones, documentation/finance handoff, independently attested dual closure and DH forms. Record exact component candidate SHAs and PRs. Keep execution opt-in and block promotion until full scope, staff configuration, CI and authenticated staging are validated.
+- Record Pricing candidate CI recovery with direct branch triggers, preserving continuity and build tests. No successful validation claimed.
+- Align the candidate status with the existing manifest gate; record successful Auth/Pricing CI and corrected Operations/Web candidate SHAs. Retain incomplete-scope and staging blockers, and all fail-closed runtime flags.
+
 ## [3.9.0] - 2026-12-07 (partial candidate)
 
 - Registra la consulta anticipada de Destino en DholeWeb; conserva ACL y restricciones de activación de la etapa. Formularios operativos, validación global, CI y staging pendientes. Sin autorización de producción.
