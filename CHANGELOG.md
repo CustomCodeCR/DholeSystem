@@ -1,3 +1,19 @@
+## [3.6.0] - 2026-12-07 (partial candidate)
+
+- Register shared carrier credential management for Maersk, Hapag-Lloyd and future provider slugs, encrypted optional customer codes and provider-specific adapter guard. No carrier environment secrets or unregistered transport; new CI and staging pending.
+
+- Register deployment-time isolated credential key volume initialization and restore guards; no manual carrier `.env` entries. Runtime validation pending.
+
+- Register encrypted database carrier credentials and DH write-only administration. Separate mounted key, audit and optimistic rotation; no carrier environment secrets. New CI and key provisioning required; ingress unchanged.
+
+- Register staging-only Hapag-Lloyd connectivity probe and DH UI, server-held credentials, persistent rolling Tryout quota and fixed outbound host. No public ingress or production carrier activation. New CI, live connection, full normalization and realtime remain pending.
+
+- Register contract-derived Commercial Schedules request factories and synchronize DholeWeb 3.6.0 metadata. Tracking and webhook contract verification, runtime transport, credentials, quota enforcement, UI and staging remain pending.
+
+- Register the preliminary Hapag-Lloyd Track and Trace request adapter 0.4.0; official contract verification, transport, UI, carrier webhook authentication, live connectivity and staging remain blocked. No production promotion or ingress activation.
+
+- Prepare coordinated production backport after staging validation; retain unrelated master component versions.
+
 ## [3.5.3] - 2026-12-07
 
 - Selective master promotion of the validated Dynamics revision-order patch (Pricing 1.35.40) and Web 3.5.3 metadata. Staging workflows 47850132931 and 47850169162 succeeded. Preserve all unrelated master component versions; master CI and live QUO verification pending.
