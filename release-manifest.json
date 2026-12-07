@@ -33,7 +33,7 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 1213
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -44,7 +44,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/user-system-access-20261207",
       "developCandidateBranch": "feature/user-system-access-20261207",
-      "candidateSha": "fcd0d6bd3a381888e62a44bba57f57fddbda9aef",
+      "candidateSha": "9c502c7c8746a6d16629dfda9c43647c5322a9da",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -503,9 +503,37 @@
     "All candidate CI and coordinated staging validation required; Cloud/X4 access URLs not configured/verified; verify authorization and realtime session revocation across systems."
   ],
   "validationEvidence": {
-    "candidateCi": "pending",
+    "candidateCi": "partial",
     "stagingRuntimeVerified": false,
-    "authenticatedBrowserEndToEndVerified": false
+    "authenticatedBrowserEndToEndVerified": false,
+    "ciRuns": {
+      "DholeAuthService": [
+        47829862995,
+        47829862880,
+        47829862847
+      ],
+      "DholeWeb": [
+        47829386044,
+        47829386021,
+        47829386206
+      ],
+      "GalagoWeb": [
+        47829475237
+      ],
+      "DholeNotificationsService": [
+        47829640310,
+        47829640361
+      ],
+      "DholeApiGateway": [
+        47830402526,
+        47830402558
+      ],
+      "DholeSystem": [
+        47830291159,
+        47830291342
+      ]
+    },
+    "note": "Gateway final CI and authenticated cross-system staging validation remain pending; staging workflow success alone does not prove the new functionality."
   },
   "releaseComponents": [
     "DholeSystem",
