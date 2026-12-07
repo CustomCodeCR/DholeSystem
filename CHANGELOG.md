@@ -1,3 +1,7 @@
+## [3.5.1] - 2026-12-07 (candidate)
+
+- Coordinate the ERP/Courier native credential submission hotfix; maintain existing Auth permission and password checks. Pending CI and staging validation.
+
 ## [3.5.0] - 2026-12-07 (candidate)
 
 - Promote coordinated system access, profile preferences and corporate credentials email from develop; preserve unrelated production component versions. Staging deployment and smoke checks passed; master candidate CI and authenticated functional validation remain pending.
