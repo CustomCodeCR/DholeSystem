@@ -84,17 +84,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.5.4",
+      "version": "3.6.0",
       "previousVersion": "3.5.4",
-      "mergeState": "not-modified-by-this-release",
+      "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "feature/carrier-hapag-tracking-360",
+      "developCandidateBranch": "feature/carrier-hapag-tracking-360",
+      "candidateSha": "07c33292dd7081dfa78af8fd9d9df06f73232f30",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-registry-baseline-not-revalidated",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "3.5.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -102,7 +102,7 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 1462
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -481,7 +481,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/carrier-hapag-tracking-360",
       "developCandidateBranch": "feature/carrier-hapag-tracking-360",
-      "candidateSha": "6f72f66a8a40b5fa4d38e38f3101f02b77d15853",
+      "candidateSha": "da8a832b507eeb89c188285b7ec9b99c77109149",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -500,10 +500,10 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Official subscribed Hapag-Lloyd OpenAPI, actual Tryout limits and authorized staging connectivity are unverified.",
-    "Outbound transport and secure credential lifecycle, schedules and DH UI are incomplete.",
+    "Track and Trace v2 and webhook delivery contracts not supplied; actual entitlements and staging connectivity unverified.",
+    "Outbound transport, distributed quota enforcement, secure credentials, full schedule integration and DH UI incomplete.",
     "Inbound OAuth issuance, public ingress, provider connectivity and authorized Operations/SignalR delivery remain incomplete.",
-    "Candidate CI and coordinated staging required; no production promotion from this partial candidate."
+    "New candidate CI and coordinated staging required; no production promotion from this partial candidate."
   ],
   "validationEvidence": {
     "candidateCi": "pending",
@@ -513,10 +513,12 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeIntegrationsService"
+    "DholeIntegrationsService",
+    "DholeWeb"
   ],
   "changes": [
-    "Preliminary restricted Hapag-Lloyd Track and Trace request adapter only; no network registration, credential issuance or ingress activation."
+    "Preliminary tracking request factory and contract-derived Commercial Schedules route and vessel request factories; no runtime transport, public ingress or UI changes.",
+    "Synchronize Web metadata with global 3.6.0."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -29994,17 +29996,26 @@
   },
   "carrierHapagTrackingCandidate": {
     "releaseId": "DH-20261207-CARRIER-HAPAG-360",
-    "serviceCommit": "6f72f66a8a40b5fa4d38e38f3101f02b77d15853",
+    "serviceCommit": "da8a832b507eeb89c188285b7ec9b99c77109149",
     "servicePullRequest": 13,
     "officialContractVerified": false,
     "liveProviderVerified": false,
     "publicIngressEnabled": false,
     "productionDeploymentAuthorized": false,
     "remaining": [
-      "Official subscribed Hapag-Lloyd OpenAPI, actual Tryout limits and authorized staging connectivity are unverified.",
-      "Outbound transport and secure credential lifecycle, schedules and DH UI are incomplete.",
+      "Track and Trace v2 and webhook delivery contracts not supplied; actual entitlements and staging connectivity unverified.",
+      "Outbound transport, distributed quota enforcement, secure credentials, full schedule integration and DH UI incomplete.",
       "Inbound OAuth issuance, public ingress, provider connectivity and authorized Operations/SignalR delivery remain incomplete.",
-      "Candidate CI and coordinated staging required; no production promotion from this partial candidate."
+      "New candidate CI and coordinated staging required; no production promotion from this partial candidate."
+    ],
+    "webCommit": "07c33292dd7081dfa78af8fd9d9df06f73232f30",
+    "webPullRequest": 1462,
+    "commercialScheduleContractVerified": true,
+    "trackAndTraceContractVerified": false,
+    "receivedContracts": [
+      "Commercial Schedules 1.0.2 (duplicate identical)",
+      "OVS 3.0.7 (effective server unresolved)",
+      "Prices 2.1.4 (not confirmed Offers v4)"
     ]
   }
 }

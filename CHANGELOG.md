@@ -1,5 +1,7 @@
 ## [3.6.0] - 2026-12-07 (partial candidate)
 
+- Register contract-derived Commercial Schedules request factories and synchronize DholeWeb 3.6.0 metadata. Tracking and webhook contract verification, runtime transport, credentials, quota enforcement, UI and staging remain pending.
+
 - Register the preliminary Hapag-Lloyd Track and Trace request adapter 0.4.0; official contract verification, transport, UI, carrier webhook authentication, live connectivity and staging remain blocked. No production promotion or ingress activation.
 
 ## [3.5.4] - 2026-12-07
