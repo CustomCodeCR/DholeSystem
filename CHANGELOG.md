@@ -1,3 +1,7 @@
+## [3.8.0] - 2026-12-07 (candidate)
+
+- Register coordinated manual ALL IN release, DholeWeb 3.8.0 and DholePricingService 1.36.0. CI, migration, realtime and staging validation pending. No production promotion authorized.
+
 ## [3.7.0] - 2026-12-07 (candidate)
 
 - Register candidate DholeWeb/System 3.7.0 carrier catalog and separated API/webhook screens. IntegrationsService remains unchanged; preserve pending ingress and adapter safety gates. CI and staging pending.
