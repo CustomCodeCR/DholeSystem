@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.14.1] - 2026-12-07
+- Corrección de visibilidad de checklists en etapas futuras y sin equipo asignado. Operations 0.58.1 y Web 3.14.1; staging únicamente.
+
 ## [3.14.0] - 2026-12-07
 - Checklists GCF 2027 de Aperturas, Tránsito y Documentación; DholeOperationsService 0.58.0 y DholeWeb 3.14.0. Candidato de staging, sin autorización de producción.
 
