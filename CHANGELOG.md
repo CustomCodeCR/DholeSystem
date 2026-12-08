@@ -1,3 +1,7 @@
+## [3.17.3] - 2026-12-08
+
+- Release coordinado de fidelidad al diseño aprobado del resumen: DholeWeb y DholeSystem 3.17.3; otros 19 componentes verificados sin cambios. CI y staging pendientes, producción no autorizada.
+
 ## [3.17.2] - 2026-12-08
 
 - Diseño aprobado: resumen bento compacto, checklist de equipo lateral fijo y fases visibles, información esencial directa y accesos específicos a detalles.
