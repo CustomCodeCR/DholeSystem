@@ -1,7 +1,7 @@
 # Changelog
 
 ## [3.15.0] - 2026-12-07
-- DholeOperationsService 0.59.0: autocompletado de checklist departamental con evidencia auditada; DholeWeb 3.14.3 conserva el contrato y la presentación existente. Versiones de los 21 componentes verificadas en develop. Candidato staging, sin autorización de producción.
+- DholeOperationsService 0.59.0: autocompletado de checklist departamental con evidencia auditada; DholeWeb 3.15.0 sincroniza SemVer y conserva el contrato y la presentación existente. Versiones de los 21 componentes verificadas en develop. Candidato staging, sin autorización de producción.
 
 ## [3.14.3] - 2026-12-07
 - Reubicación del checklist departamental debajo del contenido operativo en DholeWeb 3.14.3; accesos directos y supresión de filas duplicadas. Operations 0.58.1 sin cambios; staging únicamente.

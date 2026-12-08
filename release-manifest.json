@@ -84,17 +84,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.14.3",
+      "version": "3.15.0",
       "previousVersion": "3.14.3",
-      "mergeState": "not-modified-by-this-release",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "feature/automatic-department-checklist-3150",
+      "developCandidateBranch": "feature/automatic-department-checklist-3150",
+      "candidateSha": "59e7353488173b6592783005613277d9e67d94f2",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "develop-version-verified-unchanged",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "3.14.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -511,11 +511,13 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeOperationsService"
+    "DholeOperationsService",
+    "DholeWeb"
   ],
   "changes": [
     "Complete generated departmental checklist from audited operational evidence",
-    "Reuse existing collaboration outbox and reconciliation; no frontend contract changes"
+    "Reuse existing collaboration outbox and reconciliation; no frontend contract changes",
+    "Synchronize DholeWeb and DholeSystem shared SemVer without UI changes"
   ],
   "stagingValidation": {
     "status": "pending",
@@ -35505,13 +35507,14 @@
     "versions": {
       "DholeSystem": "3.15.0",
       "DholeOperationsService": "0.59.0",
-      "DholeWeb": "3.14.3"
+      "DholeWeb": "3.15.0"
     },
     "operationsCandidateSha": "5a8015365aff726697324b66076cbf4b106e277d",
     "operationsPullRequest": 140,
     "scope": "Generated rules for Aperturas, Origen, Tránsito and Documentación with exact persisted evidence; existing frontend and realtime contracts reused. No auto-completion for unverified human tasks.",
     "productionAuthorized": false,
     "stagingOnly": true,
-    "rollback": "Revert coordinated PRs; existing completed checklist audit is preserved."
+    "rollback": "Revert coordinated PRs; existing completed checklist audit is preserved.",
+    "webCandidateSha": "59e7353488173b6592783005613277d9e67d94f2"
   }
 }
