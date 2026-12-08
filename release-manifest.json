@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261208-OPERATIONS-CHECKLIST-STABLE-3174",
+  "releaseId": "DH-20261208-OPERATIONS-STAGE-CHECKLIST-3180",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.17.4",
+  "ecosystemVersion": "3.18.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/operations-checklist-stable-realtime-3174",
+    "develop": "feature/operations-stage-checklist-gate-3175",
     "master": null
   },
-  "candidateBranch": "fix/operations-checklist-stable-realtime-3174",
+  "candidateBranch": "feature/operations-stage-checklist-gate-3175",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.17.4",
-      "previousVersion": "3.17.3",
+      "version": "3.18.0",
+      "previousVersion": "3.17.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-checklist-stable-realtime-3174",
-      "developCandidateBranch": "fix/operations-checklist-stable-realtime-3174",
+      "candidateBranch": "feature/operations-stage-checklist-gate-3175",
+      "developCandidateBranch": "feature/operations-stage-checklist-gate-3175",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "3.17.3",
+      "observedDevelopVersion": "3.17.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.0",
-      "observedVersion": "3.17.3",
+      "observedVersion": "3.17.4",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null
@@ -84,22 +84,22 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.17.4",
-      "previousVersion": "3.17.3",
+      "version": "3.18.0",
+      "previousVersion": "3.17.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-checklist-stable-realtime-3174",
-      "developCandidateBranch": "fix/operations-checklist-stable-realtime-3174",
-      "candidateSha": "f28f3d3e3257d934618606d9915c320cb35aaef3",
+      "candidateBranch": "feature/operations-stage-checklist-gate-3175",
+      "developCandidateBranch": "feature/operations-stage-checklist-gate-3175",
+      "candidateSha": "449dddd04311daf25a1f20b99929ce5724de9f87",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "3.17.3",
+      "observedDevelopVersion": "3.17.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.0",
-      "observedVersion": "3.17.3",
+      "observedVersion": "3.17.4",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null
@@ -383,17 +383,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.61.1",
+      "version": "0.62.0",
       "previousVersion": "0.61.1",
-      "mergeState": "not-modified-by-this-release",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "feature/operations-stage-checklist-gate-3175",
+      "developCandidateBranch": "feature/operations-stage-checklist-gate-3175",
+      "candidateSha": "b033f6e6b8e17f830bc26bea397d8e16e9148d6c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "develop-version-verified-unchanged",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "0.61.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -500,7 +500,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Candidate CI and authenticated staging verification pending"
+    "Candidate CI, integration and authenticated staging verification pending"
   ],
   "validationEvidence": {
     "candidateCi": "pending",
@@ -510,12 +510,13 @@
   },
   "releaseComponents": [
     "DholeWeb",
-    "DholeSystem"
+    "DholeSystem",
+    "DholeOperationsService"
   ],
   "changes": [
-    "Use accessible circular DH control to complete/reopen assigned-team tasks; retain permission checks and versioned mutations.",
-    "Retain unchanged authorized summary snapshot during realtime reconciliation; avoid clearing checklist and filters; defer invalidation during collaboration writes.",
-    "Preserve opening validation panel during revision refresh; clear data on access revocation or failed authorized reads."
+    "Scope checklist to the assigned active stage and team; do not show future or historical activities in active panels.",
+    "Enforce server-side checklist completion at opening approval, origin transfer/legacy departure, transit handoff, destination, documentation, and financial closure. Missing applicable generated rules also block.",
+    "Keep existing evidence and permission checks, realtime events, versioned writes, and atomic evidence completion for transition-owned generated tasks."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -573,7 +574,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261208-OPERATIONS-CHECKLIST-STABLE-3174",
+  "businessReleaseId": "DH-20261208-OPERATIONS-STAGE-CHECKLIST-3180",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1000,7 +1001,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Checklist circular y reconciliación realtime estable",
+  "releaseSummary": "Checklist por etapa activa y bloqueo obligatorio de entregas",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1273,7 +1274,7 @@
     "productionDeploymentAuthorized": false
   },
   "releaseNotes": [
-    "Candidate only; staging validation pending. No production authorization."
+    "Candidate only; coordinated CI and authenticated staging validation pending. No production authorization."
   ],
   "expiredRateAuthorizationRelease": {
     "releaseId": "DH-20261120-EXPIRED-RATE-APPROVAL-301",
@@ -1391,8 +1392,9 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
-    "DholeWeb": "3.17.4",
-    "DholeSystem": "3.17.4"
+    "DholeWeb": "3.18.0",
+    "DholeSystem": "3.18.0",
+    "DholeOperationsService": "0.62.0"
   },
   "pricingP7EditRelease": {
     "releaseId": "DH-20261121-PRICING-P7-EDIT-380",
@@ -6321,9 +6323,8 @@
     ],
     "status": "candidate-ci-staging-pending"
   },
-  "scope": "Interacción del checklist y estabilidad del resumen durante sincronización, sin cambios de contratos.",
+  "scope": "Bloqueos de checklist por etapa/equipo, proyección REST aditiva y UI DH; sin cambios de esquema.",
   "excludedScope": [
-    "Backend and API changes",
     "Production integration/deployment"
   ],
   "previousOpeningComparisonCandidate": {
@@ -26613,7 +26614,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261208-OPERATIONS-SUMMARY-REFERENCE-3173",
+  "previousReleaseId": "DH-20261208-OPERATIONS-CHECKLIST-STABLE-3174",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -36192,6 +36193,95 @@
       {
         "component": "DholeOperationsService",
         "version": "0.61.1"
+      },
+      {
+        "component": "DholeAnalyticsService",
+        "version": "0.10.3"
+      },
+      {
+        "component": "GalagoWeb",
+        "version": "0.10.1"
+      },
+      {
+        "component": "GalagoCourierService",
+        "version": "0.9.4"
+      },
+      {
+        "component": "DholeIntegrationsService",
+        "version": "0.6.1"
+      }
+    ],
+    "productionAuthorized": false,
+    "stagingOnly": true
+  },
+  "operationsStageChecklist": {
+    "releaseId": "DH-20261208-OPERATIONS-STAGE-CHECKLIST-3180",
+    "branch": "feature/operations-stage-checklist-gate-3175",
+    "versions": {
+      "DholeWeb": "3.18.0",
+      "DholeSystem": "3.18.0",
+      "DholeOperationsService": "0.62.0"
+    },
+    "candidateCommits": {
+      "DholeWeb": "449dddd04311daf25a1f20b99929ce5724de9f87",
+      "DholeOperationsService": "b033f6e6b8e17f830bc26bea397d8e16e9148d6c"
+    },
+    "verifiedUnchangedComponents": [
+      {
+        "component": "DholeApiGateway",
+        "version": "1.18.3"
+      },
+      {
+        "component": "DholeAuthService",
+        "version": "2.4.0"
+      },
+      {
+        "component": "DholeConfigService",
+        "version": "1.13.4"
+      },
+      {
+        "component": "DholeAuditLogsService",
+        "version": "1.6.3"
+      },
+      {
+        "component": "DholeDataExtractionService",
+        "version": "1.9.3"
+      },
+      {
+        "component": "DholePricingService",
+        "version": "1.37.0"
+      },
+      {
+        "component": "DholeAIService",
+        "version": "1.9.3"
+      },
+      {
+        "component": "DholeStorageService",
+        "version": "1.7.3"
+      },
+      {
+        "component": "DholeReportsService",
+        "version": "1.8.5"
+      },
+      {
+        "component": "DholeNotificationsService",
+        "version": "1.12.0"
+      },
+      {
+        "component": "DholeContentService",
+        "version": "3.0.0"
+      },
+      {
+        "component": "DholeAgentService",
+        "version": "1.6.2"
+      },
+      {
+        "component": "DholeDynamicsConnectorService",
+        "version": "1.5.2"
+      },
+      {
+        "component": "DholeCRMService",
+        "version": "1.48.0"
       },
       {
         "component": "DholeAnalyticsService",

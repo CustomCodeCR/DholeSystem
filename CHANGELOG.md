@@ -1,3 +1,7 @@
+## [3.18.0] - 2026-12-08
+
+- Release coordinado de checklist obligatorio por etapa y equipo: DholeOperationsService 0.62.0, DholeWeb y DholeSystem 3.18.0. Otros 18 componentes verificados sin cambios. CI y staging pendientes, producción no autorizada.
+
 ## [3.17.4] - 2026-12-08
 
 - Release coordinado del checklist circular y reconciliación realtime estable: DholeWeb y DholeSystem 3.17.4; otros 19 componentes verificados sin cambios. CI y staging pendientes, producción no autorizada.
