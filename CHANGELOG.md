@@ -1,3 +1,7 @@
+## [3.17.2] - 2026-12-08
+
+- Release coordinado del resumen IDTRA bento: DholeWeb 3.17.2 y DholeSystem 3.17.2. Se verificaron las versiones develop de los otros 19 componentes y se mantienen sin cambios. CI y staging pendientes; producción no autorizada.
+
 ## [3.17.1] - 2026-12-08
 
 - Corrección de la ruta de resumen para embarques terrestres y aéreos sin POD.
