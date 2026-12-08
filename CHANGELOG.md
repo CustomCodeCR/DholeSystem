@@ -1,3 +1,7 @@
+## [3.17.1] - 2026-12-08
+
+- Release coordinado para checklist por equipo: Web 3.17.1, Operations 0.61.1 y System 3.17.1. Sin cambios en los demás componentes.
+
 ## [3.17.0] - 2026-12-08
 
 - Release coordinado de mejora del resumen IDTRA: Web 3.17.0, Operations 0.61.0 y System 3.17.0. Se mantienen las versiones de los componentes no modificados.
