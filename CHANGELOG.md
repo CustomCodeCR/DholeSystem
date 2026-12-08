@@ -1,6 +1,10 @@
+## [3.19.0] - 2026-12-08
+
+- Aperturas Bento, checklist APE y captura CRM. Conserva el release 3.18.0 de checklist obligatorio por etapa.
+
 ## [3.18.0] - 2026-12-08
 
-- Aperturas: checklist APE-01 a APE-12 por equipo y workspace Bento responsive; validación CRM y gate de transferencia por etapa. Release candidato para staging, CI y validación operativa pendientes.
+- Release coordinado de checklist obligatorio por etapa y equipo: DholeOperationsService 0.62.0, DholeWeb y DholeSystem 3.18.0. Otros 18 componentes verificados sin cambios. CI y staging pendientes, producción no autorizada.
 
 ## [3.17.4] - 2026-12-08
 

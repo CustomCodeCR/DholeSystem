@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261208-OPERATIONS-APERTURAS-BENTO-3180",
+  "releaseId": "DH-20261208-OPERATIONS-APERTURAS-BENTO-3190",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.18.0",
+  "ecosystemVersion": "3.19.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/operations-aperturas-bento-3180",
@@ -15,8 +15,8 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.18.0",
-      "previousVersion": "3.17.4",
+      "version": "3.19.0",
+      "previousVersion": "3.18.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/operations-aperturas-bento-3180",
@@ -26,11 +26,11 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "3.17.4",
+      "observedDevelopVersion": "3.18.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.0",
-      "observedVersion": "3.17.3",
+      "observedVersion": "3.17.4",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null
@@ -84,22 +84,22 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.18.0",
-      "previousVersion": "3.17.4",
+      "version": "3.19.0",
+      "previousVersion": "3.18.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/operations-aperturas-bento-3180",
       "developCandidateBranch": "feature/operations-aperturas-bento-3180",
-      "candidateSha": "00be2aa8ee0b0647558e7f6225dd12e36d4bc038",
+      "candidateSha": "301bc2c44575aa386cdcab5073eac575b3fb2ff9",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "3.17.4",
+      "observedDevelopVersion": "3.18.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.0",
-      "observedVersion": "3.17.3",
+      "observedVersion": "3.17.4",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null
@@ -383,18 +383,18 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.62.0",
-      "previousVersion": "0.61.1",
+      "version": "0.63.0",
+      "previousVersion": "0.62.0",
       "mergeState": "intermediate-only",
-      "versionVerified": true,
+      "versionVerified": false,
       "candidateBranch": "feature/operations-aperturas-bento-3180",
       "developCandidateBranch": "feature/operations-aperturas-bento-3180",
-      "candidateSha": "91f49d6866e75cfa9d8eb36d4995a63d5e83170e",
+      "candidateSha": "c3ae77cfb7f1b3ae63f7fd08248d0aad12476fc0",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-passed",
-      "observedDevelopVersion": "0.61.1",
+      "validationStatus": "candidate-ci-pending",
+      "observedDevelopVersion": "0.62.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "0.49.3",
@@ -500,8 +500,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Candidate CI and staging visual/realtime verification pending",
-    "Operational transfer regression validation pending"
+    "CI and authenticated staging validation pending"
   ],
   "validationEvidence": {
     "candidateCi": "pending",
@@ -515,9 +514,9 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Sticky Aperturas checklist with twelve server-projected activities and responsive cargo workspace.",
-    "Capture shared operational participants and optional documentation.",
-    "Gate applicable team checklist at workflow handoff; keep deferred Origin data and terminal events distinct."
+    "Sticky Aperturas checklist and responsive opening workspace",
+    "Preserve concurrent stage checklist enforcement release",
+    "CRM participant validation and shared fields"
   ],
   "stagingValidation": {
     "status": "pending",
@@ -575,7 +574,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261208-OPERATIONS-APERTURAS-BENTO-3180",
+  "businessReleaseId": "DH-20261208-OPERATIONS-APERTURAS-BENTO-3190",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1002,7 +1001,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Aperturas Bento y checklist por equipo",
+  "releaseSummary": "Aperturas Bento sobre gate de etapa 3.18.0",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1275,7 +1274,7 @@
     "productionDeploymentAuthorized": false
   },
   "releaseNotes": [
-    "Candidate only; staging validation pending. No production authorization."
+    "Candidate only; coordinated CI and authenticated staging validation pending. No production authorization."
   ],
   "expiredRateAuthorizationRelease": {
     "releaseId": "DH-20261120-EXPIRED-RATE-APPROVAL-301",
@@ -1393,8 +1392,9 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
-    "DholeWeb": "3.17.4",
-    "DholeSystem": "3.17.4"
+    "DholeWeb": "3.18.0",
+    "DholeSystem": "3.18.0",
+    "DholeOperationsService": "0.62.0"
   },
   "pricingP7EditRelease": {
     "releaseId": "DH-20261121-PRICING-P7-EDIT-380",
@@ -6323,9 +6323,8 @@
     ],
     "status": "candidate-ci-staging-pending"
   },
-  "scope": "Interacción del checklist y estabilidad del resumen durante sincronización, sin cambios de contratos.",
+  "scope": "Bloqueos de checklist por etapa/equipo, proyección REST aditiva y UI DH; sin cambios de esquema.",
   "excludedScope": [
-    "Backend and API changes",
     "Production integration/deployment"
   ],
   "previousOpeningComparisonCandidate": {
@@ -26615,7 +26614,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261208-OPERATIONS-SUMMARY-REFERENCE-3173",
+  "previousReleaseId": "DH-20261208-OPERATIONS-CHECKLIST-STABLE-3174",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -36215,20 +36214,108 @@
     "productionAuthorized": false,
     "stagingOnly": true
   },
-  "operationsAperturasBento": {
-    "releaseId": "DH-20261208-OPERATIONS-APERTURAS-BENTO-3180",
-    "branch": "feature/operations-aperturas-bento-3180",
+  "operationsStageChecklist": {
+    "releaseId": "DH-20261208-OPERATIONS-STAGE-CHECKLIST-3180",
+    "branch": "feature/operations-stage-checklist-gate-3175",
     "versions": {
-      "DholeSystem": "3.18.0",
       "DholeWeb": "3.18.0",
+      "DholeSystem": "3.18.0",
       "DholeOperationsService": "0.62.0"
     },
     "candidateCommits": {
-      "DholeWeb": "00be2aa8ee0b0647558e7f6225dd12e36d4bc038",
-      "DholeOperationsService": "91f49d6866e75cfa9d8eb36d4995a63d5e83170e"
+      "DholeWeb": "449dddd04311daf25a1f20b99929ce5724de9f87",
+      "DholeOperationsService": "b033f6e6b8e17f830bc26bea397d8e16e9148d6c"
+    },
+    "verifiedUnchangedComponents": [
+      {
+        "component": "DholeApiGateway",
+        "version": "1.18.3"
+      },
+      {
+        "component": "DholeAuthService",
+        "version": "2.4.0"
+      },
+      {
+        "component": "DholeConfigService",
+        "version": "1.13.4"
+      },
+      {
+        "component": "DholeAuditLogsService",
+        "version": "1.6.3"
+      },
+      {
+        "component": "DholeDataExtractionService",
+        "version": "1.9.3"
+      },
+      {
+        "component": "DholePricingService",
+        "version": "1.37.0"
+      },
+      {
+        "component": "DholeAIService",
+        "version": "1.9.3"
+      },
+      {
+        "component": "DholeStorageService",
+        "version": "1.7.3"
+      },
+      {
+        "component": "DholeReportsService",
+        "version": "1.8.5"
+      },
+      {
+        "component": "DholeNotificationsService",
+        "version": "1.12.0"
+      },
+      {
+        "component": "DholeContentService",
+        "version": "3.0.0"
+      },
+      {
+        "component": "DholeAgentService",
+        "version": "1.6.2"
+      },
+      {
+        "component": "DholeDynamicsConnectorService",
+        "version": "1.5.2"
+      },
+      {
+        "component": "DholeCRMService",
+        "version": "1.48.0"
+      },
+      {
+        "component": "DholeAnalyticsService",
+        "version": "0.10.3"
+      },
+      {
+        "component": "GalagoWeb",
+        "version": "0.10.1"
+      },
+      {
+        "component": "GalagoCourierService",
+        "version": "0.9.4"
+      },
+      {
+        "component": "DholeIntegrationsService",
+        "version": "0.6.1"
+      }
+    ],
+    "productionAuthorized": false,
+    "stagingOnly": true
+  },
+  "operationsAperturasBento": {
+    "releaseId": "DH-20261208-OPERATIONS-APERTURAS-BENTO-3190",
+    "branch": "feature/operations-aperturas-bento-3180",
+    "versions": {
+      "DholeSystem": "3.19.0",
+      "DholeWeb": "3.19.0",
+      "DholeOperationsService": "0.63.0"
+    },
+    "candidateCommits": {
+      "DholeWeb": "301bc2c44575aa386cdcab5073eac575b3fb2ff9",
+      "DholeOperationsService": "c3ae77cfb7f1b3ae63f7fd08248d0aad12476fc0"
     },
     "productionAuthorized": false,
-    "stagingOnly": true,
-    "rollback": "Revert coordinated candidate PRs; no schema migration."
+    "stagingOnly": true
   }
 }
