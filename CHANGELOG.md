@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.15.2] - 2026-12-08
+- DholeWeb 3.15.2: acordeones de checklist por fases, progreso independiente y paginación DH; conserva cumplimiento automático y tareas previstas. Operations 0.59.0 sin cambios. Sustituye candidato no publicado 3.15.1. CI y staging pendientes; sin autorización de producción.
+
 ## [3.15.0] - 2026-12-07
 - DholeOperationsService 0.59.0: autocompletado de checklist departamental con evidencia auditada; DholeWeb 3.15.0 sincroniza SemVer y conserva el contrato y la presentación existente. Versiones de los 21 componentes verificadas en develop. Candidato staging, sin autorización de producción.
 
