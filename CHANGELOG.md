@@ -1,5 +1,7 @@
 ## [3.23.0] - 2026-12-08 (candidate, incomplete)
 
+- Consolidación LTL manual temporal, propia o externa; no requiere catálogo de Pricing. LCL conserva el catálogo actual.
+
 - Origen LTL: Web 3.23.0 y Operations 0.67.0, compartiendo reglas TER y Bento lateral. Candidato no integrado; faltan validación de catálogos, cálculo cobrable, asignación por cobertura, CI y staging.
 
 ## [3.22.0] - 2026-12-08
