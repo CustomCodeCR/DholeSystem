@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261208-ORIGIN-FCL-BENTO-3200",
+  "releaseId": "DH-20261208-ORIGIN-FCL-BENTO-CARDS-3201",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.20.0",
-  "status": "candidate-staging-increment",
+  "ecosystemVersion": "3.20.1",
+  "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "feature/origin-fcl-bento-3200",
+    "develop": "fix/origin-fcl-bento-cards-3201",
     "master": null
   },
-  "candidateBranch": "feature/origin-fcl-bento-3200",
+  "candidateBranch": "fix/origin-fcl-bento-cards-3201",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.20.0",
-      "previousVersion": "3.19.3",
+      "version": "3.20.1",
+      "previousVersion": "3.20.0",
       "mergeState": "intermediate-only",
-      "versionVerified": true,
-      "candidateBranch": "feature/origin-fcl-bento-3200",
-      "developCandidateBranch": "feature/origin-fcl-bento-3200",
+      "versionVerified": false,
+      "candidateBranch": "fix/origin-fcl-bento-cards-3201",
+      "developCandidateBranch": "fix/origin-fcl-bento-cards-3201",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-version-verified-ci-passed-prior-to-manifest-refresh",
-      "observedDevelopVersion": "3.19.3",
+      "validationStatus": "candidate-ci-pending",
+      "observedDevelopVersion": "3.20.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.0",
-      "observedVersion": "3.17.4",
+      "observedVersion": "3.20.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null
@@ -84,22 +84,22 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.20.0",
-      "previousVersion": "3.19.3",
+      "version": "3.20.1",
+      "previousVersion": "3.20.0",
       "mergeState": "intermediate-only",
-      "versionVerified": true,
-      "candidateBranch": "feature/origin-fcl-bento-3200",
-      "developCandidateBranch": "feature/origin-fcl-bento-3200",
-      "candidateSha": "c8edfab48883f54730be19b199d53597e2285033",
+      "versionVerified": false,
+      "candidateBranch": "fix/origin-fcl-bento-cards-3201",
+      "developCandidateBranch": "fix/origin-fcl-bento-cards-3201",
+      "candidateSha": "9deca706ceff81abd480e534a1e9a551d7e7a4f7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-version-verified-ci-passed-prior-to-manifest-refresh",
-      "observedDevelopVersion": "3.19.3",
+      "validationStatus": "candidate-ci-pending",
+      "observedDevelopVersion": "3.20.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.0",
-      "observedVersion": "3.17.4",
+      "observedVersion": "3.20.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null
@@ -384,21 +384,21 @@
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
       "version": "0.64.0",
-      "previousVersion": "0.63.2",
-      "mergeState": "intermediate-only",
+      "previousVersion": "0.64.0",
+      "mergeState": "not-modified-by-this-release",
       "versionVerified": true,
-      "candidateBranch": "feature/origin-fcl-bento-3200",
-      "developCandidateBranch": "feature/origin-fcl-bento-3200",
-      "candidateSha": "ef80422e544bda3b4de86773ff82d44ffd0a40d2",
+      "candidateBranch": null,
+      "developCandidateBranch": null,
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-version-verified-ci-passed-prior-to-manifest-refresh",
-      "observedDevelopVersion": "0.63.2",
+      "validationStatus": "develop-version-verified-unchanged",
+      "observedDevelopVersion": "0.64.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "0.49.3",
-      "observedVersion": "0.61.1",
+      "observedVersion": "0.64.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null
@@ -500,39 +500,19 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Latest manifest-only CI revalidation and authenticated staging runtime/visual/realtime checks pending; production not authorized"
+    "Candidate CI and authenticated visual/realtime staging validation pending"
   ],
   "validationEvidence": {
-    "candidateCi": "passed-prior-manifest-refresh",
+    "candidateCi": "pending",
     "stagingRuntimeVerified": false,
     "authenticatedBrowserEndToEndVerified": false,
     "realtimeVerified": false,
-    "operationsBuildAndTest": {
-      "status": "success",
-      "runId": 48147444280,
-      "sha": "ef80422e544bda3b4de86773ff82d44ffd0a40d2"
-    },
-    "webPriorBuild": {
-      "status": "failure",
-      "runId": 48147450170,
-      "sha": "fb7483402fb1afef61f46f2b1a0a7e2b3f6a3ded",
-      "reason": "Static sidebar test targeted obsolete class; corrected candidate requires fresh CI"
-    },
-    "webCurrentBuild": {
-      "status": "success",
-      "runId": 48148801593,
-      "sha": "c8edfab48883f54730be19b199d53597e2285033"
-    },
-    "systemPriorCi": {
-      "status": "success",
-      "runId": 48148842105,
-      "sha": "6436675a9360ba0eaaa6f24c6e9e15aaa48387d4"
-    },
     "verifiedDevelopVersions": {
-      "DholeSystem": "3.19.3",
+      "DholeSystem": "3.20.0",
+      "DholeWeb": "3.20.0",
+      "DholeOperationsService": "0.64.0",
       "DholeApiGateway": "1.18.3",
       "DholeAuthService": "2.4.0",
-      "DholeWeb": "3.19.3",
       "DholeConfigService": "1.13.4",
       "DholeAuditLogsService": "1.6.3",
       "DholeDataExtractionService": "1.9.3",
@@ -545,24 +525,31 @@
       "DholeAgentService": "1.6.2",
       "DholeDynamicsConnectorService": "1.5.2",
       "DholeCRMService": "1.48.0",
-      "DholeOperationsService": "0.63.2",
       "DholeAnalyticsService": "0.10.3",
       "GalagoWeb": "0.10.1",
       "GalagoCourierService": "0.9.4",
       "DholeIntegrationsService": "0.6.1"
+    },
+    "webPriorCi": {
+      "status": "failure",
+      "runId": 48162759724,
+      "reason": "Legacy static weight section heading assertion replaced by DH card heading assertions; actual weight behavior checks retained"
+    },
+    "webCurrentCi": {
+      "status": "pending",
+      "sha": "9deca706ceff81abd480e534a1e9a551d7e7a4f7"
     }
   },
   "releaseComponents": [
-    "DholeSystem",
     "DholeWeb",
-    "DholeOperationsService"
+    "DholeSystem"
   ],
   "changes": [
-    "Sticky shared Origin checklist and responsive bento layout scoped to maritime FCL",
-    "FCL booking request and SI/VGM/CY cutoff evidence fields in shared operational case"
+    "Independent shared DhCard bento cards in maritime FCL Origin read and edit views",
+    "Existing sticky checklist, permissions, save and realtime unchanged"
   ],
   "stagingValidation": {
-    "status": "not-run",
+    "status": "pending",
     "verified": false,
     "evidence": null
   },
@@ -617,7 +604,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261208-ORIGIN-FCL-BENTO-3200",
+  "businessReleaseId": "DH-20261208-ORIGIN-FCL-BENTO-CARDS-3201",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -6367,8 +6354,7 @@
     "status": "candidate-ci-staging-pending"
   },
   "scope": [
-    "Maritime FCL Origin layout and sticky existing checklist only",
-    "Shared booking request date and explicit-offset SI/VGM/CY timestamp capture; no new automated checklist rules or gates"
+    "FCL Origin visual layout only"
   ],
   "excludedScope": [
     "Production integration/deployment"
@@ -36583,5 +36569,98 @@
         "version": "0.6.1"
       }
     ]
+  },
+  "operationsOriginFclBentoCards": {
+    "releaseId": "DH-20261208-ORIGIN-FCL-BENTO-CARDS-3201",
+    "previousReleaseId": "DH-20261208-ORIGIN-FCL-BENTO-3200",
+    "branch": "fix/origin-fcl-bento-cards-3201",
+    "versions": {
+      "DholeWeb": "3.20.1",
+      "DholeSystem": "3.20.1",
+      "DholeOperationsService": "0.64.0"
+    },
+    "candidateCommits": {
+      "DholeWeb": "9deca706ceff81abd480e534a1e9a551d7e7a4f7"
+    },
+    "verifiedUnchangedComponents": [
+      {
+        "component": "DholeApiGateway",
+        "version": "1.18.3"
+      },
+      {
+        "component": "DholeAuthService",
+        "version": "2.4.0"
+      },
+      {
+        "component": "DholeConfigService",
+        "version": "1.13.4"
+      },
+      {
+        "component": "DholeAuditLogsService",
+        "version": "1.6.3"
+      },
+      {
+        "component": "DholeDataExtractionService",
+        "version": "1.9.3"
+      },
+      {
+        "component": "DholePricingService",
+        "version": "1.37.0"
+      },
+      {
+        "component": "DholeAIService",
+        "version": "1.9.3"
+      },
+      {
+        "component": "DholeStorageService",
+        "version": "1.7.3"
+      },
+      {
+        "component": "DholeReportsService",
+        "version": "1.8.5"
+      },
+      {
+        "component": "DholeNotificationsService",
+        "version": "1.12.0"
+      },
+      {
+        "component": "DholeContentService",
+        "version": "3.0.0"
+      },
+      {
+        "component": "DholeAgentService",
+        "version": "1.6.2"
+      },
+      {
+        "component": "DholeDynamicsConnectorService",
+        "version": "1.5.2"
+      },
+      {
+        "component": "DholeCRMService",
+        "version": "1.48.0"
+      },
+      {
+        "component": "DholeOperationsService",
+        "version": "0.64.0"
+      },
+      {
+        "component": "DholeAnalyticsService",
+        "version": "0.10.3"
+      },
+      {
+        "component": "GalagoWeb",
+        "version": "0.10.1"
+      },
+      {
+        "component": "GalagoCourierService",
+        "version": "0.9.4"
+      },
+      {
+        "component": "DholeIntegrationsService",
+        "version": "0.6.1"
+      }
+    ],
+    "stagingOnly": true,
+    "productionAuthorized": false
   }
 }
