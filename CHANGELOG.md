@@ -1,3 +1,7 @@
+## [3.22.0] - 2026-12-08
+
+- Coordinate ROAD FTL Origin Bento, SRM coverage selection (Config 1.14.0), stage-specific checklist and manual evidence with Operations 0.66.0 and Web 3.22.0. Final CI and authenticated staging validation pending; production not authorized.
+
 ## [3.21.0] - 2026-12-08
 
 - Origen LCL: DholeWeb 3.21.0, Operations 0.65.0 y System 3.21.0. Release acotado al Bento marítimo y captura de campos; CI de Web y Operations aprobado (252 pruebas unitarias y 45 de integración). Los 18 componentes restantes permanecen sin cambios. Automatizaciones adicionales, agregados de consolidación y documentos específicos quedan fuera del alcance. Validación en staging pendiente; producción no autorizada.
