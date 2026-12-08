@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.14.3] - 2026-12-07
+- Reubicación del checklist departamental debajo del contenido operativo en DholeWeb 3.14.3; accesos directos y supresión de filas duplicadas. Operations 0.58.1 sin cambios; staging únicamente.
+
 ## [3.14.2] - 2026-12-07
 - Checklist departamental compacto en DholeWeb 3.14.2: filtros por estado, paginación DH, progreso registrado y diseño responsive. Operations 0.58.1 sin cambios; staging únicamente.
 
