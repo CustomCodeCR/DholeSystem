@@ -1,5 +1,7 @@
 ## [3.17.1] - 2026-12-08
 
+- Corrección de la ruta de resumen para embarques terrestres y aéreos sin POD.
+
 - Release coordinado para checklist por equipo: Web 3.17.1, Operations 0.61.1 y System 3.17.1. Sin cambios en los demás componentes.
 
 ## [3.17.0] - 2026-12-08
