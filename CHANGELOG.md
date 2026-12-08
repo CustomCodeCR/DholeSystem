@@ -1,6 +1,6 @@
-## [3.22.0] - 2026-12-08 (candidate, incomplete)
+## [3.22.0] - 2026-12-08
 
-- Record partial ROAD FTL origin candidate; no integration or deployment. Checklist, provider/leg validation and staging remain pending.
+- Coordinate ROAD FTL Origin Bento, SRM coverage selection (Config 1.14.0), stage-specific checklist and manual evidence with Operations 0.66.0 and Web 3.22.0. Final CI and authenticated staging validation pending; production not authorized.
 
 ## [3.21.0] - 2026-12-08
 
@@ -3293,4 +3293,3 @@ Alcance autónomo para develop: comparación de costos y condiciones, semáforo 
 - Incorporates universal Dhole SemVer policy with GitHub Actions checks.
 - Synchronizes service assembly metadata with the ecosystem version.
 - Adds permanent Codex instructions and coordinated release requirements.
-

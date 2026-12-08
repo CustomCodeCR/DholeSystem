@@ -3,7 +3,7 @@
   "releaseId": "DH-20261208-ORIGIN-FTL-BENTO-3220",
   "ecosystem": "Dhole",
   "ecosystemVersion": "3.22.0",
-  "status": "candidate-implementation-incomplete",
+  "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "feature/origin-ftl-bento-20261208",
     "master": null
@@ -90,7 +90,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/origin-ftl-bento-20261208",
       "developCandidateBranch": "feature/origin-ftl-bento-20261208",
-      "candidateSha": "aca06d1ca60611df9cd2ab5ed8a535e74ea0cc08",
+      "candidateSha": "48968d04101e462781c77ac34a266b2487e0ea45",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,17 +107,17 @@
     {
       "repository": "CustomCodeCR/DholeConfigService",
       "component": "DholeConfigService",
-      "version": "1.13.4",
+      "version": "1.14.0",
       "previousVersion": "1.13.4",
       "versionVerified": true,
-      "mergeState": "not-modified-by-this-release",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/origin-ftl-bento-20261208",
+      "developCandidateBranch": "feature/origin-ftl-bento-20261208",
+      "candidateSha": "e3d8837d3a6c69ea5fa1f7aa8bb8e71004dc01d2",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "develop-version-verified-unchanged",
+      "validationStatus": "candidate-ci-passed",
       "observedDevelopVersion": "1.13.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -125,7 +125,7 @@
       "observedVersion": "1.13.4",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 55
     },
     {
       "repository": "CustomCodeCR/DholeAuditLogsService",
@@ -389,7 +389,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/origin-ftl-bento-20261208",
       "developCandidateBranch": "feature/origin-ftl-bento-20261208",
-      "candidateSha": "44baa4c7b5657235384b7af9cb3d3ac78ee460e6",
+      "candidateSha": "e88028d5b5b1dc20e3413f3e4d6cfa217ae80ed7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -500,17 +500,17 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Complete the FTL TER-01–TER-12 checklist applicability and evidence-backed automation (TER-05 not specified).",
-    "Validate SRM provider permissions and route/leg ownership; reuse canonical addresses and itinerary; verify protected document types and handoff.",
-    "Run complete CI, version policy, staging and realtime acceptance tests before merging."
+    "Validate CI against exact final commits in all four repos.",
+    "Verify authenticated staging coverage, owner permissions, checklist progression, and realtime handoff."
   ],
   "validationEvidence": {
     "status": "NOT_EXECUTED",
     "candidateOnly": true
   },
   "releaseComponents": [
-    "DholeWeb",
+    "DholeConfigService",
     "DholeOperationsService",
+    "DholeWeb",
     "DholeSystem"
   ],
   "changes": [
@@ -6322,7 +6322,9 @@
     "status": "candidate-ci-staging-pending"
   },
   "scope": [
-    "FCL Origin visual layout only"
+    "ROAD FTL Origin Bento and canonical operational fields",
+    "SRM land route selection and scoped provider validation",
+    "Stage-specific TER checklist, data and action evidence"
   ],
   "excludedScope": [
     "Production integration/deployment"
@@ -36675,34 +36677,42 @@
         "DholeOperationsService"
       ]
     },
-    "scope": "partial implementation only",
+    "scope": "FTL Origin, scoped SRM coverage and TER checklist implementation",
     "branch": "feature/origin-ftl-bento-20261208",
     "components": {
       "DholeWeb": {
         "previousVersion": "3.21.0",
         "version": "3.22.0",
-        "candidateSha": "aca06d1ca60611df9cd2ab5ed8a535e74ea0cc08"
+        "candidateSha": "48968d04101e462781c77ac34a266b2487e0ea45"
       },
       "DholeOperationsService": {
         "previousVersion": "0.65.0",
         "version": "0.66.0",
-        "candidateSha": "44baa4c7b5657235384b7af9cb3d3ac78ee460e6"
+        "candidateSha": "e88028d5b5b1dc20e3413f3e4d6cfa217ae80ed7"
       },
       "DholeSystem": {
         "previousVersion": "3.21.0",
         "version": "3.22.0",
         "candidateSha": null
+      },
+      "DholeConfigService": {
+        "previousVersion": "1.13.4",
+        "version": "1.14.0",
+        "candidateSha": "e3d8837d3a6c69ea5fa1f7aa8bb8e71004dc01d2",
+        "developPullRequest": 55
       }
     },
     "blockers": [
-      "Complete remaining TER checklist rules and evidence (TER-05 not specified).",
-      "Validate SRM provider permissions, coverage routing, border itinerary and transit handoff.",
-      "Run complete CI and staging/realtime acceptance tests."
+      "Validate CI against exact final commits in all four repos.",
+      "Verify authenticated staging coverage, owner permissions, checklist progression, and realtime handoff."
     ],
     "productionDeploymentAuthorized": false,
     "progress": [
       "Protected road document types and FTL attachment/reference UI implemented with existing owner-scoped upload flow.",
-      "TER-06 existing equipment rule now recognizes audited FTL equipment allocation and unique references; CI pending."
+      "TER-06 existing equipment rule now recognizes audited FTL equipment allocation and unique references; CI pending.",
+      "SRM minimal exact land-route coverage with operations.origin.read; backend validates the selected provider and clears stale route confirmation on changed endpoints.",
+      "TER-specific rules and manual evidence modal reuse shared checklist, protected documents, audit and outbox; border events recorded in Transit and delivery in owning destination.",
+      "TER-05 not specified; no invented rule."
     ]
   }
 }
