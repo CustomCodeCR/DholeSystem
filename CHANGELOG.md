@@ -1,4 +1,4 @@
-## 3.22.0 — 2026-12-08 (candidate, incomplete)
+## [3.22.0] - 2026-12-08 (candidate, incomplete)
 
 - Record partial ROAD FTL origin candidate; no integration or deployment. Checklist, provider/leg validation and staging remain pending.
 
@@ -3293,3 +3293,4 @@ Alcance autónomo para develop: comparación de costos y condiciones, semáforo 
 - Incorporates universal Dhole SemVer policy with GitHub Actions checks.
 - Synchronizes service assembly metadata with the ecosystem version.
 - Adds permanent Codex instructions and coordinated release requirements.
+
