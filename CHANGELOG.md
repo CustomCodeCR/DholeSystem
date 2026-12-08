@@ -1,3 +1,7 @@
+## [3.20.0] - 2026-12-08
+
+- Candidato parcial Origen FCL: DholeWeb 3.20.0 y DholeOperationsService 0.64.0, checklist lateral y campos booking/cutoffs compartidos. Integración bloqueada por alcance pendiente y validaciones CI/staging. Producción no autorizada.
+
 ## [3.19.3] - 2026-12-08
 
 - Release coordinado de checklist manual de Aperturas en DholeWeb y DholeSystem. Operations 0.63.2 y los otros 18 componentes permanecen sin cambios; versiones develop verificadas. CI, staging y validación autenticada pendientes; producción no autorizada.
