@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261208-APERTURAS-CHECKLIST-OVERLAY-3191",
+  "releaseId": "DH-20261208-APERTURAS-CHECKLIST-SERVICES-3192",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.19.1",
+  "ecosystemVersion": "3.19.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/aperturas-checklist-overlay-3191",
+    "develop": "fix/aperturas-checklist-services-3192",
     "master": null
   },
-  "candidateBranch": "fix/aperturas-checklist-overlay-3191",
+  "candidateBranch": "fix/aperturas-checklist-services-3192",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.19.1",
-      "previousVersion": "3.19.0",
+      "version": "3.19.2",
+      "previousVersion": "3.19.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/aperturas-checklist-overlay-3191",
-      "developCandidateBranch": "fix/aperturas-checklist-overlay-3191",
+      "candidateBranch": "fix/aperturas-checklist-services-3192",
+      "developCandidateBranch": "fix/aperturas-checklist-services-3192",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "3.19.0",
+      "observedDevelopVersion": "3.19.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.0",
@@ -84,18 +84,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.19.1",
-      "previousVersion": "3.19.0",
+      "version": "3.19.2",
+      "previousVersion": "3.19.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/aperturas-checklist-overlay-3191",
-      "developCandidateBranch": "fix/aperturas-checklist-overlay-3191",
-      "candidateSha": "ee6fc21e88058b8cbe42df34761af48899a2a4e4",
+      "candidateBranch": "fix/aperturas-checklist-services-3192",
+      "developCandidateBranch": "fix/aperturas-checklist-services-3192",
+      "candidateSha": "1122f2fb4f18db2253a911cb943297ecc614021a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "3.19.0",
+      "observedDevelopVersion": "3.19.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.0",
@@ -383,18 +383,18 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.63.1",
-      "previousVersion": "0.63.0",
+      "version": "0.63.2",
+      "previousVersion": "0.63.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/aperturas-checklist-overlay-3191",
-      "developCandidateBranch": "fix/aperturas-checklist-overlay-3191",
-      "candidateSha": "60ce7f16116404d602f35c67c29bfc7a1bf1cd41",
+      "candidateBranch": "fix/aperturas-checklist-services-3192",
+      "developCandidateBranch": "fix/aperturas-checklist-services-3192",
+      "candidateSha": "888e5bc49a2eb5bc26d54ccb931add4567910274",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "0.63.0",
+      "observedDevelopVersion": "0.63.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "0.49.3",
@@ -514,9 +514,9 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Portaled CRM and location select menus",
-    "Sticky checklist viewport height; hide technical identifiers",
-    "Distinguish data, validation and event-driven actions; preserve assignment history"
+    "Suppress change events for read-only completeness POST; scope refresh to case mutations",
+    "Add catalog services through existing versioned commercial review command; preserve accepted QUO and existing service lines",
+    "Reuse Operations authenticated SignalR subscription for projection refresh and recovery"
   ],
   "stagingValidation": {
     "status": "pending",
@@ -574,7 +574,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261208-APERTURAS-CHECKLIST-OVERLAY-3191",
+  "businessReleaseId": "DH-20261208-APERTURAS-CHECKLIST-SERVICES-3192",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1001,7 +1001,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Corrección de overlays y clasificación de checklist de Aperturas",
+  "releaseSummary": "Aperturas: carga de checklist y adición de servicios",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -36329,6 +36329,21 @@
     "candidateCommits": {
       "DholeWeb": "ee6fc21e88058b8cbe42df34761af48899a2a4e4",
       "DholeOperationsService": "60ce7f16116404d602f35c67c29bfc7a1bf1cd41"
+    },
+    "productionAuthorized": false,
+    "stagingOnly": true
+  },
+  "operationsAperturasServices": {
+    "releaseId": "DH-20261208-APERTURAS-CHECKLIST-SERVICES-3192",
+    "branch": "fix/aperturas-checklist-services-3192",
+    "versions": {
+      "DholeSystem": "3.19.2",
+      "DholeWeb": "3.19.2",
+      "DholeOperationsService": "0.63.2"
+    },
+    "candidateCommits": {
+      "DholeWeb": "1122f2fb4f18db2253a911cb943297ecc614021a",
+      "DholeOperationsService": "888e5bc49a2eb5bc26d54ccb931add4567910274"
     },
     "productionAuthorized": false,
     "stagingOnly": true

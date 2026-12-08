@@ -1,3 +1,7 @@
+## [3.19.2] - 2026-12-08
+
+- Corrige el ciclo de invalidación del checklist de Aperturas y habilita la adición de servicios del catálogo con revisión comercial y concurrencia. Candidato a staging.
+
 ## [3.19.1] - 2026-12-08
 
 - Corrección de menús desplegables, checklist lateral, tareas automáticas y evidencia histórica de Aperturas. Candidato a staging sin autorización de producción.
