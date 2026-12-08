@@ -90,7 +90,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/origin-ftl-bento-20261208",
       "developCandidateBranch": "feature/origin-ftl-bento-20261208",
-      "candidateSha": "b0b62ee4046d239f90a4ede52c2660ab35b8467f",
+      "candidateSha": "aca06d1ca60611df9cd2ab5ed8a535e74ea0cc08",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -386,14 +386,14 @@
       "version": "0.66.0",
       "previousVersion": "0.65.0",
       "mergeState": "intermediate-only",
-      "versionVerified": true,
+      "versionVerified": false,
       "candidateBranch": "feature/origin-ftl-bento-20261208",
       "developCandidateBranch": "feature/origin-ftl-bento-20261208",
-      "candidateSha": "5ed022cbe3eda76720beff70fdc98987121e84c2",
+      "candidateSha": "44baa4c7b5657235384b7af9cb3d3ac78ee460e6",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-passed",
+      "validationStatus": "revalidation-pending",
       "observedDevelopVersion": "0.65.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -36681,12 +36681,12 @@
       "DholeWeb": {
         "previousVersion": "3.21.0",
         "version": "3.22.0",
-        "candidateSha": "b0b62ee4046d239f90a4ede52c2660ab35b8467f"
+        "candidateSha": "aca06d1ca60611df9cd2ab5ed8a535e74ea0cc08"
       },
       "DholeOperationsService": {
         "previousVersion": "0.65.0",
         "version": "0.66.0",
-        "candidateSha": "5ed022cbe3eda76720beff70fdc98987121e84c2"
+        "candidateSha": "44baa4c7b5657235384b7af9cb3d3ac78ee460e6"
       },
       "DholeSystem": {
         "previousVersion": "3.21.0",
@@ -36695,10 +36695,14 @@
       }
     },
     "blockers": [
-      "Complete the FTL TER-01–TER-12 checklist applicability and evidence-backed automation (TER-05 not specified).",
-      "Validate SRM provider permissions and route/leg ownership; reuse canonical addresses and itinerary; verify protected document types and handoff.",
-      "Run complete CI, version policy, staging and realtime acceptance tests before merging."
+      "Complete remaining TER checklist rules and evidence (TER-05 not specified).",
+      "Validate SRM provider permissions, coverage routing, border itinerary and transit handoff.",
+      "Run complete CI and staging/realtime acceptance tests."
     ],
-    "productionDeploymentAuthorized": false
+    "productionDeploymentAuthorized": false,
+    "progress": [
+      "Protected road document types and FTL attachment/reference UI implemented with existing owner-scoped upload flow.",
+      "TER-06 existing equipment rule now recognizes audited FTL equipment allocation and unique references; CI pending."
+    ]
   }
 }
