@@ -1,3 +1,7 @@
+## [3.18.0] - 2026-12-08
+
+- Rediseño de Resumen Operations en DholeWeb 3.18.0; DholeSystem 3.18.0; DholeOperationsService 0.61.1 sin cambios. Navegación por secciones y checklist por equipo responsive.
+
 ## [3.17.1] - 2026-12-08
 
 - Corrección de la ruta de resumen para embarques terrestres y aéreos sin POD.
