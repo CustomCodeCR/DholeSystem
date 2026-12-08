@@ -1,3 +1,7 @@
+## [3.19.3] - 2026-12-08
+
+- Release coordinado de checklist manual de Aperturas en DholeWeb y DholeSystem. Operations 0.63.2 y los otros 18 componentes permanecen sin cambios; versiones develop verificadas. CI, staging y validación autenticada pendientes; producción no autorizada.
+
 ## [3.19.2] - 2026-12-08
 
 - Corrige el ciclo de invalidación del checklist de Aperturas y habilita la adición de servicios del catálogo con revisión comercial y concurrencia. Candidato a staging.
