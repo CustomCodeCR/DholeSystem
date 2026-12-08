@@ -1,3 +1,7 @@
+## 3.22.0 — 2026-12-08 (candidate, incomplete)
+
+- Record partial ROAD FTL origin candidate; no integration or deployment. Checklist, provider/leg validation and staging remain pending.
+
 ## [3.21.0] - 2026-12-08
 
 - Origen LCL: DholeWeb 3.21.0, Operations 0.65.0 y System 3.21.0. Release acotado al Bento marítimo y captura de campos; CI de Web y Operations aprobado (252 pruebas unitarias y 45 de integración). Los 18 componentes restantes permanecen sin cambios. Automatizaciones adicionales, agregados de consolidación y documentos específicos quedan fuera del alcance. Validación en staging pendiente; producción no autorizada.
