@@ -1,3 +1,7 @@
+## [3.19.1] - 2026-12-08
+
+- Corrección de menús desplegables, checklist lateral, tareas automáticas y evidencia histórica de Aperturas. Candidato a staging sin autorización de producción.
+
 ## [3.19.0] - 2026-12-08
 
 - Aperturas Bento, checklist APE y captura CRM. Conserva el release 3.18.0 de checklist obligatorio por etapa.

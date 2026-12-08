@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261208-OPERATIONS-APERTURAS-BENTO-3190",
+  "releaseId": "DH-20261208-APERTURAS-CHECKLIST-OVERLAY-3191",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.19.0",
+  "ecosystemVersion": "3.19.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "feature/operations-aperturas-bento-3180",
+    "develop": "fix/aperturas-checklist-overlay-3191",
     "master": null
   },
-  "candidateBranch": "feature/operations-aperturas-bento-3180",
+  "candidateBranch": "fix/aperturas-checklist-overlay-3191",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.19.0",
-      "previousVersion": "3.18.0",
+      "version": "3.19.1",
+      "previousVersion": "3.19.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-aperturas-bento-3180",
-      "developCandidateBranch": "feature/operations-aperturas-bento-3180",
+      "candidateBranch": "fix/aperturas-checklist-overlay-3191",
+      "developCandidateBranch": "fix/aperturas-checklist-overlay-3191",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "3.18.0",
+      "observedDevelopVersion": "3.19.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.0",
@@ -84,18 +84,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.19.0",
-      "previousVersion": "3.18.0",
+      "version": "3.19.1",
+      "previousVersion": "3.19.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-aperturas-bento-3180",
-      "developCandidateBranch": "feature/operations-aperturas-bento-3180",
-      "candidateSha": "301bc2c44575aa386cdcab5073eac575b3fb2ff9",
+      "candidateBranch": "fix/aperturas-checklist-overlay-3191",
+      "developCandidateBranch": "fix/aperturas-checklist-overlay-3191",
+      "candidateSha": "ee6fc21e88058b8cbe42df34761af48899a2a4e4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "3.18.0",
+      "observedDevelopVersion": "3.19.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.0",
@@ -383,18 +383,18 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.63.0",
-      "previousVersion": "0.62.0",
+      "version": "0.63.1",
+      "previousVersion": "0.63.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-aperturas-bento-3180",
-      "developCandidateBranch": "feature/operations-aperturas-bento-3180",
-      "candidateSha": "c3ae77cfb7f1b3ae63f7fd08248d0aad12476fc0",
+      "candidateBranch": "fix/aperturas-checklist-overlay-3191",
+      "developCandidateBranch": "fix/aperturas-checklist-overlay-3191",
+      "candidateSha": "60ce7f16116404d602f35c67c29bfc7a1bf1cd41",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "0.62.0",
+      "observedDevelopVersion": "0.63.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "0.49.3",
@@ -500,7 +500,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated staging validation pending"
+    "CI and authenticated staging visual/realtime validation pending"
   ],
   "validationEvidence": {
     "candidateCi": "pending",
@@ -514,9 +514,9 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Sticky Aperturas checklist and responsive opening workspace",
-    "Preserve concurrent stage checklist enforcement release",
-    "CRM participant validation and shared fields"
+    "Portaled CRM and location select menus",
+    "Sticky checklist viewport height; hide technical identifiers",
+    "Distinguish data, validation and event-driven actions; preserve assignment history"
   ],
   "stagingValidation": {
     "status": "pending",
@@ -574,7 +574,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261208-OPERATIONS-APERTURAS-BENTO-3190",
+  "businessReleaseId": "DH-20261208-APERTURAS-CHECKLIST-OVERLAY-3191",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1001,7 +1001,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Aperturas Bento sobre gate de etapa 3.18.0",
+  "releaseSummary": "Corrección de overlays y clasificación de checklist de Aperturas",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -36314,6 +36314,21 @@
     "candidateCommits": {
       "DholeWeb": "301bc2c44575aa386cdcab5073eac575b3fb2ff9",
       "DholeOperationsService": "c3ae77cfb7f1b3ae63f7fd08248d0aad12476fc0"
+    },
+    "productionAuthorized": false,
+    "stagingOnly": true
+  },
+  "operationsAperturasOverlay": {
+    "releaseId": "DH-20261208-APERTURAS-CHECKLIST-OVERLAY-3191",
+    "branch": "fix/aperturas-checklist-overlay-3191",
+    "versions": {
+      "DholeSystem": "3.19.1",
+      "DholeWeb": "3.19.1",
+      "DholeOperationsService": "0.63.1"
+    },
+    "candidateCommits": {
+      "DholeWeb": "ee6fc21e88058b8cbe42df34761af48899a2a4e4",
+      "DholeOperationsService": "60ce7f16116404d602f35c67c29bfc7a1bf1cd41"
     },
     "productionAuthorized": false,
     "stagingOnly": true
