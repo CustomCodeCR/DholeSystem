@@ -1,6 +1,6 @@
 ## [3.21.0] - 2026-12-08
 
-- Candidato parcial Origen LCL: DholeWeb 3.21.0, Operations 0.65.0, System 3.21.0. Bento y nuevos campos compartidos; alcance restante, CI, staging y reverificación de componentes sin cambios pendientes. Sin merge ni despliegue autorizado.
+- Origen LCL: DholeWeb 3.21.0, Operations 0.65.0 y System 3.21.0. Release acotado al Bento marítimo y captura de campos; CI de Web y Operations aprobado (252 pruebas unitarias y 45 de integración). Los 18 componentes restantes permanecen sin cambios. Automatizaciones adicionales, agregados de consolidación y documentos específicos quedan fuera del alcance. Validación en staging pendiente; producción no autorizada.
 
 ## [3.20.1] - 2026-12-08
 

@@ -3,7 +3,7 @@
   "releaseId": "DH-20261208-ORIGIN-LCL-BENTO-3210",
   "ecosystem": "Dhole",
   "ecosystemVersion": "3.21.0",
-  "status": "candidate-ci-staging-pending",
+  "status": "scoped-candidate-ci-passed-staging-pending",
   "branches": {
     "develop": "feature/origin-lcl-bento-3210",
     "master": null
@@ -25,7 +25,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
+      "validationStatus": "metadata-revalidation-pending",
       "observedDevelopVersion": "3.20.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -94,7 +94,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
+      "validationStatus": "candidate-ci-passed",
       "observedDevelopVersion": "3.20.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -393,7 +393,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
+      "validationStatus": "candidate-ci-passed",
       "observedDevelopVersion": "0.64.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -496,7 +496,7 @@
       "stagingWorkflowSeconds": null
     }
   ],
-  "policyCheck": "pending",
+  "policyCheck": "candidate-version-policy-passed",
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
@@ -506,7 +506,7 @@
     "CI, lint, build, integration and authenticated staging realtime/visual validation"
   ],
   "validationEvidence": {
-    "candidateCi": "revalidation-pending-after-assertion-updates",
+    "candidateCi": "passed-web-operations-and-prior-system-candidate",
     "stagingRuntimeVerified": false,
     "authenticatedBrowserEndToEndVerified": false,
     "realtimeVerified": false,
@@ -535,8 +535,8 @@
     },
     "otherComponentVersions": "all 18 unchanged develop versions independently verified",
     "operationsVersionPolicy": {
-      "status": "success-on-prior-candidate",
-      "runId": 48165675116
+      "status": "success",
+      "runId": 48166487110
     },
     "previousCiFailures": {
       "DholeWeb": {
@@ -550,6 +550,16 @@
         "unitFailed": 1,
         "integrationPassed": 45
       }
+    },
+    "candidateRuns": {
+      "DholeWeb": 48166474809,
+      "DholeOperationsService": 48166486896,
+      "DholeSystem": 48166535490
+    },
+    "operationsTests": {
+      "unitPassed": 252,
+      "integrationPassed": 45,
+      "failed": 0
     }
   },
   "releaseComponents": [
@@ -1045,7 +1055,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Aperturas: carga de checklist y adición de servicios",
+  "releaseSummary": "Origen LCL: Bento compartido, campos operativos y validaciones de captura",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -36690,19 +36700,23 @@
       "DholeWeb": "8513c6f3359ba11bc50cde888ec57679a2379f09",
       "DholeOperationsService": "a1a746f634fce61fe12721b1b004c47b6e925979"
     },
-    "status": "partial-draft-not-mergeable",
+    "status": "scoped-candidate-ci-passed-staging-pending",
     "stagingOnly": true,
     "productionAuthorized": false,
     "deferredScope": [
       "Full ORI-01–15 and LCL-01–12 evidence mapping and coverage validation",
-      "Consolidator catalog and own consolidation aggregate data contract; chargeable basis from Pricing",
-      "Protected warehouse receipt, MSDS and IMO acceptance document types; event-driven prealert and consolidation confirmation",
-      "CI, lint, build, integration and authenticated staging realtime/visual validation"
+      "Consolidator catalog, own consolidation aggregate data contract and chargeable basis from Pricing",
+      "Protected warehouse receipt, MSDS and IMO acceptance document types; event-driven prealert and consolidation confirmation"
     ],
     "draftPullRequests": {
       "DholeSystem": 1264,
       "DholeWeb": 1499,
       "DholeOperationsService": 151
-    }
+    },
+    "includedScope": [
+      "Shared maritime Bento layout and sticky team checklist",
+      "LCL field profile, capture and persistence validations; existing realtime path",
+      "Unit, integration and frontend regression tests"
+    ]
   }
 }
