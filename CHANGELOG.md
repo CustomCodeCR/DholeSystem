@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.14.0] - 2026-12-07
+- Checklists GCF 2027 de Aperturas, Tránsito y Documentación; DholeOperationsService 0.58.0 y DholeWeb 3.14.0. Candidato de staging, sin autorización de producción.
+
 ## [3.13.0] - 2026-12-07
 - Release coordinado de checklists de origen GCF 2027 para staging: DholeOperationsService 0.57.0 y DholeWeb 3.13.0. CI y staging pendientes, sin autorización de producción.
 
