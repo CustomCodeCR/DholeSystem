@@ -1,3 +1,7 @@
+## [3.20.1] - 2026-12-08
+
+- Origen FCL: distribución Bento de tarjetas DH independientes, DholeWeb y DholeSystem 3.20.1. Otros 19 componentes verificados sin cambios, incluido Operations 0.64.0. CI y staging pendientes; producción no autorizada.
+
 ## [3.20.0] - 2026-12-08
 
 - Candidato parcial Origen FCL: DholeWeb 3.20.0 y DholeOperationsService 0.64.0, checklist lateral y campos booking/cutoffs compartidos. Integración bloqueada por alcance pendiente y validaciones CI/staging. Producción no autorizada.
