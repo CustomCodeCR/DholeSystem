@@ -1,3 +1,7 @@
+## [3.8.1] - 2026-12-08 (master candidate)
+
+- PATCH DH-20261208-PRICING-SAVED-PICKUP-381: selective backport of persisted own-LCL pickup visibility already integrated on develop (PR #755; historical staging workflow 44400107821). Preserve stored lines and amounts. Synchronize DholeWeb/DholeSystem; reconcile GalagoCourierService registry from 0.9.2 to observed master 0.9.4 without changing that repository. Current candidate CI and staging functional validation required; production deployment not authorized.
+
 ## [3.8.0] - 2026-12-07 (master candidate)
 
 - Register isolated promotion of manual ALL IN release, DholeWeb 3.8.0 and DholePricingService 1.36.0. Staging and master candidate CI must pass before integration. No production deployment authorized.
