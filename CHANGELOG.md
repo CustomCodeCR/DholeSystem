@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.14.2] - 2026-12-07
+- Checklist departamental compacto en DholeWeb 3.14.2: filtros por estado, paginación DH, progreso registrado y diseño responsive. Operations 0.58.1 sin cambios; staging únicamente.
+
 ## [3.14.1] - 2026-12-07
 - Corrección de visibilidad de checklists en etapas futuras y sin equipo asignado. Operations 0.58.1 y Web 3.14.1; staging únicamente.
 
