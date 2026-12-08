@@ -1,3 +1,8 @@
+# Changelog
+
+## [3.13.0] - 2026-12-07
+- Release coordinado de checklists de origen GCF 2027 para staging: DholeOperationsService 0.57.0 y DholeWeb 3.13.0. CI y staging pendientes, sin autorización de producción.
+
 ## [3.12.1] - 2026-12-07
 
 - Coordinate OAuth proxy repair: Gateway 1.18.3, Integrations 0.6.1, Web 3.12.1. Direct/public staging diagnostics; no security bypass or production authorization. CI and staging pending.
