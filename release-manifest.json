@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261209-ORIGIN-REDUNDANCY-3289",
+  "releaseId": "DH-20261209-ORIGIN-ROUTE-CHECKLIST-DESCRIPTION-32810",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.28.9",
+  "ecosystemVersion": "3.28.10",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/origin-redundancy-3289-20261209",
+    "develop": "fix/origin-route-checklist-description-3290-20261209",
     "master": null,
-    "candidate": "fix/origin-redundancy-3289-20261209"
+    "candidate": "fix/origin-route-checklist-description-3290-20261209"
   },
-  "candidateBranch": "fix/origin-redundancy-3289-20261209",
+  "candidateBranch": "fix/origin-route-checklist-description-3290-20261209",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.28.9",
-      "previousVersion": "3.28.8",
+      "version": "3.28.10",
+      "previousVersion": "3.28.9",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/origin-redundancy-3289-20261209",
-      "developCandidateBranch": "fix/origin-redundancy-3289-20261209",
+      "candidateBranch": "fix/origin-route-checklist-description-3290-20261209",
+      "developCandidateBranch": "fix/origin-route-checklist-description-3290-20261209",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.28.8",
+      "observedDevelopVersion": "3.28.9",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.1",
-      "observedVersion": "3.28.8",
+      "observedVersion": "3.28.9",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1297
+      "developPullRequest": null
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -85,25 +85,25 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.28.9",
-      "previousVersion": "3.28.8",
+      "version": "3.28.10",
+      "previousVersion": "3.28.9",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/origin-redundancy-3289-20261209",
-      "developCandidateBranch": "fix/origin-redundancy-3289-20261209",
-      "candidateSha": "0bbd974d1498ae6654351f4d6e24a7cddbf9e636",
+      "candidateBranch": "fix/origin-route-checklist-description-3290-20261209",
+      "developCandidateBranch": "fix/origin-route-checklist-description-3290-20261209",
+      "candidateSha": "4280d9cd20f531fe05f2d75c2cd9a734e849c38a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.28.8",
+      "observedDevelopVersion": "3.28.9",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.1",
-      "observedVersion": "3.28.8",
+      "observedVersion": "3.28.9",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1534
+      "developPullRequest": null
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -513,9 +513,9 @@
     "DholeSystem"
   ],
   "changes": [
-    "FTL: show PO and invoice once, within transport documents.",
-    "FTL: calculate complete equipment weight in KG and persist using the existing origin planning contract; avoid duplicate input.",
-    "Origin: compact profile and document presentation; preserve document access, checklist and realtime contracts."
+    "Hide POD for ROAD/AIR in Origin and case route presentation; retain historical destination and entry data.",
+    "Remove technical checklist title prefixes from display only; preserve rule codes and task identity.",
+    "Inherit general opening cargo description into a single FTL unit only if blank; preserve distinct descriptions and avoid copying to multiple units."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -571,7 +571,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261209-ORIGIN-REDUNDANCY-3289",
+  "businessReleaseId": "DH-20261209-ORIGIN-ROUTE-CHECKLIST-DESCRIPTION-32810",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -998,7 +998,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Origen sin información redundante; peso FTL calculado desde furgones",
+  "releaseSummary": "Origen sin POD terrestre/aéreo, checklist legible y descripción heredada",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -26613,7 +26613,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261209-PRICING-CARRIER-CATALOG-3288",
+  "previousReleaseId": "DH-20261209-ORIGIN-REDUNDANCY-3289",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -39189,6 +39189,28 @@
       "FTL: show PO and invoice once, within transport documents.",
       "FTL: calculate complete equipment weight in KG and persist using the existing origin planning contract; avoid duplicate input.",
       "Origin: compact profile and document presentation; preserve document access, checklist and realtime contracts."
+    ],
+    "productionAuthorized": false,
+    "validation": "CI and authenticated staging pending"
+  },
+  "operationsOriginRouteChecklistDescriptionRelease": {
+    "releaseId": "DH-20261209-ORIGIN-ROUTE-CHECKLIST-DESCRIPTION-32810",
+    "previousReleaseId": "DH-20261209-ORIGIN-REDUNDANCY-3289",
+    "branch": "fix/origin-route-checklist-description-3290-20261209",
+    "components": {
+      "DholeWeb": {
+        "version": "3.28.10",
+        "candidateSha": "4280d9cd20f531fe05f2d75c2cd9a734e849c38a"
+      },
+      "DholeSystem": {
+        "version": "3.28.10",
+        "candidateSha": null
+      }
+    },
+    "changes": [
+      "Hide POD for ROAD/AIR in Origin and case route presentation; retain historical destination and entry data.",
+      "Remove technical checklist title prefixes from display only; preserve rule codes and task identity.",
+      "Inherit general opening cargo description into a single FTL unit only if blank; preserve distinct descriptions and avoid copying to multiple units."
     ],
     "productionAuthorized": false,
     "validation": "CI and authenticated staging pending"
