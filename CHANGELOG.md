@@ -1,3 +1,7 @@
+## [3.28.8] - 2026-12-09
+
+- Promoción selectiva del PATCH de navieras; Web/System 3.8.3 → 3.28.8, Config 1.13.5 → 1.14.1. 18 versiones de master verificadas sin cambios. No integra otros desarrollos. CI y staging pendientes.
+
 ## [3.8.3] - 2026-12-09
 
 - PATCH: edición de alternativas MultiQUO; backport selectivo del release develop 3.26.4. DholeWeb y DholeSystem 3.8.2 → 3.8.3; demás componentes sin cambios. CI y staging pendientes.
