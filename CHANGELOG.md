@@ -1,3 +1,7 @@
+## [3.29.6] - 2026-12-09
+
+- PATCH DH-20261209-PANAMA-SINGLE-TEAM-3296: equipo Panamá único para origen y destino, recuperar designaciones terrestres pendientes, alinear Auth y proyección de etapa vigente. Operations 0.74.2 → 0.74.3; Auth 2.4.1 → 2.4.2; Web/System 3.29.5 → 3.29.6. 17 componentes sin cambios verificados en develop. CI/staging pendientes; producción no autorizada.
+
 ## [3.29.5] - 2026-12-09
 
 - PATCH DH-20261209-ORGANIGRAM-TEAM-CATALOG-3295: catálogo de equipos según organigrama 2027, retirar pools terrestres genéricos sin expedientes abiertos y agrupar colas por equipo real. Operations 0.74.1 → 0.74.2; Web/System 3.29.4 → 3.29.5. 18 componentes sin cambios verificados en develop. CI/staging pendientes; producción no autorizada.
