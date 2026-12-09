@@ -1,3 +1,7 @@
+## [3.26.3] - 2026-12-09
+
+- PATCH Origen FCL: reconciliación síncrona de checklist, agrupación lógica de secciones, tabla DH de contenedores con paginación y calendario en hora Costa Rica. DholeWeb y DholeSystem 3.26.2 → 3.26.3; DholeOperationsService 0.70.1 → 0.70.2. CI y staging pendientes. Producción no autorizada.
+
 ## [3.26.2] - 2026-12-09
 
 - PATCH Origen FCL: automatización de checklist por hechos persistidos, estado por evidencia y calendario con offset explícito. DholeWeb y DholeSystem 3.26.1 → 3.26.2; DholeOperationsService 0.70.0 → 0.70.1. Se verificaron las versiones de los 18 componentes restantes sin cambios. CI y staging pendientes. Producción no autorizada.
