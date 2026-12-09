@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261209-APERTURE-HISTORY-3286",
+  "releaseId": "DH-20261209-LAND-ORIGIN-ASSIGNMENT-3287",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.28.6",
+  "ecosystemVersion": "3.28.7",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/aperture-summary-history-3286-20261209",
+    "develop": "fix/ftl-ltl-origin-assignment-3287-20261209",
     "master": null,
-    "candidate": "fix/aperture-summary-history-3286-20261209"
+    "candidate": "fix/ftl-ltl-origin-assignment-3287-20261209"
   },
-  "candidateBranch": "fix/aperture-summary-history-3286-20261209",
+  "candidateBranch": "fix/ftl-ltl-origin-assignment-3287-20261209",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.28.6",
-      "previousVersion": "3.28.5",
+      "version": "3.28.7",
+      "previousVersion": "3.28.6",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/aperture-summary-history-3286-20261209",
-      "developCandidateBranch": "fix/aperture-summary-history-3286-20261209",
+      "candidateBranch": "fix/ftl-ltl-origin-assignment-3287-20261209",
+      "developCandidateBranch": "fix/ftl-ltl-origin-assignment-3287-20261209",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.28.5",
+      "observedDevelopVersion": "3.28.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.1",
@@ -85,25 +85,25 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.28.6",
-      "previousVersion": "3.28.5",
+      "version": "3.28.7",
+      "previousVersion": "3.28.6",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/aperture-summary-history-3286-20261209",
-      "developCandidateBranch": "fix/aperture-summary-history-3286-20261209",
-      "candidateSha": "cb3173f6a5da4318136d3239fb8e9a86048db460",
+      "candidateBranch": "fix/ftl-ltl-origin-assignment-3287-20261209",
+      "developCandidateBranch": "fix/ftl-ltl-origin-assignment-3287-20261209",
+      "candidateSha": "a7a40eb3bf1967b439ccd2d50e1c203e43cd6129",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.28.5",
+      "observedDevelopVersion": "3.28.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.1",
       "observedVersion": "3.28.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 1531
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -384,25 +384,25 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.73.4",
+      "version": "0.73.5",
       "previousVersion": "0.73.4",
-      "mergeState": "unchanged",
+      "mergeState": "develop-merged",
       "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
-      "developMergeSha": null,
+      "candidateBranch": "fix/ftl-ltl-origin-assignment-3287-20261209",
+      "developCandidateBranch": "fix/ftl-ltl-origin-assignment-3287-20261209",
+      "candidateSha": "29458620caa80599e60fa2a74cc9b005b5544ff1",
+      "developMergeSha": "21df2d54a9e948ce5464d219439e54909c880cc6",
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "develop-version-verified-unchanged",
+      "validationStatus": "candidate-ci-passed-staging-pending",
       "observedDevelopVersion": "0.73.4",
-      "stagingRunId": null,
+      "stagingRunId": 48367037501,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "0.49.3",
       "observedVersion": "0.73.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 170
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -505,17 +505,22 @@
   ],
   "validationEvidence": {
     "status": "pending",
-    "candidateOnly": true,
     "testsAdded": true,
-    "unchangedComponentsVerified": 19
+    "unchangedComponentsVerified": 18,
+    "operationsCandidateCI": 48366454208,
+    "operationsVersionPolicy": 48366454227,
+    "operationsDevelopMergeSha": "21df2d54a9e948ce5464d219439e54909c880cc6"
   },
   "releaseComponents": [
     "DholeWeb",
+    "DholeOperationsService",
     "DholeSystem"
   ],
   "changes": [
-    "Present manual direct-to-origin opening as completed when persisted SKIPPED with completion timestamp, matching existing API validation semantics",
-    "Preserve genuinely skipped stages, permissions, REST and realtime contracts; regression test added"
+    "FTL/LTL: use explicitly configured modality and country pair when standard origin team is absent.",
+    "Persist an unambiguous team independently of operator availability, reconcile checklist within assignment transaction, preserve existing outbox and worker retry.",
+    "PostgreSQL regression tests for both modalities.",
+    "Synchronize DholeWeb 3.28.7 with DholeSystem per universal version gate; no UI changes."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -571,7 +576,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261209-APERTURE-HISTORY-3286",
+  "businessReleaseId": "DH-20261209-LAND-ORIGIN-ASSIGNMENT-3287",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26613,7 +26618,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261209-PREALERT-HANDOFF-3284",
+  "previousReleaseId": "DH-20261209-APERTURE-HISTORY-3286",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -39111,6 +39116,32 @@
         "pr": null
       }
     },
+    "productionAuthorized": false,
+    "validation": "CI and authenticated staging pending"
+  },
+  "operationsLandOriginAssignmentRelease": {
+    "releaseId": "DH-20261209-LAND-ORIGIN-ASSIGNMENT-3287",
+    "branch": "fix/ftl-ltl-origin-assignment-3287-20261209",
+    "components": {
+      "DholeOperationsService": {
+        "version": "0.73.5",
+        "sha": "29458620caa80599e60fa2a74cc9b005b5544ff1",
+        "pr": 170,
+        "developMergeSha": "21df2d54a9e948ce5464d219439e54909c880cc6",
+        "stagingRunId": 48367037501
+      },
+      "DholeSystem": {
+        "version": "3.28.7",
+        "sha": null,
+        "pr": null
+      },
+      "DholeWeb": {
+        "version": "3.28.7",
+        "sha": "a7a40eb3bf1967b439ccd2d50e1c203e43cd6129",
+        "pr": 1531
+      }
+    },
+    "scope": "FTL/LTL only; configured route, eligible operator, immediate checklist; existing worker retries",
     "productionAuthorized": false,
     "validation": "CI and authenticated staging pending"
   }
