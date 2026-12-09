@@ -85,17 +85,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.28.6",
+      "version": "3.28.7",
       "previousVersion": "3.28.6",
-      "mergeState": "unchanged",
+      "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "fix/ftl-ltl-origin-assignment-3287-20261209",
+      "developCandidateBranch": "fix/ftl-ltl-origin-assignment-3287-20261209",
+      "candidateSha": "a7a40eb3bf1967b439ccd2d50e1c203e43cd6129",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "develop-version-verified-unchanged",
+      "validationStatus": "pending",
       "observedDevelopVersion": "3.28.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -103,7 +103,7 @@
       "observedVersion": "3.28.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 1531
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -510,13 +510,15 @@
     "unchangedComponentsSource": "DH-20261209-APERTURE-HISTORY-3286"
   },
   "releaseComponents": [
+    "DholeWeb",
     "DholeOperationsService",
     "DholeSystem"
   ],
   "changes": [
     "FTL/LTL: use explicitly configured modality and country pair when standard origin team is absent.",
     "Persist an unambiguous team independently of operator availability, reconcile checklist within assignment transaction, preserve existing outbox and worker retry.",
-    "PostgreSQL regression tests for both modalities."
+    "PostgreSQL regression tests for both modalities.",
+    "Synchronize DholeWeb 3.28.7 with DholeSystem per universal version gate; no UI changes."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -39128,6 +39130,11 @@
         "version": "3.28.7",
         "sha": null,
         "pr": null
+      },
+      "DholeWeb": {
+        "version": "3.28.7",
+        "sha": "a7a40eb3bf1967b439ccd2d50e1c203e43cd6129",
+        "pr": 1531
       }
     },
     "scope": "FTL/LTL only; configured route, eligible operator, immediate checklist; existing worker retries",
