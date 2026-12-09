@@ -1,3 +1,7 @@
+## [3.29.5] - 2026-12-09
+
+- PATCH DH-20261209-ORGANIGRAM-TEAM-CATALOG-3295: catálogo de equipos según organigrama 2027, retirar pools terrestres genéricos sin expedientes abiertos y agrupar colas por equipo real. Operations 0.74.1 → 0.74.2; Web/System 3.29.4 → 3.29.5. 18 componentes sin cambios verificados en develop. CI/staging pendientes; producción no autorizada.
+
 ## [3.29.4] - 2026-12-09
 
 - PATCH DH-20261209-REGIONAL-ORIGIN-LAND-3294: alinear permisos de Origen regional FTL/LTL en importación y exportación con matriz 2027. Operations 0.74.0 → 0.74.1; Auth 2.4.0 → 2.4.1; Web/System 3.29.3 → 3.29.4. 17 componentes sin cambios verificados en develop. CI/staging pendientes; producción no autorizada.
