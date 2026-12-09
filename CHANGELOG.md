@@ -1,3 +1,7 @@
+## [3.25.1] - 2026-12-08
+
+- Documentación: corrección de visibilidad de reglas previstas sin equipo activo. Web 3.25.1, System 3.25.1, Operations permanece 0.69.0. Sin modificación de permisos ni asignaciones. CI y staging pendientes; producción no autorizada.
+
 ## [3.25.0] - 2026-12-08 (candidate, incomplete)
 
 - Documentación: candidato parcial con Bento y catálogo explícito, Web 3.25.0, Operations 0.69.0 y System 3.25.0. Pendientes flujo documental completo, evidencia DOC, CI y staging; no integrar ni desplegar a producción.
