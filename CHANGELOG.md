@@ -1,3 +1,7 @@
+## [3.26.1] - 2026-12-09
+
+- PATCH Pricing: selección automática Merchant/Carrier y traslado de cargos independientes por alternativa. DholeWeb y DholeSystem 3.26.0 → 3.26.1; 19 componentes sin cambios verificados en develop. CI y staging pendientes.
+
 ## [3.26.0] - 2026-12-09
 
 - Aperturas: medidas opcionales, cuenta general CRM válida y selección directa de condiciones especiales por unidad FCL. DholeWeb y DholeSystem 3.25.2 → 3.26.0, DholeOperationsService 0.69.0 → 0.70.0; 18 componentes sin cambios verificados en develop. CI y staging pendientes; producción no autorizada.
