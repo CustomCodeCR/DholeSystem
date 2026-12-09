@@ -1,3 +1,7 @@
+## [3.24.0] - 2026-12-08
+
+- Coordinación de Origen Aéreo: Web 3.24.0 y Operations 0.68.0, correcciones de compilación y sincronización SemVer. Solo develop; CI y staging pendientes.
+
 ## [3.23.0] - 2026-12-08 (candidate, incomplete)
 
 - Consolidación LTL manual temporal, propia o externa; no requiere catálogo de Pricing. LCL conserva el catálogo actual.
