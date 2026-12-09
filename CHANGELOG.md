@@ -1,6 +1,6 @@
-## [3.26.2] - 2026-12-09
+## [3.26.3] - 2026-12-09
 
-- PATCH: editar alternativas MultiQUO individualmente y guardar antes de cambiar de opción. DholeWeb y DholeSystem 3.26.1 → 3.26.2; 21 versiones develop observadas. CI y staging pendientes.
+- PATCH: editar alternativas MultiQUO individualmente y guardar antes de cambiar de opción. DholeWeb y DholeSystem 3.26.2 → 3.26.3; 21 versiones develop observadas. CI y staging pendientes.
 
 ## [3.26.2] - 2026-12-09
 
