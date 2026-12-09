@@ -1,6 +1,10 @@
+## [3.26.4] - 2026-12-09
+
+- PATCH: editar alternativas MultiQUO individualmente y guardar antes de cambiar de opción. DholeWeb y DholeSystem 3.26.3 → 3.26.4; conserva manifiesto base de demás componentes. CI y staging pendientes.
+
 ## [3.26.3] - 2026-12-09
 
-- PATCH: editar alternativas MultiQUO individualmente y guardar antes de cambiar de opción. DholeWeb y DholeSystem 3.26.2 → 3.26.3; 21 versiones develop observadas. CI y staging pendientes.
+- PATCH Origen FCL: reconciliación síncrona de checklist, agrupación lógica de secciones, tabla DH de contenedores con paginación y calendario en hora Costa Rica. DholeWeb y DholeSystem 3.26.2 → 3.26.3; DholeOperationsService 0.70.1 → 0.70.2. CI y staging pendientes. Producción no autorizada.
 
 ## [3.26.2] - 2026-12-09
 
