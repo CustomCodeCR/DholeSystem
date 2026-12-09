@@ -1,3 +1,7 @@
+## [3.29.3] - 2026-12-09
+
+- PATCH DH-20261209-EXPIRED-RATE-COMMERCIAL-REFERENCE-3293: referencia comercial de tarifas vencidas en bandeja de jefatura. DholeWeb 3.29.2 → 3.29.3; Pricing 1.38.0 → 1.38.1; DholeSystem 3.29.2 → 3.29.3. CI y staging pendientes; producción no desplegada.
+
 ## [3.29.2] - 2026-12-09
 
 - PATCH DH-20261209-DOCUMENT-UPLOAD-IDENTITY-3292: cargas protegidas independientes del nombre y contenido; reintentos idempotentes por usuario, etapa y solicitud, sin cambiar archivos históricos ni contratos existentes. Web/System 3.29.1 → 3.29.2, Storage 1.7.3 → 1.7.4; 18 componentes verificados sin cambios. CI/staging pendientes; producción no autorizada.
