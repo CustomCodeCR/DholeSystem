@@ -1,3 +1,7 @@
+## [3.28.0] - 2026-12-09
+
+- MINOR: Origen LCL marítimo con datos de consolidados propios de Pricing, dimensiones heredadas opcionales, checklist por datos persistidos, zarpe y transferencia automática. Candidato coordinado: DholeWeb/DholeSystem 3.28.0, DholeOperationsService 0.73.0, DholePricingService 1.38.0. CI, staging y revisión de los demás componentes pendientes. Producción no autorizada.
+
 ## [3.27.1] - 2026-12-09
 
 - PATCH FCL: recuperación de prealerta y transferencia con miembros de departamento sin asignación previa, recibos por departamento, asignación de Tránsito y estado operativo coherente. DholeWeb y DholeSystem 3.27.0 → 3.27.1; DholeOperationsService 0.72.0 → 0.72.1. Otros 18 componentes verificados. CI y staging pendientes. Producción no autorizada.
