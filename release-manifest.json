@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261209-PRICING-CARRIER-CATALOG-3288",
+  "releaseId": "DH-20261209-ORIGIN-REDUNDANCY-3289",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.28.8",
+  "ecosystemVersion": "3.28.9",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/pricing-carrier-catalog-3288-20261209",
+    "develop": "fix/origin-redundancy-3289-20261209",
     "master": null,
-    "candidate": "fix/pricing-carrier-catalog-3288-20261209"
+    "candidate": "fix/origin-redundancy-3289-20261209"
   },
-  "candidateBranch": "fix/pricing-carrier-catalog-3288-20261209",
+  "candidateBranch": "fix/origin-redundancy-3289-20261209",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.28.8",
-      "previousVersion": "3.28.7",
+      "version": "3.28.9",
+      "previousVersion": "3.28.8",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-carrier-catalog-3288-20261209",
-      "developCandidateBranch": "fix/pricing-carrier-catalog-3288-20261209",
+      "candidateBranch": "fix/origin-redundancy-3289-20261209",
+      "developCandidateBranch": "fix/origin-redundancy-3289-20261209",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.28.7",
+      "observedDevelopVersion": "3.28.8",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.1",
-      "observedVersion": "3.28.7",
+      "observedVersion": "3.28.8",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1295
+      "developPullRequest": null
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -85,48 +85,48 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.28.8",
-      "previousVersion": "3.28.7",
+      "version": "3.28.9",
+      "previousVersion": "3.28.8",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-carrier-catalog-3288-20261209",
-      "developCandidateBranch": "fix/pricing-carrier-catalog-3288-20261209",
-      "candidateSha": "c9188ab07122671321188ac7f4ff699a72c3bbf1",
+      "candidateBranch": "fix/origin-redundancy-3289-20261209",
+      "developCandidateBranch": "fix/origin-redundancy-3289-20261209",
+      "candidateSha": "6d4e10dd302f1aca44f7c1e8bf86f4e1e36ceaaf",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.28.7",
+      "observedDevelopVersion": "3.28.8",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.1",
-      "observedVersion": "3.28.7",
+      "observedVersion": "3.28.8",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1532
+      "developPullRequest": null
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
       "component": "DholeConfigService",
       "version": "1.14.1",
-      "previousVersion": "1.14.0",
+      "previousVersion": "1.14.1",
       "versionVerified": true,
-      "mergeState": "intermediate-only",
-      "candidateBranch": "fix/pricing-carrier-catalog-3288-20261209",
-      "developCandidateBranch": "fix/pricing-carrier-catalog-3288-20261209",
-      "candidateSha": "e841e7a60e837cfbb2030a39f32161e74bdd5869",
+      "mergeState": "unchanged",
+      "candidateBranch": null,
+      "developCandidateBranch": null,
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
-      "observedDevelopVersion": "1.14.0",
+      "validationStatus": "develop-version-verified-unchanged",
+      "observedDevelopVersion": "1.14.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.13.5",
-      "observedVersion": "1.14.0",
+      "observedVersion": "1.14.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 56
+      "developPullRequest": null
     },
     {
       "repository": "CustomCodeCR/DholeAuditLogsService",
@@ -506,17 +506,16 @@
   "validationEvidence": {
     "status": "pending",
     "testsAdded": true,
-    "unchangedComponentsVerified": 18
+    "unchangedComponentsVerified": 19
   },
   "releaseComponents": [
     "DholeWeb",
-    "DholeConfigService",
     "DholeSystem"
   ],
   "changes": [
-    "Config: bypass stale carrier Redis select cache and raise carrier list limit.",
-    "Web: reload cost editor catalog, bypass browser carrier cache, serialize forced realtime refreshes.",
-    "Regression tests for SEABOARD activation and deactivation, real catalog ID and concurrent refresh."
+    "FTL: show PO and invoice once, within transport documents.",
+    "FTL: calculate complete equipment weight in KG and persist using the existing origin planning contract; avoid duplicate input.",
+    "Origin: compact profile and document presentation; preserve document access, checklist and realtime contracts."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -572,7 +571,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261209-PRICING-CARRIER-CATALOG-3288",
+  "businessReleaseId": "DH-20261209-ORIGIN-REDUNDANCY-3289",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -999,7 +998,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Cuentas exclusivamente Shipper sin ejecutivo ni categoría",
+  "releaseSummary": "Origen sin información redundante; peso FTL calculado desde furgones",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -26614,7 +26613,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261209-LAND-ORIGIN-ASSIGNMENT-3287",
+  "previousReleaseId": "DH-20261209-PRICING-CARRIER-CATALOG-3288",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -39166,6 +39165,28 @@
       "Config: bypass stale carrier Redis select cache and raise carrier list limit.",
       "Web: reload cost editor catalog, bypass browser carrier cache, serialize forced realtime refreshes.",
       "Regression tests for SEABOARD activation and deactivation, real catalog ID and concurrent refresh."
+    ],
+    "productionAuthorized": false,
+    "validation": "CI and authenticated staging pending"
+  },
+  "operationsOriginRedundancyRelease": {
+    "releaseId": "DH-20261209-ORIGIN-REDUNDANCY-3289",
+    "previousReleaseId": "DH-20261209-PRICING-CARRIER-CATALOG-3288",
+    "branch": "fix/origin-redundancy-3289-20261209",
+    "components": {
+      "DholeWeb": {
+        "version": "3.28.9",
+        "candidateSha": "6d4e10dd302f1aca44f7c1e8bf86f4e1e36ceaaf"
+      },
+      "DholeSystem": {
+        "version": "3.28.9",
+        "candidateSha": null
+      }
+    },
+    "changes": [
+      "FTL: show PO and invoice once, within transport documents.",
+      "FTL: calculate complete equipment weight in KG and persist using the existing origin planning contract; avoid duplicate input.",
+      "Origin: compact profile and document presentation; preserve document access, checklist and realtime contracts."
     ],
     "productionAuthorized": false,
     "validation": "CI and authenticated staging pending"
