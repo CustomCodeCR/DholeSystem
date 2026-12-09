@@ -1,3 +1,7 @@
+## [3.28.10] - 2026-12-09
+
+- PATCH: Origen terrestre y aéreo sin POD, checklist sin códigos visuales y descripción FTL heredada de Aperturas sin sobrescribir datos. Web/System 3.28.9 → 3.28.10; 19 componentes restantes verificados sin cambios. CI y staging pendientes; producción no autorizada.
+
 ## [3.28.9] - 2026-12-09
 
 - PATCH: eliminar información redundante de Origen FTL, total de peso automático desde furgones, tarjetas documentales y perfil sin duplicación. Web/System 3.28.8 → 3.28.9; 19 componentes restantes verificados en develop sin cambios. CI y staging pendientes; producción no autorizada.
