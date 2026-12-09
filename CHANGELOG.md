@@ -1,3 +1,7 @@
+## [3.8.3] - 2026-12-09
+
+- PATCH: edición de alternativas MultiQUO; backport selectivo del release develop 3.26.4. DholeWeb y DholeSystem 3.8.2 → 3.8.3; demás componentes sin cambios. CI y staging pendientes.
+
 ## [3.8.2] - 2026-12-09 (master candidate)
 
 - PATCH: selective Merchant/Carrier multi-option hotfix; DholeWeb/DholeSystem 3.8.1 → 3.8.2. Other 19 components verified unchanged on master. Develop 3.26.1 staging validation and master CI pending.
