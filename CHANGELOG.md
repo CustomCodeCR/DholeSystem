@@ -1,3 +1,7 @@
+## [3.26.0] - 2026-12-09
+
+- Aperturas: medidas opcionales, cuenta general CRM válida y selección directa de condiciones especiales por unidad FCL. DholeWeb y DholeSystem 3.25.2 → 3.26.0, DholeOperationsService 0.69.0 → 0.70.0; 18 componentes sin cambios verificados en develop. CI y staging pendientes; producción no autorizada.
+
 ## [3.25.2] - 2026-12-08
 
 - QUO de Operations: Bento visual responsive, tarjetas DH independientes, semáforo y condiciones agrupadas. DholeWeb y DholeSystem 3.25.1 → 3.25.2; 19 componentes verificados sin cambios. CI y staging pendientes; producción no autorizada.
