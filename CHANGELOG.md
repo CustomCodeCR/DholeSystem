@@ -1,3 +1,7 @@
+## [3.28.6] - 2026-12-09
+
+- PATCH: representar la apertura manual finalizada con envío directo a Origen como completada, sin modificar el estado de flujo persistido ni otras etapas omitidas. Web/System 3.28.5 → 3.28.6; 19 componentes verificados sin cambios. CI y staging pendientes; producción no autorizada.
+
 ## [3.28.5] - 2026-12-09
 
 - PATCH: distribución DH compartida de Origen para todas las modalidades. Web/System 3.28.5; conserva prealertas y transferencia de 3.28.4. 19 componentes sin cambios verificados. CI y staging pendientes; producción no autorizada.
