@@ -1,3 +1,7 @@
+## [3.28.5] - 2026-12-09
+
+- PATCH: distribución DH compartida de Origen para todas las modalidades. Web/System 3.28.5; conserva prealertas y transferencia de 3.28.4. 19 componentes sin cambios verificados. CI y staging pendientes; producción no autorizada.
+
 ## [3.28.4] - 2026-12-09
 
 - PATCH: reconciliar prealerta registrada y traspaso a Tránsito sin exigir entrega SMTP; recuperar enrutamiento faltante independientemente. Mantener SMTP de staging deshabilitado. Web/System 3.28.3 → 3.28.4; Operations 0.73.3 → 0.73.4; otros 18 componentes verificados sin cambio. CI y staging pendientes; producción no autorizada.
