@@ -1,3 +1,7 @@
+## [3.25.2] - 2026-12-08
+
+- QUO de Operations: Bento visual responsive, tarjetas DH independientes, semáforo y condiciones agrupadas. DholeWeb y DholeSystem 3.25.1 → 3.25.2; 19 componentes verificados sin cambios. CI y staging pendientes; producción no autorizada.
+
 ## [3.25.1] - 2026-12-08
 
 - Documentación: corrección de visibilidad de reglas previstas sin equipo activo. Web 3.25.1, System 3.25.1, Operations permanece 0.69.0. Sin modificación de permisos ni asignaciones. CI y staging pendientes; producción no autorizada.
