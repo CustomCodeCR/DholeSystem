@@ -1,3 +1,7 @@
+## [3.28.7] - 2026-12-09
+
+- PATCH: asignación a Coordinación Origen FTL/LTL y checklist inmediato; DholeOperationsService 0.73.5. DholeWeb permanece 3.28.6. CI y staging pendientes; master no autorizado.
+
 ## [3.28.6] - 2026-12-09
 
 - PATCH: representar la apertura manual finalizada con envío directo a Origen como completada, sin modificar el estado de flujo persistido ni otras etapas omitidas. Web/System 3.28.5 → 3.28.6; 19 componentes verificados sin cambios. CI y staging pendientes; producción no autorizada.
