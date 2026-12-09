@@ -1,3 +1,7 @@
+## [3.26.6] - 2026-12-09
+
+- PATCH CRM: cuentas exclusivamente Shipper sin categoría ni ejecutivo. Web/System 3.26.5 → 3.26.6; CRM 1.48.1 ya integrado mediante PR #213. Conserva el release FCL concurrente y las versiones restantes. CI y staging pendientes; producción no autorizada.
+
 ## [3.26.5] - 2026-12-09
 
 - Origen FCL: booking automático por referencia y fechas, reconciliación de estado persistido y formulario de zarpe con evidencia aprobada. DholeWeb y DholeSystem 3.26.4 → 3.26.5; DholeOperationsService 0.70.2 → 0.71.0. Otros 18 componentes verificados sin cambios. CI y staging pendientes; producción no autorizada.
