@@ -1,3 +1,7 @@
+## [3.28.3] - 2026-12-09
+
+- PATCH: prealerta marítima por Sistema y correo, recuperación reciente sin duplicados, habilitación de SMTP específica de prealertas en staging. Web/System 3.28.2 → 3.28.3; Operations 0.73.2 → 0.73.3; Notifications 1.12.0 → 1.12.1. Otros 17 componentes verificados. CI y staging pendientes; producción no autorizada.
+
 ## [3.28.2] - 2026-12-09
 
 - PATCH Origen: checklist aplicable por equipo, modalidad, Incoterm y servicios, referencias marítimas automáticas, reconciliación de tareas obsoletas y uniformidad DH. Preserva la corrección de Tránsito 3.28.1. Web/System 3.28.2; Operations 0.73.2; CI y staging pendientes. Producción no autorizada.
