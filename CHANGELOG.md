@@ -1,3 +1,7 @@
+## [3.26.5] - 2026-12-09
+
+- Origen FCL: booking automático por referencia y fechas, reconciliación de estado persistido y formulario de zarpe con evidencia aprobada. DholeWeb y DholeSystem 3.26.4 → 3.26.5; DholeOperationsService 0.70.2 → 0.71.0. Otros 18 componentes verificados sin cambios. CI y staging pendientes; producción no autorizada.
+
 ## [3.26.4] - 2026-12-09
 
 - PATCH: editar alternativas MultiQUO individualmente y guardar antes de cambiar de opción. DholeWeb y DholeSystem 3.26.3 → 3.26.4; conserva manifiesto base de demás componentes. CI y staging pendientes.
