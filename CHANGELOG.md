@@ -1,3 +1,7 @@
+## [3.25.0] - 2026-12-08 (candidate, incomplete)
+
+- Documentación: candidato parcial con Bento y catálogo explícito, Web 3.25.0, Operations 0.69.0 y System 3.25.0. Pendientes flujo documental completo, evidencia DOC, CI y staging; no integrar ni desplegar a producción.
+
 ## [3.24.0] - 2026-12-08
 
 - Coordinación de Origen Aéreo: Web 3.24.0 y Operations 0.68.0, correcciones de compilación y sincronización SemVer. Solo develop; CI y staging pendientes.
