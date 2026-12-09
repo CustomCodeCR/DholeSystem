@@ -1,3 +1,7 @@
+## [3.28.1] - 2026-12-09
+
+- PATCH Origen: checklist aplicable por equipo, modalidad, Incoterm y servicios, referencias marítimas automáticas, reconciliación de tareas obsoletas y uniformidad DH. Web/System 3.28.1; Operations 0.73.1; CI y staging pendientes. Producción no autorizada.
+
 ## [3.28.0] - 2026-12-09
 
 - MINOR: Origen LCL marítimo con datos de consolidados propios de Pricing, dimensiones heredadas opcionales, checklist por datos persistidos, zarpe y transferencia automática. Candidato coordinado: DholeWeb/DholeSystem 3.28.0, DholeOperationsService 0.73.0, DholePricingService 1.38.0. CI, staging y revisión de los demás componentes pendientes. Producción no autorizada.
