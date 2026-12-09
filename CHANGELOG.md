@@ -1,3 +1,7 @@
+## [3.28.8] - 2026-12-09
+
+- PATCH: navieras activas de Config disponibles al crear costos en Pricing, sin caché obsoleta de navegador o Redis. Web/System 3.28.7 → 3.28.8; Config 1.14.0 → 1.14.1. 18 componentes restantes verificados en develop sin cambios. CI y staging pendientes; producción no autorizada.
+
 ## [3.28.7] - 2026-12-09
 
 - PATCH: asignación a Coordinación Origen FTL/LTL y checklist inmediato; DholeOperationsService 0.73.5. DholeWeb sincronizado a 3.28.7 sin cambios visuales. CI y staging pendientes; master no autorizado.
