@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261209-ORIGIN-ROUTE-CHECKLIST-DESCRIPTION-32810",
+  "releaseId": "DH-20261209-ORIGIN-ALL-MODES-DEPARTURE-3290",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.28.10",
+  "ecosystemVersion": "3.29.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/origin-route-checklist-description-3290-20261209",
+    "develop": "fix/origin-all-modes-departure-3290-20261209",
     "master": null,
-    "candidate": "fix/origin-route-checklist-description-3290-20261209"
+    "candidate": "fix/origin-all-modes-departure-3290-20261209"
   },
-  "candidateBranch": "fix/origin-route-checklist-description-3290-20261209",
+  "candidateBranch": "fix/origin-all-modes-departure-3290-20261209",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.28.10",
-      "previousVersion": "3.28.9",
+      "version": "3.29.0",
+      "previousVersion": "3.28.10",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/origin-route-checklist-description-3290-20261209",
-      "developCandidateBranch": "fix/origin-route-checklist-description-3290-20261209",
+      "candidateBranch": "fix/origin-all-modes-departure-3290-20261209",
+      "developCandidateBranch": "fix/origin-all-modes-departure-3290-20261209",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.28.9",
+      "observedDevelopVersion": "3.28.10",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.1",
-      "observedVersion": "3.28.9",
+      "observedVersion": "3.28.10",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1298
+      "developPullRequest": 1299
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -85,25 +85,25 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.28.10",
-      "previousVersion": "3.28.9",
+      "version": "3.29.0",
+      "previousVersion": "3.28.10",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/origin-route-checklist-description-3290-20261209",
-      "developCandidateBranch": "fix/origin-route-checklist-description-3290-20261209",
-      "candidateSha": "4280d9cd20f531fe05f2d75c2cd9a734e849c38a",
+      "candidateBranch": "fix/origin-all-modes-departure-3290-20261209",
+      "developCandidateBranch": "fix/origin-all-modes-departure-3290-20261209",
+      "candidateSha": "60b38e7f615410a7b97564f26e2781ff421694c1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.28.9",
+      "observedDevelopVersion": "3.28.10",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.1",
-      "observedVersion": "3.28.9",
+      "observedVersion": "3.28.10",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1535
+      "developPullRequest": 1536
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -384,17 +384,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.73.5",
+      "version": "0.74.0",
       "previousVersion": "0.73.5",
-      "mergeState": "unchanged",
+      "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "fix/origin-all-modes-departure-3290-20261209",
+      "developCandidateBranch": "fix/origin-all-modes-departure-3290-20261209",
+      "candidateSha": "bf238f7bba8b042cdc3b3c884ce4b6f6dca179fa",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "develop-version-verified-unchanged",
+      "validationStatus": "pending",
       "observedDevelopVersion": "0.73.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -402,7 +402,7 @@
       "observedVersion": "0.73.5",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 171
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -506,16 +506,17 @@
   "validationEvidence": {
     "status": "pending",
     "testsAdded": true,
-    "unchangedComponentsVerified": 19
+    "unchangedComponentsVerified": 18
   },
   "releaseComponents": [
     "DholeWeb",
-    "DholeSystem"
+    "DholeSystem",
+    "DholeOperationsService"
   ],
   "changes": [
-    "Hide POD for ROAD/AIR in Origin and case route presentation; retain historical destination and entry data.",
-    "Remove technical checklist title prefixes from display only; preserve rule codes and task identity.",
-    "Inherit general opening cargo description into a single FTL unit only if blank; preserve distinct descriptions and avoid copying to multiple units."
+    "Date-only actual departure for maritime, FTL/LTL and air; keep permissions and current facts gate.",
+    "Road document dispatch and border/export coordination dates drive TER-07 and TER-08; export requirement follows Incoterm and contracted services.",
+    "Reuse dual-channel prealert, durable outbox, idempotent reconciliation and Transit assignment across supported modes."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -571,7 +572,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261209-ORIGIN-ROUTE-CHECKLIST-DESCRIPTION-32810",
+  "businessReleaseId": "DH-20261209-ORIGIN-ALL-MODES-DEPARTURE-3290",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -998,7 +999,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Origen sin POD terrestre/aéreo, checklist legible y descripción heredada",
+  "releaseSummary": "Confirmación de salida por fecha y coordinación documental automática de Origen",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -26613,7 +26614,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261209-ORIGIN-REDUNDANCY-3289",
+  "previousReleaseId": "DH-20261209-ORIGIN-ROUTE-CHECKLIST-DESCRIPTION-32810",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -37228,7 +37229,7 @@
     },
     "validationObservation": "Previous Web, Operations and System CI passed. Manual LTL reference replaces Pricing LCL-only catalog by user instruction; new heads require CI."
   },
-  "rollbackPlan": "Revert coordinated DholeWeb and DholeSystem develop PRs if regression occurs.",
+  "rollbackPlan": "Revert coordinated Web, Operations and System develop PRs if regression occurs.",
   "previousDocumentationBentoBaseline": {
     "releaseId": "DH-20261208-ORIGIN-AIR-BENTO-3240",
     "ecosystemVersion": "3.24.0",
@@ -39213,6 +39214,35 @@
       "Hide POD for ROAD/AIR in Origin and case route presentation; retain historical destination and entry data.",
       "Remove technical checklist title prefixes from display only; preserve rule codes and task identity.",
       "Inherit general opening cargo description into a single FTL unit only if blank; preserve distinct descriptions and avoid copying to multiple units."
+    ],
+    "productionAuthorized": false,
+    "validation": "CI and authenticated staging pending"
+  },
+  "operationsOriginAllModesDepartureRelease": {
+    "releaseId": "DH-20261209-ORIGIN-ALL-MODES-DEPARTURE-3290",
+    "previousReleaseId": "DH-20261209-ORIGIN-ROUTE-CHECKLIST-DESCRIPTION-32810",
+    "branch": "fix/origin-all-modes-departure-3290-20261209",
+    "components": {
+      "DholeWeb": {
+        "version": "3.29.0",
+        "candidateSha": "60b38e7f615410a7b97564f26e2781ff421694c1",
+        "developPullRequest": 1536
+      },
+      "DholeSystem": {
+        "version": "3.29.0",
+        "candidateSha": null,
+        "developPullRequest": 1299
+      },
+      "DholeOperationsService": {
+        "version": "0.74.0",
+        "candidateSha": "bf238f7bba8b042cdc3b3c884ce4b6f6dca179fa",
+        "developPullRequest": 171
+      }
+    },
+    "changes": [
+      "Date-only actual departure for maritime, FTL/LTL and air; keep permissions and current facts gate.",
+      "Road document dispatch and border/export coordination dates drive TER-07 and TER-08; export requirement follows Incoterm and contracted services.",
+      "Reuse dual-channel prealert, durable outbox, idempotent reconciliation and Transit assignment across supported modes."
     ],
     "productionAuthorized": false,
     "validation": "CI and authenticated staging pending"

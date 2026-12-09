@@ -1,3 +1,7 @@
+## [3.29.0] - 2026-12-09
+
+- MINOR DH-20261209-ORIGIN-ALL-MODES-DEPARTURE-3290: confirmación de salida por fecha en FCL, LCL, FTL, LTL y aéreo; fechas de coordinación documental/exportación/fronteras terrestres con checklist automático. Reutiliza prealerta System/Email, Outbox y pool de Tránsito con control de requisitos e idempotencia. Ecosistema 3.28.10 → 3.29.0, Operations 0.73.5 → 0.74.0. CI/staging pendientes; producción no autorizada.
+
 ## [3.28.10] - 2026-12-09
 
 - PATCH: Origen terrestre y aéreo sin POD, checklist sin códigos visuales y descripción FTL heredada de Aperturas sin sobrescribir datos. Web/System 3.28.9 → 3.28.10; 19 componentes restantes verificados sin cambios. CI y staging pendientes; producción no autorizada.
