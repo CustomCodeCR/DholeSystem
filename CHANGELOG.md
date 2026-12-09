@@ -1,3 +1,7 @@
+## [3.27.0] - 2026-12-09
+
+- MINOR Origen FCL: confirmación de zarpe solo fecha, sin adjunto obligatorio; prealerta interna a Documentación y Tránsito mediante outbox y transferencia automática con checklist completo. DholeWeb y DholeSystem 3.26.6 → 3.27.0; DholeOperationsService 0.71.0 → 0.72.0. Otros 18 componentes verificados sin cambios. CI y staging pendientes; producción no autorizada.
+
 ## [3.26.6] - 2026-12-09
 
 - PATCH CRM: cuentas exclusivamente Shipper sin categoría ni ejecutivo. Web/System 3.26.5 → 3.26.6; CRM 1.48.1 ya integrado mediante PR #213. Conserva el release FCL concurrente y las versiones restantes. CI y staging pendientes; producción no autorizada.
