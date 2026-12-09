@@ -1,3 +1,7 @@
+## [3.29.4] - 2026-12-09
+
+- PATCH DH-20261209-REGIONAL-ORIGIN-LAND-3294: alinear permisos de Origen regional FTL/LTL en importación y exportación con matriz 2027. Operations 0.74.0 → 0.74.1; Auth 2.4.0 → 2.4.1; Web/System 3.29.3 → 3.29.4. 17 componentes sin cambios verificados en develop. CI/staging pendientes; producción no autorizada.
+
 ## [3.29.3] - 2026-12-09
 
 - PATCH DH-20261209-EXPIRED-RATE-COMMERCIAL-REFERENCE-3293: referencia comercial de tarifas vencidas en bandeja de jefatura. DholeWeb 3.29.2 → 3.29.3; Pricing 1.38.0 → 1.38.1; DholeSystem 3.29.2 → 3.29.3. CI y staging pendientes; producción no desplegada.
