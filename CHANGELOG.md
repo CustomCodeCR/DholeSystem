@@ -1,3 +1,7 @@
+## [3.29.3] - 2026-12-09
+
+- PATCH DH-20261209-EXPIRED-RATE-COMMERCIAL-REFERENCE-3293: promoción aislada de referencias comerciales en autorizaciones vencidas; Web 3.28.8 → 3.29.3, Pricing 1.36.0 → 1.38.1, System 3.28.8 → 3.29.3. Sin otros cambios de develop. CI de develop aprobado; staging pendiente.
+
 ## [3.28.8] - 2026-12-09
 
 - Promoción selectiva del PATCH de navieras; Web/System 3.8.3 → 3.28.8, Config 1.13.5 → 1.14.1. 18 versiones de master verificadas sin cambios. No integra otros desarrollos. CI y staging pendientes.
