@@ -1,5 +1,9 @@
 ## [3.26.2] - 2026-12-09
 
+- PATCH: editar alternativas MultiQUO individualmente y guardar antes de cambiar de opción. DholeWeb y DholeSystem 3.26.1 → 3.26.2; 21 versiones develop observadas. CI y staging pendientes.
+
+## [3.26.2] - 2026-12-09
+
 - PATCH Origen FCL: automatización de checklist por hechos persistidos, estado por evidencia y calendario con offset explícito. DholeWeb y DholeSystem 3.26.1 → 3.26.2; DholeOperationsService 0.70.0 → 0.70.1. Se verificaron las versiones de los 18 componentes restantes sin cambios. CI y staging pendientes. Producción no autorizada.
 
 ## [3.26.1] - 2026-12-09

@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261209-FCL-CHECKLIST-CUTOFFS-3262",
+  "releaseId": "DH-20261209-PRICING-MULTI-QUO-EDIT-3262",
   "ecosystem": "Dhole",
   "ecosystemVersion": "3.26.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/operations-fcl-checklist-cutoffs-20261209",
+    "develop": "fix/pricing-edit-multi-quo-20261209",
     "master": null,
-    "candidate": "fix/operations-fcl-checklist-cutoffs-20261209"
+    "candidate": "fix/pricing-edit-multi-quo-20261209"
   },
-  "candidateBranch": "fix/operations-fcl-checklist-cutoffs-20261209",
+  "candidateBranch": "fix/pricing-edit-multi-quo-20261209",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
@@ -20,8 +20,8 @@
       "previousVersion": "3.26.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-fcl-checklist-cutoffs-20261209",
-      "developCandidateBranch": "fix/operations-fcl-checklist-cutoffs-20261209",
+      "candidateBranch": "fix/pricing-edit-multi-quo-20261209",
+      "developCandidateBranch": "fix/pricing-edit-multi-quo-20261209",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -89,9 +89,9 @@
       "previousVersion": "3.26.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-fcl-checklist-cutoffs-20261209",
-      "developCandidateBranch": "fix/operations-fcl-checklist-cutoffs-20261209",
-      "candidateSha": "199e111f58fafc3f3c59aefcde414a3f73f845b1",
+      "candidateBranch": "fix/pricing-edit-multi-quo-20261209",
+      "developCandidateBranch": "fix/pricing-edit-multi-quo-20261209",
+      "candidateSha": "bb17cab2f244c8484854f4f976e1e692b6df595f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -103,7 +103,7 @@
       "observedVersion": "3.25.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 1513
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -384,17 +384,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.70.1",
+      "version": "0.70.0",
       "previousVersion": "0.70.0",
-      "mergeState": "intermediate-only",
+      "mergeState": "unchanged",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-fcl-checklist-cutoffs-20261209",
-      "developCandidateBranch": "fix/operations-fcl-checklist-cutoffs-20261209",
-      "candidateSha": "b3a59264a04ca6bbd429bacbdc76578da1f429af",
+      "candidateBranch": null,
+      "developCandidateBranch": null,
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-and-staging-pending",
+      "validationStatus": "develop-version-observed-no-changes",
       "observedDevelopVersion": "0.70.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -501,7 +501,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated staging validation pending"
+    "CI y staging autenticado pendientes; promoción selectiva a master tras validación."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -509,14 +509,13 @@
     "verifiedDevelopComponentVersions": 21
   },
   "releaseComponents": [
-    "DholeSystem",
     "DholeWeb",
-    "DholeOperationsService"
+    "DholeSystem"
   ],
   "changes": [
-    "Merchant/Carrier: conservar catálogo opcional por contexto de alternativa entre P6/P7.",
-    "Restaurar recomendación cuando faltan ambas banderas; mantener selección manual, precio vigente y aislamiento de rutas.",
-    "Descartar respuestas asíncronas de contexto anterior. REST y SignalR sin cambios."
+    "Editar por RateId cada alternativa persistida sin elegir QUO definitiva.",
+    "Guardar y editar otra opción tras verificar la persistencia de la actual.",
+    "Mantener PUT, revisión, permisos y SignalR existentes."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -572,7 +571,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261209-FCL-CHECKLIST-CUTOFFS-3262",
+  "businessReleaseId": "DH-20261209-PRICING-MULTI-QUO-EDIT-3262",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -38877,5 +38876,19 @@
     ],
     "productionAuthorized": false,
     "validation": "pending"
+  },
+  "pricingMultiQuoEditRelease": {
+    "releaseId": "DH-20261209-PRICING-MULTI-QUO-EDIT-3262",
+    "previousReleaseId": "DH-20261209-FCL-CHECKLIST-CUTOFFS-3262",
+    "version": "3.26.2",
+    "changes": [
+      "Editar por RateId cada alternativa persistida sin elegir QUO definitiva.",
+      "Guardar y editar otra opción tras verificar la persistencia de la actual.",
+      "Mantener PUT, revisión, permisos y SignalR existentes."
+    ],
+    "webPR": 1513,
+    "webSha": "bb17cab2f244c8484854f4f976e1e692b6df595f",
+    "validation": "pending",
+    "masterPromotion": "selective after staging"
   }
 }
