@@ -1,3 +1,7 @@
+## [3.28.2] - 2026-12-09
+
+- PATCH Origen: checklist aplicable por equipo, modalidad, Incoterm y servicios, referencias marítimas automáticas, reconciliación de tareas obsoletas y uniformidad DH. Preserva la corrección de Tránsito 3.28.1. Web/System 3.28.2; Operations 0.73.2; CI y staging pendientes. Producción no autorizada.
+
 ## [3.28.1] - 2026-12-09
 
 - PATCH: prealerta marítima, asignación e inicio inmediato de Tránsito, recuperación de expedientes históricos y estado visible coherente. DholeWeb/DholeSystem 3.28.0 → 3.28.1; DholeOperationsService 0.73.0 → 0.73.1. 18 componentes sin cambios verificados en develop. CI y staging pendientes; producción no autorizada.
