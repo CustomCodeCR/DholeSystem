@@ -1,3 +1,7 @@
+## [3.28.9] - 2026-12-09
+
+- PATCH: eliminar información redundante de Origen FTL, total de peso automático desde furgones, tarjetas documentales y perfil sin duplicación. Web/System 3.28.8 → 3.28.9; 19 componentes restantes verificados en develop sin cambios. CI y staging pendientes; producción no autorizada.
+
 ## [3.28.8] - 2026-12-09
 
 - PATCH: navieras activas de Config disponibles al crear costos en Pricing, sin caché obsoleta de navegador o Redis. Web/System 3.28.7 → 3.28.8; Config 1.14.0 → 1.14.1. 18 componentes restantes verificados en develop sin cambios. CI y staging pendientes; producción no autorizada.
