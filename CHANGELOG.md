@@ -1,3 +1,7 @@
+## [3.26.5] - 2026-12-09
+
+- PATCH CRM: cuentas exclusivamente Shipper sin categoría ni ejecutivo. DholeWeb y DholeSystem 3.26.4 → 3.26.5; DholeCRMService 1.48.0 → 1.48.1. Las otras 18 versiones verificadas permanecen sin cambios. Migración amplía el CHECK de categoría. CI y staging pendientes; producción no autorizada.
+
 ## [3.26.4] - 2026-12-09
 
 - PATCH: editar alternativas MultiQUO individualmente y guardar antes de cambiar de opción. DholeWeb y DholeSystem 3.26.3 → 3.26.4; conserva manifiesto base de demás componentes. CI y staging pendientes.
