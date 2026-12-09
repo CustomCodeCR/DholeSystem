@@ -1,3 +1,7 @@
+## [3.28.1] - 2026-12-09
+
+- PATCH: prealerta marítima, asignación e inicio inmediato de Tránsito, recuperación de expedientes históricos y estado visible coherente. DholeWeb/DholeSystem 3.28.0 → 3.28.1; DholeOperationsService 0.73.0 → 0.73.1. 18 componentes sin cambios verificados en develop. CI y staging pendientes; producción no autorizada.
+
 ## [3.28.0] - 2026-12-09
 
 - MINOR: Origen LCL marítimo con datos de consolidados propios de Pricing, dimensiones heredadas opcionales, checklist por datos persistidos, zarpe y transferencia automática. Candidato coordinado: DholeWeb/DholeSystem 3.28.0, DholeOperationsService 0.73.0, DholePricingService 1.38.0. CI, staging y revisión de los demás componentes pendientes. Producción no autorizada.
