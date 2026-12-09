@@ -22,6 +22,12 @@ services:
       Realtime__BatchApproved: "true"
       Realtime__ReleaseId: "rt-20261107-01"
 
+  # Explicitly authorize internal operations prealerts only. Keep the general
+  # staging SMTP gate unchanged; valid SMTP configuration is still required.
+  notifications-workers:
+    environment:
+      Notifications__Email__OperationsPrealertEnabled: "true"
+
   # Enable Pricing/CRM durable collection invalidations only in staging.
   pricing-api:
     environment:
