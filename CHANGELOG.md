@@ -1,3 +1,7 @@
+## [3.36.3] - 2026-12-10 (candidate)
+
+- PATCH: coordinate canonical Incoterm shipment resolution and concise visual panel in Pricing. All 21 develop component versions verified. Web and System only; production not authorized.
+
 ## [3.36.2] - 2026-12-10 (candidate)
 
 - PATCH: coordinate native SVG Incoterm route in the existing Pricing panel, actual selector/browser verification and public staging exact-bundle verification. All 21 develop component versions verified. Only Web and System change. Production not authorized.
