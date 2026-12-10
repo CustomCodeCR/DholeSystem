@@ -1,4 +1,4 @@
-## [3.32.0] - 2026-12-10
+## [3.33.0] - 2026-12-10
 
 - Release coordinado de filtros de fecha y ubicación de CRM (DholeWeb y DholeCRMService).
 
