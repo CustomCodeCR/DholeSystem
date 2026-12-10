@@ -1,3 +1,11 @@
+## [3.36.5] - 2026-12-10 (candidate)
+
+- PATCH: coordinate DH themed Incoterm responsibility highlights. Web and System only; staging pending.
+
+## [3.36.4] - 2026-12-10 (candidate)
+
+- PATCH: coordinate canonical Incoterm visualization, preserve CRC agency release history. Web and System only; staging validation pending.
+
 ## [3.36.3] - 2026-12-10 (candidate)
 
 - PATCH: coordinate selective master port of CRC agency price validation and duplicate placeholder repair in DholeWeb. Existing REST/realtime unchanged. Promotion after CI and authenticated staging.
