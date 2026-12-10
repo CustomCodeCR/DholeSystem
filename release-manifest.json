@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261210-RORO-WEB-BUILD-3351",
+  "releaseId": "DH-20261210-RORO-WEB-TRANSFORM-3352",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.35.1",
+  "ecosystemVersion": "3.35.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/roro-web-build-3351",
+    "develop": "fix/roro-web-transform-3352",
     "master": null,
-    "candidate": "fix/roro-web-build-3351"
+    "candidate": "fix/roro-web-transform-3352"
   },
-  "candidateBranch": "fix/roro-web-build-3351",
+  "candidateBranch": "fix/roro-web-transform-3352",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.35.1",
+      "version": "3.35.2",
       "previousVersion": "3.35.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/roro-web-build-3351",
-      "developCandidateBranch": "fix/roro-web-build-3351",
+      "candidateBranch": "fix/roro-web-transform-3352",
+      "developCandidateBranch": "fix/roro-web-transform-3352",
       "candidateSha": null,
-      "developMergeSha": "380492c00d0f9a108b5b0a7229045c0ad56d53ee",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.35.1",
-      "previousVersion": "3.35.0",
+      "version": "3.35.2",
+      "previousVersion": "3.35.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/roro-web-build-3351",
-      "developCandidateBranch": "fix/roro-web-build-3351",
-      "candidateSha": "90edb3a650dc74790b8f672e068b83c3eb4c5c81",
-      "developMergeSha": "7d9cbebb2c81bc44f591b13f14845d663e8289e8",
+      "candidateBranch": "fix/roro-web-transform-3352",
+      "developCandidateBranch": "fix/roro-web-transform-3352",
+      "candidateSha": "715b1aec0afd8bf2b87d81f009c4d0d4c90cf5c9",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.35.0",
+      "observedDevelopVersion": "3.35.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.33.1",
-      "observedVersion": "3.35.0",
+      "observedVersion": "3.35.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1560,
-      "developCandidateSha": "90edb3a650dc74790b8f672e068b83c3eb4c5c81"
+      "developPullRequest": null,
+      "developCandidateSha": "715b1aec0afd8bf2b87d81f009c4d0d4c90cf5c9"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -522,17 +522,20 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Web Docker and full CI validation; RoRo/Break Bulk authenticated staging smoke and Operations handoff pending."
+    "Full Web Docker/Vite build and CI, staging runtime smoke including RoRo/Break Bulk save/edit and Operations handoff remain pending."
   ],
   "validationEvidence": {
-    "status": "pending"
+    "status": "pending",
+    "developBaselineVersionsVerified": true
   },
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb"
   ],
   "changes": [
-    "Fix Node ESM TypeScript extension in Pricing final transform; no disabled tests."
+    "Final RoRo/Break Bulk transform accepts the earlier Miami/air cargo title and preserves air/LTL/LCL branches.",
+    "Scope title replacement to existing cargo panel; regression tests included in prebuild.",
+    "Synchronize global and Web/System component versions, no API/REST/realtime changes."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -588,7 +591,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261210-RORO-WEB-BUILD-3351",
+  "businessReleaseId": "DH-20261210-RORO-WEB-TRANSFORM-3352",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -39515,5 +39518,21 @@
     "webPr": 1560,
     "productionAuthorized": false,
     "validation": "pending"
+  },
+  "roroWebTransform3352Release": {
+    "releaseId": "DH-20261210-RORO-WEB-TRANSFORM-3352",
+    "previousReleaseId": "DH-20261210-RORO-WEB-BUILD-3351",
+    "branch": "fix/roro-web-transform-3352",
+    "components": {
+      "DholeWeb": {
+        "version": "3.35.2",
+        "sha": "715b1aec0afd8bf2b87d81f009c4d0d4c90cf5c9"
+      },
+      "DholeSystem": {
+        "version": "3.35.2"
+      }
+    },
+    "productionAuthorized": false,
+    "validation": "CI and authenticated staging pending"
   }
 }

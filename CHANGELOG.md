@@ -1,3 +1,7 @@
+## [3.35.2] - 2026-12-10 (candidate)
+
+- PATCH: align DholeWeb and DholeSystem for the RoRo/Break Bulk final Vite cargo-title compatibility fix; verified all 21 component develop versions, no other component changes. Full CI and staging pending; production not authorized.
+
 ## [3.35.1] - 2026-12-10 (candidate)
 
 - PATCH: align central manifest with DholeWeb 3.35.1 Node ESM import fix. ConfigService 1.15.0 and PricingService 1.40.0 unchanged. Full CI and staging pending; no production authorization.
