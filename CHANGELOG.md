@@ -1,3 +1,7 @@
+## [3.30.2] - 2026-12-10
+
+- PATCH DH-20261210-ITINERARY-SELECTION-3302: consolidado LTL/LCL desde Itinerarios en Aperturas y Origen, con vínculo persistente, corte y ETD autoritativos. Web/System 3.30.1 → 3.30.2; Operations 0.75.0 → 0.75.1. CI/staging pendientes, producción no autorizada.
+
 ## [3.30.1] - 2026-12-10
 
 - PATCH DH-20261210-ITINERARY-POL-POE-3301: Itinerarios utiliza selectores POL/POE compartidos con Pricing, filtrados por modalidad. Web/System 3.30.0 → 3.30.1. Sin cambios de API ni de datos. CI/staging pendientes; producción no autorizada.
