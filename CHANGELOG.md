@@ -1,3 +1,7 @@
+## [3.30.0] - 2026-12-10
+
+- MINOR DH-20261209-SHARED-CONSOLIDATION-ITINERARIES-3300: itinerarios compartidos de consolidados en Operations; Pricing conserva la autoridad de corte y ETD marítimos propios. Auth 2.4.1 → 2.5.0, Operations 0.74.4 → 0.75.0, Pricing 1.38.1 → 1.39.0 y Web/System 3.29.7 → 3.30.0. 16 componentes sin cambios verificados en develop. CI/staging pendientes; producción no autorizada.
+
 ## [3.29.7] - 2026-12-09
 
 - PATCH: Salida y traspaso LTL sin tracking obligatorio, SMTP staging deshabilitado para API y worker. Web 3.29.7, Operations 0.74.4, Notifications 1.12.2. CI y staging pendientes; sin promoción a producción.
