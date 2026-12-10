@@ -1,3 +1,7 @@
+## [3.31.0] - 2026-12-10 (candidate)
+
+- MINOR DH-20261210-GCF-3310: registro GCF anual, generación manual/automática y jerarquía de consolidados terrestres propios. Integración y staging pendientes; producción no autorizada.
+
 ## [3.30.2] - 2026-12-10
 
 - PATCH DH-20261210-ITINERARY-SELECTION-3302: consolidado LTL/LCL desde Itinerarios en Aperturas y Origen, con vínculo persistente, corte y ETD autoritativos. Web/System 3.30.1 → 3.30.2; Operations 0.75.0 → 0.75.1. CI/staging pendientes, producción no autorizada.
