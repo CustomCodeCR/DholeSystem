@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261210-SPECIAL-MARITIME-REQUEST-RECOVERY-3356",
+  "releaseId": "DH-20261210-PRICING-AIR-MODIFICATION-SERVICES-3357",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.35.6",
+  "ecosystemVersion": "3.35.7",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/special-maritime-request-recovery-3356",
+    "develop": "fix/pricing-air-modification-services-3357",
     "master": null,
-    "candidate": "fix/special-maritime-request-recovery-3356"
+    "candidate": "fix/pricing-air-modification-services-3357"
   },
-  "candidateBranch": "fix/special-maritime-request-recovery-3356",
+  "candidateBranch": "fix/pricing-air-modification-services-3357",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.35.6",
-      "previousVersion": "3.35.5",
+      "version": "3.35.7",
+      "previousVersion": "3.35.6",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/special-maritime-request-recovery-3356",
-      "developCandidateBranch": "fix/special-maritime-request-recovery-3356",
+      "candidateBranch": "fix/pricing-air-modification-services-3357",
+      "developCandidateBranch": "fix/pricing-air-modification-services-3357",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.35.5",
+      "observedDevelopVersion": "3.35.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.33.1",
-      "observedVersion": "3.35.5",
+      "observedVersion": "3.35.6",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.35.6",
-      "previousVersion": "3.35.5",
+      "version": "3.35.7",
+      "previousVersion": "3.35.6",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/special-maritime-request-recovery-3356",
-      "developCandidateBranch": "fix/special-maritime-request-recovery-3356",
-      "candidateSha": "a0363b2eb8092c488e428a1e2aa0a98d08dd88f8",
+      "candidateBranch": "fix/pricing-air-modification-services-3357",
+      "developCandidateBranch": "fix/pricing-air-modification-services-3357",
+      "candidateSha": "b19c3be5cf225034aee65c595e99f38c6c392c18",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.35.5",
+      "observedDevelopVersion": "3.35.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.33.1",
-      "observedVersion": "3.35.5",
+      "observedVersion": "3.35.6",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": "a0363b2eb8092c488e428a1e2aa0a98d08dd88f8"
+      "developCandidateSha": "b19c3be5cf225034aee65c595e99f38c6c392c18"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Web CI and authenticated staging reproduction of original request and legacy draft recovery, including P6/P7/P8 quote persistence, pending."
+    "Full Web CI and authenticated staging reproduction of Maritime LCL to Air LCL modification pending."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -533,8 +533,8 @@
     "DholeWeb"
   ],
   "changes": [
-    "Recover special maritime cargo from immutable Sales snapshot, including exact single-unit historical dimensions.",
-    "Keep request navigation within Pricing permissions and distinguish manual special cargo provider selection from FCL coverage."
+    "Normalize Air/Land POD when sending and applying seller modifications.",
+    "Resolve submitted service IDs in shared Sales handoff and support legacy name-only service requests."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -555,11 +555,7 @@
     "productionDeploymentAuthorized": false,
     "validation": "CI and staging pending"
   },
-  "realtimeReleaseComponents": [
-    "DholeOperationsService",
-    "DholeWeb",
-    "DholeStorageService"
-  ],
+  "realtimeReleaseComponents": [],
   "stagingCatalogPilot": {
     "enabledOnlyInStaging": true,
     "scope": "config.catalog-list,pricing.cost-list,pricing.rate-list,crm.accountlist,crm.leadlist",
@@ -590,7 +586,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261210-SPECIAL-MARITIME-REQUEST-RECOVERY-3356",
+  "businessReleaseId": "DH-20261210-PRICING-AIR-MODIFICATION-SERVICES-3357",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -41647,5 +41643,21 @@
     },
     "productionAuthorized": false,
     "validation": "CI and authenticated staging pending"
+  },
+  "pricingAirModificationServices3357Release": {
+    "releaseId": "DH-20261210-PRICING-AIR-MODIFICATION-SERVICES-3357",
+    "branch": "fix/pricing-air-modification-services-3357",
+    "components": {
+      "DholeWeb": {
+        "version": "3.35.7",
+        "sha": "b19c3be5cf225034aee65c595e99f38c6c392c18"
+      },
+      "DholeSystem": {
+        "version": "3.35.7"
+      }
+    },
+    "productionAuthorized": false,
+    "validation": "CI and authenticated staging pending",
+    "realtime": "Existing REST and realtime contracts preserved"
   }
 }
