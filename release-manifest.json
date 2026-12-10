@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261210-ITINERARY-POL-POE-3301",
+  "releaseId": "DH-20261210-ITINERARY-SELECTION-3302",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.30.1",
+  "ecosystemVersion": "3.30.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/itinerary-pol-poe-catalog-3301",
+    "develop": "fix/itinerary-selection-lcl-ltl-3302",
     "master": null,
-    "candidate": "fix/itinerary-pol-poe-catalog-3301"
+    "candidate": "fix/itinerary-selection-lcl-ltl-3302"
   },
-  "candidateBranch": "fix/itinerary-pol-poe-catalog-3301",
+  "candidateBranch": "fix/itinerary-selection-lcl-ltl-3302",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.30.1",
-      "previousVersion": "3.30.0",
+      "version": "3.30.2",
+      "previousVersion": "3.30.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/itinerary-pol-poe-catalog-3301",
-      "developCandidateBranch": "fix/itinerary-pol-poe-catalog-3301",
+      "candidateBranch": "fix/itinerary-selection-lcl-ltl-3302",
+      "developCandidateBranch": "fix/itinerary-selection-lcl-ltl-3302",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.30.0",
+      "observedDevelopVersion": "3.30.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.1",
-      "observedVersion": "3.30.0",
+      "observedVersion": "3.30.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1310
+      "developPullRequest": 1311
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -85,25 +85,25 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.30.1",
-      "previousVersion": "3.30.0",
+      "version": "3.30.2",
+      "previousVersion": "3.30.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/itinerary-pol-poe-catalog-3301",
-      "developCandidateBranch": "fix/itinerary-pol-poe-catalog-3301",
-      "candidateSha": "46ec853a41c265d12115f06cc49c0a8ce52a4d96",
+      "candidateBranch": "fix/itinerary-selection-lcl-ltl-3302",
+      "developCandidateBranch": "fix/itinerary-selection-lcl-ltl-3302",
+      "candidateSha": "7ed825a8514c9d14288af8d33e1598d865017dd8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.30.0",
+      "observedDevelopVersion": "3.30.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.8.1",
-      "observedVersion": "3.30.0",
+      "observedVersion": "3.30.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1547
+      "developPullRequest": 1548
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -384,17 +384,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.75.0",
+      "version": "0.75.1",
       "previousVersion": "0.75.0",
-      "mergeState": "unchanged",
+      "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "fix/itinerary-selection-lcl-ltl-3302",
+      "developCandidateBranch": "fix/itinerary-selection-lcl-ltl-3302",
+      "candidateSha": "994d4846416b9416c6675f362e05a695691b664e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-verified-develop",
+      "validationStatus": "pending",
       "observedDevelopVersion": "0.75.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -402,7 +402,7 @@
       "observedVersion": "0.75.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null
+      "developPullRequest": 178
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -506,16 +506,18 @@
   "validationEvidence": {
     "status": "pending",
     "testsAdded": true,
-    "unchangedComponentsVerified": 19
+    "unchangedComponentsVerified": 18
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeOperationsService"
   ],
   "changes": [
-    "Use shared Pricing location selectors in Operations itineraries",
-    "Filter active POL and POE by CY, SD or APT",
-    "Keep existing API and Pricing-authoritative schedules"
+    "Use Operations itinerary catalog for LCL/LTL selection in Aperturas and Origin",
+    "Validate linked itinerary identity, modality and company; canonical reference and planned dates",
+    "Preserve external and historical references, do not modify actual departure or commercial snapshots",
+    "Pin Microsoft.Bcl.Cryptography 10.0.16 to address GHSA-jhxf-6qff-p2jg; retain audit gate."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -571,7 +573,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261210-ITINERARY-POL-POE-3301",
+  "businessReleaseId": "DH-20261210-ITINERARY-SELECTION-3302",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26616,7 +26618,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261209-SHARED-CONSOLIDATION-ITINERARIES-3300",
+  "previousReleaseId": "DH-20261210-ITINERARY-POL-POE-3301",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -39387,6 +39389,12 @@
     "releaseId": "DH-20261210-ITINERARY-POL-POE-3301",
     "status": "candidate",
     "source": "Config POL/POE via existing PricingLocationSearchSelect",
+    "productionAuthorized": false
+  },
+  "itinerarySelectionRelease": {
+    "releaseId": "DH-20261210-ITINERARY-SELECTION-3302",
+    "status": "candidate",
+    "source": "Operations consolidation itineraries",
     "productionAuthorized": false
   }
 }
