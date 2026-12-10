@@ -1,3 +1,7 @@
+## [3.36.3] - 2026-12-10 (candidate)
+
+- PATCH: coordinate CRC agency price validation and duplicate placeholder repair in DholeWeb. Existing REST/realtime unchanged. CI and authenticated staging pending; master promotion requested after staging.
+
 ## [3.36.2] - 2026-12-10 (candidate)
 
 - PATCH: coordinate native SVG Incoterm route in the existing Pricing panel, actual selector/browser verification and public staging exact-bundle verification. All 21 develop component versions verified. Only Web and System change. Production not authorized.
