@@ -1,3 +1,7 @@
+## [3.35.4] - 2026-12-10 (candidate)
+
+- PATCH: coordinate special maritime weight synchronization across P3/P4. Preserve single physical cargo-line source of truth, prevent legacy FCL weight overwrite, remove duplicate editable aggregates, and verify all remaining component versions. CI/staging pending.
+
 ## [3.35.3] - 2026-12-10 (candidate)
 
 - PATCH: coordinate DholeWeb maritime selector correction: separate RoRo/Break Bulk from sized equipment, reconcile both catalog slugs, preserve equipment UUIDs and normalize legacy dimensions. All other component versions verified unchanged; CI and authenticated staging pending.
