@@ -1,3 +1,7 @@
+## [3.32.0] - 2026-12-10
+
+- Release coordinado de filtros de fecha y ubicación de CRM (DholeWeb y DholeCRMService).
+
 ## [3.31.0] - 2026-12-10 (candidate)
 
 - MINOR DH-20261210-GCF-3310: registro GCF anual, generación manual/automática y jerarquía de consolidados terrestres propios. Integración y staging pendientes; producción no autorizada.
