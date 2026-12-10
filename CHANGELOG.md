@@ -1,3 +1,7 @@
+## [3.35.7] - 2026-12-10
+
+- PATCH: coordinate Pricing seller modification Air/Land POD normalization and service recovery in DholeWeb. All 21 master baseline versions verified. Isolated promotion of develop fix; staging and master CI gates required.
+
 ## [3.35.6] - 2026-12-10 (master candidate)
 
 - Promoción selectiva coordinada de RoRo y Break Bulk: Config 1.15.0, Pricing 1.40.0, Web/System 3.35.6. Verificadas las versiones master de los 21 componentes; se conservan los otros 17. Staging deploy completado; CI de promoción y validación funcional autenticada pendientes.
