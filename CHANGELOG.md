@@ -1,3 +1,7 @@
+## [3.35.6] - 2026-12-10 (master candidate)
+
+- Promoción selectiva coordinada de RoRo y Break Bulk: Config 1.15.0, Pricing 1.40.0, Web/System 3.35.6. Verificadas las versiones master de los 21 componentes; se conservan los otros 17. Staging deploy completado; CI de promoción y validación funcional autenticada pendientes.
+
 ## [3.34.0] - 2026-12-10
 
 - MINOR DH-20261210-CRM-INLINE-BITACORA-3340: promoción de bitácora directa CRM (Web/System 3.33.1 → 3.34.0); conservar las versiones de los demás componentes de master. Staging deployment y verificación del bundle aprobados; CI master pendiente.
