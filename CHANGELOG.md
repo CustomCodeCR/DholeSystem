@@ -1,3 +1,7 @@
+## [3.29.7] - 2026-12-09
+
+- PATCH: Salida y traspaso LTL sin tracking obligatorio, SMTP staging deshabilitado para API y worker. Web 3.29.7, Operations 0.74.4, Notifications 1.12.2. CI y staging pendientes; sin promoción a producción.
+
 ## [3.29.6] - 2026-12-09
 
 - PATCH: Origen LTL sin dimensiones obligatorias, carga protegida compatible con reintentos EF y diagnóstico de fallos. Web 3.29.6, Operations 0.74.3, Storage 1.7.5. CI y staging pendientes; sin promoción a producción.

@@ -2,6 +2,8 @@ services:
   # Catalog realtime pilot enabled in staging ONLY; production stays fail-closed.
   notifications-api:
     environment:
+      Notifications__Email__Enabled: "false"
+      Notifications__Email__OperationsPrealertEnabled: "false"
       Features__UniversalRealtimeEnabled: "true"
       Realtime__NotificationsHostEnabled: "true"
       Realtime__DeploymentTarget: "staging"
@@ -25,6 +27,7 @@ services:
   # Staging intentionally generates email requests without sending real SMTP mail.
   notifications-workers:
     environment:
+      Notifications__Email__Enabled: "false"
       Notifications__Email__OperationsPrealertEnabled: "false"
 
   # Enable Pricing/CRM durable collection invalidations only in staging.
