@@ -1,3 +1,7 @@
+## [3.29.6] - 2026-12-09
+
+- PATCH: Origen LTL sin dimensiones obligatorias, carga protegida compatible con reintentos EF y diagnóstico de fallos. Web 3.29.6, Operations 0.74.3, Storage 1.7.5. CI y staging pendientes; sin promoción a producción.
+
 ## [3.29.5] - 2026-12-09
 
 - PATCH DH-20261209-ORGANIGRAM-TEAM-CATALOG-3295: catálogo de equipos según organigrama 2027, retirar pools terrestres genéricos sin expedientes abiertos y agrupar colas por equipo real. Operations 0.74.1 → 0.74.2; Web/System 3.29.4 → 3.29.5. 18 componentes sin cambios verificados en develop. CI/staging pendientes; producción no autorizada.
