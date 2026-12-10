@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261210-PRICING-CRC-AGENCY-3363",
+  "releaseId": "DH-20261210-PRICING-INCOTERM-CANONICAL-3364",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.36.3",
+  "ecosystemVersion": "3.36.4",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/pricing-crc-agency-3363",
+    "develop": "fix/pricing-incoterm-canonical-3364",
     "master": null,
-    "candidate": "fix/pricing-crc-agency-3363"
+    "candidate": "fix/pricing-incoterm-canonical-3364"
   },
-  "candidateBranch": "fix/pricing-crc-agency-3363",
+  "candidateBranch": "fix/pricing-incoterm-canonical-3364",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.36.3",
-      "previousVersion": "3.36.2",
+      "version": "3.36.4",
+      "previousVersion": "3.36.3",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-crc-agency-3363",
-      "developCandidateBranch": "fix/pricing-crc-agency-3363",
+      "candidateBranch": "fix/pricing-incoterm-canonical-3364",
+      "developCandidateBranch": "fix/pricing-incoterm-canonical-3364",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.36.2",
+      "observedDevelopVersion": "3.36.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.35.7",
-      "observedVersion": "3.36.2",
+      "observedVersion": "3.36.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.36.3",
-      "previousVersion": "3.36.2",
+      "version": "3.36.4",
+      "previousVersion": "3.36.3",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-crc-agency-3363",
-      "developCandidateBranch": "fix/pricing-crc-agency-3363",
-      "candidateSha": "6e23f83bed5fe10e25837f541a4acf902ffe84b3",
+      "candidateBranch": "fix/pricing-incoterm-canonical-3364",
+      "developCandidateBranch": "fix/pricing-incoterm-canonical-3364",
+      "candidateSha": "0633339a653281790a4c614c26a793341c4ad924",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.36.2",
+      "observedDevelopVersion": "3.36.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.35.7",
-      "observedVersion": "3.36.2",
+      "observedVersion": "3.36.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "6e23f83bed5fe10e25837f541a4acf902ffe84b3"
+      "developPullRequest": 1576,
+      "developCandidateSha": "0633339a653281790a4c614c26a793341c4ad924"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated staging validation pending; master promotion requested after staging."
+    "CI and authenticated staging visual validation pending."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -534,8 +534,7 @@
     "DholeWeb"
   ],
   "changes": [
-    "Recognize existing coloader CRC agency charge; require any included positive customs sale.",
-    "Remove redundant zero-price unsaved automatic placeholder, preserve manual and saved lines."
+    "Canonical Incoterm shipment resolution and concise visual panel; preserve CRC agency changes."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -587,7 +586,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261210-PRICING-CRC-AGENCY-3363",
+  "businessReleaseId": "DH-20261210-PRICING-INCOTERM-CANONICAL-3364",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26630,7 +26629,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261210-PRICING-INCOTERM-SVG-3362",
+  "previousReleaseId": "DH-20261210-PRICING-CRC-AGENCY-3363",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -41722,6 +41721,22 @@
       }
     },
     "masterPromotionRequested": true,
+    "productionAuthorized": false,
+    "validation": "CI and authenticated staging pending",
+    "realtime": "Existing contracts unchanged"
+  },
+  "pricingIncotermCanonical3364Release": {
+    "releaseId": "DH-20261210-PRICING-INCOTERM-CANONICAL-3364",
+    "branch": "fix/pricing-incoterm-canonical-3364",
+    "components": {
+      "DholeWeb": {
+        "version": "3.36.4",
+        "sha": "0633339a653281790a4c614c26a793341c4ad924"
+      },
+      "DholeSystem": {
+        "version": "3.36.4"
+      }
+    },
     "productionAuthorized": false,
     "validation": "CI and authenticated staging pending",
     "realtime": "Existing contracts unchanged"
