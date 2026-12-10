@@ -1,3 +1,7 @@
+## [3.35.7] - 2026-12-10 (candidate)
+
+- PATCH: coordinate Pricing seller modification Air/Land POD normalization and service recovery in DholeWeb. All 21 develop component versions verified; CI and authenticated staging pending.
+
 ## [3.35.6] - 2026-12-10 (candidate)
 
 - PATCH: recover original special maritime cargo after stale draft restoration, validate real dimensions before quoting, preserve Sales/Pricing ownership, and correct special maritime provider selection messaging. Other component versions verified unchanged. CI and authenticated staging pending.
