@@ -1,3 +1,7 @@
+## [3.34.1] - 2026-12-10 (candidate)
+
+- PATCH: coordinated ConfigService 1.14.3 NU1903 security remediation; Web/System 3.34.0 → 3.34.1 metadata alignment. Strict audits retained; no RoRo changes. CI/staging pending, production not authorized.
+
 ## [3.34.0] - 2026-12-10 (candidate)
 
 - MINOR DH-20261210-CRM-INLINE-BITACORA-3340: registro directo en bitácoras de Cuentas y Prospectos; Web/System 3.33.1 → 3.34.0. Los otros 19 componentes conservan sus versiones de develop verificadas. Sin cambios de contrato, migraciones ni autorización de producción. CI y staging pendientes.
