@@ -1,6 +1,10 @@
-## [3.32.0] - 2026-12-10
+## [3.33.0] - 2026-12-10
 
 - Release coordinado de filtros de fecha y ubicación de CRM (DholeWeb y DholeCRMService).
+
+## [3.32.0] - 2026-12-10 (candidate)
+
+- MINOR DH-20261210-GCF-HISTORY-3320: histórico GCF, búsqueda global y trazabilidad de referencias. Integración y staging pendientes; producción no autorizada.
 
 ## [3.31.0] - 2026-12-10 (candidate)
 
