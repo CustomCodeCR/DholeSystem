@@ -1,3 +1,7 @@
+## [3.36.0] - 2026-12-10 (candidate)
+
+- MINOR: coordinate the selected Incoterm route visualization in DholeWeb. All 21 develop component versions verified; only Web and System change. Full CI and authenticated staging pending; production not authorized.
+
 ## [3.35.7] - 2026-12-10 (candidate)
 
 - PATCH: coordinate Pricing seller modification Air/Land POD normalization and service recovery in DholeWeb. All 21 develop component versions verified; CI and authenticated staging pending.

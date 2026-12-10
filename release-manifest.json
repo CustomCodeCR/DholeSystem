@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261210-PRICING-AIR-MODIFICATION-SERVICES-3357",
+  "releaseId": "DH-20261210-PRICING-INCOTERM-ROUTE-3360",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.35.7",
+  "ecosystemVersion": "3.36.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": "fix/pricing-air-modification-services-3357",
+    "develop": "feature/pricing-incoterm-route-3360",
     "master": null,
-    "candidate": "fix/pricing-air-modification-services-3357"
+    "candidate": "feature/pricing-incoterm-route-3360"
   },
-  "candidateBranch": "fix/pricing-air-modification-services-3357",
+  "candidateBranch": "feature/pricing-incoterm-route-3360",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.35.7",
-      "previousVersion": "3.35.6",
+      "version": "3.36.0",
+      "previousVersion": "3.35.7",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-air-modification-services-3357",
-      "developCandidateBranch": "fix/pricing-air-modification-services-3357",
+      "candidateBranch": "feature/pricing-incoterm-route-3360",
+      "developCandidateBranch": "feature/pricing-incoterm-route-3360",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.35.6",
+      "observedDevelopVersion": "3.35.7",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "3.33.1",
-      "observedVersion": "3.35.6",
+      "observedMasterVersion": "3.35.7",
+      "observedVersion": "3.35.7",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.35.7",
-      "previousVersion": "3.35.6",
+      "version": "3.36.0",
+      "previousVersion": "3.35.7",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-air-modification-services-3357",
-      "developCandidateBranch": "fix/pricing-air-modification-services-3357",
-      "candidateSha": "b19c3be5cf225034aee65c595e99f38c6c392c18",
+      "candidateBranch": "feature/pricing-incoterm-route-3360",
+      "developCandidateBranch": "feature/pricing-incoterm-route-3360",
+      "candidateSha": "4a9f7e24fffcaeb6318c86e80b746a686758c118",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.35.6",
+      "observedDevelopVersion": "3.35.7",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "3.33.1",
-      "observedVersion": "3.35.6",
+      "observedMasterVersion": "3.35.7",
+      "observedVersion": "3.35.7",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": "b19c3be5cf225034aee65c595e99f38c6c392c18"
+      "developCandidateSha": "4a9f7e24fffcaeb6318c86e80b746a686758c118"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -522,19 +522,20 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Full Web CI and authenticated staging reproduction of Maritime LCL to Air LCL modification pending."
+    "Full CI and authenticated staging validation pending."
   ],
   "validationEvidence": {
     "status": "pending",
-    "developBaselineVersionsVerified": true
+    "developBaselineVersionsVerified": true,
+    "verifiedComponentCount": 21
   },
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb"
   ],
   "changes": [
-    "Normalize Air/Land POD when sending and applying seller modifications.",
-    "Resolve submitted service IDs in shared Sales handoff and support legacy name-only service requests."
+    "Visualize the selected Incoterm in the existing Pricing P3 panel with mode-specific icons and independent cost and risk boundaries.",
+    "Emphasize buyer costs for import, seller costs for export; preserve quotation services and existing realtime contracts."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -586,7 +587,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261210-PRICING-AIR-MODIFICATION-SERVICES-3357",
+  "businessReleaseId": "DH-20261210-PRICING-INCOTERM-ROUTE-3360",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26629,7 +26630,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261210-GCF-3310",
+  "previousReleaseId": "DH-20261210-PRICING-AIR-MODIFICATION-SERVICES-3357",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -41659,5 +41660,21 @@
     "productionAuthorized": false,
     "validation": "CI and authenticated staging pending",
     "realtime": "Existing REST and realtime contracts preserved"
+  },
+  "pricingIncotermRoute3360Release": {
+    "releaseId": "DH-20261210-PRICING-INCOTERM-ROUTE-3360",
+    "branch": "feature/pricing-incoterm-route-3360",
+    "components": {
+      "DholeWeb": {
+        "version": "3.36.0",
+        "sha": "4a9f7e24fffcaeb6318c86e80b746a686758c118"
+      },
+      "DholeSystem": {
+        "version": "3.36.0"
+      }
+    },
+    "productionAuthorized": false,
+    "validation": "Full CI and authenticated staging pending",
+    "realtime": "Presentation-only; existing contracts retained"
   }
 }
