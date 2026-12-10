@@ -1,3 +1,7 @@
+## [3.35.5] - 2026-12-10 (candidate)
+
+- PATCH: coordinate special maritime seller cargo transfer, physical CBM/shipment freight reconciliation, per-alternative basis, container-only charge exclusion and provider UI layout. All other component versions verified unchanged. CI and authenticated staging pending.
+
 ## [3.35.4] - 2026-12-10 (candidate)
 
 - PATCH: coordinate special maritime weight synchronization across P3/P4. Preserve single physical cargo-line source of truth, prevent legacy FCL weight overwrite, remove duplicate editable aggregates, and verify all remaining component versions. CI/staging pending.
