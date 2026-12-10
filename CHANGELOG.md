@@ -1,3 +1,7 @@
+## [3.36.3] - 2026-12-10 (candidate)
+
+- PATCH: coordinate selective master port of CRC agency price validation and duplicate placeholder repair in DholeWeb. Existing REST/realtime unchanged. Promotion after CI and authenticated staging.
+
 ## [3.35.7] - 2026-12-10
 
 - PATCH: coordinate Pricing seller modification Air/Land POD normalization and service recovery in DholeWeb. All 21 master baseline versions verified. Isolated promotion of develop fix; staging and master CI gates required.
