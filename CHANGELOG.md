@@ -1,3 +1,7 @@
+## [3.33.1] - 2026-12-10
+
+- Corrección coordinada del editor de ubicaciones de prospectos (DholeWeb y DholeCRMService).
+
 ## [3.33.0] - 2026-12-10
 
 - Release coordinado de filtros de fecha y ubicación de CRM (DholeWeb y DholeCRMService).
