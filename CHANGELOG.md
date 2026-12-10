@@ -1,3 +1,7 @@
+## [3.35.0] - 2026-12-10 (candidate, incomplete)
+
+- MINOR: RoRo/Break Bulk candidate, Config 1.15.0, Pricing 1.40.0 and Web/System 3.35.0. Physical CBM, freight by shipment/volume; generated wizard and end-to-end validation pending. Production not authorized.
+
 ## [3.34.1] - 2026-12-10 (candidate)
 
 - PATCH: coordinated ConfigService 1.14.3 NU1903 security remediation; Web/System 3.34.0 → 3.34.1 metadata alignment. Strict audits retained; no RoRo changes. CI/staging pending, production not authorized.
