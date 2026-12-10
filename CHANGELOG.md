@@ -1,3 +1,7 @@
+## [3.36.1] - 2026-12-10 (candidate)
+
+- PATCH: coordinate Pricing Incoterm P3 visualization visibility repair, production bundle guard and browser test with selected Incoterms. All 21 develop component versions verified. Only Web and System change. Staging visual validation pending; production not authorized.
+
 ## [3.36.0] - 2026-12-10 (candidate)
 
 - MINOR: coordinate the selected Incoterm route visualization in DholeWeb. All 21 develop component versions verified; only Web and System change. Full CI and authenticated staging pending; production not authorized.
