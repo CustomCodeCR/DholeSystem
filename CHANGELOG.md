@@ -1,3 +1,7 @@
+## [3.35.3] - 2026-12-10 (candidate)
+
+- PATCH: coordinate DholeWeb maritime selector correction: separate RoRo/Break Bulk from sized equipment, reconcile both catalog slugs, preserve equipment UUIDs and normalize legacy dimensions. All other component versions verified unchanged; CI and authenticated staging pending.
+
 ## [3.35.2] - 2026-12-10 (candidate)
 
 - PATCH: align DholeWeb and DholeSystem for the RoRo/Break Bulk final Vite cargo-title compatibility fix; verified all 21 component develop versions, no other component changes. Full CI and staging pending; production not authorized.
