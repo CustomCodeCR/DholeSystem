@@ -1,3 +1,7 @@
+## [3.35.6] - 2026-12-10 (candidate)
+
+- PATCH: recover original special maritime cargo after stale draft restoration, validate real dimensions before quoting, preserve Sales/Pricing ownership, and correct special maritime provider selection messaging. Other component versions verified unchanged. CI and authenticated staging pending.
+
 ## [3.35.5] - 2026-12-10 (candidate)
 
 - PATCH: coordinate special maritime seller cargo transfer, physical CBM/shipment freight reconciliation, per-alternative basis, container-only charge exclusion and provider UI layout. All other component versions verified unchanged. CI and authenticated staging pending.
