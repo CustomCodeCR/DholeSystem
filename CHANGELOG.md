@@ -1,3 +1,7 @@
+## [3.34.0] - 2026-12-10
+
+- MINOR DH-20261210-CRM-INLINE-BITACORA-3340: promoción de bitácora directa CRM (Web/System 3.33.1 → 3.34.0); conservar las versiones de los demás componentes de master. Staging deployment y verificación del bundle aprobados; CI master pendiente.
+
 ## [3.33.1] - 2026-12-10
 
 - Corrección coordinada del editor de ubicaciones de prospectos (DholeWeb y DholeCRMService).
