@@ -1,3 +1,7 @@
+## [3.36.2] - 2026-12-10 (candidate)
+
+- PATCH: coordinate native SVG Incoterm route in the existing Pricing panel, actual selector/browser verification and public staging exact-bundle verification. All 21 develop component versions verified. Only Web and System change. Production not authorized.
+
 ## [3.36.1] - 2026-12-10 (candidate)
 
 - PATCH: coordinate Pricing Incoterm P3 visualization visibility repair, production bundle guard and browser test with selected Incoterms. All 21 develop component versions verified. Only Web and System change. Staging visual validation pending; production not authorized.
