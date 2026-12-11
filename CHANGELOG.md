@@ -1,3 +1,7 @@
+## [3.40.0] - 2026-12-11 (staging candidate)
+
+- MINOR: DholeWeb 3.40.0 and DholeOperationsService 0.81.0 deliver Transit tracking, arrival and explicit destination handoff. CI and staging pending; no production authorization.
+
 ## [3.39.1] - 2026-12-10 (staging candidate)
 
 - PATCH: DholeWeb 3.39.1 and DholeOperationsService 0.80.1 correct authorized Transit editability and expose existing itinerary actions. CI, runtime and complete Transit workflow validation pending; no production authorization.

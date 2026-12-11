@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261210-TRANSIT-OPERATIONAL-ACCESS-3391",
+  "releaseId": "DH-20261211-TRANSIT-EXECUTION-3400",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.39.1",
+  "ecosystemVersion": "3.40.0",
   "status": "candidate-staging-pending",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.39.1",
+      "version": "3.40.0",
       "previousVersion": "3.39.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
@@ -34,7 +34,7 @@
       "observedVersion": "3.39.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1348,
       "developCandidateSha": null
     },
     {
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.39.1",
+      "version": "3.40.0",
       "previousVersion": "3.39.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "fix/transit-operational-access-3391",
       "developCandidateBranch": "fix/transit-operational-access-3391",
-      "candidateSha": "043aa214e9ab7e19573ca8350a20a68c2a0dbd95",
+      "candidateSha": "f7f9d9de12c1e85c97eb2de617a15cfd900c815d",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -106,8 +106,8 @@
       "observedVersion": "3.39.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "043aa214e9ab7e19573ca8350a20a68c2a0dbd95"
+      "developPullRequest": 1586,
+      "developCandidateSha": "f7f9d9de12c1e85c97eb2de617a15cfd900c815d"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,13 +400,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.80.1",
+      "version": "0.81.0",
       "previousVersion": "0.80.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "fix/transit-operational-access-3391",
       "developCandidateBranch": "fix/transit-operational-access-3391",
-      "candidateSha": "3722560d5b6ed97ca17e148ff264443ccb7a480a",
+      "candidateSha": "580135cc1f97275e38c6245f5977ebcd3cc1c4fe",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -418,8 +418,8 @@
       "observedVersion": "0.80.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "3722560d5b6ed97ca17e148ff264443ccb7a480a"
+      "developPullRequest": 189,
+      "developCandidateSha": "580135cc1f97275e38c6245f5977ebcd3cc1c4fe"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,9 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and staging validation pending.",
-    "Runtime itinerary/workflow enablement and legacy case itinerary availability not verified.",
-    "Full operational fields, incidents and independent status transitions not implemented."
+    "CI and authenticated staging verification pending."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -536,7 +534,9 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Authorized active Transit tab editing; DH status and existing itinerary estimate/arrival actions surfaced."
+    "Persist versioned Transit tracking observations, transport-conditional events and status; preserve canonical origin dates and itinerary legs.",
+    "Confirm direct or final-leg physical arrival separately from checklist-gated destination handoff; transactional audit/outbox and migration.",
+    "Shared DH editor, history and realtime revision protection; enable existing itinerary/workflow switches only in Operations staging deployment."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -588,7 +588,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261210-TRANSIT-OPERATIONAL-ACCESS-3391",
+  "businessReleaseId": "DH-20261211-TRANSIT-EXECUTION-3400",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
