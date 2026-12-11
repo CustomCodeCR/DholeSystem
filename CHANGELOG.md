@@ -1,3 +1,7 @@
+## [3.38.0] - 2026-12-10 (candidate; issuance blocked)
+
+- MINOR: case-scoped OCR review for invoices, packing lists and loading orders; reuses DataExtraction. Coordinated Web 3.38.0 / Operations 0.79.0; official issuance and staging validation pending.
+
 ## [3.37.1] - 2026-12-10 (candidate; blocked)
 
 - PATCH: coordinated Web 3.37.1 and Operations 0.78.1 for road document applicability and preparation in the IDTRA Documentation tab. Original DOCX/PDF official issuance and staging validation remain blocked.
