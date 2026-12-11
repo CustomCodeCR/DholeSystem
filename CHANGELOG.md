@@ -1,3 +1,7 @@
+## [3.43.3] - 2026-12-11 (staging candidate)
+
+- PATCH: coordinate Operations 0.84.2 and Web 3.43.3 to retain authorized Transit history after actual arrival and handoff; preserve REST, realtime, tenant membership and existing write guards. Verify unchanged component versions. CI and authenticated staging pending; no production authorization.
+
 ## [3.43.2] - 2026-12-11 (staging candidate)
 
 - Restore independent Transit tab for direct road and air, using existing Origin assignment and scopes, not a second team or stage. Read-only before actual departure; existing tracking commands afterward. Maritime ownership unchanged.
