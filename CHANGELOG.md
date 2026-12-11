@@ -1,3 +1,7 @@
+## [3.38.2] - 2026-12-10
+
+- PATCH: road document source reuse, no duplicate editable source fields, CRM role and supplier labels and fiscal references, and cargo totals for reconciliation. Web 3.38.2 / Operations 0.79.2. Official issuance remains disabled.
+
 ## [3.38.1] - 2026-12-10
 
 - PATCH: road-document preparation access from real authorized document owner when Documentation is planned; clear frontend errors and verify road-document schema. Web 3.38.1 / Operations 0.79.1. Official document issuance remains disabled.
