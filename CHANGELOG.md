@@ -1,3 +1,7 @@
+## [3.40.5] - 2026-12-11 (staging candidate)
+
+- PATCH: coordinate Transit inline DH card editor on the 3.40.4 baseline; preserve prior road-template changes and pending staging evidence. Fresh CI and staging validation required.
+
 ## [3.40.4] - 2026-12-11
 
 - PATCH: coordinate Web/System 3.40.4 and Operations 0.81.3; package sanitized layout-preserving road templates into the API and verify PDF conversion in staging, without manual template provisioning. All 21 develop versions verified. CI and authenticated staging pending. Official issuance remains outside this patch; no production authorization.
