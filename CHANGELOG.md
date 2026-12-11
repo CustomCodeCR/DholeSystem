@@ -1,3 +1,7 @@
+## [3.40.2] - 2026-12-11 (staging candidate)
+
+- PATCH: DholeWeb and DholeSystem 3.40.1 → 3.40.2; recognize existing CRC destination agency charges irrespective of currency. Other 19 component versions verified and unchanged. CI, previous baseline readiness and authenticated staging pending. Production deployment not authorized.
+
 ## [3.40.1] - 2026-12-11 (draft candidate; not for merge)
 
 - PATCH: reconcile road DOCX/PDF preview and grouped manifest candidates with the 3.40.0 Transit execution baseline, preserving its functionality. Original template provisioning, layout and authenticated staging validation, latest CI and official issuance remain pending.
