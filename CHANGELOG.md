@@ -2,6 +2,14 @@
 
 - Coordinate initial maritime Transit ETA/status editing changes across Web and Operations. No production authorization. Routing, external prealerts, exceptional corrections, carrier tracking and arrival notices are excluded from this release; staging validation pending.
 
+## [3.40.11] - 2026-12-11 (candidate)
+
+- PATCH: coordinate printable road-document decimal format in Operations 0.81.8 and Web/System 3.40.11, preserving previous typography and alignment corrections. No production authorization; CI and staging pending.
+
+## [3.40.10] - 2026-12-11 (candidate)
+
+- PATCH: coordinate uniform road-document font and alignment (Operations 0.81.7, Web/System 3.40.10). Preserve pinned layout, REST and realtime contracts. CI, visual and authenticated staging checks pending; no production authorization.
+
 ## [3.40.9] - 2026-12-11
 
 - PATCH: coordinate road document country names and independent physical places across Operations 0.81.6 and Web/System 3.40.9, preserving the 3.40.8 pricing release. CI and authenticated staging pending; no production authorization.
