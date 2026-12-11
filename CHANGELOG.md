@@ -1,3 +1,7 @@
+## [3.40.8] - 2026-12-11 (candidate)
+
+- PATCH: coordinate accepted QUO cancellation authorization and durable notification recipient resolution across Pricing 1.40.1 and Web/System 3.40.8. Preserve permissions, recipient scope, audit, history and Outbox idempotency; worker before API. CI, authenticated staging and notification retry verification pending; no production deployment.
+
 ## [3.40.7] - 2026-12-11
 
 - PATCH: coordinate Operations 0.81.5 and Web/System 3.40.7; retain original Word formatting and static content, add Office metric-compatible fonts and document layout regression evidence. CI and authenticated staging pending. No production authorization.
