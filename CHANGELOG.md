@@ -1,3 +1,7 @@
+## [3.43.4] - 2026-12-11 (staging candidate)
+
+- PATCH: coordinate Web 3.43.4 Transit operational process layout. Verify all 21 develop baseline versions; no backend component changes. CI and authenticated staging pending; no production authorization.
+
 ## [3.43.3] - 2026-12-11 (staging candidate)
 
 - PATCH: coordinate Operations 0.84.2 and Web 3.43.3 to retain authorized Transit history after actual arrival and handoff; preserve REST, realtime, tenant membership and existing write guards. Verify unchanged component versions. CI and authenticated staging pending; no production authorization.
