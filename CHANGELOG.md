@@ -1,3 +1,7 @@
+## [3.40.5] - 2026-12-11
+
+- PATCH: coordinate Operations 0.81.4 and Web/System 3.40.5 for road document data and layout; canonical authorized CRM projection, grouped UI and weight discrepancy warning, normalized template values. CI, authenticated rendering and staging pending. No production authorization.
+
 ## [3.40.4] - 2026-12-11
 
 - PATCH: coordinate Web/System 3.40.4 and Operations 0.81.3; package sanitized layout-preserving road templates into the API and verify PDF conversion in staging, without manual template provisioning. All 21 develop versions verified. CI and authenticated staging pending. Official issuance remains outside this patch; no production authorization.
