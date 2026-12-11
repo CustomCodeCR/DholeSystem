@@ -1,3 +1,8 @@
+## [3.42.0] - 2026-12-11 (scoped staging candidate; staging validation pending)
+
+- Coordinate Web 3.42.0 and Operations 0.83.0: remove duplicated workflow preparation from Transit and include linked consolidation identity in Origin review.
+- Full routing, per-leg consolidation, authorized corrections, prealerts, automated carrier tracking and 15-day arrival notices remain outstanding. Full release scope excluded; CI and staging validation pending. Production deployment is not authorized.
+
 ## [3.41.0] - 2026-12-11 (staging candidate; scoped Transit release)
 
 - Coordinate initial maritime Transit ETA/status editing changes across Web and Operations. No production authorization. Routing, external prealerts, exceptional corrections, carrier tracking and arrival notices are excluded from this release; staging validation pending.
