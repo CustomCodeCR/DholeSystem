@@ -3,7 +3,7 @@
   "releaseId": "DH-20261210-TRANSIT-WORKSPACE-3390",
   "ecosystem": "Dhole",
   "ecosystemVersion": "3.39.0",
-  "status": "candidate-incomplete-do-not-merge",
+  "status": "candidate-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
@@ -94,11 +94,11 @@
       "versionVerified": true,
       "candidateBranch": "feature/transit-workspace-3390",
       "developCandidateBranch": "feature/transit-workspace-3390",
-      "candidateSha": "3091b65855f0f098e416d24b7d4e3273f8504fce",
+      "candidateSha": "d0e255013a45e82089abc24c07511b0ea7431a76",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "CI-pending",
+      "validationStatus": "revalidation-pending",
       "observedDevelopVersion": "3.38.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1585,
-      "developCandidateSha": "3091b65855f0f098e416d24b7d4e3273f8504fce"
+      "developCandidateSha": "d0e255013a45e82089abc24c07511b0ea7431a76"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -406,11 +406,11 @@
       "versionVerified": true,
       "candidateBranch": "feature/transit-workspace-3390",
       "developCandidateBranch": "feature/transit-workspace-3390",
-      "candidateSha": "95176808a7e5fe30ba0275993d824ab6dd85894e",
+      "candidateSha": "a34c8c6fbb60cde0ee615d1f82f0c09bf59da5a1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "build-and-version-pass-staging-pending",
+      "validationStatus": "revalidation-pending",
       "observedDevelopVersion": "0.79.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 187,
-      "developCandidateSha": "95176808a7e5fe30ba0275993d824ab6dd85894e"
+      "developCandidateSha": "a34c8c6fbb60cde0ee615d1f82f0c09bf59da5a1"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -518,23 +518,23 @@
       "developCandidateSha": null
     }
   ],
-  "policyCheck": "pending",
+  "policyCheck": "candidate-CI-revalidation-pending",
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Partial implementation: persistent connections and incidents, reliable tracking events and per-leg provider references pending.",
-    "TRA-01 through TRA-13 evidence and applicability rules, generated delay letters and arrival notices, SLA indicators pending.",
-    "No authenticated staging, end-to-end realtime or visual acceptance testing completed.",
-    "Web CI requires matching DholeSystem target version; do not merge an incomplete release."
+    "Revalidate candidate CI after release scope documentation updates.",
+    "Authenticated staging, realtime and visual acceptance pending after integration; no production promotion."
   ],
   "validationEvidence": {
-    "status": "partial",
+    "status": "revalidation-pending",
     "developBaselineVersionsVerified": true,
     "verifiedComponentCount": 21,
-    "operationsBuildAndTest": "success",
-    "operationsVersionPolicy": "success",
-    "webVersionPolicy": "coordinated-branch-aligned-revalidation-pending",
-    "webBuild": "CI-pending"
+    "previousCandidateCI": "passed on identical application and test code",
+    "operationsBuildAndTest": "revalidation-pending",
+    "operationsVersionPolicy": "revalidation-pending",
+    "webVersionPolicy": "revalidation-pending",
+    "webBuild": "revalidation-pending",
+    "systemCI": "revalidation-pending"
   },
   "releaseComponents": [
     "DholeSystem",
@@ -1022,7 +1022,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Salida LTL y protección SMTP staging",
+  "releaseSummary": "International Transit presentation and metrics — independent staging delivery",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1295,7 +1295,7 @@
     "productionDeploymentAuthorized": false
   },
   "releaseNotes": [
-    "Candidate only; coordinated CI and authenticated staging validation pending. No production authorization."
+    "Scope limited to completed presentation and read-only metrics. Existing workflow, permissions, realtime and REST compatibility retained. Full Transit business workflow is excluded and remains pending. No production authorization."
   ],
   "expiredRateAuthorizationRelease": {
     "releaseId": "DH-20261120-EXPIRED-RATE-APPROVAL-301",
@@ -1413,8 +1413,9 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
-    "DholeSystem": "3.35.6",
-    "DholeWeb": "3.35.6"
+    "DholeSystem": "3.39.0",
+    "DholeWeb": "3.39.0",
+    "DholeOperationsService": "0.80.0"
   },
   "pricingP7EditRelease": {
     "releaseId": "DH-20261121-PRICING-P7-EDIT-380",
@@ -6344,12 +6345,14 @@
     "status": "candidate-ci-staging-pending"
   },
   "scope": [
-    "LTL departure requires confirmed date and completed consolidation, not tracking; FTL and other prerequisites unchanged.",
-    "Existing case reconciliation completes handoff with durable prealert and applicable requirements; no duplicate events.",
-    "Disable global SMTP for staging API and worker; legacy prealert switch cannot bypass global disable; verify rendered and live configuration."
+    "Transit bento layout and shared sticky existing checklist.",
+    "Transport-specific inherited references and existing authorized notification history.",
+    "Read-only additive actual transit duration and signed arrival deviation in authorized itinerary projection."
   ],
   "excludedScope": [
-    "Asignación transversal persistida, DOC-01–DOC-14 y liberación documental"
+    "Persistent connections and incidents, per-leg provider expansion and reliable tracking ingestion.",
+    "TRA-01–TRA-13 evidence and applicability rules, generated delay and arrival communications, SLA indicators.",
+    "Production promotion and deployment."
   ],
   "previousOpeningComparisonCandidate": {
     "releaseId": "DH-20261126-OPS-COMPARISON-OPENING-NOTICES",

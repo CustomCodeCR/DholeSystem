@@ -1,6 +1,6 @@
-## [3.39.0] - 2026-12-10 (draft; not for deployment)
+## [3.39.0] - 2026-12-10 (staging candidate)
 
-- MINOR: record partial international Transit workspace candidate, DholeWeb 3.39.0 and DholeOperationsService 0.80.0; all 21 develop baseline versions checked. Connections, incidents, evidence rules and staging are blocking release. No production authorization.
+- MINOR: standalone Transit presentation and read-only metrics release, DholeWeb 3.39.0 and DholeOperationsService 0.80.0. All 21 develop baseline versions checked. Full Transit connections, incidents, evidence checklist, tracking and SLA are excluded. Staging validation pending; no production authorization.
 
 ## [3.38.3] - 2026-12-10
 
