@@ -1,6 +1,10 @@
-## [3.40.8] - 2026-12-11
+## [3.40.9] - 2026-12-11
 
-- PATCH: coordinate Operations 0.81.6 and Web/System 3.40.8 for full country names and manual cargo locations; retain original forms, REST/realtime flow and document permissions. CI and staging pending.
+- PATCH: coordinate road document country names and independent physical places across Operations 0.81.6 and Web/System 3.40.9, preserving the 3.40.8 pricing release. CI and authenticated staging pending; no production authorization.
+
+## [3.40.8] - 2026-12-11 (candidate)
+
+- PATCH: coordinate accepted QUO cancellation authorization and durable notification recipient resolution across Pricing 1.40.1 and Web/System 3.40.8. Preserve permissions, recipient scope, audit, history and Outbox idempotency; worker before API. CI, authenticated staging and notification retry verification pending; no production deployment.
 
 ## [3.40.7] - 2026-12-11
 
