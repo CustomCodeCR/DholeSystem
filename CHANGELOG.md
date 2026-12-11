@@ -1,3 +1,7 @@
+## [3.40.8] - 2026-12-11 (master candidate)
+
+- PATCH: isolate the accepted QUO withdrawal hotfix from other staging developments; coordinate Pricing 1.40.1 and Web/System 3.40.8. Preserve authorization, audit, recipient policy, transactional outbox and worker-first deployment. Master CI and authenticated staging verification required before promotion; no direct production deployment.
+
 ## [3.40.2] - 2026-12-11 (isolated master candidate)
 
 - PATCH: DholeWeb and DholeSystem 3.36.5 → 3.40.2; same CRC agency currency correction as develop, without unrelated develop releases. Other 19 master component versions verified and unchanged. Staging and CI pending; production deployment not authorized.
