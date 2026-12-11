@@ -1,3 +1,7 @@
+## [3.40.7] - 2026-12-11
+
+- PATCH: coordinate Operations 0.81.5 and Web/System 3.40.7; retain original Word formatting and static content, add Office metric-compatible fonts and document layout regression evidence. CI and authenticated staging pending. No production authorization.
+
 ## [3.40.6] - 2026-12-11
 
 - PATCH: coordinate road document data and layout (Operations 0.81.4, Web/System 3.40.6), preserving Transit inline 3.40.5 already integrated to develop. CI and authenticated staging pending.
