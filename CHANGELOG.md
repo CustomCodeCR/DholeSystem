@@ -1,6 +1,10 @@
-## [3.40.5] - 2026-12-11
+## [3.40.6] - 2026-12-11
 
-- PATCH: coordinate Operations 0.81.4 and Web/System 3.40.5 for road document data and layout; canonical authorized CRM projection, grouped UI and weight discrepancy warning, normalized template values. CI, authenticated rendering and staging pending. No production authorization.
+- PATCH: coordinate road document data and layout (Operations 0.81.4, Web/System 3.40.6), preserving Transit inline 3.40.5 already integrated to develop. CI and authenticated staging pending.
+
+## [3.40.5] - 2026-12-11 (staging candidate)
+
+- PATCH: coordinate Transit inline DH card editor on the 3.40.4 baseline; preserve prior road-template changes and pending staging evidence. Fresh CI and staging validation required.
 
 ## [3.40.4] - 2026-12-11
 
