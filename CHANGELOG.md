@@ -1,3 +1,7 @@
+## [3.38.1] - 2026-12-10
+
+- PATCH: road-document preparation access from real authorized document owner when Documentation is planned; clear frontend errors and verify road-document schema. Web 3.38.1 / Operations 0.79.1. Official document issuance remains disabled.
+
 ## [3.38.0] - 2026-12-10 (candidate; issuance blocked)
 
 - MINOR: case-scoped OCR review for invoices, packing lists and loading orders; reuses DataExtraction. Coordinated Web 3.38.0 / Operations 0.79.0; official issuance and staging validation pending.
