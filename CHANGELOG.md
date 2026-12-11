@@ -1,3 +1,8 @@
+## [3.43.1] - 2026-12-11 (staging candidate)
+
+- Restore independent Transit tab for direct road and air, using the existing Origin assignment and scopes without creating a second team or stage. Before actual departure it is read-only for authorized Origin users; after departure use the existing tracking commands. Maritime ownership remains unchanged.
+- Preserve shared DH components, existing checklist and history; distinguish operational tracking from Origin preparation. No production authorization. CI and authenticated staging pending.
+
 ## [3.43.0] - 2026-12-11 (staging candidate)
 
 - Coordinate direct land/air ownership repair, shared tracking editor, real-arrival handoff, per-leg schedule-change notification and internal 15-day maritime arrival reminder in Web 3.43.0 and Operations 0.84.0.
