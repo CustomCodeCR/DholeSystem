@@ -1,3 +1,7 @@
+## [3.39.1] - 2026-12-10 (draft candidate; not for merge)
+
+- PATCH: coordinate authorized road DOCX preview endpoints and DH download actions for own carta porte and individual manifest. Protected template provisioning and exact visual review, PDF, grouped manifests, CI and authenticated staging still pending. No production authorization.
+
 ## [3.39.0] - 2026-12-10 (staging candidate)
 
 - MINOR: standalone Transit presentation and read-only metrics release, DholeWeb 3.39.0 and DholeOperationsService 0.80.0. All 21 develop baseline versions checked. Full Transit connections, incidents, evidence checklist, tracking and SLA are excluded. Staging validation pending; no production authorization.
