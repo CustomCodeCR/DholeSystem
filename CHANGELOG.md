@@ -1,3 +1,7 @@
+## [3.40.6] - 2026-12-11
+
+- PATCH: coordinate road document data and layout (Operations 0.81.4, Web/System 3.40.6), preserving Transit inline 3.40.5 already integrated to develop. CI and authenticated staging pending.
+
 ## [3.40.5] - 2026-12-11 (staging candidate)
 
 - PATCH: coordinate Transit inline DH card editor on the 3.40.4 baseline; preserve prior road-template changes and pending staging evidence. Fresh CI and staging validation required.
