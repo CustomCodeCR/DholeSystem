@@ -1,3 +1,7 @@
+## [3.39.0] - 2026-12-10 (draft; not for deployment)
+
+- MINOR: record partial international Transit workspace candidate, DholeWeb 3.39.0 and DholeOperationsService 0.80.0; all 21 develop baseline versions checked. Connections, incidents, evidence rules and staging are blocking release. No production authorization.
+
 ## [3.38.3] - 2026-12-10
 
 - PATCH: assign initial driver, equipment and customs fields to Origin for FTL/LTL, remove duplicate CP editor, expose commercial references with existing finance authorization, compare cargo totals and identify responsible departments for issuance blockers. Official issuance remains disabled.
