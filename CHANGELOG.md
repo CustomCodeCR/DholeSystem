@@ -1,6 +1,6 @@
-## [3.41.0] - 2026-12-11 (incomplete candidate; not released)
+## [3.41.0] - 2026-12-11 (staging candidate; scoped Transit release)
 
-- Coordinate initial maritime Transit ETA/status editing changes across Web and Operations. No production authorization or staging integration; full workflow and validation pending.
+- Coordinate initial maritime Transit ETA/status editing changes across Web and Operations. No production authorization. Routing, external prealerts, exceptional corrections, carrier tracking and arrival notices are excluded from this release; staging validation pending.
 
 ## [3.40.9] - 2026-12-11
 

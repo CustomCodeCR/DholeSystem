@@ -3,7 +3,7 @@
   "releaseId": "DH-20261211-MARITIME-TRANSIT-3410",
   "ecosystem": "Dhole",
   "ecosystemVersion": "3.41.0",
-  "status": "candidate-incomplete-validation-pending",
+  "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
@@ -26,7 +26,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "incomplete-pending",
+      "validationStatus": "pending-current-head",
       "observedDevelopVersion": "3.40.9",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -94,11 +94,11 @@
       "versionVerified": false,
       "candidateBranch": "feature/maritime-transit-3410",
       "developCandidateBranch": "feature/maritime-transit-3410",
-      "candidateSha": "6893e5a5533361f17a8193045979f1f6b1ba74cd",
+      "candidateSha": "13dfb21d6407c46d84c0d9ed3792470c4feb8883",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "incomplete-pending",
+      "validationStatus": "pending-current-head",
       "observedDevelopVersion": "3.40.9",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1598,
-      "developCandidateSha": "6893e5a5533361f17a8193045979f1f6b1ba74cd"
+      "developCandidateSha": "13dfb21d6407c46d84c0d9ed3792470c4feb8883"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -406,11 +406,11 @@
       "versionVerified": false,
       "candidateBranch": "feature/maritime-transit-3410",
       "developCandidateBranch": "feature/maritime-transit-3410",
-      "candidateSha": "a6a1cda3829ceb07faa71615315bbc12643ece3a",
+      "candidateSha": "9e9ecfe29af1d136372a0dfd7696bc96a701caee",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "incomplete-pending",
+      "validationStatus": "pending-current-head",
       "observedDevelopVersion": "0.81.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 196,
-      "developCandidateSha": "a6a1cda3829ceb07faa71615315bbc12643ece3a"
+      "developCandidateSha": "9e9ecfe29af1d136372a0dfd7696bc96a701caee"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,21 +522,24 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Candidate incomplete: maritime-only routing, direct road/air handoff and safe migration of active legacy Transit cases.",
-    "Pending: actual external prealert intake, exceptional correction and remaining checklist enforcement, carrier Track & Trace, 15-day arrival notices and rescheduling.",
-    "Pending: full compilation, unit and integration tests, lint, realtime verification, delivery verification and authenticated staging validation. Do not merge or deploy this candidate.",
-    "Previous 3.40.9 baseline validation: CI revalidation of coordinated 3.40.9 and authenticated staging validation pending."
+    "Fresh CI for release metadata commits and authenticated staging verification pending. Production deployment not authorized."
   ],
   "validationEvidence": {
-    "status": "pending",
-    "scope": "incomplete candidate",
-    "webBuild": "pending",
-    "operationsBuild": "pending",
-    "systemCI": "pending",
-    "realtime": "pending",
+    "status": "pending-current-heads",
+    "scope": "ETA/status, audited Origin review and schedule-change notification intents only",
+    "webBuild": "pending-current-head",
+    "operationsBuild": "pending-current-head",
+    "systemCI": "pending-current-head",
+    "realtime": "staging-pending",
     "staging": "pending",
     "baseline": "3.40.9 / Operations 0.81.6",
-    "sourceReconciled": true
+    "sourceReconciled": true,
+    "previousCodeCI": {
+      "web": 48846807048,
+      "operations": 48846857497,
+      "system": 48846893453,
+      "result": "success"
+    }
   },
   "releaseComponents": [
     "DholeWeb",
@@ -6352,9 +6355,10 @@
     "Transit inline editor parity with Origin on 3.40.4 baseline."
   ],
   "excludedScope": [
-    "Persistent connections and incidents, per-leg provider expansion and reliable tracking ingestion.",
-    "TRA-01–TRA-13 evidence and applicability rules, generated delay and arrival communications, SLA indicators.",
-    "Production promotion and deployment."
+    "Maritime-only routing and safe migration of current road and air cases",
+    "External prealert intake and ownership",
+    "Exceptional correction workflow and remaining checklist requirements",
+    "Carrier Track & Trace and 15-day arrival notices/rescheduling"
   ],
   "previousOpeningComparisonCandidate": {
     "releaseId": "DH-20261126-OPS-COMPARISON-OPENING-NOTICES",
