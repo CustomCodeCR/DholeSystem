@@ -1,3 +1,7 @@
+## [3.38.3] - 2026-12-10
+
+- PATCH: assign initial driver, equipment and customs fields to Origin for FTL/LTL, remove duplicate CP editor, expose commercial references with existing finance authorization, compare cargo totals and identify responsible departments for issuance blockers. Official issuance remains disabled.
+
 ## [3.38.2] - 2026-12-10
 
 - PATCH: road document source reuse, no duplicate editable source fields, CRM role and supplier labels and fiscal references, and cargo totals for reconciliation. Web 3.38.2 / Operations 0.79.2. Official issuance remains disabled.
