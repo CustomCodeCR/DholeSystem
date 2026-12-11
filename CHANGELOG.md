@@ -1,3 +1,7 @@
+## [3.40.1] - 2026-12-11 (draft candidate; not for merge)
+
+- PATCH: reconcile road DOCX/PDF preview and grouped manifest candidates with the 3.40.0 Transit execution baseline, preserving its functionality. Original template provisioning, layout and authenticated staging validation, latest CI and official issuance remain pending.
+
 ## [3.40.0] - 2026-12-11 (staging candidate)
 
 - MINOR: DholeWeb 3.40.0 and DholeOperationsService 0.81.0 deliver Transit tracking, arrival and explicit destination handoff. CI and staging pending; no production authorization.
