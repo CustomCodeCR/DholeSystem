@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261211-DIRECT-TRANSPORT-OWNERSHIP-3430",
+  "releaseId": "DH-20261211-PRICING-AIR-STACKABILITY-3431",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.43.0",
+  "ecosystemVersion": "3.43.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/transit-direct-ownership-3430"
+    "candidate": "fix/pricing-air-stackability-3431"
   },
-  "candidateBranch": "fix/transit-direct-ownership-3430",
+  "candidateBranch": "fix/pricing-air-stackability-3431",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.43.0",
-      "previousVersion": "3.42.0",
+      "version": "3.43.1",
+      "previousVersion": "3.43.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/transit-direct-ownership-3430",
-      "developCandidateBranch": "fix/transit-direct-ownership-3430",
+      "candidateBranch": "fix/pricing-air-stackability-3431",
+      "developCandidateBranch": "fix/pricing-air-stackability-3431",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending-current-head",
-      "observedDevelopVersion": "3.42.0",
+      "observedDevelopVersion": "3.43.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "3.42.0",
+      "observedVersion": "3.43.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1368,
+      "developPullRequest": 1369,
       "developCandidateSha": null
     },
     {
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.43.0",
-      "previousVersion": "3.42.0",
+      "version": "3.43.1",
+      "previousVersion": "3.43.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/transit-direct-ownership-3430",
-      "developCandidateBranch": "fix/transit-direct-ownership-3430",
-      "candidateSha": "5de1b70efa419944a0bc54dde86d50c476cc87bc",
+      "candidateBranch": "fix/pricing-air-stackability-3431",
+      "developCandidateBranch": "fix/pricing-air-stackability-3431",
+      "candidateSha": "6c8e91f6e9397d7aac440dc23ff605ef39840cab",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending-current-head",
-      "observedDevelopVersion": "3.42.0",
+      "observedDevelopVersion": "3.43.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "3.42.0",
+      "observedVersion": "3.43.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1606,
-      "developCandidateSha": "5de1b70efa419944a0bc54dde86d50c476cc87bc"
+      "developPullRequest": 1607,
+      "developCandidateSha": "6c8e91f6e9397d7aac440dc23ff605ef39840cab"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -401,25 +401,25 @@
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
       "version": "0.84.0",
-      "previousVersion": "0.83.0",
-      "mergeState": "intermediate-only",
-      "versionVerified": false,
-      "candidateBranch": "fix/transit-direct-ownership-3430",
-      "developCandidateBranch": "fix/transit-direct-ownership-3430",
-      "candidateSha": "4d0716c51bf1643920201d9102dba7d4dc459bd8",
+      "previousVersion": "0.84.0",
+      "mergeState": "unchanged",
+      "versionVerified": true,
+      "candidateBranch": null,
+      "developCandidateBranch": null,
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending-current-head",
-      "observedDevelopVersion": "0.83.0",
+      "validationStatus": "baseline-version-verified",
+      "observedDevelopVersion": "0.84.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "0.83.0",
+      "observedVersion": "0.84.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 201,
-      "developCandidateSha": "4d0716c51bf1643920201d9102dba7d4dc459bd8"
+      "developPullRequest": null,
+      "developCandidateSha": null
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,22 +522,19 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated staging/realtime verification pending. No production authorization."
+    "Mandatory CI and authenticated staging/realtime regression checks pending. Do not merge master before develop/staging validation."
   ],
   "validationEvidence": {
     "status": "pending-current-heads",
-    "developBaselineVersionsVerified": true,
-    "developBaselineComponents": 21
+    "baselineBranch": "develop",
+    "baselineComponentsVerified": 21
   },
   "releaseComponents": [
     "DholeWeb",
-    "DholeSystem",
-    "DholeOperationsService"
+    "DholeSystem"
   ],
   "changes": [
-    "Direct land/air Origin ownership until real arrival, historical repair and pool recovery",
-    "Origin-scoped tracking and inapplicable Transit tab removed; inherited ETA preserved on status-only edit",
-    "Per-leg ETD/ETA notifications and idempotent 15-day internal arrival-notice reminder"
+    "Preserve reviewed air quotation amounts for stackability and cargo corrections; retain catalog checks for actual route/service changes."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -589,7 +586,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261211-DIRECT-TRANSPORT-OWNERSHIP-3430",
+  "businessReleaseId": "DH-20261211-PRICING-AIR-STACKABILITY-3431",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
