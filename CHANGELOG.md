@@ -1,3 +1,7 @@
+## [3.41.0] - 2026-12-11 (staging candidate; scoped Transit release)
+
+- Coordinate initial maritime Transit ETA/status editing changes across Web and Operations. No production authorization. Routing, external prealerts, exceptional corrections, carrier tracking and arrival notices are excluded from this release; staging validation pending.
+
 ## [3.40.11] - 2026-12-11 (candidate)
 
 - PATCH: coordinate printable road-document decimal format in Operations 0.81.8 and Web/System 3.40.11, preserving previous typography and alignment corrections. No production authorization; CI and staging pending.
