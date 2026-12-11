@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261211-TRANSIT-INLINE-3405",
+  "releaseId": "DH-20261211-MARITIME-TRANSIT-3410",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.40.5",
-  "status": "candidate-ci-staging-pending",
+  "ecosystemVersion": "3.41.0",
+  "status": "candidate-incomplete-validation-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/transit-inline-3405"
+    "candidate": "feat/maritime-transit-3410"
   },
-  "candidateBranch": "fix/transit-inline-3405",
+  "candidateBranch": "feat/maritime-transit-3410",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.40.5",
-      "previousVersion": "3.40.4",
+      "version": "3.41.0",
+      "previousVersion": "3.40.5",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/transit-inline-3405",
-      "developCandidateBranch": "fix/transit-inline-3405",
+      "candidateBranch": "feat/maritime-transit-3410",
+      "developCandidateBranch": "feat/maritime-transit-3410",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
-      "observedDevelopVersion": "3.40.4",
+      "validationStatus": "incomplete-pending",
+      "observedDevelopVersion": "3.40.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "3.40.4",
+      "observedVersion": "3.40.5",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.40.5",
-      "previousVersion": "3.40.4",
+      "version": "3.41.0",
+      "previousVersion": "3.40.5",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/transit-inline-3405",
-      "developCandidateBranch": "fix/transit-inline-3405",
-      "candidateSha": "49c9bdb3757fd500a3eea191bf14cc27dd47f609",
+      "candidateBranch": "feat/maritime-transit-3410",
+      "developCandidateBranch": "feat/maritime-transit-3410",
+      "candidateSha": "3be5e7238abb03c772b9c0b5c112b955f6fe207f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
-      "observedDevelopVersion": "3.40.4",
+      "validationStatus": "incomplete-pending",
+      "observedDevelopVersion": "3.40.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "3.40.4",
+      "observedVersion": "3.40.5",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": "49c9bdb3757fd500a3eea191bf14cc27dd47f609"
+      "developCandidateSha": "3be5e7238abb03c772b9c0b5c112b955f6fe207f"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,17 +400,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.81.3",
+      "version": "0.82.0",
       "previousVersion": "0.81.3",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "feat/maritime-transit-3410",
+      "developCandidateBranch": "feat/maritime-transit-3410",
+      "candidateSha": "e2afb002df4c32d8fd181d6df69ca9a257f169d6",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "baseline-manifest-version",
+      "validationStatus": "incomplete-pending",
       "observedDevelopVersion": "0.81.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": null
+      "developCandidateSha": "e2afb002df4c32d8fd181d6df69ca9a257f169d6"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,26 +522,28 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated staging Word/PDF downloads pending.",
-    "Official immutable issuance remains outside this template packaging patch.",
-    "Fresh 3.40.5 CI and authenticated Transit staging verification pending."
+    "Candidate incomplete: maritime-only routing, direct road/air handoff and safe migration of active legacy Transit cases.",
+    "Pending: actual external prealert intake, exceptional correction and checklist enforcement, carrier Track & Trace, 15-day arrival notices and rescheduling.",
+    "Pending: full compilation, unit and integration tests, lint, realtime verification, delivery verification and authenticated staging validation. Do not merge or deploy this candidate."
   ],
   "validationEvidence": {
     "status": "pending",
-    "previousCandidateCI": "3.40.2 checks succeeded; new head requires fresh checks",
-    "baselineManifestComponents": 21,
-    "operationsDevelopVersionVerified": true,
+    "scope": "incomplete candidate",
     "webBuild": "pending",
+    "operationsBuild": "pending",
     "systemCI": "pending",
     "realtime": "pending",
     "staging": "pending"
   },
   "releaseComponents": [
     "DholeWeb",
+    "DholeOperationsService",
     "DholeSystem"
   ],
   "changes": [
-    "Move Transit tracking, arrival and handoff forms into existing DH card; preserve optimistic concurrency, audit history and realtime invalidation."
+    "Routine maritime ETA/status updates without fabricated observations; preserve incident evidence and existing optimistic concurrency.",
+    "Versioned origin review in the existing Transit card, persisted with fingerprint, reviewer, timestamp and re-review reason.",
+    "Transactional Outbox notifications for internal ETD changes at Origin and maritime ETA revisions in Transit."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -593,7 +595,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261211-TRANSIT-INLINE-3405",
+  "businessReleaseId": "DH-20261211-MARITIME-TRANSIT-3410",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1411,8 +1413,9 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
-    "DholeWeb": "3.40.5",
-    "DholeSystem": "3.40.5"
+    "DholeWeb": "3.41.0",
+    "DholeOperationsService": "0.82.0",
+    "DholeSystem": "3.41.0"
   },
   "pricingP7EditRelease": {
     "releaseId": "DH-20261121-PRICING-P7-EDIT-380",
