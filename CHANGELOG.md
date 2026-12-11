@@ -1,3 +1,7 @@
+## [3.40.9] - 2026-12-11 (candidate)
+
+- PATCH: align prior commercial acceptance, revision withdrawal transitions, and Pricing DH cancellation actions; preserve permission, audit, history, and durable notifications. Add explicit persisted-status diagnostics and regressions. Pricing 1.40.2, Web/System 3.40.9; CI/staging pending.
+
 ## [3.40.8] - 2026-12-11 (candidate)
 
 - PATCH: coordinate accepted QUO cancellation authorization and durable notification recipient resolution across Pricing 1.40.1 and Web/System 3.40.8. Preserve permissions, recipient scope, audit, history and Outbox idempotency; worker before API. CI, authenticated staging and notification retry verification pending; no production deployment.
