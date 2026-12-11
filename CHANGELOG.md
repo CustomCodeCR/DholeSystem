@@ -1,3 +1,7 @@
+## [3.40.2] - 2026-12-11 (draft candidate; not for merge)
+
+- PATCH: coordinate DholeWeb Transit inline editor parity and preserve the existing REST and realtime tracking contract. All 21 develop version metadata files checked; staging and CI pending, inherited 3.40.1 blockers remain.
+
 ## [3.40.1] - 2026-12-11 (draft candidate; not for merge)
 
 - PATCH: reconcile road DOCX/PDF preview and grouped manifest candidates with the 3.40.0 Transit execution baseline, preserving its functionality. Original template provisioning, layout and authenticated staging validation, latest CI and official issuance remain pending.
