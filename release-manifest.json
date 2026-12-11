@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261210-ROAD-DOCUMENT-CONTEXT-3371",
+  "releaseId": "DH-20261210-ROAD-DOCUMENT-OCR-3380",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.37.1",
+  "ecosystemVersion": "3.38.0",
   "status": "candidate-incomplete-blocked",
   "branches": {
     "develop": "fix/road-document-context-3371",
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.37.1",
+      "version": "3.38.0",
       "previousVersion": "3.37.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
@@ -34,7 +34,7 @@
       "observedVersion": "3.37.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1342,
       "developCandidateSha": null
     },
     {
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.37.1",
+      "version": "3.38.0",
       "previousVersion": "3.37.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "fix/road-document-context-3371",
       "developCandidateBranch": "fix/road-document-context-3371",
-      "candidateSha": "37920075336c87370ae741a95cb49bacbb9d8dca",
+      "candidateSha": "cd57a015b534d1fc0fe7f10c72f24f8fcb87ff98",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -106,8 +106,8 @@
       "observedVersion": "3.37.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "37920075336c87370ae741a95cb49bacbb9d8dca"
+      "developPullRequest": 1580,
+      "developCandidateSha": "cd57a015b534d1fc0fe7f10c72f24f8fcb87ff98"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,13 +400,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.78.1",
+      "version": "0.79.0",
       "previousVersion": "0.78.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "fix/road-document-context-3371",
       "developCandidateBranch": "fix/road-document-context-3371",
-      "candidateSha": "3c782536d02f418119fdddf22eebaa07148408a7",
+      "candidateSha": "2ef221d3978ba67faf316cf9980abe20c37a5115",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -418,8 +418,8 @@
       "observedVersion": "0.78.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "3c782536d02f418119fdddf22eebaa07148408a7"
+      "developPullRequest": 182,
+      "developCandidateSha": "2ef221d3978ba67faf316cf9980abe20c37a5115"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -524,8 +524,8 @@
   "blockers": [
     "Official DOCX/PDF issuance, protected template storage and visual validation pending",
     "Commercial/provider/storage integration pending",
-    "CI and authenticated staging validation pending",
-    "Web/System version verifier previously returned HTTP 404"
+    "OCR runtime and authenticated staging validation pending",
+    "CI and version verification pending"
   ],
   "validationEvidence": {
     "status": "pending",
@@ -537,7 +537,9 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Transport and shipment applicability enforced in API and Web; manifest preparation moved into IDTRA Documentation; current manifest DOCX identity and field coordinates corrected."
+    "Document preparation remains inside IDTRA Documentation; transport/ship type gating in Web/API.",
+    "OCR source authorization and hash verification; DataExtraction reuse, evidence review, explicit field and Packing List line import, draft audit/outbox.",
+    "Original DOCX binding remains draft-only."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -42301,5 +42303,84 @@
     "stagingValidation": {
       "status": "pending"
     }
+  },
+  "roadDocumentContext3371Candidate": {
+    "releaseId": "DH-20261210-ROAD-DOCUMENT-CONTEXT-3371",
+    "ecosystemVersion": "3.37.1",
+    "status": "superseded-unmerged",
+    "components": [
+      {
+        "repository": "CustomCodeCR/DholeSystem",
+        "component": "DholeSystem",
+        "version": "3.37.1",
+        "previousVersion": "3.37.0",
+        "mergeState": "intermediate-only",
+        "versionVerified": false,
+        "candidateBranch": "fix/road-document-context-3371",
+        "developCandidateBranch": "fix/road-document-context-3371",
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "pending",
+        "observedDevelopVersion": "3.37.0",
+        "stagingRunId": null,
+        "stagingWorkflowSeconds": null,
+        "observedMasterVersion": null,
+        "observedVersion": "3.37.0",
+        "masterCandidateSha": null,
+        "masterPullRequest": null,
+        "developPullRequest": null,
+        "developCandidateSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeWeb",
+        "component": "DholeWeb",
+        "version": "3.37.1",
+        "previousVersion": "3.37.0",
+        "mergeState": "intermediate-only",
+        "versionVerified": false,
+        "candidateBranch": "fix/road-document-context-3371",
+        "developCandidateBranch": "fix/road-document-context-3371",
+        "candidateSha": "37920075336c87370ae741a95cb49bacbb9d8dca",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "pending",
+        "observedDevelopVersion": "3.37.0",
+        "stagingRunId": null,
+        "stagingWorkflowSeconds": null,
+        "observedMasterVersion": null,
+        "observedVersion": "3.37.0",
+        "masterCandidateSha": null,
+        "masterPullRequest": null,
+        "developPullRequest": null,
+        "developCandidateSha": "37920075336c87370ae741a95cb49bacbb9d8dca"
+      },
+      {
+        "repository": "CustomCodeCR/DholeOperationsService",
+        "component": "DholeOperationsService",
+        "version": "0.78.1",
+        "previousVersion": "0.78.0",
+        "mergeState": "intermediate-only",
+        "versionVerified": false,
+        "candidateBranch": "fix/road-document-context-3371",
+        "developCandidateBranch": "fix/road-document-context-3371",
+        "candidateSha": "3c782536d02f418119fdddf22eebaa07148408a7",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "pending",
+        "observedDevelopVersion": "0.78.0",
+        "stagingRunId": null,
+        "stagingWorkflowSeconds": null,
+        "observedMasterVersion": null,
+        "observedVersion": "0.78.0",
+        "masterCandidateSha": null,
+        "masterPullRequest": null,
+        "developPullRequest": null,
+        "developCandidateSha": "3c782536d02f418119fdddf22eebaa07148408a7"
+      }
+    ]
   }
 }
