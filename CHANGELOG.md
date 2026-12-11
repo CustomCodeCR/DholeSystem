@@ -1,3 +1,7 @@
+## [3.40.4] - 2026-12-11
+
+- PATCH: coordinate Web/System 3.40.4 and Operations 0.81.3; package sanitized layout-preserving road templates into the API and verify PDF conversion in staging, without manual template provisioning. All 21 develop versions verified. CI and authenticated staging pending. Official issuance remains outside this patch; no production authorization.
+
 ## [3.40.3] - 2026-12-11 (draft candidate; not for merge)
 
 - PATCH: coordinate Web and System 3.40.3 / Operations 0.81.2 for specific road preview errors and staging runtime prerequisite checks. All 21 develop component versions verified. Original template provisioning and authenticated download acceptance remain blocked; no production authorization.
