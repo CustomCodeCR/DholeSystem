@@ -1,3 +1,7 @@
+## [3.40.11] - 2026-12-11 (candidate)
+
+- PATCH: coordinate printable road-document decimal format in Operations 0.81.8 and Web/System 3.40.11, preserving previous typography and alignment corrections. No production authorization; CI and staging pending.
+
 ## [3.40.10] - 2026-12-11 (candidate)
 
 - PATCH: coordinate uniform road-document font and alignment (Operations 0.81.7, Web/System 3.40.10). Preserve pinned layout, REST and realtime contracts. CI, visual and authenticated staging checks pending; no production authorization.
