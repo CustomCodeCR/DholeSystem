@@ -1,3 +1,9 @@
+## [3.43.0] - 2026-12-11 (staging candidate)
+
+- Coordinate direct land/air ownership repair, shared tracking editor, real-arrival handoff, per-leg schedule-change notification and internal 15-day maritime arrival reminder in Web 3.43.0 and Operations 0.84.0.
+- Preserve historical data, company-scoped pool and realtime contracts. CI and authenticated staging pending. No production authorization.
+- Carrier integration, external notice/prealert delivery, exceptional corrections and full multimodal leg ownership/consolidation remain outside this scope.
+
 ## [3.42.0] - 2026-12-11 (scoped staging candidate; staging validation pending)
 
 - Coordinate Web 3.42.0 and Operations 0.83.0: remove duplicated workflow preparation from Transit and include linked consolidation identity in Origin review.
