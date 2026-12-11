@@ -1,3 +1,7 @@
+## [3.40.2] - 2026-12-11 (isolated master candidate)
+
+- PATCH: DholeWeb and DholeSystem 3.36.5 → 3.40.2; same CRC agency currency correction as develop, without unrelated develop releases. Other 19 master component versions verified and unchanged. Staging and CI pending; production deployment not authorized.
+
 ## [3.36.5] - 2026-12-10 (candidate)
 
 - PATCH: coordinate DH themed Incoterm responsibility highlights. Web and System only; staging pending.
