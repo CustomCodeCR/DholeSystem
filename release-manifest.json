@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261210-TRANSIT-WORKSPACE-3390",
+  "releaseId": "DH-20261210-TRANSIT-OPERATIONAL-ACCESS-3391",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.39.0",
+  "ecosystemVersion": "3.39.1",
   "status": "candidate-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "feature/transit-workspace-3390"
+    "candidate": "fix/transit-operational-access-3391"
   },
-  "candidateBranch": "feature/transit-workspace-3390",
+  "candidateBranch": "fix/transit-operational-access-3391",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.39.0",
-      "previousVersion": "3.38.3",
+      "version": "3.39.1",
+      "previousVersion": "3.39.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/transit-workspace-3390",
-      "developCandidateBranch": "feature/transit-workspace-3390",
+      "candidateBranch": "fix/transit-operational-access-3391",
+      "developCandidateBranch": "fix/transit-operational-access-3391",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.38.3",
+      "observedDevelopVersion": "3.39.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "3.38.3",
+      "observedVersion": "3.39.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1347,
+      "developPullRequest": null,
       "developCandidateSha": null
     },
     {
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.39.0",
-      "previousVersion": "3.38.3",
+      "version": "3.39.1",
+      "previousVersion": "3.39.0",
       "mergeState": "intermediate-only",
-      "versionVerified": true,
-      "candidateBranch": "feature/transit-workspace-3390",
-      "developCandidateBranch": "feature/transit-workspace-3390",
-      "candidateSha": "d0e255013a45e82089abc24c07511b0ea7431a76",
+      "versionVerified": false,
+      "candidateBranch": "fix/transit-operational-access-3391",
+      "developCandidateBranch": "fix/transit-operational-access-3391",
+      "candidateSha": "043aa214e9ab7e19573ca8350a20a68c2a0dbd95",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "revalidation-pending",
-      "observedDevelopVersion": "3.38.3",
+      "validationStatus": "pending",
+      "observedDevelopVersion": "3.39.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "3.38.3",
+      "observedVersion": "3.39.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1585,
-      "developCandidateSha": "d0e255013a45e82089abc24c07511b0ea7431a76"
+      "developPullRequest": null,
+      "developCandidateSha": "043aa214e9ab7e19573ca8350a20a68c2a0dbd95"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.80.0",
-      "previousVersion": "0.79.3",
+      "version": "0.80.1",
+      "previousVersion": "0.80.0",
       "mergeState": "intermediate-only",
-      "versionVerified": true,
-      "candidateBranch": "feature/transit-workspace-3390",
-      "developCandidateBranch": "feature/transit-workspace-3390",
-      "candidateSha": "a34c8c6fbb60cde0ee615d1f82f0c09bf59da5a1",
+      "versionVerified": false,
+      "candidateBranch": "fix/transit-operational-access-3391",
+      "developCandidateBranch": "fix/transit-operational-access-3391",
+      "candidateSha": "3722560d5b6ed97ca17e148ff264443ccb7a480a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "revalidation-pending",
-      "observedDevelopVersion": "0.79.3",
+      "validationStatus": "pending",
+      "observedDevelopVersion": "0.80.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "0.79.3",
+      "observedVersion": "0.80.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 187,
-      "developCandidateSha": "a34c8c6fbb60cde0ee615d1f82f0c09bf59da5a1"
+      "developPullRequest": null,
+      "developCandidateSha": "3722560d5b6ed97ca17e148ff264443ccb7a480a"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -518,23 +518,17 @@
       "developCandidateSha": null
     }
   ],
-  "policyCheck": "candidate-CI-revalidation-pending",
+  "policyCheck": "pending",
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Revalidate candidate CI after release scope documentation updates.",
-    "Authenticated staging, realtime and visual acceptance pending after integration; no production promotion."
+    "CI and staging validation pending.",
+    "Runtime itinerary/workflow enablement and legacy case itinerary availability not verified.",
+    "Full operational fields, incidents and independent status transitions not implemented."
   ],
   "validationEvidence": {
-    "status": "revalidation-pending",
-    "developBaselineVersionsVerified": true,
-    "verifiedComponentCount": 21,
-    "previousCandidateCI": "passed on identical application and test code",
-    "operationsBuildAndTest": "revalidation-pending",
-    "operationsVersionPolicy": "revalidation-pending",
-    "webVersionPolicy": "revalidation-pending",
-    "webBuild": "revalidation-pending",
-    "systemCI": "revalidation-pending"
+    "status": "pending",
+    "developBaselineVersionsVerified": false
   },
   "releaseComponents": [
     "DholeSystem",
@@ -542,8 +536,7 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Transit bento and sticky shared DH checklist; inherited mode-specific references; existing authorized notification history.",
-    "Authorized itinerary projection returns actual duration and signed arrival deviation against the persisted plan."
+    "Authorized active Transit tab editing; DH status and existing itinerary estimate/arrival actions surfaced."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -595,7 +588,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261210-TRANSIT-WORKSPACE-3390",
+  "businessReleaseId": "DH-20261210-TRANSIT-OPERATIONAL-ACCESS-3391",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -42988,5 +42981,88 @@
     "stagingValidation": {
       "status": "pending"
     }
+  },
+  "transitWorkspace3390Release": {
+    "releaseId": "DH-20261210-TRANSIT-WORKSPACE-3390",
+    "ecosystemVersion": "3.39.0",
+    "components": [
+      {
+        "repository": "CustomCodeCR/DholeSystem",
+        "component": "DholeSystem",
+        "version": "3.39.0",
+        "previousVersion": "3.38.3",
+        "mergeState": "intermediate-only",
+        "versionVerified": false,
+        "candidateBranch": "feature/transit-workspace-3390",
+        "developCandidateBranch": "feature/transit-workspace-3390",
+        "candidateSha": null,
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "pending",
+        "observedDevelopVersion": "3.38.3",
+        "stagingRunId": null,
+        "stagingWorkflowSeconds": null,
+        "observedMasterVersion": null,
+        "observedVersion": "3.38.3",
+        "masterCandidateSha": null,
+        "masterPullRequest": null,
+        "developPullRequest": 1347,
+        "developCandidateSha": null
+      },
+      {
+        "repository": "CustomCodeCR/DholeWeb",
+        "component": "DholeWeb",
+        "version": "3.39.0",
+        "previousVersion": "3.38.3",
+        "mergeState": "intermediate-only",
+        "versionVerified": true,
+        "candidateBranch": "feature/transit-workspace-3390",
+        "developCandidateBranch": "feature/transit-workspace-3390",
+        "candidateSha": "d0e255013a45e82089abc24c07511b0ea7431a76",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "revalidation-pending",
+        "observedDevelopVersion": "3.38.3",
+        "stagingRunId": null,
+        "stagingWorkflowSeconds": null,
+        "observedMasterVersion": null,
+        "observedVersion": "3.38.3",
+        "masterCandidateSha": null,
+        "masterPullRequest": null,
+        "developPullRequest": 1585,
+        "developCandidateSha": "d0e255013a45e82089abc24c07511b0ea7431a76"
+      },
+      {
+        "repository": "CustomCodeCR/DholeOperationsService",
+        "component": "DholeOperationsService",
+        "version": "0.80.0",
+        "previousVersion": "0.79.3",
+        "mergeState": "intermediate-only",
+        "versionVerified": true,
+        "candidateBranch": "feature/transit-workspace-3390",
+        "developCandidateBranch": "feature/transit-workspace-3390",
+        "candidateSha": "a34c8c6fbb60cde0ee615d1f82f0c09bf59da5a1",
+        "developMergeSha": null,
+        "masterCandidateBranch": null,
+        "masterMergeSha": null,
+        "validationStatus": "revalidation-pending",
+        "observedDevelopVersion": "0.79.3",
+        "stagingRunId": null,
+        "stagingWorkflowSeconds": null,
+        "observedMasterVersion": null,
+        "observedVersion": "0.79.3",
+        "masterCandidateSha": null,
+        "masterPullRequest": null,
+        "developPullRequest": 187,
+        "developCandidateSha": "a34c8c6fbb60cde0ee615d1f82f0c09bf59da5a1"
+      }
+    ],
+    "status": "candidate-staging-pending",
+    "changes": [
+      "Transit bento and sticky shared DH checklist; inherited mode-specific references; existing authorized notification history.",
+      "Authorized itinerary projection returns actual duration and signed arrival deviation against the persisted plan."
+    ]
   }
 }
