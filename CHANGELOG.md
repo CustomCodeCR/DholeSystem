@@ -1,3 +1,7 @@
+## [3.41.0] - 2026-12-11 (incomplete candidate; not released)
+
+- Coordinate initial maritime Transit ETA/status editing changes across Web and Operations. No production authorization or staging integration; full workflow and validation pending.
+
 ## [3.40.5] - 2026-12-11 (staging candidate)
 
 - PATCH: coordinate Transit inline DH card editor on the 3.40.4 baseline; preserve prior road-template changes and pending staging evidence. Fresh CI and staging validation required.
