@@ -1,3 +1,7 @@
+## [3.43.1] - 2026-12-11 (candidate)
+
+- PATCH: coordinate DholeWeb 3.43.1 air quotation stackability/cargo edit regression fix. Preserve other component versions; validation and staging pending.
+
 ## [3.43.0] - 2026-12-11 (staging candidate)
 
 - Coordinate direct land/air ownership repair, shared tracking editor, real-arrival handoff, per-leg schedule-change notification and internal 15-day maritime arrival reminder in Web 3.43.0 and Operations 0.84.0.
