@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/maritime-transit-3410",
       "developCandidateBranch": "feature/maritime-transit-3410",
-      "candidateSha": "b27a7fb648d5f812e670ab9e4d21341ec4c3f62b",
+      "candidateSha": "6893e5a5533361f17a8193045979f1f6b1ba74cd",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1598,
-      "developCandidateSha": "b27a7fb648d5f812e670ab9e4d21341ec4c3f62b"
+      "developCandidateSha": "6893e5a5533361f17a8193045979f1f6b1ba74cd"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -406,7 +406,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/maritime-transit-3410",
       "developCandidateBranch": "feature/maritime-transit-3410",
-      "candidateSha": "ec3dfe34fd304af1ae71f274a650aed32d0f1e1d",
+      "candidateSha": "a6a1cda3829ceb07faa71615315bbc12643ece3a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 196,
-      "developCandidateSha": "ec3dfe34fd304af1ae71f274a650aed32d0f1e1d"
+      "developCandidateSha": "a6a1cda3829ceb07faa71615315bbc12643ece3a"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,7 +523,7 @@
   "productionDeploymentAuthorized": false,
   "blockers": [
     "Candidate incomplete: maritime-only routing, direct road/air handoff and safe migration of active legacy Transit cases.",
-    "Pending: actual external prealert intake, exceptional correction and checklist enforcement, carrier Track & Trace, 15-day arrival notices and rescheduling.",
+    "Pending: actual external prealert intake, exceptional correction and remaining checklist enforcement, carrier Track & Trace, 15-day arrival notices and rescheduling.",
     "Pending: full compilation, unit and integration tests, lint, realtime verification, delivery verification and authenticated staging validation. Do not merge or deploy this candidate.",
     "Previous 3.40.9 baseline validation: CI revalidation of coordinated 3.40.9 and authenticated staging validation pending."
   ],
@@ -546,7 +546,8 @@
   "changes": [
     "Routine maritime ETA/status updates without fabricated observations; preserve incident evidence and existing optimistic concurrency.",
     "Versioned origin review in the existing Transit card, persisted with fingerprint, reviewer, timestamp and re-review reason.",
-    "Transactional Outbox notifications for internal ETD changes at Origin and maritime ETA revisions in Transit."
+    "Transactional Outbox notifications for internal ETD changes at Origin and maritime ETA revisions in Transit.",
+    "Automatic maritime Origin review checklist, reopens when operational facts change, no manual completion, audited review required for destination handoff."
   ],
   "stagingValidation": {
     "status": "not-run"
