@@ -1,3 +1,7 @@
+## [3.39.0] - 2026-12-10 (staging candidate)
+
+- MINOR: standalone Transit presentation and read-only metrics release, DholeWeb 3.39.0 and DholeOperationsService 0.80.0. All 21 develop baseline versions checked. Full Transit connections, incidents, evidence checklist, tracking and SLA are excluded. Staging validation pending; no production authorization.
+
 ## [3.38.3] - 2026-12-10
 
 - PATCH: assign initial driver, equipment and customs fields to Origin for FTL/LTL, remove duplicate CP editor, expose commercial references with existing finance authorization, compare cargo totals and identify responsible departments for issuance blockers. Official issuance remains disabled.
