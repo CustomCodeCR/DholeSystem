@@ -1,3 +1,7 @@
+## [3.37.0] - 2026-12-10 (draft, not for deployment)
+
+- MINOR: coordinate terrestrial document preparation across Operations 0.78.0 and Web 3.37.0. All 21 develop baseline versions verified; official DOCX/PDF issuance, integration, CI and staging are pending. No production authorization.
+
 ## [3.36.5] - 2026-12-10 (candidate)
 
 - PATCH: coordinate DH themed Incoterm responsibility highlights. Web and System only; staging pending.
