@@ -1,3 +1,7 @@
+## [3.40.3] - 2026-12-11 (draft candidate; not for merge)
+
+- PATCH: coordinate Web and System 3.40.3 / Operations 0.81.2 for specific road preview errors and staging runtime prerequisite checks. All 21 develop component versions verified. Original template provisioning and authenticated download acceptance remain blocked; no production authorization.
+
 ## [3.40.2] - 2026-12-11 (staging candidate)
 
 - PATCH: DholeWeb and DholeSystem 3.40.1 → 3.40.2; recognize existing CRC destination agency charges irrespective of currency. Other 19 component versions verified and unchanged. CI, previous baseline readiness and authenticated staging pending. Production deployment not authorized.
