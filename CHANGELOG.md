@@ -1,3 +1,8 @@
+## [3.43.2] - 2026-12-11 (staging candidate)
+
+- Restore independent Transit tab for direct road and air, using existing Origin assignment and scopes, not a second team or stage. Read-only before actual departure; existing tracking commands afterward. Maritime ownership unchanged.
+- Reuse DH components, checklist and history. Keep the concurrent Pricing 3.43.1 changes. CI and authenticated staging pending; no production authorization.
+
 ## [3.43.1] - 2026-12-11 (candidate)
 
 - PATCH: coordinate DholeWeb 3.43.1 air quotation stackability/cargo edit regression fix. Preserve other component versions; validation and staging pending.
