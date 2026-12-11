@@ -1,3 +1,7 @@
+## [3.43.1] - 2026-12-11 (candidate)
+
+- PATCH: coordinate DholeWeb 3.43.1 air quotation stackability/cargo edit regression fix. Preserve other component versions; validation and staging pending.
+
 ## [3.40.8] - 2026-12-11 (master candidate)
 
 - PATCH: isolate the accepted QUO withdrawal hotfix from other staging developments; coordinate Pricing 1.40.1 and Web/System 3.40.8. Preserve authorization, audit, recipient policy, transactional outbox and worker-first deployment. Master CI and authenticated staging verification required before promotion; no direct production deployment.
