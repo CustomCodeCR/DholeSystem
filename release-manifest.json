@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261211-PRICING-CRC-AGENCY-CURRENCY-3402",
+  "releaseId": "DH-20261211-ROAD-DOCUMENT-DOWNLOAD-READINESS-3403",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.40.2",
-  "status": "candidate-staging-pending",
+  "ecosystemVersion": "3.40.3",
+  "status": "draft-incomplete-not-for-merge",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/pricing-crc-agency-currency-3402"
+    "candidate": "fix/road-document-download-readiness-3403"
   },
-  "candidateBranch": "fix/pricing-crc-agency-currency-3402",
+  "candidateBranch": "fix/road-document-download-readiness-3403",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.40.2",
-      "previousVersion": "3.40.1",
+      "version": "3.40.3",
+      "previousVersion": "3.40.2",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-crc-agency-currency-3402",
-      "developCandidateBranch": "fix/pricing-crc-agency-currency-3402",
+      "candidateBranch": "fix/road-document-download-readiness-3403",
+      "developCandidateBranch": "fix/road-document-download-readiness-3403",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.40.1",
+      "observedDevelopVersion": "3.40.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "3.40.1",
+      "observedVersion": "3.40.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1351,
+      "developPullRequest": null,
       "developCandidateSha": null
     },
     {
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.40.2",
-      "previousVersion": "3.40.1",
+      "version": "3.40.3",
+      "previousVersion": "3.40.2",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-crc-agency-currency-3402",
-      "developCandidateBranch": "fix/pricing-crc-agency-currency-3402",
-      "candidateSha": "b88ecca16b8fc52864db553ff3dc898879e5ad0d",
+      "candidateBranch": "fix/road-document-download-readiness-3403",
+      "developCandidateBranch": "fix/road-document-download-readiness-3403",
+      "candidateSha": "89201b4e06a960703ffc1144be2e8dbd07c21336",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "3.40.1",
+      "observedDevelopVersion": "3.40.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "3.40.1",
+      "observedVersion": "3.40.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1589,
-      "developCandidateSha": "b88ecca16b8fc52864db553ff3dc898879e5ad0d"
+      "developPullRequest": null,
+      "developCandidateSha": "89201b4e06a960703ffc1144be2e8dbd07c21336"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,17 +400,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.81.1",
+      "version": "0.81.2",
       "previousVersion": "0.81.1",
-      "mergeState": "unchanged",
+      "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "fix/road-document-download-readiness-3403",
+      "developCandidateBranch": "fix/road-document-download-readiness-3403",
+      "candidateSha": "dfc1a81ceb2bec4a321c54d737b48aa3c69dc64c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged-baseline",
+      "validationStatus": "pending",
       "observedDevelopVersion": "0.81.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": null
+      "developCandidateSha": "dfc1a81ceb2bec4a321c54d737b48aa3c69dc64c"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,22 +522,23 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI, full build, authenticated staging and realtime regression pending.",
-    "Previous develop release is labeled draft-incomplete-not-for-merge; verify its readiness before integration or promotion."
+    "Original template binary access/provisioning and reviewed layout flags not verified on staging.",
+    "Authenticated Word/PDF downloads, CI and staging acceptance not completed."
   ],
   "validationEvidence": {
     "status": "pending",
     "developBaselineVersionsVerified": true,
-    "focusedRuntimeAssertionsPassed": 12
+    "developBaselineComponents": 21
   },
   "releaseComponents": [
+    "DholeSystem",
     "DholeWeb",
-    "DholeSystem"
+    "DholeOperationsService"
   ],
   "changes": [
-    "Correct legacy destination agency service recognition independently of currency when CRC customs is selected; preserve saved detail and prices.",
-    "Regression coverage for USD 350 FCL EXW amendment; retain positive sale validation, origin and explicit other-service exclusions. No REST/realtime changes.",
-    "Replace outdated CRC-currency-only assertion in seller amendment suite with five behavior checks."
+    "Distinguish template review, missing template and transient PDF renderer failures.",
+    "Expose allowlisted road preview error codes in existing documentation UI.",
+    "Verify effective flags, pinned hashes and converter inside staging API; no bypass of document ACL, template identity or issuance gate."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -589,7 +590,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261211-PRICING-CRC-AGENCY-CURRENCY-3402",
+  "businessReleaseId": "DH-20261211-ROAD-DOCUMENT-DOWNLOAD-READINESS-3403",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -43666,5 +43667,35 @@
     "stagingValidation": {
       "status": "not-run"
     }
+  },
+  "roadDocumentReadiness3403PreviousRelease": {
+    "releaseId": "DH-20261211-PRICING-CRC-AGENCY-CURRENCY-3402",
+    "ecosystemVersion": "3.40.2",
+    "status": "candidate-staging-pending",
+    "branches": {
+      "develop": null,
+      "master": null,
+      "candidate": "fix/pricing-crc-agency-currency-3402"
+    },
+    "releaseComponents": [
+      "DholeWeb",
+      "DholeSystem"
+    ],
+    "changes": [
+      "Correct legacy destination agency service recognition independently of currency when CRC customs is selected; preserve saved detail and prices.",
+      "Regression coverage for USD 350 FCL EXW amendment; retain positive sale validation, origin and explicit other-service exclusions. No REST/realtime changes.",
+      "Replace outdated CRC-currency-only assertion in seller amendment suite with five behavior checks."
+    ],
+    "blockers": [
+      "CI, full build, authenticated staging and realtime regression pending.",
+      "Previous develop release is labeled draft-incomplete-not-for-merge; verify its readiness before integration or promotion."
+    ]
+  },
+  "roadDocumentReadiness3403": {
+    "status": "blocked",
+    "productionDeploymentAuthorized": false,
+    "officialIssuanceEnabled": false,
+    "templateProvisioning": "pending",
+    "authenticatedDownloadValidation": "pending"
   }
 }
