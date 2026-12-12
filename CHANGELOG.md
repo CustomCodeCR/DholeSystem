@@ -1,3 +1,7 @@
+## [3.49.0] - 2026-12-12 (staging candidate)
+
+- Coordinate regional destination, inventory and financial confirmation changes in Operations, Web and Auth. Separate Costa Rica partial operations and inventory team permissions; current-head CI and authenticated staging validation remain pending. No production authorization.
+
 ## [3.48.0] - 2026-12-12 (staging candidate)
 
 - Register coordinated Panama destination candidate: PAN-01–11, TI, DMC, Zona Libre, traspasos, local export, operational settlement, protected evidence and shared DH Bento checklist. Authenticated staging and runtime catalog/profile verification pending; production not authorized.
