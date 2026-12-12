@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261211-ANALYTICS-HISTORY-3470",
+  "releaseId": "DH-20261212-ANALYTICS-WAREHOUSE-3480",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.47.0",
+  "ecosystemVersion": "3.48.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "feature/analytics-history-3470"
+    "candidate": "feature/analytics-warehouse-ingestion-3480"
   },
-  "candidateBranch": "feature/analytics-history-3470",
+  "candidateBranch": "feature/analytics-warehouse-ingestion-3480",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.47.0",
-      "previousVersion": "3.46.0",
+      "version": "3.48.0",
+      "previousVersion": "3.47.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/analytics-history-3470",
-      "developCandidateBranch": "feature/analytics-history-3470",
+      "candidateBranch": "feature/analytics-warehouse-ingestion-3480",
+      "developCandidateBranch": "feature/analytics-warehouse-ingestion-3480",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending-current-head",
-      "observedDevelopVersion": "3.46.0",
+      "observedDevelopVersion": "3.47.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "3.46.0",
+      "observedVersion": "3.47.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.47.0",
-      "previousVersion": "3.46.0",
+      "version": "3.48.0",
+      "previousVersion": "3.47.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/analytics-history-3470",
-      "developCandidateBranch": "feature/analytics-history-3470",
-      "candidateSha": "da9fc863f5630750bf70c33c6b0a4aa8aa07270c",
+      "candidateBranch": "feature/analytics-warehouse-ingestion-3480",
+      "developCandidateBranch": "feature/analytics-warehouse-ingestion-3480",
+      "candidateSha": "62e21e9a2bc8a19f5026c10a6c43eeae7fa6d19e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending-current-head",
-      "observedDevelopVersion": "3.46.0",
+      "observedDevelopVersion": "3.47.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "3.46.0",
+      "observedVersion": "3.47.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "da9fc863f5630750bf70c33c6b0a4aa8aa07270c"
+      "developPullRequest": 1618,
+      "developCandidateSha": "62e21e9a2bc8a19f5026c10a6c43eeae7fa6d19e"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -424,26 +424,26 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "0.12.0",
-      "previousVersion": "0.11.0",
+      "version": "0.26.0",
+      "previousVersion": "0.12.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/analytics-history-3470",
-      "developCandidateBranch": "feature/analytics-history-3470",
-      "candidateSha": "d5ae60b876f7ee451769828790c5ba6786227e03",
+      "candidateBranch": "feature/analytics-warehouse-ingestion-3480",
+      "developCandidateBranch": "feature/analytics-warehouse-ingestion-3480",
+      "candidateSha": "309d5cc2eee7d038de7c7d0d2ac78d24ff78ae19",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending-current-head",
-      "observedDevelopVersion": "0.11.0",
+      "observedDevelopVersion": "0.12.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "0.11.0",
+      "observedVersion": "0.12.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "d5ae60b876f7ee451769828790c5ba6786227e03"
+      "developPullRequest": 18,
+      "developCandidateSha": "309d5cc2eee7d038de7c7d0d2ac78d24ff78ae19"
     },
     {
       "repository": "CustomCodeCR/GalagoWeb",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Current-head CI and authenticated staging pending; source contracts/backfill and historical publication excluded."
+    "Current candidate CI and staging pending; consumer disabled until producer, owner authorization and replay/reconciliation acceptance."
   ],
   "validationEvidence": {
     "status": "pending-current-heads",
@@ -535,9 +535,9 @@
     "DholeAnalyticsService"
   ],
   "changes": [
-    "Internal Pricing sales queries with business and ingestion cutoffs, current/ historical reportability and tenant isolation.",
-    "Internal projection version-gap diagnostics and CR calendar dimensions, no warehouse publication.",
-    "Private dashboard and widget duplication using existing DH components and ACL."
+    "Versioned Operations case projection, transactional Inbox/Outbox and isolated opt-in Redis Streams consumer.",
+    "Durable dirty record receipts, rejection fingerprints, fenced reconciliation leases and bounded retry.",
+    "PostgreSQL migrations and real Redis/PostgreSQL CI tests; retain previous Pricing history and REST Studio."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -589,7 +589,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261211-ANALYTICS-HISTORY-3470",
+  "businessReleaseId": "DH-20261212-ANALYTICS-WAREHOUSE-3480",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -6339,7 +6339,9 @@
     "status": "candidate-ci-staging-pending"
   },
   "scope": [
-    "Transit inline editor parity with Origin on 3.40.4 baseline."
+    "Versioned Operations case projection, transactional Inbox/Outbox and isolated opt-in Redis Streams consumer.",
+    "Durable dirty record receipts, rejection fingerprints, fenced reconciliation leases and bounded retry.",
+    "PostgreSQL migrations and real Redis/PostgreSQL CI tests; retain previous Pricing history and REST Studio."
   ],
   "excludedScope": [
     "Per-leg multimodal ownership",
@@ -51464,6 +51466,121 @@
       "Shared dashboards, reports, export, goals, alerts, AI",
       "Analytics-specific realtime",
       "CI and authenticated staging"
+    ]
+  },
+  "analyticsWarehouse3480Baseline": {
+    "releaseId": "DH-20261211-ANALYTICS-HISTORY-3470",
+    "ecosystemVersion": "3.47.0",
+    "components": [
+      {
+        "component": "DholeSystem",
+        "version": "3.47.0"
+      },
+      {
+        "component": "DholeApiGateway",
+        "version": "1.18.3"
+      },
+      {
+        "component": "DholeAuthService",
+        "version": "2.5.0"
+      },
+      {
+        "component": "DholeWeb",
+        "version": "3.47.0"
+      },
+      {
+        "component": "DholeConfigService",
+        "version": "1.15.0"
+      },
+      {
+        "component": "DholeAuditLogsService",
+        "version": "1.6.3"
+      },
+      {
+        "component": "DholeDataExtractionService",
+        "version": "1.9.3"
+      },
+      {
+        "component": "DholePricingService",
+        "version": "1.40.1"
+      },
+      {
+        "component": "DholeAIService",
+        "version": "1.9.3"
+      },
+      {
+        "component": "DholeStorageService",
+        "version": "1.7.5"
+      },
+      {
+        "component": "DholeReportsService",
+        "version": "1.8.5"
+      },
+      {
+        "component": "DholeNotificationsService",
+        "version": "1.12.2"
+      },
+      {
+        "component": "DholeContentService",
+        "version": "3.0.0"
+      },
+      {
+        "component": "DholeAgentService",
+        "version": "1.6.2"
+      },
+      {
+        "component": "DholeDynamicsConnectorService",
+        "version": "1.5.2"
+      },
+      {
+        "component": "DholeCRMService",
+        "version": "1.49.1"
+      },
+      {
+        "component": "DholeOperationsService",
+        "version": "0.86.0"
+      },
+      {
+        "component": "DholeAnalyticsService",
+        "version": "0.12.0"
+      },
+      {
+        "component": "GalagoWeb",
+        "version": "0.10.1"
+      },
+      {
+        "component": "GalagoCourierService",
+        "version": "0.9.4"
+      },
+      {
+        "component": "DholeIntegrationsService",
+        "version": "0.6.1"
+      }
+    ],
+    "mergeCommits": {
+      "DholeAnalyticsService": "1693ad84bd04d6bc6ebb01c98e76b16ac4fee20e",
+      "DholeWeb": "c99a20eb77cd84cbbb14a6405fa0a0428c549bbf",
+      "DholeSystem": "6790645949107fb1fbe48440d4233b558d24e753"
+    },
+    "ciAndStagingRuns": [
+      48975434681,
+      48975434677,
+      48975438917
+    ],
+    "authenticatedAcceptance": "not verified"
+  },
+  "analyticsWarehouse3480": {
+    "scope": "Internal ingestion foundation only",
+    "completed": [
+      "Versioned Operations case projection, transactional Inbox/Outbox and isolated opt-in Redis Streams consumer.",
+      "Durable dirty record receipts, rejection fingerprints, fenced reconciliation leases and bounded retry.",
+      "PostgreSQL migrations and real Redis/PostgreSQL CI tests; retain previous Pricing history and REST Studio."
+    ],
+    "pending": [
+      "Producer events and backfill",
+      "Authorized owner reconciliation and publication",
+      "Consumer activation, replay and retention",
+      "Analytics SignalR and BI acceptance"
     ]
   }
 }
