@@ -1,6 +1,8 @@
 ## [3.45.0] - 2026-12-11 (staging candidate)
 
-- Coordinate Costa Rica Destination candidate in DholeOperationsService 0.86.0 and DholeWeb 3.45.0. No production deployment authorized. CRC-08 export routing and current-head CI/staging remain pending.
+- Coordinate Costa Rica Destination candidate in DholeOperationsService 0.86.0 and DholeWeb 3.45.0. No production deployment authorized. CRC-08 uses an explicit local export stage; current-head CI/staging remain pending.
+
+- CRC-08: local maritime and air export coordination, dates and recorded handoff independent of international arrival; receipt differences calculated against known shipment package counts.
 
 ## [3.44.0] - 2026-12-11 (staging candidate)
 
