@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register 25 granular identity administration endpoint candidates, with Auth/Web grant migration and related-data UI checks; 99 of 911 proposal candidates. Existing dual-policy profile, realtime and sessions remain pending.
+
 - Track Storage 2.0.0 and 12 additional independent endpoint scopes with Auth/Web candidate commits; 74 of 911 candidate scopes. Service-identity and document ACL review remains pending.
 
 - Register Config 2.0.0 and 17 catalog endpoint scope candidates, coordinated with existing role/direct grants and Web. 62 of 911 proposal candidates; shared select/realtime authorization remains pending.
