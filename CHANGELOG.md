@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Coordinate Gateway 2.0.0 and three monitoring status/subscription scopes with Auth and Web; 108 of 911 scope candidates. Public probes, third-party and realtime authorization remain pending.
+
 - Register six Auth session and security scopes, including separate active session read, revoke actions, impersonation start and administrative preferences; 105 of 911 proposal candidates. Preserve owner exit and profile dual authorization.
 
 - Register 25 granular identity administration endpoint candidates, with Auth/Web grant migration and related-data UI checks; 99 of 911 proposal candidates. Existing dual-policy profile, realtime and sessions remain pending.

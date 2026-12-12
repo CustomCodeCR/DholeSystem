@@ -3,7 +3,7 @@
   "status": "candidate-partial-do-not-merge",
   "productionDeploymentAuthorized": false,
   "scopeCountProposal": 911,
-  "scopeCountCandidate": 105,
+  "scopeCountCandidate": 108,
   "components": [
     {
       "component": "DholeSystem",
@@ -17,18 +17,18 @@
     {
       "component": "DholeApiGateway",
       "previousVersion": "1.18.3",
-      "version": "1.18.3",
-      "candidateBranch": null,
-      "candidateSha": null,
-      "developPullRequest": null,
-      "status": "unchanged"
+      "version": "2.0.0",
+      "candidateBranch": "feature/granular-scopes-courier-20261212",
+      "candidateSha": "6a10fe2b4c063bd6686a33a1660f7612d80e7d8f",
+      "developPullRequest": 100,
+      "status": "intermediate-only"
     },
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
       "version": "3.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "6406b33e1e95df7e51568c58de282ba24f42e82e",
+      "candidateSha": "e56e544577c1370312d8d780a92f89f4bffa3246",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,7 +37,7 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "8a063fcb73bc7ae3d72d8dce798b5638bda0b8a0",
+      "candidateSha": "1b6650ce776dc5c88a515c8556e66c2263d5b4ea",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -216,6 +216,7 @@
     "Config item select and realtime-access still rely on authentication only; preserve current access until default grant and Gateway reconciliation.",
     "Storage upload/download and marketing allow anonymous at the service; internal reseed and protected Operations document endpoints require service identity and record authorization review before integration.",
     "Auth profile dual-policy, owner realtime access, sessions and remaining cross-service consumers need separate review; new identity admin grants require staging verification.",
-    "Auth sessions, impersonation start and administrative profile scope candidates added; owner routes, impersonation exit, database maintenance, notification settings, realtime and service identity require separate authorization review."
+    "Auth sessions, impersonation start and administrative profile scope candidates added; owner routes, impersonation exit, database maintenance, notification settings, realtime and service identity require separate authorization review.",
+    "Gateway monitoring explicit scopes remove legacy role-name bypass; verify historical super-role aliases and notification-recipient reconciliation. Public health/version probes, third-party and proxy/SignalR authorization remain pending."
   ]
 }
