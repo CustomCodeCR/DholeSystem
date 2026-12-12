@@ -1,3 +1,7 @@
+## [3.46.0] - 2026-12-11 (staging candidate)
+
+- Coordinate Analytics 0.11.0 and Web 3.46.0 typed filters, business calendar and current-state KPI safeguards. Verified 21 develop baseline versions; retain unchanged versions. CI and staging acceptance pending. No production deployment authorized.
+
 ## [3.45.0] - 2026-12-11 (staging candidate)
 
 - Coordinate Costa Rica Destination candidate in DholeOperationsService 0.86.0 and DholeWeb 3.45.0. No production deployment authorized. CRC-08 uses an explicit local export stage; current-head CI/staging remain pending.
