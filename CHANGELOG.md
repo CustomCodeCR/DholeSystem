@@ -1,3 +1,7 @@
+## [3.48.0] - 2026-12-12
+
+- Coordinate Analytics 0.26.0 internal warehouse ingestion candidate and Web 3.48.0 version synchronization. All 21 develop baseline versions checked; current CI and staging pending. No production authorization.
+
 ## [3.47.0] - 2026-12-11 (staging candidate)
 
 - Coordinate Analytics 0.12.0 internal historical queries and projection diagnostics and Web 3.47.0 private dashboard/widget duplication. Verified all 21 develop baseline versions; preserve other components. CI and staging acceptance pending, no production deployment authorized.
