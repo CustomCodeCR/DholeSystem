@@ -430,7 +430,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/analytics-historical-warehouse-3470",
       "developCandidateBranch": "feature/analytics-historical-warehouse-3470",
-      "candidateSha": "ed5d6390af64fdb578dd758774f92447d02e197f",
+      "candidateSha": "b0ea856c28b988bfeb6107518239e1a76ad22f72",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -443,7 +443,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 17,
-      "developCandidateSha": "ed5d6390af64fdb578dd758774f92447d02e197f"
+      "developCandidateSha": "b0ea856c28b988bfeb6107518239e1a76ad22f72"
     },
     {
       "repository": "CustomCodeCR/GalagoWeb",
@@ -522,8 +522,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Candidate CI and authenticated staging acceptance pending.",
-    "Historical query is internal; source policy adapter, event producers, reconciliation and backfill remain pending."
+    "New candidate current-head CI and authenticated staging acceptance pending.",
+    "Historical query and diagnostics remain internal; source policy adapter, event producers, reconciliation and backfill remain pending."
   ],
   "validationEvidence": {
     "status": "pending-current-heads",
@@ -644,7 +644,9 @@
   "changes": [
     "Internal business-effective historical Pricing queries with an inclusive cutoff; late-arriving events may restate history.",
     "Costa Rica calendar grouping in SQL, with explicit company and field authorization.",
-    "Regression tests for cancellation, tenant isolation and out-of-order revisions. No public endpoint or active producers."
+    "Regression tests for cancellation, tenant isolation and out-of-order revisions. No public endpoint or active producers.",
+    "Internal per-company diagnostics: observed revision gaps, sale and receipt counts, latest durable ingestion timestamp; no completeness assertion.",
+    "Durable Outbox invalidation for late historical revisions; duplicates do not invalidate and current aggregate version remains stable."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -1123,7 +1125,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Internal business-effective historical Pricing queries with an inclusive cutoff; late-arriving events may restate history. Costa Rica calendar grouping in SQL, with explicit company and field authorization. Regression tests for cancellation, tenant isolation and out-of-order revisions. No public endpoint or active producers.",
+  "releaseSummary": "Internal business-effective historical Pricing queries with an inclusive cutoff; late-arriving events may restate history. Costa Rica calendar grouping in SQL, with explicit company and field authorization. Regression tests for cancellation, tenant isolation and out-of-order revisions. No public endpoint or active producers. Internal per-company diagnostics: observed revision gaps, sale and receipt counts, latest durable ingestion timestamp; no completeness assertion. Durable Outbox invalidation for late historical revisions; duplicates do not invalidate and current aggregate version remains stable.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -6448,7 +6450,9 @@
   "scope": [
     "Internal business-effective historical Pricing queries with an inclusive cutoff; late-arriving events may restate history.",
     "Costa Rica calendar grouping in SQL, with explicit company and field authorization.",
-    "Regression tests for cancellation, tenant isolation and out-of-order revisions. No public endpoint or active producers."
+    "Regression tests for cancellation, tenant isolation and out-of-order revisions. No public endpoint or active producers.",
+    "Internal per-company diagnostics: observed revision gaps, sale and receipt counts, latest durable ingestion timestamp; no completeness assertion.",
+    "Durable Outbox invalidation for late historical revisions; duplicates do not invalidate and current aggregate version remains stable."
   ],
   "excludedScope": [
     "Per-leg multimodal ownership",
@@ -51565,7 +51569,9 @@
     "implemented": [
       "Internal business-effective historical Pricing queries with an inclusive cutoff; late-arriving events may restate history.",
       "Costa Rica calendar grouping in SQL, with explicit company and field authorization.",
-      "Regression tests for cancellation, tenant isolation and out-of-order revisions. No public endpoint or active producers."
+      "Regression tests for cancellation, tenant isolation and out-of-order revisions. No public endpoint or active producers.",
+      "Internal per-company diagnostics: observed revision gaps, sale and receipt counts, latest durable ingestion timestamp; no completeness assertion.",
+      "Durable Outbox invalidation for late historical revisions; duplicates do not invalidate and current aggregate version remains stable."
     ],
     "pending": [
       "Pricing producers and Redis consumer",
@@ -51574,6 +51580,10 @@
       "Cross-domain query authorization and publication",
       "CI and authenticated staging"
     ],
-    "rollback": "Revert coordinated PRs without deleting historical projection data."
+    "rollback": "Revert coordinated PRs without deleting historical projection data.",
+    "validationNotes": [
+      "Web CI and cross-repository version gate passed on rerun after System candidate existed.",
+      "New Analytics commit requires fresh CI and staging validation."
+    ]
   }
 }
