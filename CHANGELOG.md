@@ -1,6 +1,6 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
-- Track the coordinated granular authorization candidate for Courier, Notifications and DataExtraction with existing-role migration and realtime controls. The full 911-scope proposal remains subject to endpoint and UI verification. No integration or production deployment authorized for this partial candidate.
+- Track the coordinated granular authorization candidate for Courier, Notifications, DataExtraction and report templates with existing-role migration and realtime controls. The full 911-scope proposal remains subject to endpoint and UI verification. No integration or production deployment authorized for this partial candidate.
 
 ## [3.50.0] - 2026-12-12 (staging candidate)
 
