@@ -34,7 +34,7 @@
       "observedVersion": "3.47.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1381,
       "developCandidateSha": null
     },
     {
@@ -94,11 +94,11 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-destination-panama-3480",
       "developCandidateBranch": "feature/operations-destination-panama-3480",
-      "candidateSha": "05a53536e23e599b3ae6846a91c7d30d9062bb22",
+      "candidateSha": "47f8470c53e1786a88630b4d59c3ced5c81487f3",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending-current-head",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "3.47.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -106,8 +106,8 @@
       "observedVersion": "3.47.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "05a53536e23e599b3ae6846a91c7d30d9062bb22"
+      "developPullRequest": 1619,
+      "developCandidateSha": "47f8470c53e1786a88630b4d59c3ced5c81487f3"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -406,11 +406,11 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-destination-panama-3480",
       "developCandidateBranch": "feature/operations-destination-panama-3480",
-      "candidateSha": "4d4fc4e79f2e2ba4b069b0be1fd92f80e4708ff5",
+      "candidateSha": "85d27cec76028ea38547dc3c383c595280bb8454",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending-current-head",
+      "validationStatus": "candidate-ci-passed",
       "observedDevelopVersion": "0.86.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -418,8 +418,8 @@
       "observedVersion": "0.86.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "4d4fc4e79f2e2ba4b069b0be1fd92f80e4708ff5"
+      "developPullRequest": 206,
+      "developCandidateSha": "85d27cec76028ea38547dc3c383c595280bb8454"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,8 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Incomplete TI, DMC, Zona Libre, traspasos, liquidation and export scope",
-    "CI, compilation, authenticated staging and realtime not verified"
+    "Current-head Web/System CI and authenticated staging/realtime verification pending; confirm approved configured leg profiles and catalog availability in staging."
   ],
   "validationEvidence": {
     "status": "pending-current-heads",
@@ -536,8 +535,9 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Partial Panama-specific destination checks and connection evidence",
-    "Shared DH Bento sequence and sticky checklist grouping"
+    "Panama destination: coordinated port, Zona Libre, TI, DMC, transfers, local delivery and multimodal connection, operational settlement and local export stages.",
+    "Evidence-driven PAN-01–11 checks, case/version guards and existing protected document/catalog references; no final delivery inferred from an intermediate leg.",
+    "Shared DH Bento sequence, conditional fields, DhMultiSelect and sticky checklist grouping."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -51982,14 +51982,22 @@
     ]
   },
   "destinationPanama3480": {
-    "status": "incomplete",
+    "status": "candidate-ci-staging-pending",
     "scope": "Panama destination only",
-    "pending": [
-      "catalog and document applicability",
-      "PAN-03/04/05/08",
+    "implemented": [
+      "PAN-01–11",
+      "Zona Libre",
+      "TI",
+      "DMC",
+      "traspasos",
+      "operational settlement",
       "local export",
-      "CI",
-      "staging"
+      "DH Bento and sticky checklist"
+    ],
+    "pending": [
+      "authenticated staging",
+      "live catalog/profile applicability",
+      "realtime two-session verification"
     ],
     "productionDeploymentAuthorized": false
   }

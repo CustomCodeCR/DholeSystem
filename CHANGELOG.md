@@ -1,6 +1,6 @@
-## [3.48.0] - 2026-12-12 (incomplete candidate)
+## [3.48.0] - 2026-12-12 (staging candidate)
 
-- Register coordinated Panama destination candidate for Operations and Web. TI, DMC, Zona Libre, traspasos, operational settlement and export coverage still pending. Do not merge before completion and CI/staging verification.
+- Register coordinated Panama destination candidate: PAN-01–11, TI, DMC, Zona Libre, traspasos, local export, operational settlement, protected evidence and shared DH Bento checklist. Authenticated staging and runtime catalog/profile verification pending; production not authorized.
 
 ## [3.47.0] - 2026-12-11 (staging candidate)
 
