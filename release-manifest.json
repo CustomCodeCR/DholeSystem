@@ -70,7 +70,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "cc65cb54e920166bec9c9d7f7a9a8c6ada2dbd4a",
+      "candidateSha": "977d78c7d35f7bdab097a011ac44cd42fce9c096",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "cc65cb54e920166bec9c9d7f7a9a8c6ada2dbd4a"
+      "developCandidateSha": "977d78c7d35f7bdab097a011ac44cd42fce9c096"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "c567d9de08da418bdb57d73779bd065b2b5d30a5",
+      "candidateSha": "16250679fcc4b63448f521f345847ad8870f8e3e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "c567d9de08da418bdb57d73779bd065b2b5d30a5"
+      "developCandidateSha": "16250679fcc4b63448f521f345847ad8870f8e3e"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -136,17 +136,17 @@
     {
       "repository": "CustomCodeCR/DholeAuditLogsService",
       "component": "DholeAuditLogsService",
-      "version": "1.6.3",
+      "version": "2.0.0",
       "previousVersion": "1.6.3",
       "versionVerified": false,
-      "mergeState": "unchanged",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/granular-scopes-courier-20261212",
+      "developCandidateBranch": "feature/granular-scopes-courier-20261212",
+      "candidateSha": "f486e33299e880e58294a239b3c247c59eb7a805",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "baseline-manifest-only",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.6.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -154,8 +154,8 @@
       "observedVersion": "1.6.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 22,
+      "developCandidateSha": "f486e33299e880e58294a239b3c247c59eb7a805"
     },
     {
       "repository": "CustomCodeCR/DholeDataExtractionService",
@@ -530,7 +530,7 @@
   ],
   "validationEvidence": {
     "status": "partial",
-    "scopeCountCandidate": 38,
+    "scopeCountCandidate": 45,
     "scopeCountProposal": 911,
     "unverifiedProposalRoutes": 294,
     "authenticatedStaging": "pending",
@@ -545,13 +545,15 @@
     "GalagoCourierService",
     "GalagoWeb",
     "DholeReportsService",
-    "DholeContentService"
+    "DholeContentService",
+    "DholeAuditLogsService"
   ],
   "changes": [
     "13 independent Courier endpoint scopes and server SignalR subscription authorization.",
     "6 independent notification template scopes and 3 DataExtraction queue scopes; corresponding Auth migration and DholeWeb actions.",
     "10 independent report template and generation scopes, existing-role migration and Web action gates. Tabular/internal and cross-service consumer review remains pending.",
-    "Six corporate signature REST scopes, first-introduction role and direct-grant migration, detail authorization and scoped SignalR. Legacy CMS remains retired; browser-only PNG/copy has no independent server endpoint."
+    "Six corporate signature REST scopes, first-introduction role and direct-grant migration, detail authorization and scoped SignalR. Legacy CMS remains retired; browser-only PNG/copy has no independent server endpoint.",
+    "Seven independent audit read scopes; preserve Pricing rate-view prerequisite, existing role/direct grants and append-only audit records. Navigation telemetry and internal route inventory pending cross-service authorization design."
   ],
   "stagingValidation": {
     "status": "not-run"
