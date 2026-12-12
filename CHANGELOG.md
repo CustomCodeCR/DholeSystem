@@ -1,3 +1,7 @@
+## [3.47.0] - 2026-12-11 (staging candidate)
+
+- Coordinate Analytics 0.12.0 internal historical Pricing queries and Web version alignment; verify 21 develop component versions. CI and staging pending; no production deployment authorized.
+
 ## [3.46.0] - 2026-12-11 (staging candidate)
 
 - Coordinate Analytics 0.11.0 and Web 3.46.0 typed filters, business calendar and current-state KPI safeguards. Verified 21 develop baseline versions; retain unchanged versions. CI and staging acceptance pending. No production deployment authorized.
