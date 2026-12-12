@@ -3,7 +3,7 @@
   "status": "candidate-partial-do-not-merge",
   "productionDeploymentAuthorized": false,
   "scopeCountProposal": 911,
-  "scopeCountCandidate": 45,
+  "scopeCountCandidate": 62,
   "components": [
     {
       "component": "DholeSystem",
@@ -28,7 +28,7 @@
       "previousVersion": "2.6.0",
       "version": "3.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "977d78c7d35f7bdab097a011ac44cd42fce9c096",
+      "candidateSha": "9e742b3d4a3704708abf0fe549df54be9697fda9",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,18 +37,18 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "16250679fcc4b63448f521f345847ad8870f8e3e",
+      "candidateSha": "2a25b5bfaf24142471ce40194b2f1e991f050859",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
     {
       "component": "DholeConfigService",
       "previousVersion": "1.15.0",
-      "version": "1.15.0",
-      "candidateBranch": null,
-      "candidateSha": null,
-      "developPullRequest": null,
-      "status": "unchanged"
+      "version": "2.0.0",
+      "candidateBranch": "feature/granular-scopes-courier-20261212",
+      "candidateSha": "81a327f63da0e08eb0517dca8c5cbcd3245c7ea1",
+      "developPullRequest": 62,
+      "status": "intermediate-only"
     },
     {
       "component": "DholeAuditLogsService",
@@ -212,6 +212,7 @@
     "Existing role and direct grant migration must be validated on staging; retained legacy grants need consumer audit.",
     "Pangolin has independent authorization and requires separate migration; empty PangolinFrontend has no implementation.",
     "Coordinated Web/System integration, full CI and authenticated staging are not verified.",
-    "Do not merge this partial coordinated candidate or deploy production."
+    "Do not merge this partial coordinated candidate or deploy production.",
+    "Config item select and realtime-access still rely on authentication only; preserve current access until default grant and Gateway reconciliation."
   ]
 }

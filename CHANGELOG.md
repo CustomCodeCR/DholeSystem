@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register Config 2.0.0 and 17 catalog endpoint scope candidates, coordinated with existing role/direct grants and Web. 62 of 911 proposal candidates; shared select/realtime authorization remains pending.
+
 - Track the coordinated granular authorization candidate for Courier, Notifications, DataExtraction, report templates, corporate signatures and audit reads with existing-role migration and realtime controls. The full 911-scope proposal remains subject to endpoint and UI verification. No integration or production deployment authorized for this partial candidate.
 
 ## [3.50.0] - 2026-12-12 (staging candidate)
