@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261211-OPERATIONS-ORIGIN-LAYOUT-3435",
+  "releaseId": "DH-20261211-DESTINATION-BENTO-3440",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.43.5",
+  "ecosystemVersion": "3.44.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-transit-destination-origin-layout-3435"
+    "candidate": "feature/destination-workflow-bento-20261211"
   },
-  "candidateBranch": "fix/operations-transit-destination-origin-layout-3435",
+  "candidateBranch": "feature/destination-workflow-bento-20261211",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.43.5",
-      "previousVersion": "3.43.4",
+      "version": "3.44.0",
+      "previousVersion": "3.43.5",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-transit-destination-origin-layout-3435",
-      "developCandidateBranch": "fix/operations-transit-destination-origin-layout-3435",
+      "candidateBranch": "feature/destination-workflow-bento-20261211",
+      "developCandidateBranch": "feature/destination-workflow-bento-20261211",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending-current-head",
-      "observedDevelopVersion": "3.43.4",
+      "observedDevelopVersion": "3.43.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "3.43.4",
+      "observedVersion": "3.43.5",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1375,
       "developCandidateSha": null
     },
     {
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.43.5",
-      "previousVersion": "3.43.4",
+      "version": "3.44.0",
+      "previousVersion": "3.43.5",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-transit-destination-origin-layout-3435",
-      "developCandidateBranch": "fix/operations-transit-destination-origin-layout-3435",
-      "candidateSha": "f153c7f974e69888b002de34b7c167c863d364a5",
+      "candidateBranch": "feature/destination-workflow-bento-20261211",
+      "developCandidateBranch": "feature/destination-workflow-bento-20261211",
+      "candidateSha": "da5aaef84f1135619a3fd14371bcbd9f9a064793",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending-current-head",
-      "observedDevelopVersion": "3.43.4",
+      "observedDevelopVersion": "3.43.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
-      "observedVersion": "3.43.4",
+      "observedVersion": "3.43.5",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "f153c7f974e69888b002de34b7c167c863d364a5"
+      "developPullRequest": 1613,
+      "developCandidateSha": "da5aaef84f1135619a3fd14371bcbd9f9a064793"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,17 +400,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "0.84.2",
+      "version": "0.85.0",
       "previousVersion": "0.84.2",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "feature/destination-workflow-bento-20261211",
+      "developCandidateBranch": "feature/destination-workflow-bento-20261211",
+      "candidateSha": "a4ad6c677365bcd56c9ec0ac57442814b19e927d",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "baseline-version-verified",
+      "validationStatus": "pending-current-head",
       "observedDevelopVersion": "0.84.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -418,8 +418,8 @@
       "observedVersion": "0.84.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 204,
+      "developCandidateSha": "a4ad6c677365bcd56c9ec0ac57442814b19e927d"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,21 +522,27 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated staging/realtime verification pending"
+    "Current-head CI required before integration",
+    "Authenticated staging validation and approved destination profile configuration remain to be verified before production promotion"
   ],
   "validationEvidence": {
     "status": "pending-current-heads",
     "developBaselineVersionsVerified": true,
-    "developBaselineComponents": 21
+    "developBaselineComponents": 21,
+    "previousImplementationCiPassed": {
+      "DholeWeb": "480ec9e4406c2a32b9aee9e71ae00f6235ef5466",
+      "DholeOperationsService": "80ac353ab315339560147727d44e89274b06c27f"
+    }
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeOperationsService"
   ],
   "changes": [
-    "Align Transit and Destination with Origin DH Bento cards and the same sticky responsive checklist.",
-    "Separate inherited route, references, equipment review, operational tracking and arrival/handoff; preserve stale draft handling and capability guards.",
-    "Keep destination profile metadata and server-authorized completion; no new operational permissions or backend contracts."
+    "Destination-only common DH Bento cards and authorized profile grouping with shared sticky checklist.",
+    "Scoped stage/leg persistence, typed catalog/document references, inherited transit and document release, per-equipment free days and DES-01–12 evidence rules.",
+    "Progressive save and validated direct/explicit-leg completion; existing REST, realtime outbox, authorization and audit preserved."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -588,7 +594,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261211-OPERATIONS-ORIGIN-LAYOUT-3435",
+  "businessReleaseId": "DH-20261211-DESTINATION-BENTO-3440",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26631,7 +26637,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261211-ROAD-DOCUMENT-PREVIEW-3401",
+  "previousReleaseId": "DH-20261211-OPERATIONS-ORIGIN-LAYOUT-3435",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -50363,5 +50369,22 @@
       "developBaselineVersionsVerified": true,
       "developBaselineComponents": 21
     }
+  },
+  "destinationBento3440": {
+    "scope": "Destination only",
+    "status": "implemented-ci-staging-pending",
+    "baselineVersionsVerified": 21,
+    "completed": [
+      "DH Bento and shared sticky checklist",
+      "Progressive common and approved-profile persistence",
+      "Scoped typed references",
+      "Calendar free days per unit",
+      "Applicable DES-01–12 evidence reconciliation",
+      "Direct final and explicit-leg closure"
+    ],
+    "pending": [
+      "Current-head CI",
+      "Authenticated staging acceptance and existing catalog/profile configuration verification"
+    ]
   }
 }

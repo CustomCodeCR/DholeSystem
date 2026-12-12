@@ -1,3 +1,7 @@
+## [3.44.0] - 2026-12-11 (staging candidate)
+
+- Coordinate Destination common workflow, DH Bento, sticky checklist, per-unit free days, DES-01–12 evidence and scoped validation in Web 3.44.0 and Operations 0.85.0. Preserve all 21 component baseline versions except these release increments. Current-head CI and authenticated staging pending; no production authorization.
+
 ## [3.43.5] - 2026-12-11 (staging candidate)
 
 - PATCH: coordinate Web 3.43.5 shared Origin, Transit and Destination operational layout. Verify all 21 develop baseline versions; preserve backend permissions and realtime contracts. CI and authenticated staging pending; no production authorization.
