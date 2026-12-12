@@ -1,3 +1,7 @@
+## [3.48.0] - 2026-12-12 (incomplete candidate)
+
+- Register coordinated Panama destination candidate for Operations and Web. TI, DMC, Zona Libre, traspasos, operational settlement and export coverage still pending. Do not merge before completion and CI/staging verification.
+
 ## [3.47.0] - 2026-12-11 (staging candidate)
 
 - Coordinate Analytics 0.12.0 internal historical queries and projection diagnostics and Web 3.47.0 private dashboard/widget duplication. Verified all 21 develop baseline versions; preserve other components. CI and staging acceptance pending, no production deployment authorized.
