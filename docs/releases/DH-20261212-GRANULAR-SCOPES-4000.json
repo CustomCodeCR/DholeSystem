@@ -3,7 +3,7 @@
   "status": "candidate-partial-do-not-merge",
   "productionDeploymentAuthorized": false,
   "scopeCountProposal": 911,
-  "scopeCountCandidate": 62,
+  "scopeCountCandidate": 74,
   "components": [
     {
       "component": "DholeSystem",
@@ -28,7 +28,7 @@
       "previousVersion": "2.6.0",
       "version": "3.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "c7c624c2d8d3d553b588e62556a8853c17cb58aa",
+      "candidateSha": "6639cb8f534fd28c5f6656945075d1386c11e1f9",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,7 +37,7 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "2a25b5bfaf24142471ce40194b2f1e991f050859",
+      "candidateSha": "9803a429f77e4d2e112da94a1032b38adc3e60cb",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -89,11 +89,11 @@
     {
       "component": "DholeStorageService",
       "previousVersion": "1.7.5",
-      "version": "1.7.5",
-      "candidateBranch": null,
-      "candidateSha": null,
-      "developPullRequest": null,
-      "status": "unchanged"
+      "version": "2.0.0",
+      "candidateBranch": "feature/granular-scopes-courier-20261212",
+      "candidateSha": "ebf5a08aa38c427d7db2159aaddc1831aeb05aa7",
+      "developPullRequest": 33,
+      "status": "intermediate-only"
     },
     {
       "component": "DholeReportsService",
@@ -213,6 +213,7 @@
     "Pangolin has independent authorization and requires separate migration; empty PangolinFrontend has no implementation.",
     "Coordinated Web/System integration, full CI and authenticated staging are not verified.",
     "Do not merge this partial coordinated candidate or deploy production.",
-    "Config item select and realtime-access still rely on authentication only; preserve current access until default grant and Gateway reconciliation."
+    "Config item select and realtime-access still rely on authentication only; preserve current access until default grant and Gateway reconciliation.",
+    "Storage upload/download and marketing allow anonymous at the service; internal reseed and protected Operations document endpoints require service identity and record authorization review before integration."
   ]
 }
