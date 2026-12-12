@@ -522,8 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Current-head CI and authenticated staging pending",
-    "CRC-08 local export stage ownership not implemented"
+    "Current-head CI and authenticated staging pending"
   ],
   "validationEvidence": {
     "status": "pending-current-heads"
@@ -535,7 +534,8 @@
   ],
   "changes": [
     "Costa Rica warehouse, deconsolidation, customs and coordination fields.",
-    "Scoped evidence-derived CRC-01–07 checks and ordered DH Bento cards with existing sticky team checklist."
+    "Scoped evidence-derived CRC-01–07 checks and ordered DH Bento cards with existing sticky team checklist.",
+    "Local maritime and air exports use an explicit Costa Rica stage; completion requires recorded local work and handoff, not an international arrival."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -50381,16 +50381,17 @@
     ]
   },
   "destinationCostaRica3450": {
-    "status": "partial-implementation-ci-pending",
+    "status": "implemented-ci-pending",
     "completed": [
-      "CRC-01–07 scoped rules",
+      "CRC-01–08 scoped rules",
+      "Explicit Costa Rica local export stage via workflow preparation",
+      "Calculated receipt discrepancy when package count is known",
       "Costa Rica-specific Bento card order",
       "sticky team checklist"
     ],
     "pending": [
-      "CRC-08 export routing",
-      "CI",
-      "authenticated staging"
+      "Current-head CI",
+      "Authenticated staging and team assignment verification"
     ]
   }
 }
