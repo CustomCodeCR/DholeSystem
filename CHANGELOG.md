@@ -1,6 +1,6 @@
-## [3.49.0] - 2026-12-12 (incomplete candidate)
+## [3.49.0] - 2026-12-12 (staging candidate)
 
-- Coordinate regional destination, inventory and financial confirmation changes in Operations, Web and Auth. Partial CR service ownership and full CI/staging validation remain pending. No production authorization.
+- Coordinate regional destination, inventory and financial confirmation changes in Operations, Web and Auth. Separate Costa Rica partial operations and inventory team permissions; current-head CI and authenticated staging validation remain pending. No production authorization.
 
 ## [3.48.0] - 2026-12-12 (staging candidate)
 
