@@ -1,6 +1,6 @@
-## [3.44.0] - 2026-12-11 (draft; not for integration)
+## [3.44.0] - 2026-12-11 (staging candidate)
 
-- Coordinate Destination Bento and progressive draft release with DholeWeb 3.44.0 and DholeOperationsService 0.85.0. Verify unchanged develop versions across all 21 components. Pending remaining destination evidence, CI and staging; no production authorization.
+- Coordinate Destination common workflow, DH Bento, sticky checklist, per-unit free days, DES-01–12 evidence and scoped validation in Web 3.44.0 and Operations 0.85.0. Preserve all 21 component baseline versions except these release increments. Current-head CI and authenticated staging pending; no production authorization.
 
 ## [3.43.5] - 2026-12-11 (staging candidate)
 

@@ -3,7 +3,7 @@
   "releaseId": "DH-20261211-DESTINATION-BENTO-3440",
   "ecosystem": "Dhole",
   "ecosystemVersion": "3.44.0",
-  "status": "candidate-incomplete-not-for-merge",
+  "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
@@ -34,7 +34,7 @@
       "observedVersion": "3.43.5",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1375,
       "developCandidateSha": null
     },
     {
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/destination-workflow-bento-20261211",
       "developCandidateBranch": "feature/destination-workflow-bento-20261211",
-      "candidateSha": "c80e204cbc2c80ac79b6fca32a17a5f699fa244e",
+      "candidateSha": "da5aaef84f1135619a3fd14371bcbd9f9a064793",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1613,
-      "developCandidateSha": "c80e204cbc2c80ac79b6fca32a17a5f699fa244e"
+      "developCandidateSha": "da5aaef84f1135619a3fd14371bcbd9f9a064793"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -406,7 +406,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/destination-workflow-bento-20261211",
       "developCandidateBranch": "feature/destination-workflow-bento-20261211",
-      "candidateSha": "d0a3fa735a64c1ecef589e05661b9d3797400d2b",
+      "candidateSha": "31697dccd68b7cca2493047433bcab4cd5e583e8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 204,
-      "developCandidateSha": "d0a3fa735a64c1ecef589e05661b9d3797400d2b"
+      "developCandidateSha": "31697dccd68b7cca2493047433bcab4cd5e583e8"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,14 +522,17 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Common destination catalog/evidence bindings and DES-01, DES-03–12 remain incomplete",
-    "No legacy stage implementation or staging validation",
-    "CI must pass before integration"
+    "Current-head CI required before integration",
+    "Authenticated staging validation and approved destination profile configuration remain to be verified before production promotion"
   ],
   "validationEvidence": {
     "status": "pending-current-heads",
     "developBaselineVersionsVerified": true,
-    "developBaselineComponents": 21
+    "developBaselineComponents": 21,
+    "previousImplementationCiPassed": {
+      "DholeWeb": "480ec9e4406c2a32b9aee9e71ae00f6235ef5466",
+      "DholeOperationsService": "80ac353ab315339560147727d44e89274b06c27f"
+    }
   },
   "releaseComponents": [
     "DholeSystem",
@@ -537,9 +540,9 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Align Transit and Destination with Origin DH Bento cards and the same sticky responsive checklist.",
-    "Separate inherited route, references, equipment review, operational tracking and arrival/handoff; preserve stale draft handling and capability guards.",
-    "Keep destination profile metadata and server-authorized completion; no new operational permissions or backend contracts."
+    "Destination-only common DH Bento cards and authorized profile grouping with shared sticky checklist.",
+    "Scoped stage/leg persistence, typed catalog/document references, inherited transit and document release, per-equipment free days and DES-01–12 evidence rules.",
+    "Progressive save and validated direct/explicit-leg completion; existing REST, realtime outbox, authorization and audit preserved."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -50369,21 +50372,19 @@
   },
   "destinationBento3440": {
     "scope": "Destination only",
-    "status": "incomplete",
+    "status": "implemented-ci-staging-pending",
     "baselineVersionsVerified": 21,
     "completed": [
-      "DH Bento approved-profile grouping",
-      "Progressive draft persistence",
-      "Date validation",
-      "DES-02 explicit actual arrival"
+      "DH Bento and shared sticky checklist",
+      "Progressive common and approved-profile persistence",
+      "Scoped typed references",
+      "Calendar free days per unit",
+      "Applicable DES-01–12 evidence reconciliation",
+      "Direct final and explicit-leg closure"
     ],
     "pending": [
-      "Common typed catalogs and document references",
-      "Service and leg applicability",
-      "Free days per unit",
-      "DES-01 and DES-03 through DES-12",
-      "Legacy direct operations",
-      "CI and staging"
+      "Current-head CI",
+      "Authenticated staging acceptance and existing catalog/profile configuration verification"
     ]
   }
 }
