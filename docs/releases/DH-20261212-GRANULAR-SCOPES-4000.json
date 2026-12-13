@@ -3,7 +3,7 @@
   "status": "candidate-partial-do-not-merge",
   "productionDeploymentAuthorized": false,
   "scopeCountProposal": 911,
-  "scopeCountCandidate": 135,
+  "scopeCountCandidate": 140,
   "components": [
     {
       "component": "DholeSystem",
@@ -28,7 +28,7 @@
       "previousVersion": "2.6.0",
       "version": "3.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "97f8151ba7856a9c1687df94a8162f8c62c197b1",
+      "candidateSha": "7cb32e549a235b2e538604ba602273cf54ab2507",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,7 +37,7 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "112019decc6d860f3e26baf7202aba466fa95f52",
+      "candidateSha": "8301969703ec530f71d0e0dff9d3605b0d81db15",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -109,7 +109,7 @@
       "previousVersion": "1.12.2",
       "version": "2.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "37f1b150a1583def1f838c435874852fdf34a257",
+      "candidateSha": "ce42a6e0d6ca3037db36243647f4083e1e862f53",
       "developPullRequest": 47,
       "status": "intermediate-only"
     },
@@ -172,7 +172,7 @@
       "previousVersion": "0.10.1",
       "version": "1.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "2ec85fbe8eb59a780807eb2d7344e71048839262",
+      "candidateSha": "cf5224ffc97bc6e65a7eec9be21a7970871c05d0",
       "developPullRequest": 52,
       "status": "intermediate-only"
     },
@@ -227,6 +227,10 @@
     "Access credentials email needs separate Auth/service identity migration; audit technical message creation callers before rollout.",
     "Message list/history DTOs still contain full fields; distinct detail endpoint is enforced but field-level data minimization remains separate.",
     "Inbox owner-only scopes require Auth catalog/backfill before enforcement, token renewal and Galago/Pangolin client verification; staging not executed.",
-    "Hub ticket, negotiation, connection and subscription authorization remain separate; no transport changes in batch 15."
+    "Hub ticket, negotiation, connection and subscription authorization remain separate; no transport changes in batch 15.",
+    "Auth must provision grants and clients refresh tokens before Notifications Hub policies are enforced; end-to-end SignalR/Redis/owner ACL validation pending.",
+    "PangolinBackend uses distinct /api/hubs/updates; PangolinFrontend main unavailable, no changes.",
+    "Existing ticket store uses cache get/remove rather than verified atomic consumption; immediate server-side revocation of already-connected JWT sessions not proven. Transport expiry enabled.",
+    "SignalR transport endpoint shares HTTP methods by protocol; one transport policy, separate negotiate/ticket/method policies."
   ]
 }

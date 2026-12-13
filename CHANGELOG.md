@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Coordinate five Notifications Hub scopes across Auth, Notifications, DholeWeb and GalagoWeb, 140 of 911 candidates; retain owner ACL and document remaining rollout and revocation checks.
+
 - Coordinate four owner-only personal notification inbox scopes with one-time direct grants and initial new-account provisioning, 135 of 911 candidates; preserve current hub transport pending separate review.
 
 - Coordinate six notification administrative message/history scopes, 131 of 911 candidates; preserve inbox owner access and credential delivery pending separate migration and authenticated staging.
