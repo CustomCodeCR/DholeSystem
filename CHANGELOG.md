@@ -1,3 +1,7 @@
+## [7.0.14] - 2026-12-13 (partial reconciliation candidate)
+
+- Record Auth 3.50.1 and GalagoWeb 1.1.3 reconciliation; synchronize Gateway 2.14.42 and Web 7.0.14. CI and authenticated staging remain pending.
+
 ## [7.0.13] - 2026-12-13 (partial reconciliation candidate)
 
 - Record Config 2.1.1, Notifications 2.1.1, GalagoCourier 1.0.1, GalagoWeb 1.1.2 and Gateway 2.14.41 reconciliation; synchronize Web 7.0.13. CI and authenticated staging remain pending.
