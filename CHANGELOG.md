@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (candidate batch 70 follow-up)
+
+- Record GalagoWeb 1.1.1 after synchronizing its local component manifest; original regression checks retained.
+
 ## [4.0.0] - 2026-12-13 (unpublished candidate batch 70)
 
 - Track three independent general Storage scopes, coordinated DataExtraction service credentials, Auth migrations and Dhole/Galago UI guards. Provision secrets and verify internal transport before staging. Record Dynamics frontend audit blocker; no production deployment.
