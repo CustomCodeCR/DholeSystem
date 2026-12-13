@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (candidate batch 66)
+
+- Batch 66: 19 exact Operations transit, itinerary, consolidation and workflow endpoints; 593/911 candidate endpoints, 318 remaining, prior confirmed 168 unchanged. Existing transition checklist already granular and excluded. Preserve company, department, team, country, assignment, stage/checklist, concurrency and existing outbox/event contracts; old checks retained for conditional authorization. Auth adds role/direct and team-derived grants, no actual database migration executed. Web routes and consolidation client guarded; individual visual controls, direct calls, revocation, full CI and coordinated staging pending. Web/System retain unpublished 4.0.0 candidate pending individual version reconciliation; Dynamics dependency audit blocker remains. No develop/master merge or production deployment.
+
 ## [4.0.0] - 2026-12-13 (candidate batch 65 validation)
 
 - Batch 65 validation: Auth full CI 49121250052, realtime build/test 49121250039 and version policy 49121250045 passed. CRM realtime build/test 49121196281 and version policy 49121196271 passed; full CRM CI 49121196266 still running at check. Gateway realtime build/test 49121317797 passed; version policy 49121317829 still running at check. All 19 exact backend filters and 19 unique frontend method/path/scope matches statically verified. Web CI not observed. Coordinated staging, direct UI checks and dependency remediation in Dynamics remain pending.

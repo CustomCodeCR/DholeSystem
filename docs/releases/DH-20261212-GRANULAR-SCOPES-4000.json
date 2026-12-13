@@ -17,18 +17,18 @@
     {
       "component": "DholeApiGateway",
       "previousVersion": "1.18.3",
-      "version": "2.14.23",
+      "version": "2.14.24",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "e609248bdbc444207c6f1ce255863f6326c0a333",
+      "candidateSha": "584532154498fb21d94f6a53535f96ca1f40c182",
       "developPullRequest": 100,
       "status": "intermediate-only"
     },
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.24.0",
+      "version": "3.25.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "70395ba27a5fbd2ad37a5737fbad543eb5481e81",
+      "candidateSha": "7ab2da04d33c1b76666ae45e6d0044705c17e97f",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,7 +37,7 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "39654330ab4153a2de5e3077cb25f2fe2fd5c1b8",
+      "candidateSha": "ebfbcd8242e817424d3892e56772d9302f7d008e",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -152,9 +152,9 @@
     {
       "component": "DholeOperationsService",
       "previousVersion": "0.89.0",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "2ddd9966098e13f2db6d32309bd98952a043e5c4",
+      "candidateSha": "8add6d38b64089d3075e3f801686537aa956bf84",
       "developPullRequest": 209,
       "status": "intermediate-only"
     },
@@ -1680,5 +1680,209 @@
       "verified": 19,
       "status": "static-only"
     }
+  },
+  "granularOperationsItineraryCandidate": {
+    "addedScopes": 19,
+    "routes": [
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsTransitTrackingEndpoints.cs",
+        "method": "GET",
+        "route": "/api/operations/cases/{id:guid}/transit/tracking",
+        "scope": "dhole.operations.transit.view-tracking",
+        "source": [
+          "operations.origin.read",
+          "operations.transit.read",
+          "operations.transit.manage"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsTransitTrackingEndpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/cases/{id:guid}/transit/tracking",
+        "scope": "dhole.operations.transit.create-observation",
+        "source": [
+          "operations.origin.update",
+          "operations.transit.update"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsTransitTrackingEndpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/cases/{id:guid}/transit/origin-review",
+        "scope": "dhole.operations.transit.review-origin",
+        "source": [
+          "operations.transit.update"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsTransitTrackingEndpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/cases/{id:guid}/transit/arrival",
+        "scope": "dhole.operations.transit.confirm-arrival",
+        "source": [
+          "operations.origin.update",
+          "operations.transit.update"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsTransitTrackingEndpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/cases/{id:guid}/transit/handoff",
+        "scope": "dhole.operations.transit.handoff",
+        "source": [
+          "operations.transit.update"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsItineraryEndpoints.cs",
+        "method": "GET",
+        "route": "/api/operations/cases/{id:guid}/itinerary",
+        "scope": "dhole.operations.itinerary.view",
+        "source": [
+          "operations.case.read"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsItineraryEndpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/cases/{id:guid}/itinerary/draft",
+        "scope": "dhole.operations.itinerary.save-draft",
+        "source": [
+          "operations.itinerary.configure"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsItineraryEndpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/cases/{id:guid}/itinerary/{legId:guid}/estimates",
+        "scope": "dhole.operations.itinerary.edit-estimates",
+        "source": [
+          "operations.transit.update"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsConsolidationItineraryEndpoints.cs",
+        "method": "GET",
+        "route": "/api/operations/consolidation-itineraries/",
+        "scope": "dhole.operations.consolidation-itineraries.view",
+        "source": [
+          "operations.consolidation-itinerary.read"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsConsolidationItineraryEndpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/consolidation-itineraries/",
+        "scope": "dhole.operations.consolidation-itineraries.create",
+        "source": [
+          "operations.consolidation-itinerary.manage"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsConsolidationItineraryEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/operations/consolidation-itineraries/{id:guid}",
+        "scope": "dhole.operations.consolidation-itineraries.edit",
+        "source": [
+          "operations.consolidation-itinerary.manage"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsConsolidationItineraryEndpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/consolidation-itineraries/{id:guid}/cases",
+        "scope": "dhole.operations.consolidation-itineraries.link-case",
+        "source": [
+          "operations.consolidation-itinerary.manage"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsConsolidationItineraryEndpoints.cs",
+        "method": "GET",
+        "route": "/api/operations/consolidation-itineraries/{id:guid}/cases",
+        "scope": "dhole.operations.consolidation-itineraries.view-cases",
+        "source": [
+          "operations.consolidation-itinerary.read"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsTransitionEndpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/cases/{id:guid}/origin/transfers",
+        "scope": "dhole.operations.origin.transfer",
+        "source": [
+          "operations.workflow.transfer"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsWorkflow2027Endpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/cases/{id:guid}/workflow/prepare",
+        "scope": "dhole.operations.workflow.prepare",
+        "source": [
+          "operations.itinerary.configure"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsWorkflow2027Endpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/cases/{id:guid}/itinerary/{legId:guid}/actuals",
+        "scope": "dhole.operations.itinerary.confirm-actuals",
+        "source": [
+          "operations.transit.update"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsWorkflow2027Endpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/cases/{id:guid}/itinerary/{legId:guid}/destination/draft",
+        "scope": "dhole.operations.itinerary.save-destination-draft",
+        "source": [
+          "operations.destination.update"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsWorkflow2027Endpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/cases/{id:guid}/itinerary/{legId:guid}/destination/complete",
+        "scope": "dhole.operations.itinerary.complete-destination",
+        "source": [
+          "operations.destination.update"
+        ]
+      },
+      {
+        "file": "src/Dhole.Operations.Api/Endpoints/OperationsWorkflow2027Endpoints.cs",
+        "method": "POST",
+        "route": "/api/operations/cases/{id:guid}/workflow/documentation/complete",
+        "scope": "dhole.operations.workflow.complete-documentation",
+        "source": [
+          "operations.document.manage"
+        ]
+      }
+    ],
+    "implementedEndpointCandidates": 593,
+    "remainingEndpointCandidates": 318,
+    "confirmedEndpointCandidates": 168,
+    "componentHeads": {
+      "DholeOperationsService": {
+        "version": "1.3.0",
+        "sha": "8add6d38b64089d3075e3f801686537aa956bf84"
+      },
+      "DholeAuthService": {
+        "version": "3.25.0",
+        "sha": "7ab2da04d33c1b76666ae45e6d0044705c17e97f"
+      },
+      "DholeWeb": {
+        "version": "4.0.0",
+        "sha": "ebfbcd8242e817424d3892e56772d9302f7d008e"
+      },
+      "DholeApiGateway": {
+        "version": "2.14.24",
+        "sha": "584532154498fb21d94f6a53535f96ca1f40c182"
+      }
+    },
+    "status": "candidate-ci-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "notes": "Batch 66: 19 exact Operations transit, itinerary, consolidation and workflow endpoints; 593/911 candidate endpoints, 318 remaining, prior confirmed 168 unchanged. Existing transition checklist already granular and excluded. Preserve company, department, team, country, assignment, stage/checklist, concurrency and existing outbox/event contracts; old checks retained for conditional authorization. Auth adds role/direct and team-derived grants, no actual database migration executed. Web routes and consolidation client guarded; individual visual controls, direct calls, revocation, full CI and coordinated staging pending. Web/System retain unpublished 4.0.0 candidate pending individual version reconciliation; Dynamics dependency audit blocker remains. No develop/master merge or production deployment."
   }
 }
