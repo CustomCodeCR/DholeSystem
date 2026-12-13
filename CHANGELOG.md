@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (candidate batch 65 validation)
+
+- Batch 65 validation: Auth full CI 49121250052, realtime build/test 49121250039 and version policy 49121250045 passed. CRM realtime build/test 49121196281 and version policy 49121196271 passed; full CRM CI 49121196266 still running at check. Gateway realtime build/test 49121317797 passed; version policy 49121317829 still running at check. All 19 exact backend filters and 19 unique frontend method/path/scope matches statically verified. Web CI not observed. Coordinated staging, direct UI checks and dependency remediation in Dynamics remain pending.
+
 ## [4.0.0] - 2026-12-13 (candidate batch 65)
 
 - Batch 65: 19 exact live-Auth CRM endpoint scopes for followup policies, followups, reminders and outbox; 574/911 candidate endpoints, 337 remaining; previously confirmed count 168 unchanged. Preserve conditional commercial, parent-activity, invitee, account and reminder-recipient access; legacy broad checks retained where they encode access branches. Replace uncatalogued crm.reminder.replay checks on outbox and replay with separate exact scope filters; migration only from a preexisting active legacy grant if present, never from commercial roles. Role-only calendar reads backfilled at introduction. Web crmApi route gates and tests added; individual UI, direct calls, realtime and end-to-end revocation validation pending. Web/System retain unpublished 4.0.0 pending individual version reconciliation. Dynamics dependency audit remains blocked. No develop/master merge or production deployment.
