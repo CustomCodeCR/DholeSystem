@@ -1,3 +1,7 @@
+## [7.0.19] - 2026-12-13
+
+- Synchronize Pricing 4.0.1 master reconciliation and production deployment guards with Web and Gateway. Only Web master conflict remains; CI, formal gates and authenticated staging pending.
+
 ## [7.0.18] - 2026-12-13
 
 - Synchronize Operations 1.4.1 master reconciliation and retained production deployment safeguards; coordinate Web and Gateway versions. CI, formal evidence gates and authenticated staging pending.
