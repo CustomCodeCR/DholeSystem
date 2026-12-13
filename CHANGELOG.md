@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (candidate batch 62 validation)
+
+- Batch 62 validation correction: Operations build/test 49118733100 and version policy 49118733085 passed. Auth 3.21.0 CI failed on missing catalog separator (CS1003); corrected in 3.21.1, final CI pending. Gateway synchronized to 2.14.18. No deploy or merge; 486 endpoint candidates unchanged.
+
 ## [4.0.0] - 2026-12-13 (candidate batch 62)
 
 - Batch 62: 22 additional exact Operations collaboration, protected documents, terrestrial draft/preview/OCR/manifest, legacy documents/extraction and customer notification endpoint scopes; 486/911 endpoint candidates implemented, 425 remaining; previously confirmed global count 168 unchanged. Preserve existing company, membership, case/stage ACL, superuser policy, row versions, idempotency, audit and outbox. Compatibility migration from case.read for previously team-ACL-gated collaboration actions does not remove team management checks. Role/direct and team grants migrated using existing introduction-only seed/projection. Shared Storage owner authorization callbacks and cross-service consumers require separate coordinated audit; granular UI actions, actual endpoint revocation tests and realtime staging remain pending. CRM complete CI 49117805995 passed. Operations 1.2.0, Auth 3.21.0 and Gateway 2.14.17 candidates; Web/System retain unpublished 4.0.0 candidate pending component reconciliation. No promotion to production.
