@@ -3,7 +3,7 @@
   "status": "candidate-partial-do-not-merge",
   "productionDeploymentAuthorized": false,
   "scopeCountProposal": 911,
-  "scopeCountCandidate": 140,
+  "scopeCountCandidate": 142,
   "components": [
     {
       "component": "DholeSystem",
@@ -28,7 +28,7 @@
       "previousVersion": "2.6.0",
       "version": "3.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "7cb32e549a235b2e538604ba602273cf54ab2507",
+      "candidateSha": "90999779e16bbc98cfe16c5ea78397247a86231f",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,7 +37,7 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "8301969703ec530f71d0e0dff9d3605b0d81db15",
+      "candidateSha": "25d45d57a06ec9181188eab292a5c2d97500f55c",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -46,7 +46,7 @@
       "previousVersion": "1.15.0",
       "version": "2.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "af0a336d7ed62d3e90ea61ea4e5b53eadb0e90d6",
+      "candidateSha": "c8aa260e41af34c7cfecf3b34d9ad88e9ac4d3fe",
       "developPullRequest": 62,
       "status": "intermediate-only"
     },
@@ -213,7 +213,7 @@
     "Pangolin has independent authorization and requires separate migration; empty PangolinFrontend has no implementation.",
     "Coordinated Web/System integration, full CI and authenticated staging are not verified.",
     "Do not merge this partial coordinated candidate or deploy production.",
-    "Config item select and realtime-access still rely on authentication only; preserve current access until default grant and Gateway reconciliation.",
+    "Config shared item select and realtime owner ACL now have independent scopes; Auth baseline, technical/service identity consumers, Gateway reconciliation and authenticated staging remain pending.",
     "Storage upload/download and marketing allow anonymous at the service; internal reseed and protected Operations document endpoints require service identity and record authorization review before integration.",
     "Auth profile dual-policy, owner realtime access, sessions and remaining cross-service consumers need separate review; new identity admin grants require staging verification.",
     "Auth sessions, impersonation start and administrative profile scope candidates added; owner routes, impersonation exit, database maintenance, notification settings, realtime and service identity require separate authorization review.",
@@ -231,6 +231,7 @@
     "Auth must provision grants and clients refresh tokens before Notifications Hub policies are enforced; end-to-end SignalR/Redis/owner ACL validation pending.",
     "PangolinBackend uses distinct /api/hubs/updates; PangolinFrontend main unavailable, no changes.",
     "Existing ticket store uses cache get/remove rather than verified atomic consumption; immediate server-side revocation of already-connected JWT sessions not proven. Transport expiry enabled.",
-    "SignalR transport endpoint shares HTTP methods by protocol; one transport policy, separate negotiate/ticket/method policies."
+    "SignalR transport endpoint shares HTTP methods by protocol; one transport policy, separate negotiate/ticket/method policies.",
+    "Batch 17 preserves existing Config selector response and catalog invalidation contract; verify all direct REST consumers, module.config notifications and actual permission revocation on staging before enforcement."
   ]
 }

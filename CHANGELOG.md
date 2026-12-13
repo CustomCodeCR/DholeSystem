@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Coordinate two shared Config item selector/realtime ACL scopes with Auth and DholeWeb, 142 of 911 candidates. Preserve revocable authenticated baseline and existing REST/realtime contracts; technical callers and staging remain pending.
+
 - Coordinate five Notifications Hub scopes across Auth, Notifications, DholeWeb and GalagoWeb, 140 of 911 candidates; retain owner ACL and document remaining rollout and revocation checks.
 
 - Coordinate four owner-only personal notification inbox scopes with one-time direct grants and initial new-account provisioning, 135 of 911 candidates; preserve current hub transport pending separate review.
