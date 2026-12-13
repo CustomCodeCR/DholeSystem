@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Batch 48: register Integrations API/worker 1.0.1, Auth 3.10.0, Gateway 2.14.2 and Web candidate with ten independent staff scopes, one-time role grants, UI gates and master reconciliation requirement; no production deployment.
+
 - Synchronize Analytics 1.0.1 and Gateway 2.14.1 after correcting the integration smoke JWT fixtures; current CI must pass before promotion.
 
 - Grouped batches 46–47: register Dynamics 2.0.0, Analytics 1.0.0, Auth 3.9.0 and Gateway 2.14.0; seven independent scopes, role/direct grant migration and master reconciliation gates. No coordinated staging or production deployment.

@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.1",
+      "version": "2.14.2",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "a4053709dd5897548ec3921f3362162760e1fcfa",
+      "candidateSha": "bbfc7d5dd782c51648ef96c46c8527416d34d5bf",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,18 +59,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "a4053709dd5897548ec3921f3362162760e1fcfa"
+      "developCandidateSha": "bbfc7d5dd782c51648ef96c46c8527416d34d5bf"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.9.0",
+      "version": "3.10.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "4cbaf853dfaeb7acf5827e50c8f829fd8e862e05",
+      "candidateSha": "da54abc14aa788da13c16a4f4004634086d2120c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "4cbaf853dfaeb7acf5827e50c8f829fd8e862e05"
+      "developCandidateSha": "da54abc14aa788da13c16a4f4004634086d2120c"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "898501dcabef08776f47d979c768330bcc6e5f22",
+      "candidateSha": "9065de0875c9dfe1b37df5aaa8e5c4ae8a553fa6",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "898501dcabef08776f47d979c768330bcc6e5f22"
+      "developCandidateSha": "9065de0875c9dfe1b37df5aaa8e5c4ae8a553fa6"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -496,26 +496,26 @@
     {
       "repository": "CustomCodeCR/DholeIntegrationsService",
       "component": "DholeIntegrationsService",
-      "version": "0.6.1",
+      "version": "1.0.1",
       "previousVersion": "0.6.1",
       "versionVerified": false,
-      "mergeState": "unchanged",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/granular-scopes-courier-20261212",
+      "developCandidateBranch": "feature/granular-scopes-courier-20261212",
+      "candidateSha": "4fec4348fadfb8ebbf21fca5d71c32345c809086",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "baseline-manifest-only",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "0.6.1",
-      "observedMasterVersion": null,
+      "observedMasterVersion": "0.4.0",
       "observedVersion": "0.6.1",
-      "developPullRequest": null,
+      "developPullRequest": 20,
       "masterPullRequest": null,
       "stagingRunId": null,
       "masterCandidateSha": null,
       "stagingWorkflowSeconds": null,
-      "developCandidateSha": null
+      "developCandidateSha": "4fec4348fadfb8ebbf21fca5d71c32345c809086"
     }
   ],
   "policyCheck": "pending",
@@ -551,7 +551,8 @@
     "Batch 44: AI master and develop diverge (20 master-only and 172 develop-only commits); reconcile and preserve production changes before promotion. AI/Gateway candidate CI and coordinated authenticated staging remain pending.",
     "Batch 45: Agent master and develop diverge (2 master-only and 743 develop-only commits); reconcile master-only deployment and version changes before promotion. Agent/Gateway candidate CI and coordinated authenticated staging remain pending.",
     "Grouped batches 46–47: Dynamics master has three exclusive commits (including quote total endpoint/test changes), develop has 348; Analytics has one master-only and five develop-only commits. Reconcile before promotion. Six Analytics catalog scopes require Auth role/direct grant migration, authenticated staging, UI consumer audit and realtime regression validation. Runtime-only production remains unchanged. All four candidate CI checks pending.",
-    "Analytics 1.0.0 initial CI build and 29 unit tests passed, but integration smoke used old JWT scopes. Updated smoke and added cross-scope denial assertions in 1.0.1. Current Analytics and Gateway 2.14.1 CI pending; no merge."
+    "Analytics 1.0.0 initial CI build and 29 unit tests passed, but integration smoke used old JWT scopes. Updated smoke and added cross-scope denial assertions in 1.0.1. Current Analytics and Gateway 2.14.1 CI pending; no merge.",
+    "Batch 48: Integrations develop/master diverge by 26/13 commits, including production carrier tracking and configuration; reconcile before promotion. Verify Auth role/direct grants, frontend partial grants, OAuth and Redis integration CI and authenticated staging. Do not merge partial candidate."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -559,7 +560,7 @@
     "scopeCountProposal": 911,
     "unverifiedProposalRoutes": 294,
     "authenticatedStaging": "pending",
-    "webSystemVersionGate": "passed current Web candidate workflow 48998284608; synchronized develop deployment and authenticated staging still pending"
+    "webSystemVersionGate": "pending current Web candidate after batch 48"
   },
   "releaseComponents": [
     "DholeSystem",
@@ -587,7 +588,8 @@
     "10 independent report template and generation scopes, existing-role migration and Web action gates. Tabular/internal and cross-service consumer review remains pending.",
     "Six corporate signature REST scopes, first-introduction role and direct-grant migration, detail authorization and scoped SignalR. Legacy CMS remains retired; browser-only PNG/copy has no independent server endpoint.",
     "Seven independent audit read scopes; preserve Pricing rate-view prerequisite, existing role/direct grants and append-only audit records. Navigation telemetry and internal route inventory pending cross-service authorization design.",
-    "Grouped batches 46–47: independent Dynamics technical catalog scope for both Gateway aliases; six independent Analytics semantic metadata/draft endpoint scopes with equivalent Auth role/direct grant migration."
+    "Grouped batches 46–47: independent Dynamics technical catalog scope for both Gateway aliases; six independent Analytics semantic metadata/draft endpoint scopes with equivalent Auth role/direct grant migration.",
+    "Ten independent Integrations staff REST scopes, corresponding one-time Auth migration and independent DholeWeb read/action gates, retained carrier OAuth/ingress security and existing realtime flow."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -53903,5 +53905,34 @@
       "correctedVersion": "1.0.1",
       "status": "rerun-pending"
     }
+  },
+  "granularIntegrationsStaffCandidate": {
+    "addedScopes": 10,
+    "scopes": [
+      "dhole.integrations.webhooks.status.view",
+      "dhole.integrations.webhooks.subscriptions.view",
+      "dhole.integrations.webhooks.receipts.view",
+      "dhole.integrations.carriers.status.view",
+      "dhole.integrations.webhooks.subscriptions.create",
+      "dhole.integrations.webhooks.subscriptions.edit",
+      "dhole.integrations.webhooks.oauth.credentials.issue",
+      "dhole.integrations.webhooks.subscriptions.set-enabled",
+      "dhole.integrations.carriers.credentials.edit",
+      "dhole.integrations.carriers.endpoints.test"
+    ],
+    "implementedEndpointCandidates": 217,
+    "confirmedEndpointCandidates": 168,
+    "remainingEndpointCandidates": 694,
+    "integrationsPullRequest": 20,
+    "authPullRequest": 128,
+    "webPullRequest": 1622,
+    "masterReconciliation": {
+      "masterAheadBy": 13,
+      "developAheadBy": 26,
+      "status": "pending"
+    },
+    "status": "candidate-ci-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "notes": "Existing read prerequisites remain for staff mutations; OAuth provider ingress contract unchanged; Web/System share unpublished 4.0.0 release."
   }
 }
