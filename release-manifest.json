@@ -562,7 +562,8 @@
     "Batch 56 validation follow-up: Auth 3.18.0 compiled, but four preexisting exact-grant assertions failed after the batch 55/56 scope expansion. Auth 3.18.1 updates the expected exact grants and retains revocation/source checks; rerun pending. Gateway 2.14.13 synchronized. Do not promote until full CI and authenticated staging pass.",
     "Batch 57: 28 independent CRM account, contact and opportunity endpoint gates; 390/911 candidates implemented, 521 remaining, previously confirmed count unchanged. Original read/read-all, record ownership, contact and commercial authorization retained. Auth one-time explicit role/direct grant migration and Web REST checks plus selected UI controls added. Batch 56 Auth 3.18.1 CI and realtime candidate build/tests completed successfully. New CRM/Auth/Web/Gateway CI, cross-module technical consumers, realtime and authenticated staging not yet verified. Web/System retain unpublished global 4.0.0 pending individual version reconciliation. No promotion authorized.",
     "Batch 57 validation follow-up: Auth 3.19.0 CI and realtime candidate build/tests passed. CRM 2.1.0 build passed but two real HTTP tests used pre-migration identities; CRM 2.1.1 supplies exact permissions and adds legacy-only denial assertion, while retaining ownership and Outbox checks. Gateway 2.14.15 synchronized. CRM rerun pending; no promotion until coordinated CI and staging pass.",
-    "Batch 58: 20 PangolinBackend local administrative endpoint gates for website CMS, news, comments, media records and itinerary writes. Accumulated code candidates 410/911, 501 remaining; previous confirmed count 168 unchanged. Pangolin uses local OTP/PostgreSQL roles and session identity, not DholeAuth scopes. Existing admin role grants seeded idempotently; individual overrides available in the database. No client or public privileges added. PangolinFrontend is empty; active SPA/Nuxt are in PangolinBackend. Candidate based on main-2 (three commits ahead of main); no develop or verified master staging flow, neither main nor main-2 changed. Backend 1.2.1 explicit SemVer initialized from default 1.0.0; isolated CI run 49115757999 pending. Full UI permissions, alternative media uploads and publication paths, user/role delegation, schema owner migration, realtime recovery and coordinated staging are blockers. No promotion authorized. CRM batch 57 corrected CI 49114978113 passed."
+    "Batch 58: 20 PangolinBackend local administrative endpoint gates for website CMS, news, comments, media records and itinerary writes. Accumulated code candidates 410/911, 501 remaining; previous confirmed count 168 unchanged. Pangolin uses local OTP/PostgreSQL roles and session identity, not DholeAuth scopes. Existing admin role grants seeded idempotently; individual overrides available in the database. No client or public privileges added. PangolinFrontend is empty; active SPA/Nuxt are in PangolinBackend. Candidate based on main-2 (three commits ahead of main); no develop or verified master staging flow, neither main nor main-2 changed. Backend 1.2.1 explicit SemVer initialized from default 1.0.0; isolated CI run 49115757999 pending. Full UI permissions, alternative media uploads and publication paths, user/role delegation, schema owner migration, realtime recovery and coordinated staging are blockers. No promotion authorized. CRM batch 57 corrected CI 49114978113 passed.",
+    "Batch 59: 13 additional Pangolin administrative endpoint gates (four users and nine official quote routes); 423/911 code candidates, 488 remaining, previously confirmed count 168 unchanged. Existing role grants seeded idempotently; existing explicit Dhole authorization remains mandatory. Restricted administrators cannot create/promote or modify administrator accounts, and archived purge requires both alias and canonical purge scopes. Existing user and quote Vue controls use additive capability flags. Batch 58 isolated CI run 49115757999 passed. PangolinBackend 1.3.1 candidate includes frontend build CI and extended HTTP fixture tests; current CI and real-route, migration-owner/runtime grants, full frontend, realtime and staging verification pending. No promotion authorized. Global 4.0.0 remains unpublished release candidate; individual manifest reconciliation pending."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -54227,12 +54228,12 @@
   },
   "granularPangolinCandidate": {
     "repository": "CustomCodeCR/PangolinBackend",
-    "version": "1.2.1",
+    "version": "1.3.1",
     "candidateBranch": "feature/granular-scopes-courier-20261212",
-    "candidateSha": "c893f683229764242927cfde2f956d11c3488c97",
+    "candidateSha": "43c07b099c3c086379d4028db1f9c76690682ff2",
     "baseBranch": "main-2",
     "baseSha": "356ca51129f2b4e7be9e19bba424d0c319c06cad",
-    "addedScopes": 20,
+    "addedScopes": 33,
     "scopes": [
       "pangolin.comments.view",
       "pangolin.comments.create",
@@ -54253,13 +54254,31 @@
       "pangolin.site.restore",
       "pangolin.itineraries.create",
       "pangolin.itineraries.edit",
-      "pangolin.itineraries.delete"
+      "pangolin.itineraries.delete",
+      "pangolin.users.view",
+      "pangolin.users.create",
+      "pangolin.users.edit",
+      "pangolin.users.delete",
+      "pangolin.quotes.view-permissions",
+      "pangolin.quotes.view",
+      "pangolin.quotes.view-detail",
+      "pangolin.quotes.archive",
+      "pangolin.quotes.edit",
+      "pangolin.quotes.authorize",
+      "pangolin.quotes.view-archived",
+      "pangolin.quotes.purge-archived",
+      "pangolin.quotes.purge"
     ],
-    "implementedEndpointCandidates": 410,
+    "implementedEndpointCandidates": 423,
     "confirmedEndpointCandidates": 168,
-    "remainingEndpointCandidates": 501,
+    "remainingEndpointCandidates": 488,
     "status": "candidate-ci-staging-pending",
     "productionDeploymentAuthorized": false,
-    "notes": "Batch 58: 20 PangolinBackend local administrative endpoint gates for website CMS, news, comments, media records and itinerary writes. Accumulated code candidates 410/911, 501 remaining; previous confirmed count 168 unchanged. Pangolin uses local OTP/PostgreSQL roles and session identity, not DholeAuth scopes. Existing admin role grants seeded idempotently; individual overrides available in the database. No client or public privileges added. PangolinFrontend is empty; active SPA/Nuxt are in PangolinBackend. Candidate based on main-2 (three commits ahead of main); no develop or verified master staging flow, neither main nor main-2 changed. Backend 1.2.1 explicit SemVer initialized from default 1.0.0; isolated CI run 49115757999 pending. Full UI permissions, alternative media uploads and publication paths, user/role delegation, schema owner migration, realtime recovery and coordinated staging are blockers. No promotion authorized. CRM batch 57 corrected CI 49114978113 passed."
+    "notes": "Batch 59: 13 additional Pangolin administrative endpoint gates (four users and nine official quote routes); 423/911 code candidates, 488 remaining, previously confirmed count 168 unchanged. Existing role grants seeded idempotently; existing explicit Dhole authorization remains mandatory. Restricted administrators cannot create/promote or modify administrator accounts, and archived purge requires both alias and canonical purge scopes. Existing user and quote Vue controls use additive capability flags. Batch 58 isolated CI run 49115757999 passed. PangolinBackend 1.3.1 candidate includes frontend build CI and extended HTTP fixture tests; current CI and real-route, migration-owner/runtime grants, full frontend, realtime and staging verification pending. No promotion authorized. Global 4.0.0 remains unpublished release candidate; individual manifest reconciliation pending.",
+    "lastBatchAddedScopes": 13,
+    "previousBatchCi": {
+      "runId": 49115757999,
+      "status": "success"
+    }
   }
 }
