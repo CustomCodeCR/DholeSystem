@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (candidate batch 58)
+
+- Batch 58: 20 PangolinBackend local administrative endpoint gates for website CMS, news, comments, media records and itinerary writes. Accumulated code candidates 410/911, 501 remaining; previous confirmed count 168 unchanged. Pangolin uses local OTP/PostgreSQL roles and session identity, not DholeAuth scopes. Existing admin role grants seeded idempotently; individual overrides available in the database. No client or public privileges added. PangolinFrontend is empty; active SPA/Nuxt are in PangolinBackend. Candidate based on main-2 (three commits ahead of main); no develop or verified master staging flow, neither main nor main-2 changed. Backend 1.2.1 explicit SemVer initialized from default 1.0.0; isolated CI run 49115757999 pending. Full UI permissions, alternative media uploads and publication paths, user/role delegation, schema owner migration, realtime recovery and coordinated staging are blockers. No promotion authorized. CRM batch 57 corrected CI 49114978113 passed.
+
 ## [4.0.0] - 2026-12-13 (batch 57 validation update)
 
 - Batch 57 validation follow-up: Auth 3.19.0 CI and realtime candidate build/tests passed. CRM 2.1.0 build passed but two real HTTP tests used pre-migration identities; CRM 2.1.1 supplies exact permissions and adds legacy-only denial assertion, while retaining ownership and Outbox checks. Gateway 2.14.15 synchronized. CRM rerun pending; no promotion until coordinated CI and staging pass.
