@@ -1,3 +1,7 @@
+## [7.0.26] - 2026-12-13
+
+- Coordinate Web, Gateway and Operations bounded granular-scope header repair; add staging-only runtime diagnostic for Gateway health aliases, isolated worker states, observer freshness and synthetic oversized invalid authorization rejection. Pricing and Reports deploys passed; authenticated UI and cross-service runtime validation pending. No production authorization.
+
 ## [7.0.25] - 2026-12-13
 
 - Coordinate Reports 5.0.3 staging infrastructure fix and credential checks; synchronize Web 7.0.25. Pricing 4.0.3 deployed and API healthy, but PDF smoke failed because Reports lacked the Template credential. CI and coordinated staging pending; no production deployment authorized.
