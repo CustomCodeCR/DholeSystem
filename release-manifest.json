@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.6.0",
+      "version": "2.7.0",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "8e44d6cea84124dde741a4f8354c9674968569c4",
+      "candidateSha": "32d16df044d8aa8bd9ae5b3b47c937eeabd0991f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,7 +59,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "8e44d6cea84124dde741a4f8354c9674968569c4"
+      "developCandidateSha": "32d16df044d8aa8bd9ae5b3b47c937eeabd0991f"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
@@ -232,13 +232,13 @@
     {
       "repository": "CustomCodeCR/DholeStorageService",
       "component": "DholeStorageService",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "previousVersion": "1.7.5",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "ebf5a08aa38c427d7db2159aaddc1831aeb05aa7",
+      "candidateSha": "2dff96194bbd0cf812b3046e6d7e2ff8f0ac516e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -251,7 +251,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 33,
-      "developCandidateSha": "ebf5a08aa38c427d7db2159aaddc1831aeb05aa7"
+      "developCandidateSha": "2dff96194bbd0cf812b3046e6d7e2ff8f0ac516e"
     },
     {
       "repository": "CustomCodeCR/DholeReportsService",
@@ -546,7 +546,8 @@
     "Batch 35: Pricing route inventory dedicated machine JWT; 190 of 911 endpoint candidates implemented, 721 pending, nine other technical permissions pending caller migration, 168 confirmed in manifest. Batch 34 Config and Gateway CI workflows completed successfully; authenticated coordinated staging not yet verified. Pricing and Gateway current CI pending; no human-role grant, other catalogs retain legacy technical scope until migrated.",
     "Batch 36: CRM route inventory dedicated machine JWT with conflicting subject rejection; 191 of 911 endpoint candidates implemented, 720 pending, nine separately tracked technical permissions pending caller migration, 168 confirmed in manifest. Batch 35 Pricing and Gateway CI workflows completed successfully; coordinated authenticated staging not verified. CRM and Gateway current CI pending; no human-role grant; unmigrated catalogs retain legacy technical scope.",
     "Batch 37: Operations route inventory dedicated machine JWT with conflicting subject rejection; 192 of 911 endpoint candidates implemented, 719 pending, nine separately tracked technical permissions pending caller migration, 168 confirmed in manifest. Batch 36 Gateway CI completed successfully; CRM version gate passed, remaining CRM CI last observed in progress. Coordinated authenticated staging not verified. Operations and Gateway current CI pending; no human-role grant; unmigrated catalogs retain legacy technical scope.",
-    "Batch 38: Reports route inventory dedicated machine JWT with conflicting subject rejection; 193 of 911 endpoint candidates implemented, 718 pending, nine separately tracked technical permissions pending caller migration, 168 confirmed in manifest. Batch 37 Operations and Gateway CI and outstanding batch 36 CRM CI completed successfully; coordinated authenticated staging not verified. Reports and Gateway current CI pending; no human-role grant; unmigrated catalogs retain legacy technical scope."
+    "Batch 38: Reports route inventory dedicated machine JWT with conflicting subject rejection; 193 of 911 endpoint candidates implemented, 718 pending, nine separately tracked technical permissions pending caller migration, 168 confirmed in manifest. Batch 37 Operations and Gateway CI and outstanding batch 36 CRM CI completed successfully; coordinated authenticated staging not verified. Reports and Gateway current CI pending; no human-role grant; unmigrated catalogs retain legacy technical scope.",
+    "Batch 39: Storage route inventory dedicated machine JWT with conflicting subject rejection and explicit endpoint authentication; 194 of 911 endpoint candidates implemented, 717 pending, nine separately tracked technical permissions pending caller migration, 168 confirmed in manifest. Batch 38 Gateway CI completed successfully; Reports version, build/tests and CI passed, staging workflow last observed in progress. Coordinated authenticated staging not verified. Storage and Gateway current CI pending; no human-role grant; unmigrated catalogs retain legacy technical scope. Generic anonymous-capable file contracts and protected Operations document ACLs unchanged."
   ],
   "validationEvidence": {
     "status": "partial",
@@ -571,7 +572,8 @@
     "DholeApiGateway",
     "DholePricingService",
     "DholeCRMService",
-    "DholeOperationsService"
+    "DholeOperationsService",
+    "DholeStorageService"
   ],
   "changes": [
     "13 independent Courier endpoint scopes and server SignalR subscription authorization.",
@@ -53763,6 +53765,16 @@
     "implementedEndpointCandidates": 193,
     "confirmedEndpointCandidates": 168,
     "remainingEndpointCandidates": 718,
+    "productionDeploymentAuthorized": false,
+    "status": "candidate-ci-staging-pending"
+  },
+  "granularStorageRouteInventoryCandidate": {
+    "scope": "dhole.storage.internal.third-party-route-catalog.view",
+    "method": "GET",
+    "endpoint": "/api/internal/third-party-route-catalog",
+    "implementedEndpointCandidates": 194,
+    "confirmedEndpointCandidates": 168,
+    "remainingEndpointCandidates": 717,
     "productionDeploymentAuthorized": false,
     "status": "candidate-ci-staging-pending"
   }
