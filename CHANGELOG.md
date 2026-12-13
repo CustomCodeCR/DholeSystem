@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Batch 32: record Auth 3.7.0 and DholeWeb/GalagoWeb account-security scopes; preserve session recovery paths and require coordinated staging validation.
+
 - Batch 31: track Auth 3.6.0 and DholeWeb/GalagoWeb owner profile endpoint scope candidates; correct previous grant-count expectations and retain release gates.
 
 - Batch 30: track Auth 3.5.0 and DholeWeb candidate for independently scoped user realtime access and cross-user ACL; keep coordinated CI/staging and production authorization gates.
