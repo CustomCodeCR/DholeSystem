@@ -1,4 +1,8 @@
-## 7.0.15 - 2026-12-13
+## [7.0.16] - 2026-12-13
+
+- Correct release heading format and synchronize mandatory version gate metadata; candidate only.
+
+## [7.0.15] - 2026-12-13
 
 - Reconcile CRM master history and preserve geography integration coverage with granular authorization. Synchronize component manifest and gateway registry. Remaining conflicts, CI and coordinated staging pending.
 
