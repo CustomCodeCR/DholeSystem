@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.12.0",
+      "version": "2.13.0",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "6cc27a7d96ed85440afba964bb51cc3a12b93df5",
+      "candidateSha": "c15c34864119d611c0afe614ae9f9fc212b3ac00",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,7 +59,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "6cc27a7d96ed85440afba964bb51cc3a12b93df5"
+      "developCandidateSha": "c15c34864119d611c0afe614ae9f9fc212b3ac00"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
@@ -328,26 +328,26 @@
     {
       "repository": "CustomCodeCR/DholeAgentService",
       "component": "DholeAgentService",
-      "version": "1.6.2",
+      "version": "2.0.0",
       "previousVersion": "1.6.2",
       "versionVerified": false,
-      "mergeState": "unchanged",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/granular-scopes-courier-20261212",
+      "developCandidateBranch": "feature/granular-scopes-courier-20261212",
+      "candidateSha": "2ee54d9fc9f22780563dc915c76f2801b0a56109",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "baseline-manifest-only",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.6.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": null,
+      "observedMasterVersion": "1.6.3",
       "observedVersion": "1.6.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 185,
+      "developCandidateSha": "2ee54d9fc9f22780563dc915c76f2801b0a56109"
     },
     {
       "repository": "CustomCodeCR/DholeDynamicsConnectorService",
@@ -548,7 +548,8 @@
     "Batch 37: Operations route inventory dedicated machine JWT with conflicting subject rejection; 192 of 911 endpoint candidates implemented, 719 pending, nine separately tracked technical permissions pending caller migration, 168 confirmed in manifest. Batch 36 Gateway CI completed successfully; CRM version gate passed, remaining CRM CI last observed in progress. Coordinated authenticated staging not verified. Operations and Gateway current CI pending; no human-role grant; unmigrated catalogs retain legacy technical scope.",
     "Batch 38: Reports route inventory dedicated machine JWT with conflicting subject rejection; 193 of 911 endpoint candidates implemented, 718 pending, nine separately tracked technical permissions pending caller migration, 168 confirmed in manifest. Batch 37 Operations and Gateway CI and outstanding batch 36 CRM CI completed successfully; coordinated authenticated staging not verified. Reports and Gateway current CI pending; no human-role grant; unmigrated catalogs retain legacy technical scope.",
     "Batch 39: Storage route inventory dedicated machine JWT with conflicting subject rejection and explicit endpoint authentication; 194 of 911 endpoint candidates implemented, 717 pending, nine separately tracked technical permissions pending caller migration, 168 confirmed in manifest. Batch 38 Gateway CI completed successfully; Reports version, build/tests and CI passed, staging workflow last observed in progress. Coordinated authenticated staging not verified. Storage and Gateway current CI pending; no human-role grant; unmigrated catalogs retain legacy technical scope. Generic anonymous-capable file contracts and protected Operations document ACLs unchanged.",
-    "Batch 44: AI master and develop diverge (20 master-only and 172 develop-only commits); reconcile and preserve production changes before promotion. AI/Gateway candidate CI and coordinated authenticated staging remain pending."
+    "Batch 44: AI master and develop diverge (20 master-only and 172 develop-only commits); reconcile and preserve production changes before promotion. AI/Gateway candidate CI and coordinated authenticated staging remain pending.",
+    "Batch 45: Agent master and develop diverge (2 master-only and 743 develop-only commits); reconcile master-only deployment and version changes before promotion. Agent/Gateway candidate CI and coordinated authenticated staging remain pending."
   ],
   "validationEvidence": {
     "status": "partial",
@@ -575,7 +576,8 @@
     "DholeCRMService",
     "DholeOperationsService",
     "DholeStorageService",
-    "DholeAIService"
+    "DholeAIService",
+    "DholeAgentService"
   ],
   "changes": [
     "13 independent Courier endpoint scopes and server SignalR subscription authorization.",
@@ -53835,6 +53837,22 @@
     "masterReconciliation": {
       "masterAheadBy": 20,
       "developAheadBy": 172,
+      "status": "pending"
+    }
+  },
+  "granularAgentRouteInventoryCandidate": {
+    "scope": "dhole.agent.internal.third-party-route-catalog.view",
+    "method": "GET",
+    "endpoint": "/api/internal/third-party-route-catalog",
+    "serviceKey": "agents",
+    "implementedEndpointCandidates": 200,
+    "confirmedEndpointCandidates": 168,
+    "remainingEndpointCandidates": 711,
+    "productionDeploymentAuthorized": false,
+    "status": "candidate-ci-staging-pending",
+    "masterReconciliation": {
+      "masterAheadBy": 2,
+      "developAheadBy": 743,
       "status": "pending"
     }
   }
