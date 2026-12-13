@@ -1,3 +1,7 @@
+## [7.0.17] - 2026-12-13
+
+- Reconcile System master history: preserve production deployment lease checks and SLO telemetry, restore Analytics runtime-only production default with explicit staging override, retain both historical release records. Coordinated candidate only; CI and staging pending.
+
 ## [7.0.16] - 2026-12-13
 
 - Correct release heading format and synchronize mandatory version gate metadata; candidate only.
