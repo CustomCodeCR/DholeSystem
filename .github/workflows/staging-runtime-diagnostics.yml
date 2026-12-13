@@ -1,0 +1,33 @@
+name: Diagnose staging runtime
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - '.github/workflows/staging-runtime-diagnostics.yml'
+      - 'scripts/staging/runtime_diagnostics.py'
+  push:
+    branches: [develop]
+    paths:
+      - '.github/workflows/staging-runtime-diagnostics.yml'
+      - 'scripts/staging/runtime_diagnostics.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dhole-staging-runtime-diagnostics-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/staging/runtime_diagnostics.py --self-test
+  staging:
+    if: github.repository == 'CustomCodeCR/DholeSystem' && github.ref == 'refs/heads/develop' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: dhole-staging
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check actual staging runtime without logging credentials
+        run: python3 scripts/staging/runtime_diagnostics.py

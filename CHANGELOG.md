@@ -1,3 +1,23 @@
+## [7.0.26] - 2026-12-13
+
+- Coordinate Web, Gateway and Operations bounded granular-scope header repair; add staging-only runtime diagnostic for Gateway health aliases, isolated worker states, observer freshness and synthetic oversized invalid authorization rejection. Pricing and Reports deploys passed; authenticated UI and cross-service runtime validation pending. No production authorization.
+
+## [7.0.25] - 2026-12-13
+
+- Coordinate Reports 5.0.3 staging infrastructure fix and credential checks; synchronize Web 7.0.25. Pricing 4.0.3 deployed and API healthy, but PDF smoke failed because Reports lacked the Template credential. CI and coordinated staging pending; no production deployment authorized.
+
+## [7.0.24] - 2026-12-13
+
+- Coordinate Pricing 4.0.3 staging PR/deployment concurrency isolation and develop-only host deployment guard; synchronize Web 7.0.24. Preserve 21-component inventory, host lease and PDF smoke checks. Staging and CI pending; no production deployment authorized.
+
+## [7.0.23] - 2026-12-13
+
+- Recover verified Observer staging evidence (run 47682014366); protected code unchanged. Pricing 4.0.2 develop merge recorded; staging still pending.
+
+- Validate incremental staging against its exact 7.0.22 baseline while retaining the full 21-component production inventory and strict SemVer checks; add positive and negative tests.
+
+- Track Pricing 4.0.2 Reports deployment diagnostics and synchronize Web. Prior 7.0.22 staging had one unresolved Pricing PDF smoke failure. No production promotion or staging approval asserted.
+
 ## [7.0.22] - 2026-12-13
 
 - Coordinate CRM 2.3.3 isolated durability tests and Web version synchronization. Retain all actual realtime assertions, production safeguards and the 21-component candidate inventory. CI and staging pending.
