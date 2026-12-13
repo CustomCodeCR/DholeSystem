@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register Auth 3.2.0 and DholeWeb version-notification scope changes (batch 27); five additional implemented candidates await CI and staging verification.
+
 - Track Auth 3.1.0 batch 26 technical scoped-credential candidate; retain 168 confirmed scopes and block promotion until caller migration and strict-mode validation.
 
 - Coordinate three Operations configuration endpoint scopes, 168 of 911 candidates; retain case/geographic checks, generalize team-derived grant migration, keep forwarded JWT contracts and existing itinerary visibility. Auth-first rollout and staging pending.

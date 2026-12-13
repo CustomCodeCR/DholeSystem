@@ -26,9 +26,9 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "2fe6cc7d864e77935ec43c7516af921ed6e41d24",
+      "candidateSha": "19795550f4c70820350258006a5c37a87d521567",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,7 +37,7 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "3c3d06a9053b6796e837cfa017018497326d768d",
+      "candidateSha": "d853257eb7f0ec1e0b5f39cde46e2104149a03c9",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -238,6 +238,7 @@
     "Batch 20: ten SRM supplier/finance/evaluation/contract routes normalized to canonical granular scopes (not ten new business actions). Existing bank read and full replacement remain distinct; UI requires both for safe replacement. Retained SRM legacy grants used by attachment/realtime consumers must be audited; generic catalog alternatives, cross-module coverage, team-derived Operations grants and staging remain pending. No new evaluation/contract creation UI or bank item routes added.",
     "Batch 21: three cross-module SRM coverage queries segregated. Origin team projection backfill and future membership reconciliation implemented; deploy Auth first, refresh tokens and validate persisted memberships/cache/realtime in staging. Other Operations team-derived configuration routes remain pending; team grants follow authoritative membership, not per-user direct overrides. Cross-service/technical callers, generic catalog alternatives and legacy attachment/realtime consumers remain to audit.",
     "Batch 22: three Operations Config endpoint scopes, preserving case-read and geographic checks. Existing OperationsService integrations forward caller JWT; no REST contract changes. Generalized team projection migration; verify Auth-first rollout, actual memberships, mixed role/direct/team grants, region restrictions and Config-dependent Operations flows in staging. Earlier SRM coverage and generic catalog/technical identity audit blockers remain.",
-    "Batch 26: Auth adds nine opt-in technical permissions; do not count toward completed scopeCountCandidate until callers migrate to distinct service credentials, strict mode and staging tests pass. Owner realtime authorization remains pending."
+    "Batch 26: Auth adds nine opt-in technical permissions; do not count toward completed scopeCountCandidate until callers migrate to distinct service credentials, strict mode and staging tests pass. Owner realtime authorization remains pending.",
+    "Batch 27: five version-notification endpoint scopes implemented in Auth and DholeWeb; retain existing SuperUsuario boundary; count as 173 implemented candidates (168 previously confirmed + 5) only after CI validation. Verify baseline migration and realtime in staging. GalagoWeb currently uses local-only preferences; PangolinWeb access unresolved."
   ]
 }
