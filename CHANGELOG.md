@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Track Auth 3.1.0 batch 26 technical scoped-credential candidate; retain 168 confirmed scopes and block promotion until caller migration and strict-mode validation.
+
 - Coordinate three Operations configuration endpoint scopes, 168 of 911 candidates; retain case/geographic checks, generalize team-derived grant migration, keep forwarded JWT contracts and existing itinerary visibility. Auth-first rollout and staging pending.
 
 - Coordinate three cross-module supplier coverage scopes, 165 of 911 candidates; preserve team-derived origin assignments through a one-time projection backfill and future membership reconciliation. Auth-first rollout and staging remain pending.
