@@ -1,3 +1,7 @@
+## [7.0.22] - 2026-12-13
+
+- Coordinate CRM 2.3.3 isolated durability tests and Web version synchronization. Retain all actual realtime assertions, production safeguards and the 21-component candidate inventory. CI and staging pending.
+
 ## [7.0.21] - 2026-12-13
 
 - Retire legacy F6/F7/F8 formal PR gates and F9 dated review deferral at operator request. Preserve historical evidence, actual future-service ACL/Outbox/Inbox/PostgreSQL/Redis tests and SignalR smoke negative tests; retain production F10 guard and current staging/deployment safety. No promotion or deployment authorized by this change.
