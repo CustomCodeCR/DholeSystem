@@ -3,7 +3,7 @@
   "status": "candidate-partial-do-not-merge",
   "productionDeploymentAuthorized": false,
   "scopeCountProposal": 911,
-  "scopeCountCandidate": 152,
+  "scopeCountCandidate": 162,
   "components": [
     {
       "component": "DholeSystem",
@@ -28,7 +28,7 @@
       "previousVersion": "2.6.0",
       "version": "3.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "b13d4b529c935e84cc39c5c4e9636dfb8daca4fe",
+      "candidateSha": "22d970129977588f4e6eada32e93e82b7f603005",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,7 +37,7 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "74d8b61057366ebd0f48edc688abd92a5d8abd42",
+      "candidateSha": "4cb9c4e0696cdc5528ae78b5281053f653b824eb",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -46,7 +46,7 @@
       "previousVersion": "1.15.0",
       "version": "2.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "1a12c540ee1dcc6d295805ab22d7ecdc10abb190",
+      "candidateSha": "7042a2944c76ba1c06b3b92c2dd7136098390aea",
       "developPullRequest": 62,
       "status": "intermediate-only"
     },
@@ -234,6 +234,7 @@
     "SignalR transport endpoint shares HTTP methods by protocol; one transport policy, separate negotiate/ticket/method policies.",
     "Batch 17 preserves existing Config selector response and catalog invalidation contract; verify all direct REST consumers, module.config notifications and actual permission revocation on staging before enforcement.",
     "Batch 18: four specialized SRM scopes added; remaining SRM endpoints, generic catalog alternatives and cross-service callers require audit. Operations destination-profile, route-location and transition-rule routes retain their existing policies until team-derived grant projection and rollout are coordinated.",
-    "Batch 19: six independent SRM followup and route scopes; shared module.srm resource owner authorization, remaining SRM coverage and supplier CRUD, generic catalog alternatives, role migrations and realtime staging remain to be verified."
+    "Batch 19: six independent SRM followup and route scopes; shared module.srm resource owner authorization, remaining SRM coverage and supplier CRUD, generic catalog alternatives, role migrations and realtime staging remain to be verified.",
+    "Batch 20: ten SRM supplier/finance/evaluation/contract routes normalized to canonical granular scopes (not ten new business actions). Existing bank read and full replacement remain distinct; UI requires both for safe replacement. Retained SRM legacy grants used by attachment/realtime consumers must be audited; generic catalog alternatives, cross-module coverage, team-derived Operations grants and staging remain pending. No new evaluation/contract creation UI or bank item routes added."
   ]
 }

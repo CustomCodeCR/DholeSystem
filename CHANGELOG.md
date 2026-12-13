@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Coordinate ten canonical SRM core/finance permissions, 162 of 911 candidates; retain separate bank read and full replacement, encryption and existing REST/realtime contracts. Remaining legacy attachment/realtime consumers, coverage routes and staging pending.
+
 - Coordinate six independent SRM supplier followup and route permissions, 152 of 911 candidates; preserve append-only history, audit/outbox and owner checks. Web controls and realtime reconciliation updated; full staging and remaining SRM scopes pending.
 
 - Coordinate four specialized SRM Config permissions, 146 of 911 candidates, with Auth grant migration and DholeWeb gates. Operations configuration requires separate team-derived permission reconciliation; remaining SRM routes and staging pending.
