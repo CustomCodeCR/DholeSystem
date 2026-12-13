@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "ea6c51fd1a5af5bf5c9ff862c9573553307f5fe7",
+      "candidateSha": "748875010d3eb970324e668014dfd0edef64d015",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,7 +59,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "ea6c51fd1a5af5bf5c9ff862c9573553307f5fe7"
+      "developCandidateSha": "748875010d3eb970324e668014dfd0edef64d015"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
@@ -184,17 +184,17 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "1.40.1",
+      "version": "2.0.0",
       "previousVersion": "1.40.1",
       "versionVerified": false,
-      "mergeState": "unchanged",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "feature/granular-scopes-courier-20261212",
+      "developCandidateBranch": "feature/granular-scopes-courier-20261212",
+      "candidateSha": "991e5f95c8e904db9f6c521710da06211297faca",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "baseline-manifest-only",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.40.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -202,8 +202,8 @@
       "observedVersion": "1.40.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 476,
+      "developCandidateSha": "991e5f95c8e904db9f6c521710da06211297faca"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -542,7 +542,8 @@
     "Existing ticket store uses cache get/remove rather than verified atomic consumption; immediate server-side revocation of already-connected JWT sessions not proven. Transport expiry enabled.",
     "SignalR transport endpoint shares HTTP methods by protocol; one transport policy, separate negotiate/ticket/method policies.",
     "Batch 33: Auth route inventory strict dedicated machine JWT; 188 implemented endpoint candidates (including one migrated technical catalog endpoint), 724 prior pending reduced to 723, nine separately tracked technical permissions still pending caller migration. Confirmed count remains 168. Batch 32 Auth CI passed. Verify actual JWT claims and Auth/Gateway route discovery together in staging. Other service catalogs retain legacy technical scope until migrated.",
-    "Batch 34: Config route inventory now uses a dedicated exact machine capability, Gateway emits target-specific JWT. 189 of 911 endpoint candidates implemented; 722 pending, nine other technical permissions pending caller migration, 168 confirmed in manifest. Config/Gateway candidate CI and signed-JWT staging validation pending. Other unmigrated catalogs retain legacy technical scope; no human-role grants for the internal scope."
+    "Batch 34: Config route inventory now uses a dedicated exact machine capability, Gateway emits target-specific JWT. 189 of 911 endpoint candidates implemented; 722 pending, nine other technical permissions pending caller migration, 168 confirmed in manifest. Config/Gateway candidate CI and signed-JWT staging validation pending. Other unmigrated catalogs retain legacy technical scope; no human-role grants for the internal scope.",
+    "Batch 35: Pricing route inventory dedicated machine JWT; 190 of 911 endpoint candidates implemented, 721 pending, nine other technical permissions pending caller migration, 168 confirmed in manifest. Batch 34 Config and Gateway CI workflows completed successfully; authenticated coordinated staging not yet verified. Pricing and Gateway current CI pending; no human-role grant, other catalogs retain legacy technical scope until migrated."
   ],
   "validationEvidence": {
     "status": "partial",
@@ -564,7 +565,8 @@
     "DholeContentService",
     "DholeAuditLogsService",
     "DholeConfigService",
-    "DholeApiGateway"
+    "DholeApiGateway",
+    "DholePricingService"
   ],
   "changes": [
     "13 independent Courier endpoint scopes and server SignalR subscription authorization.",
@@ -53716,6 +53718,16 @@
     "implementedEndpointCandidates": 189,
     "confirmedEndpointCandidates": 168,
     "remainingEndpointCandidates": 722,
+    "productionDeploymentAuthorized": false,
+    "status": "candidate-ci-staging-pending"
+  },
+  "granularPricingRouteInventoryCandidate": {
+    "scope": "dhole.pricing.internal.third-party-route-catalog.view",
+    "method": "GET",
+    "endpoint": "/api/internal/third-party-route-catalog",
+    "implementedEndpointCandidates": 190,
+    "confirmedEndpointCandidates": 168,
+    "remainingEndpointCandidates": 721,
     "productionDeploymentAuthorized": false,
     "status": "candidate-ci-staging-pending"
   }
