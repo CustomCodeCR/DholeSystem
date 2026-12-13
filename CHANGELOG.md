@@ -1,3 +1,7 @@
+## [5.8.0] - 2026-12-13 (candidate batch 85)
+
+- Record 16 core quotation scopes, Auth migration, Web guards and component versions. Track 811/911 candidate endpoints. Batch 84 Pricing and Auth workflows passed; coordinated validation pending.
+
 ## [5.7.0] - 2026-12-13 (candidate batch 84)
 
 - Record 17 Pricing–Dynamics endpoint scopes, Auth migration and exact source tests, Web guards and component versions. Track 795/911 candidate endpoints. Batch 83 Pricing and Auth workflows passed; coordinated validation pending.

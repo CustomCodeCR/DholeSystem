@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "5.7.0",
+  "ecosystemVersion": "5.8.0",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "5.7.0",
+      "version": "5.8.0",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
@@ -64,13 +64,13 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.40.0",
+      "version": "3.41.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "f184e2938b8c508a81fede14480c375e45f20262",
+      "candidateSha": "783367003487a9a92b4927175b9ad0c3e599d9fb",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,18 +83,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "f184e2938b8c508a81fede14480c375e45f20262"
+      "developCandidateSha": "783367003487a9a92b4927175b9ad0c3e599d9fb"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "5.7.0",
+      "version": "5.8.0",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "8414912c7e8fcafeb5f031bfb572d3ae98f88ac0",
+      "candidateSha": "ca50636e994652b31c3002f481020ea01b7b43e8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "8414912c7e8fcafeb5f031bfb572d3ae98f88ac0"
+      "developCandidateSha": "ca50636e994652b31c3002f481020ea01b7b43e8"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,13 +184,13 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "2.12.0",
+      "version": "2.13.0",
       "previousVersion": "1.40.1",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "d207183f11bc9e597bc1fd3bd5f1bc15427d326a",
+      "candidateSha": "36eb99e33ff93db9638685bf93ff26bfe7cb8b8d",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -203,7 +203,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 476,
-      "developCandidateSha": "d207183f11bc9e597bc1fd3bd5f1bc15427d326a"
+      "developCandidateSha": "36eb99e33ff93db9638685bf93ff26bfe7cb8b8d"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -57310,5 +57310,143 @@
       }
     ],
     "notes": "Batch 84: 17 distinct Pricing–Dynamics synchronization endpoints. Preserve inspection vs elevated administrative recovery checks, revision and durable delivery safeguards. Explicit persisted legacy scope grants migrated; legacy wildcard-only principals and cross-service/UI callers require staging verification, and retained handler checks still require legacy capabilities. No live Dynamics requests or writes performed. Batch 83 Pricing and Auth each passed four workflows (including Auth CI 49135789313 and Pricing .NET 49135785826). Coordinated staging, UI actions, realtime, CI and grant reconciliation pending. LCL authenticated-only routes and supervisor identity restrictions deferred. No production authorization."
+  },
+  "granularPricingCoreRatesCandidate": {
+    "addedScopes": 16,
+    "candidateCount": 811,
+    "remaining": 100,
+    "status": "candidate-ci-grant-migration-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates",
+        "scope": "dhole.pricing.rates.view-list",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/realtime-access",
+        "scope": "dhole.pricing.rates.realtime-access",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/crm-account/{accountId:guid}",
+        "scope": "dhole.pricing.rates.view-crm-account",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/crm-account/{accountId:guid}/dashboard",
+        "scope": "dhole.pricing.rates.view-crm-account-dashboard",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/crm-account/{accountId:guid}/sync-client",
+        "scope": "dhole.pricing.rates.sync-crm-account",
+        "sources": [
+          "pricing.rate.update"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/crm-lead/{leadId:guid}",
+        "scope": "dhole.pricing.rates.view-crm-lead",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/crm-lead/{leadId:guid}/dashboard",
+        "scope": "dhole.pricing.rates.view-crm-lead-dashboard",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/crm-legacy-lead-reconcile",
+        "scope": "dhole.pricing.rates.reconcile-crm-legacy-lead",
+        "sources": [
+          "pricing.rate.update"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/crm-legacy-catalog",
+        "scope": "dhole.pricing.rates.view-crm-legacy-catalog",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/crm-legacy-candidates",
+        "scope": "dhole.pricing.rates.view-crm-legacy-candidates",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/crm-legacy-reconcile",
+        "scope": "dhole.pricing.rates.reconcile-crm-legacy",
+        "sources": [
+          "pricing.rate.update"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/documents",
+        "scope": "dhole.pricing.rates.generate-document",
+        "sources": [
+          "pricing.rate.report.generate"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates",
+        "scope": "dhole.pricing.rates.create",
+        "sources": [
+          "pricing.rate.create"
+        ]
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/rates/{rateId:guid}",
+        "scope": "dhole.pricing.rates.edit",
+        "sources": [
+          "pricing.rate.update"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/margin/approve",
+        "scope": "dhole.pricing.rates.approve-margin",
+        "sources": [
+          "pricing.rate.approve-low-margin"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "route": "/api/pricing/rates",
+        "scope": "dhole.pricing.rates.delete",
+        "sources": [
+          "pricing.rate.delete"
+        ]
+      }
+    ],
+    "notes": "Batch 85: 16 core quotation, CRM account/lead and historical reconciliation endpoints. Preserve five existing SuperAdmin filters, handlers, idempotency and realtime contracts. Exact persisted legacy grants migrated. Existing UI legacy permissions, technical consumers, wildcard-only principals and coordinated staging require verification. Batch 84 Pricing and Auth each passed four workflows. Remaining authenticated-only LCL/catalog routes, supervisor identity restrictions, conditional rate status authorization and technical operations quote contracts deferred. No production authorization."
   }
 }
