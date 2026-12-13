@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Batch 40: register Notifications 2.1.0 and Gateway 2.8.0 dedicated machine route inventory scope and explicit endpoint authentication; preserve notification and SignalR contracts; retain CI and authenticated staging gates.
+
 - Batch 39: register Storage 2.1.0 and Gateway 2.7.0 dedicated route inventory capability and explicit endpoint authentication; preserve previous file scopes and protected document ACLs; retain coordinated CI and staging gates.
 
 - Batch 38: register Reports 2.1.0 and Gateway 2.6.0 dedicated route inventory capability, preserve previous report-template scopes and service-key contracts, and retain coordinated CI and staging gates.
