@@ -3,7 +3,7 @@
   "status": "candidate-partial-do-not-merge",
   "productionDeploymentAuthorized": false,
   "scopeCountProposal": 911,
-  "scopeCountCandidate": 142,
+  "scopeCountCandidate": 146,
   "components": [
     {
       "component": "DholeSystem",
@@ -28,7 +28,7 @@
       "previousVersion": "2.6.0",
       "version": "3.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "cdbb5ea88e11dd84ea9e008630bfc6b9d3823841",
+      "candidateSha": "66937f9d6d11f7578ae89a853da60fbadbd05168",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,7 +37,7 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "25d45d57a06ec9181188eab292a5c2d97500f55c",
+      "candidateSha": "fbe63800355876400716977ce5dc2d66e1c74dab",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -46,7 +46,7 @@
       "previousVersion": "1.15.0",
       "version": "2.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "c8aa260e41af34c7cfecf3b34d9ad88e9ac4d3fe",
+      "candidateSha": "2fd9ee9464afd5a805b30415d1c561cb77dd3103",
       "developPullRequest": 62,
       "status": "intermediate-only"
     },
@@ -232,6 +232,7 @@
     "PangolinBackend uses distinct /api/hubs/updates; PangolinFrontend main unavailable, no changes.",
     "Existing ticket store uses cache get/remove rather than verified atomic consumption; immediate server-side revocation of already-connected JWT sessions not proven. Transport expiry enabled.",
     "SignalR transport endpoint shares HTTP methods by protocol; one transport policy, separate negotiate/ticket/method policies.",
-    "Batch 17 preserves existing Config selector response and catalog invalidation contract; verify all direct REST consumers, module.config notifications and actual permission revocation on staging before enforcement."
+    "Batch 17 preserves existing Config selector response and catalog invalidation contract; verify all direct REST consumers, module.config notifications and actual permission revocation on staging before enforcement.",
+    "Batch 18: four specialized SRM scopes added; remaining SRM endpoints, generic catalog alternatives and cross-service callers require audit. Operations destination-profile, route-location and transition-rule routes retain their existing policies until team-derived grant projection and rollout are coordinated."
   ]
 }
