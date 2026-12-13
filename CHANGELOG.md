@@ -1,3 +1,7 @@
+## [5.1.0] - 2026-12-13 (candidate batch 78)
+
+- Track ten specialized Pricing cost and logistics-news scopes, Auth migration and shared Web guards. Record 692/911 candidate endpoints and prior Auth CI recovery. Dependency audit and coordinated staging pending; no production deployment.
+
 ## [5.0.0] - 2026-12-13 (breaking candidate batch 77)
 
 - Record two distinct template-based Dynamics quote OAuth roles and Auth cumulative migration test correction. Track 682/911 candidate endpoints; synchronize System and Web version with the breaking Dynamics contract. External role provisioning, dependency audit, CI and staging remain pending; no production deployment.

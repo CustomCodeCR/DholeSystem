@@ -8,7 +8,7 @@
     {
       "component": "DholeSystem",
       "previousVersion": "3.50.0",
-      "version": "5.0.0",
+      "version": "5.1.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "candidateSha": null,
       "developPullRequest": null,
@@ -26,18 +26,18 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.33.1",
+      "version": "3.34.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "e79c8ae52cdb9565851dbaa3accf886546449e46",
+      "candidateSha": "b6c9ff054b54714b94a4b9e342b68de5b0c0ec44",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
     {
       "component": "DholeWeb",
       "previousVersion": "3.50.0",
-      "version": "5.0.0",
+      "version": "5.1.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "6285cda3f8a841e3fe7db3a6758b84ef1d2e6d73",
+      "candidateSha": "38b839f0c96e97af82dbbd20dc06e09c877cb255",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -71,9 +71,9 @@
     {
       "component": "DholePricingService",
       "previousVersion": "1.40.1",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "92624522a8eae31c935dd15abbef5b772cd354f0",
+      "candidateSha": "d71173fec255bffbfbdf2179445a9f8884c7e6a6",
       "developPullRequest": 476,
       "status": "intermediate-only"
     },
@@ -2305,5 +2305,75 @@
       }
     ],
     "notes": "Batch 77: two independent template-based quote machine policies; twenty M2M roles total. DholeDynamicsClient already calls these routes; external OAuth role provisioning required. Auth test correction includes exactly two batch 72 Pricing comparison read scopes in existing cumulative role/direct-grant assertions, preserving revocation tests; no new human scopes. Dynamics 5.0.0 breaking candidate, Web/System/global synchronized to 5.0.0. Vue I18n audit blocker not fixed: registry and lockfile resolution unavailable; do not bypass audit. Other components require ecosystem metadata reconciliation and coordinated staging; no deployment."
+  },
+  "granularPricingCostNewsCandidate": {
+    "addedScopes": 10,
+    "candidateCount": 692,
+    "remaining": 219,
+    "status": "candidate-ci-grant-migration-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "GET",
+        "route": "/api/pricing/costs/export.xlsx",
+        "scope": "dhole.pricing.costs.export",
+        "source": "pricing.cost.view"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/costs/{costId:guid}",
+        "scope": "dhole.pricing.costs.view-detail",
+        "source": "pricing.cost.view"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/costs/{costId:guid}/route-ports",
+        "scope": "dhole.pricing.costs.view-route-ports",
+        "source": "pricing.cost.view"
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/costs/{costId:guid}/route-ports",
+        "scope": "dhole.pricing.costs.edit-route-ports",
+        "source": "pricing.cost.update"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/costs/payees",
+        "scope": "dhole.pricing.costs.view-payees",
+        "source": "pricing.cost.view"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/costs/{costId:guid}/payee",
+        "scope": "dhole.pricing.costs.view-payee",
+        "source": "pricing.cost.view"
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/costs/{costId:guid}/payee",
+        "scope": "dhole.pricing.costs.edit-payee",
+        "source": "pricing.cost.update"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/logistics-news",
+        "scope": "dhole.pricing.logistics-news.create",
+        "source": "pricing.import-fcl-rate.review"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/logistics-news/{newsId:guid}/reprocess",
+        "scope": "dhole.pricing.logistics-news.reprocess",
+        "source": "pricing.import-fcl-rate.review"
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/logistics-news/{newsId:guid}/active",
+        "scope": "dhole.pricing.logistics-news.set-active",
+        "source": "pricing.import-fcl-rate.review"
+      }
+    ],
+    "notes": "Batch 78: ten independent specialized cost and logistics news write permissions; no workspace selectors/realtime grant changes. Auth introduction-only role/direct migration and exact source unit test; Web shared route guards including direct fetch and binary export; visual action and cross-service consumers pending. Dynamics business routes already segregated; public probes and auth lifecycle require separate review, no duplicate counting. Batch 77 Auth full CI passed (49131667423); Dynamics general CI failed (49131644474), dependency audit remains unresolved. System/Web/global 5.1.0, Pricing 2.6.0, Auth 3.34.0. Other ecosystem metadata reconciliation and coordinated staging pending; no deployment."
   }
 }
