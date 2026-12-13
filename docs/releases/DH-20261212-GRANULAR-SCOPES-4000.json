@@ -3,12 +3,12 @@
   "status": "candidate-partial-do-not-merge",
   "productionDeploymentAuthorized": false,
   "scopeCountProposal": 911,
-  "scopeCountCandidate": 896,
+  "scopeCountCandidate": 897,
   "components": [
     {
       "component": "DholeSystem",
       "previousVersion": "3.50.0",
-      "version": "6.3.0",
+      "version": "6.4.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "candidateSha": null,
       "developPullRequest": null,
@@ -17,27 +17,27 @@
     {
       "component": "DholeApiGateway",
       "previousVersion": "1.18.3",
-      "version": "2.14.28",
+      "version": "2.14.29",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "39cb58bbdd49dba3ce2cf34c16de8fb0a05f223f",
+      "candidateSha": "0fab95538b2406fa05af49e1e2c9d6a06d92dff2",
       "developPullRequest": 100,
       "status": "intermediate-only"
     },
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.49.0",
+      "version": "3.50.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "282916479befad88c1e59b802a67b5e7bc959403",
+      "candidateSha": "10ba390859805ccbacf013c2395f0050b27ad7ec",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
     {
       "component": "DholeWeb",
       "previousVersion": "3.50.0",
-      "version": "6.3.0",
+      "version": "6.4.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "51403dfd2e44e6263ff5316e445e9137e35d97ba",
+      "candidateSha": "6f44e5eb63c9567c438b17c1616b055acf3fb635",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -98,9 +98,9 @@
     {
       "component": "DholeReportsService",
       "previousVersion": "1.8.5",
-      "version": "3.0.0",
+      "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "2e7b35eb4fcb82b4b1ee83a1ffcde9a725a9bb69",
+      "candidateSha": "bf1ee333ee270db24241ef76a6685eaf5e7c8bee",
       "developPullRequest": 42,
       "status": "intermediate-only"
     },
@@ -273,7 +273,8 @@
     "Batch 90: 14 previously authenticated-only email management, source, job and document extraction endpoint capabilities. Explicit permission assignment, no automatic human baseline/legacy migration. Existing handlers and Outbox unchanged. Audit actual account, Pricing and Operations consumers before enforcing; verify actual HTTP denial/allow, grant provisioning, token refresh, realtime and staging. Four internal DataExtraction/Pricing/AI calls remain pending (distinct machine authorization and coordinated caller migration). Batch 89 push workflow runs not returned. Breaking candidate version 6.0.0; no production authorization.",
     "Batch 91: four dedicated machine-only endpoint credentials plus three independent realtime snapshot recovery gates (865/911 code candidates, 46 remaining). Pricing guards machine routes before idempotency replay; DataExtraction import and AI worker/health clients send distinct keys and disable redirects. No secret values committed or provisioned; ensure distinct high-entropy keys and protected internal transport in both environments. Realtime snapshots preserve legacy authorization and DTOs. Corrected four stale Auth CI expectations from batch 90 (Pricing edit-status and 3 retained baseline counts); new CI and authenticated staging pending. Reconciled actual candidate branch versions/SHAs for 21 ecosystem repositories and PangolinBackend; do not treat inventory metadata as deployed. No integration or production deployment authorized.",
     "Batch 92: 17 active REST routes (882/911 accumulated code candidates, 29 remaining). AI executions, queue state/search, independent maintenance operations and logistics. Existing grants migrate once from the exact previous source; retain legacy scopes for existing navigation/other consumers. No change to gRPC/event contracts, business handlers or DH components. Auth/AI/Pricing/DataExtraction/Gateway batch 91 all 21 retrieved workflows succeeded, but authenticated staging and credential provisioning are not verified. Full batch 92 CI, token refresh, UI action-level permission visibility and service consumer authorization verification remain pending. AI realtime emailjob route source exists but is not mapped by Program.cs and is excluded; no new endpoint activated.",
-    "Batch 93: nine AI catalog reads and five previously authenticated-only content analytics report reads. 896/911 accumulated code candidates, 15 remaining. AI equivalent legacy grants migrate once; reports require explicit assignment, no baseline grants. Existing report payloads and event consumption, AI mutation scopes, gRPC and DH components unchanged. Batch 92 all 11 retrieved workflows completed successfully. Token refresh, explicit report assignments, frontend action visibility, actual internal consumer authorization, protected secret provisioning from batch 91 and coordinated staging remain pending. Scope count is carried forward from prior candidate inventory; final endpoint reconciliation required."
+    "Batch 93: nine AI catalog reads and five previously authenticated-only content analytics report reads. 896/911 accumulated code candidates, 15 remaining. AI equivalent legacy grants migrate once; reports require explicit assignment, no baseline grants. Existing report payloads and event consumption, AI mutation scopes, gRPC and DH components unchanged. Batch 92 all 11 retrieved workflows completed successfully. Token refresh, explicit report assignments, frontend action visibility, actual internal consumer authorization, protected secret provisioning from batch 91 and coordinated staging remain pending. Scope count is carried forward from prior candidate inventory; final endpoint reconciliation required.",
+    "Batch 94: authenticated tabular report generation previously had no operation-specific gate. New scope requires explicit assignment. Internal service-key route unchanged pending consumer and credential audit. Candidate arithmetic 897/911 is provisional, not a reconciled endpoint inventory. Legacy manifest validationEvidence recorded 45 candidates and 294 unverified proposal routes, inconsistent with current release counter; historical values retained separately, final route-by-route reconciliation mandatory. CI, actual frontend consumer coverage, JWT renewal and staging pending."
   ],
   "granularPangolinCandidate": {
     "repository": "CustomCodeCR/PangolinBackend",
@@ -4082,5 +4083,22 @@
       }
     ],
     "notes": "Batch 93: nine AI catalog reads and five previously authenticated-only content analytics report reads. 896/911 accumulated code candidates, 15 remaining. AI equivalent legacy grants migrate once; reports require explicit assignment, no baseline grants. Existing report payloads and event consumption, AI mutation scopes, gRPC and DH components unchanged. Batch 92 all 11 retrieved workflows completed successfully. Token refresh, explicit report assignments, frontend action visibility, actual internal consumer authorization, protected secret provisioning from batch 91 and coordinated staging remain pending. Scope count is carried forward from prior candidate inventory; final endpoint reconciliation required."
+  },
+  "granularTabularReportCandidate": {
+    "addedScopes": 1,
+    "candidateCount": 897,
+    "remaining": 14,
+    "status": "candidate-ci-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "POST",
+        "route": "/api/reports/tabular/generate",
+        "scope": "dhole.reports.tabular.generate",
+        "sources": [],
+        "explicitAssignment": true
+      }
+    ],
+    "notes": "Batch 94: authenticated tabular report generation previously had no operation-specific gate. New scope requires explicit assignment. Internal service-key route unchanged pending consumer and credential audit. Candidate arithmetic 897/911 is provisional, not a reconciled endpoint inventory. Legacy manifest validationEvidence recorded 45 candidates and 294 unverified proposal routes, inconsistent with current release counter; historical values retained separately, final route-by-route reconciliation mandatory. CI, actual frontend consumer coverage, JWT renewal and staging pending."
   }
 }

@@ -1,3 +1,7 @@
+## [6.4.0] - 2026-12-13 (candidate batch 94)
+
+- Batch 94: authenticated tabular report generation previously had no operation-specific gate. New scope requires explicit assignment. Internal service-key route unchanged pending consumer and credential audit. Candidate arithmetic 897/911 is provisional, not a reconciled endpoint inventory. Legacy manifest validationEvidence recorded 45 candidates and 294 unverified proposal routes, inconsistent with current release counter; historical values retained separately, final route-by-route reconciliation mandatory. CI, actual frontend consumer coverage, JWT renewal and staging pending.
+
 ## [6.3.0] - 2026-12-13 (candidate batch 93)
 
 - Record 14 independent AI catalog and content analytics reads, 896/911 code candidates, one-time equivalent AI grant migration and explicit report assignments. Synchronize component inventory. Batch 92 retrieved CI succeeded; new CI and coordinated staging pending.
