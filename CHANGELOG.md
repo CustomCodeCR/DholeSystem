@@ -1,3 +1,7 @@
+## [5.0.0] - 2026-12-13 (breaking candidate batch 77)
+
+- Record two distinct template-based Dynamics quote OAuth roles and Auth cumulative migration test correction. Track 682/911 candidate endpoints; synchronize System and Web version with the breaking Dynamics contract. External role provisioning, dependency audit, CI and staging remain pending; no production deployment.
+
 ## [4.1.0] - 2026-12-13 (candidate batch 76)
 
 - Record eight Dynamics administrative write scopes, Auth grant migration, Web client guards and 680/911 candidate endpoints. Advance ecosystem and System candidate to 4.1.0; reconcile releaseComponents against develop. Other component ecosystem metadata, full CI and staging remain pending. No production deployment.

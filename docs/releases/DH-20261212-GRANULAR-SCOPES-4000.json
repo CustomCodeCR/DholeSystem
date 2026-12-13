@@ -8,7 +8,7 @@
     {
       "component": "DholeSystem",
       "previousVersion": "3.50.0",
-      "version": "4.1.0",
+      "version": "5.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "candidateSha": null,
       "developPullRequest": null,
@@ -26,18 +26,18 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.33.0",
+      "version": "3.33.1",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "cb5b763bd70341f07c8af28172121dbccaa878a7",
+      "candidateSha": "e79c8ae52cdb9565851dbaa3accf886546449e46",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
     {
       "component": "DholeWeb",
       "previousVersion": "3.50.0",
-      "version": "4.1.0",
+      "version": "5.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "cf518ec1017a4d05a31c5d8485fed64b920272c1",
+      "candidateSha": "6285cda3f8a841e3fe7db3a6758b84ef1d2e6d73",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -134,9 +134,9 @@
     {
       "component": "DholeDynamicsConnectorService",
       "previousVersion": "1.5.2",
-      "version": "4.1.0",
+      "version": "5.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "1fb2b55aae28c23a67a40d75ec8eb577341228a7",
+      "candidateSha": "192e8ca5f083e64b113451e75782dbc9897742e1",
       "developPullRequest": 38,
       "status": "intermediate-only"
     },
@@ -2285,5 +2285,25 @@
       }
     ],
     "notes": "Batch 76: exact elevated admin endpoint scopes with migration only from existing dynamics.security.admin grants, retained standalone SecurityAdmin boundary, rate limit and CSRF. Special CRUD key issuance also checks quote-total-grants.create before creating key. Shared DholeWeb client route guards and prebuild test; individual visual actions, Gateway proxy and Auth migration must be verified in staging. Global candidate 4.1.0; unchanged components retain their individual versions and their ecosystem metadata requires reconciliation before final release. No deployment."
+  },
+  "granularDynamicsTemplateQuoteCandidate": {
+    "addedScopes": 2,
+    "candidateCount": 682,
+    "remaining": 229,
+    "status": "candidate-ci-oauth-provisioning-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "POST",
+        "route": "/api/v1/dhole/quotes",
+        "scope": "dhole.dynamics.m2m.dhole-quotes.submit"
+      },
+      {
+        "method": "GET",
+        "route": "/api/v1/dhole/quotes/links/{rateId:guid}",
+        "scope": "dhole.dynamics.m2m.dhole-quotes.view-link"
+      }
+    ],
+    "notes": "Batch 77: two independent template-based quote machine policies; twenty M2M roles total. DholeDynamicsClient already calls these routes; external OAuth role provisioning required. Auth test correction includes exactly two batch 72 Pricing comparison read scopes in existing cumulative role/direct-grant assertions, preserving revocation tests; no new human scopes. Dynamics 5.0.0 breaking candidate, Web/System/global synchronized to 5.0.0. Vue I18n audit blocker not fixed: registry and lockfile resolution unavailable; do not bypass audit. Other components require ecosystem metadata reconciliation and coordinated staging; no deployment."
   }
 }
