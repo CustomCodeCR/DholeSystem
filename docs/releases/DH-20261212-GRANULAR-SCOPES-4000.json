@@ -3,12 +3,12 @@
   "status": "candidate-partial-do-not-merge",
   "productionDeploymentAuthorized": false,
   "scopeCountProposal": 911,
-  "scopeCountCandidate": 168,
+  "scopeCountCandidate": 720,
   "components": [
     {
       "component": "DholeSystem",
       "previousVersion": "3.50.0",
-      "version": "5.1.0",
+      "version": "5.2.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "candidateSha": null,
       "developPullRequest": null,
@@ -26,18 +26,18 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.34.0",
+      "version": "3.35.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "b6c9ff054b54714b94a4b9e342b68de5b0c0ec44",
+      "candidateSha": "69fc0b0115e5ea090ea1f326c930dde72d3bba1c",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
     {
       "component": "DholeWeb",
       "previousVersion": "3.50.0",
-      "version": "5.1.0",
+      "version": "5.2.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "38b839f0c96e97af82dbbd20dc06e09c877cb255",
+      "candidateSha": "d58cd7bcf884eb5de6dab1070938ade9c5463daf",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -71,9 +71,9 @@
     {
       "component": "DholePricingService",
       "previousVersion": "1.40.1",
-      "version": "2.6.0",
+      "version": "2.7.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "d71173fec255bffbfbdf2179445a9f8884c7e6a6",
+      "candidateSha": "c92fa1acbb9f03ca0bb5f0baa988561e6fa8f4ba",
       "developPullRequest": 476,
       "status": "intermediate-only"
     },
@@ -2375,5 +2375,183 @@
       }
     ],
     "notes": "Batch 78: ten independent specialized cost and logistics news write permissions; no workspace selectors/realtime grant changes. Auth introduction-only role/direct migration and exact source unit test; Web shared route guards including direct fetch and binary export; visual action and cross-service consumers pending. Dynamics business routes already segregated; public probes and auth lifecycle require separate review, no duplicate counting. Batch 77 Auth full CI passed (49131667423); Dynamics general CI failed (49131644474), dependency audit remains unresolved. System/Web/global 5.1.0, Pricing 2.6.0, Auth 3.34.0. Other ecosystem metadata reconciliation and coordinated staging pending; no deployment."
+  },
+  "granularPricingCatalogTariffCandidate": {
+    "addedScopes": 28,
+    "candidateCount": 720,
+    "remaining": 191,
+    "status": "candidate-ci-grant-migration-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "GET",
+        "route": "/api/pricing/costs",
+        "scope": "dhole.pricing.costs.view",
+        "source": "pricing.cost.view"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/costs/realtime-access",
+        "scope": "dhole.pricing.costs.realtime-access",
+        "source": "pricing.workspace.access"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/costs/select",
+        "scope": "dhole.pricing.costs.select",
+        "source": "pricing.workspace.access"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/costs/wizard-bundle",
+        "scope": "dhole.pricing.costs.view-wizard-bundle",
+        "source": "pricing.workspace.access"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/costs",
+        "scope": "dhole.pricing.costs.create",
+        "source": "pricing.cost.create"
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/costs/{costId:guid}",
+        "scope": "dhole.pricing.costs.edit",
+        "source": "pricing.cost.update"
+      },
+      {
+        "method": "PATCH",
+        "route": "/api/pricing/costs/{costId:guid}/active",
+        "scope": "dhole.pricing.costs.set-active",
+        "source": "pricing.cost.set-active"
+      },
+      {
+        "method": "DELETE",
+        "route": "/api/pricing/costs/{costId:guid}",
+        "scope": "dhole.pricing.costs.delete",
+        "source": "pricing.cost.delete"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/logistics-news",
+        "scope": "dhole.pricing.logistics-news.view",
+        "source": "pricing.workspace.access"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/logistics-news/{newsId:guid}/impacts",
+        "scope": "dhole.pricing.logistics-news.view-impacts",
+        "source": "pricing.workspace.access"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/carrier-free-day-rules",
+        "scope": "dhole.pricing.carrier-free-day-rules.view",
+        "source": "pricing.rate-term.view"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/carrier-free-day-rules/resolve/{carrierId:guid}",
+        "scope": "dhole.pricing.carrier-free-day-rules.resolve",
+        "source": "pricing.rate-term.select"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/carrier-free-day-rules",
+        "scope": "dhole.pricing.carrier-free-day-rules.create",
+        "source": "pricing.rate-term.create"
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/carrier-free-day-rules/{id:guid}",
+        "scope": "dhole.pricing.carrier-free-day-rules.edit",
+        "source": "pricing.rate-term.update"
+      },
+      {
+        "method": "DELETE",
+        "route": "/api/pricing/carrier-free-day-rules/{id:guid}",
+        "scope": "dhole.pricing.carrier-free-day-rules.delete",
+        "source": "pricing.rate-term.delete"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rate-term-blocks",
+        "scope": "dhole.pricing.rate-term-blocks.view",
+        "source": "pricing.rate-term.view"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rate-term-blocks/resolve",
+        "scope": "dhole.pricing.rate-term-blocks.resolve",
+        "source": "pricing.rate-term.select"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rate-term-blocks",
+        "scope": "dhole.pricing.rate-term-blocks.create",
+        "source": "pricing.rate-term.create"
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/rate-term-blocks/{id:guid}",
+        "scope": "dhole.pricing.rate-term-blocks.edit",
+        "source": "pricing.rate-term.update"
+      },
+      {
+        "method": "DELETE",
+        "route": "/api/pricing/rate-term-blocks/{id:guid}",
+        "scope": "dhole.pricing.rate-term-blocks.delete",
+        "source": "pricing.rate-term.delete"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/commercial-terms/resolve",
+        "scope": "dhole.pricing.commercial-terms.resolve",
+        "source": "pricing.workspace.access"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/ftl-tariffs",
+        "scope": "dhole.pricing.ftl-tariffs.view",
+        "source": "pricing.workspace.access"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/ftl-tariffs/resolve",
+        "scope": "dhole.pricing.ftl-tariffs.resolve",
+        "source": "pricing.workspace.access"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/ftl-tariffs",
+        "scope": "dhole.pricing.ftl-tariffs.create",
+        "source": "pricing.cost.create"
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/ftl-tariffs/{id:guid}",
+        "scope": "dhole.pricing.ftl-tariffs.edit",
+        "source": "pricing.cost.update"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/ftl-tariffs/import",
+        "scope": "dhole.pricing.ftl-tariffs.import",
+        "source": "pricing.cost.update"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/ftl-tariffs/seed-defaults",
+        "scope": "dhole.pricing.ftl-tariffs.seed-defaults",
+        "source": "pricing.cost.update"
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/ftl-tariffs/batch",
+        "scope": "dhole.pricing.ftl-tariffs.edit-batch",
+        "source": "pricing.cost.update"
+      }
+    ],
+    "notes": "Batch 79: exact authorization in Pricing, Auth source migration, Web route guards. Candidate counts based on previous reported 692; 28 new endpoint policies verified in commit diffs. CI, cross-service callers, realtime end-to-end, visual action guards, dependency audit and global metadata reconciliation pending; no deployment."
   }
 }

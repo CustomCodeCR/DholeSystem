@@ -1,3 +1,7 @@
+## [5.2.0] - 2026-12-13 (candidate batch 79)
+
+- Record 28 additional Pricing endpoint policies, Auth migration, Web guards and candidate component versions. Track 720/911 candidate endpoints; CI and staging pending, no production deployment.
+
 ## [5.1.0] - 2026-12-13 (candidate batch 78)
 
 - Track ten specialized Pricing cost and logistics-news scopes, Auth migration and shared Web guards. Record 692/911 candidate endpoints and prior Auth CI recovery. Dependency audit and coordinated staging pending; no production deployment.
