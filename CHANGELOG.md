@@ -1,3 +1,7 @@
+## [7.0.8] - 2026-12-13 (partial reconciliation candidate)
+
+- Record Agent 2.4.1 master safeguard reconciliation and Gateway 2.14.36/Web 7.0.8 registry synchronization. Retain incomplete release status; CI and authenticated staging pending. Operator confirmed credential source files; container injection not yet proven. Pangolin excluded.
+
 ## [7.0.7] - 2026-12-13 (candidate CI/security correction)
 
 - Coordinate Web credential refresh regression, Dynamics admin Vue I18n dependency security correction and Gateway component registry. Preserve CI audit gates and all scope/ACL/realtime policies. Original 911-row reconciliation, current-head CI, machine credentials and authenticated staging pending.
