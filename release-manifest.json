@@ -70,7 +70,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "a48023138b305539fdcb618a8f368ae62bada737",
+      "candidateSha": "97f8151ba7856a9c1687df94a8162f8c62c197b1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "a48023138b305539fdcb618a8f368ae62bada737"
+      "developCandidateSha": "97f8151ba7856a9c1687df94a8162f8c62c197b1"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "669fa172c534ef68fd8dfeb45a6351afe21a6c68",
+      "candidateSha": "112019decc6d860f3e26baf7202aba466fa95f52",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "669fa172c534ef68fd8dfeb45a6351afe21a6c68"
+      "developCandidateSha": "112019decc6d860f3e26baf7202aba466fa95f52"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -286,7 +286,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "04ed31c61ebe69498d9f7d94d5dec8f404f38f5c",
+      "candidateSha": "37f1b150a1583def1f838c435874852fdf34a257",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -299,7 +299,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 47,
-      "developCandidateSha": "04ed31c61ebe69498d9f7d94d5dec8f404f38f5c"
+      "developCandidateSha": "37f1b150a1583def1f838c435874852fdf34a257"
     },
     {
       "repository": "CustomCodeCR/DholeContentService",
@@ -534,7 +534,9 @@
     "Dedicated Gateway authorization test project added to solution; prior legacy test project remains outside solution.",
     "Notification recipient-owned inbox and hub require a baseline grant for existing and future authenticated users across systems; keep current owner restrictions.",
     "Access credentials email needs separate Auth/service identity migration; audit technical message creation callers before rollout.",
-    "Message list/history DTOs still contain full fields; distinct detail endpoint is enforced but field-level data minimization remains separate."
+    "Message list/history DTOs still contain full fields; distinct detail endpoint is enforced but field-level data minimization remains separate.",
+    "Inbox owner-only scopes require Auth catalog/backfill before enforcement, token renewal and Galago/Pangolin client verification; staging not executed.",
+    "Hub ticket, negotiation, connection and subscription authorization remain separate; no transport changes in batch 15."
   ],
   "validationEvidence": {
     "status": "partial",
@@ -53677,6 +53679,15 @@
       "Notification recipient-owned inbox and hub require a baseline grant for existing and future authenticated users across systems; keep current owner restrictions.",
       "Access credentials email needs separate Auth/service identity migration; audit technical message creation callers before rollout.",
       "Message list/history DTOs still contain full fields; distinct detail endpoint is enforced but field-level data minimization remains separate."
+    ]
+  },
+  "granularNotificationInboxScopeCandidate": {
+    "scopeCountCandidate": 135,
+    "addedScopes": 4,
+    "notificationsPullRequest": 47,
+    "pending": [
+      "Inbox owner-only scopes require Auth catalog/backfill before enforcement, token renewal and Galago/Pangolin client verification; staging not executed.",
+      "Hub ticket, negotiation, connection and subscription authorization remain separate; no transport changes in batch 15."
     ]
   }
 }

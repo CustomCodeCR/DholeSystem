@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Coordinate four owner-only personal notification inbox scopes with one-time direct grants and initial new-account provisioning, 135 of 911 candidates; preserve current hub transport pending separate review.
+
 - Coordinate six notification administrative message/history scopes, 131 of 911 candidates; preserve inbox owner access and credential delivery pending separate migration and authenticated staging.
 
 - Coordinate two independent Operations realtime edge scopes with Auth and Web, 125 of 911 candidates; retain owner ACL and ticket redemption, record dedicated authorization CI and remaining Notifications/owner work.
