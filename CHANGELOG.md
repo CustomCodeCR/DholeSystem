@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (candidate batch 62 test correction)
+
+- Batch 62 second CI correction: Auth 3.21.1 candidate compilation failed in new unit test because ConfigEndpointGrants is internal (CS0117). Corrected test via reflection in 3.21.2; final CI pending. Gateway synchronized to 2.14.19. No additional endpoints counted.
+
 ## [4.0.0] - 2026-12-13 (candidate batch 62 validation)
 
 - Batch 62 validation correction: Operations build/test 49118733100 and version policy 49118733085 passed. Auth 3.21.0 CI failed on missing catalog separator (CS1003); corrected in 3.21.1, final CI pending. Gateway synchronized to 2.14.18. No deploy or merge; 486 endpoint candidates unchanged.
