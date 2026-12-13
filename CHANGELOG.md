@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 72)
+
+- Track four independent rate comparison scopes, Auth migration and Web guards; preserve the additional FCL import authorization. CI, staging and version reconciliation pending.
+
 ## [4.0.0] - 2026-12-13 (unpublished candidate batch 71)
 
 - Track nine independent Market Benchmark and Auto Pricing endpoint scopes, Auth migration and Web guards. CI, staging and candidate version reconciliation pending.

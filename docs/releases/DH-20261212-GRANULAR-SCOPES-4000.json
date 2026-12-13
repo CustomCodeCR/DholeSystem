@@ -26,9 +26,9 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.30.0",
+      "version": "3.31.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "8761b62072dc245fc314f7864260c4e65547aedc",
+      "candidateSha": "35dff0b72a6d79032befe3ee288fd890be783848",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,7 +37,7 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "9935c35f6b04d1f4d60d1a73c298c3a7a9b6c564",
+      "candidateSha": "e015c1097e523bbacc1b43b29a28c0c88cf69d3d",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -71,9 +71,9 @@
     {
       "component": "DholePricingService",
       "previousVersion": "1.40.1",
-      "version": "2.4.0",
+      "version": "2.5.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "1a3e5c686467506c650f315b7c7b08262d9c952b",
+      "candidateSha": "92624522a8eae31c935dd15abbef5b772cd354f0",
       "developPullRequest": 476,
       "status": "intermediate-only"
     },
@@ -1976,5 +1976,44 @@
       }
     ],
     "notes": "Batch 71: nine exact Market Benchmark and Auto Pricing route scopes; candidate count 637/911, 274 remaining based on batch 70 reported count 628. Existing scope grants migrated at introduction only. Existing REST/business handlers unchanged; Web shared guards and distinct coverage/recalculate checks added. Auth 3.30.0 and Pricing 2.4.0; Web/System retain unpublished 4.0.0, version reconciliation pending. CI, independent-only UI flows, revocation, realtime and coordinated staging pending; no promotion authorized."
+  },
+  "granularPricingComparisonCandidate": {
+    "addedScopes": 4,
+    "candidateCount": 641,
+    "remaining": 270,
+    "status": "candidate-ci-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateComparisonEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/rate-comparisons",
+        "scope": "dhole.pricing.rate-comparisons.view",
+        "source": "pricing.rate.view"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateComparisonEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/rate-comparisons/{id:guid}",
+        "scope": "dhole.pricing.rate-comparisons.view-detail",
+        "source": "pricing.rate.view"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateComparisonEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rate-comparisons/{id:guid}/create-rate",
+        "scope": "dhole.pricing.rate-comparisons.create-rate",
+        "source": "pricing.rate.create",
+        "additionalRequiredScope": "pricing.import-fcl-rate.create-as-rate"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateComparisonEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rate-comparisons/{id:guid}/dismiss",
+        "scope": "dhole.pricing.rate-comparisons.dismiss",
+        "source": "pricing.rate.update"
+      }
+    ],
+    "notes": "Batch 72: four exact comparison endpoint scopes, introduction-only role/direct grant migration; preserve extra FCL conversion scope, idempotency, state, approval flags and transaction. Web endpoint guard, detail route and buttons updated. Pricing 2.5.0 and Auth 3.31.0; Web/System retain unpublished 4.0.0 pending version reconciliation. CI, real HTTP revocation, realtime, and staging pending. No promotion authorized."
   }
 }
