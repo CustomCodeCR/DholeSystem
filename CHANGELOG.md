@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (batch 59 validation follow-up)
+
+- Batch 59 follow-up: PangolinBackend 1.3.2, bundled Vue frontend 1.1.0 (previously 1.0.0); separate archived/detail views no longer require the active-list scope. Initial batch 59 .NET/HTTP CI 49116294163 passed; frontend build at 1.3.1 passed in 49116379790. Latest candidate CI and coordinated staging pending; no promotion. Scope counts unchanged (423/911).
+
 ## [4.0.0] - 2026-12-13 (candidate batch 59)
 
 - Batch 59: 13 additional Pangolin administrative endpoint gates (four users and nine official quote routes); 423/911 code candidates, 488 remaining, previously confirmed count 168 unchanged. Existing role grants seeded idempotently; existing explicit Dhole authorization remains mandatory. Restricted administrators cannot create/promote or modify administrator accounts, and archived purge requires both alias and canonical purge scopes. Existing user and quote Vue controls use additive capability flags. Batch 58 isolated CI run 49115757999 passed. PangolinBackend 1.3.1 candidate includes frontend build CI and extended HTTP fixture tests; current CI and real-route, migration-owner/runtime grants, full frontend, realtime and staging verification pending. No promotion authorized. Global 4.0.0 remains unpublished release candidate; individual manifest reconciliation pending.
