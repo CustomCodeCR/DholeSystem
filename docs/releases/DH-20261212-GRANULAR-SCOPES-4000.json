@@ -134,9 +134,9 @@
     {
       "component": "DholeDynamicsConnectorService",
       "previousVersion": "1.5.2",
-      "version": "2.2.0",
+      "version": "3.0.0",
       "candidateBranch": null,
-      "candidateSha": "ef4308383099d1ddc62538aaa746c72a36388a90",
+      "candidateSha": "d71b62b81ea4e6c27873efdefd8d438ced0d8944",
       "developPullRequest": null,
       "status": "unchanged"
     },
@@ -2015,5 +2015,124 @@
       }
     ],
     "notes": "Batch 72: four exact comparison endpoint scopes, introduction-only role/direct grant migration; preserve extra FCL conversion scope, idempotency, state, approval flags and transaction. Web endpoint guard, detail route and buttons updated. Pricing 2.5.0 and Auth 3.31.0; Web/System retain unpublished 4.0.0 pending version reconciliation. CI, real HTTP revocation, realtime, and staging pending. No promotion authorized."
+  },
+  "granularDynamicsMachineCandidate": {
+    "addedScopes": 18,
+    "candidateCount": 659,
+    "remaining": 252,
+    "status": "candidate-ci-oauth-provisioning-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "rolesAreHumanScopes": false,
+    "routes": [
+      {
+        "method": "POST",
+        "route": "/api/v1/quotes",
+        "scope": "dhole.dynamics.m2m.quotes.create",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "GET",
+        "route": "/api/v1/quotes/links/{dholeRateId:guid}",
+        "scope": "dhole.dynamics.m2m.quotes.view-link",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "GET",
+        "route": "/api/v1/quotes/{id:guid}",
+        "scope": "dhole.dynamics.m2m.quotes.view",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "POST",
+        "route": "/api/dynamics/quotes",
+        "scope": "dhole.dynamics.m2m.legacy-quotes.create",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "GET",
+        "route": "/api/dynamics/quotes/links/{dholeRateId:guid}",
+        "scope": "dhole.dynamics.m2m.legacy-quotes.view-link",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "GET",
+        "route": "/api/dynamics/quotes/{id:guid}",
+        "scope": "dhole.dynamics.m2m.legacy-quotes.view",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "GET",
+        "route": "/api/v1/records/{entity}/{id:guid}",
+        "scope": "dhole.dynamics.m2m.records.view-detail",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "POST",
+        "route": "/api/v1/records/{entity}/by-key",
+        "scope": "dhole.dynamics.m2m.records.view-by-key",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "POST",
+        "route": "/api/v1/records/{entity}/search",
+        "scope": "dhole.dynamics.m2m.records.search",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "POST",
+        "route": "/api/v1/saved-queries/{name}/execute",
+        "scope": "dhole.dynamics.m2m.saved-queries.execute",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "POST",
+        "route": "/api/v1/records/{entity}",
+        "scope": "dhole.dynamics.m2m.records.create",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "PATCH",
+        "route": "/api/v1/records/{entity}/{id:guid}",
+        "scope": "dhole.dynamics.m2m.records.edit",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "DELETE",
+        "route": "/api/v1/records/{entity}/{id:guid}",
+        "scope": "dhole.dynamics.m2m.records.delete",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "PUT",
+        "route": "/api/v1/records/{entity}/by-key",
+        "scope": "dhole.dynamics.m2m.records.upsert",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "POST",
+        "route": "/api/v1/records/batch",
+        "scope": "dhole.dynamics.m2m.records.batch",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "GET",
+        "route": "/api/v1/write-operations/{id:guid}",
+        "scope": "dhole.dynamics.m2m.write-operations.view-own",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "GET",
+        "route": "/api/v1/sync/{entity}/changes",
+        "scope": "dhole.dynamics.m2m.sync.view-changes",
+        "identity": "external OAuth application role (MachineBearer)"
+      },
+      {
+        "method": "POST",
+        "route": "/api/v1/templates/{name}/execute",
+        "scope": "dhole.dynamics.m2m.templates.execute",
+        "identity": "external OAuth application role (MachineBearer)"
+      }
+    ],
+    "notes": "Batch 73: 18 independent bearer M2M route roles including three active compatibility aliases; existing M2M scheme, resource/operation/field grants, quotas and business checks retained. External OAuth application-role provisioning and real consumer inventory are required before staging. No human DholeAuth grants or API-key changes. Dynamics 3.0.0 breaking candidate (previous 2.3.0); System/global retain unpublished 4.0.0 pending reconciliation. Existing dependency audit and coordinated staging remain blockers; no promotion authorized."
   }
 }
