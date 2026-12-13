@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-12 (candidate batch 54)
+
+- Record 25 distinct Dynamics administration endpoint scopes; 328 of 911 candidate endpoints covered. Synchronize candidate refs; staging and CI pending.
+
 ## [4.0.0] - 2026-12-12 (candidate batch 53)
 
 - Record 22 unique Agent runtime administration endpoint scopes; 303 of 911 candidate endpoints covered. Six retain legacy secondary prerequisites. Synchronize candidate versions and refs; CI and staging pending.

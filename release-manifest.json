@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.8",
+      "version": "2.14.9",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "20f3699468fbb1c6455574a484b3ec86630764a1",
+      "candidateSha": "9a9acc34ab39c42062061a65058ac4a1b73ba807",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,18 +59,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "20f3699468fbb1c6455574a484b3ec86630764a1"
+      "developCandidateSha": "9a9acc34ab39c42062061a65058ac4a1b73ba807"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.15.0",
+      "version": "3.16.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "930f827003929e6e56433ae82c5b9c76835e519f",
+      "candidateSha": "36600993066069c43895ce406b864b9b330341db",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "930f827003929e6e56433ae82c5b9c76835e519f"
+      "developCandidateSha": "36600993066069c43895ce406b864b9b330341db"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "d169e5a1befb5b65c30e44b9c31097e22ae421fe",
+      "candidateSha": "aeb8cf275c1af1eab19cc4bc5c9248ea5d988ed1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "d169e5a1befb5b65c30e44b9c31097e22ae421fe"
+      "developCandidateSha": "aeb8cf275c1af1eab19cc4bc5c9248ea5d988ed1"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -352,13 +352,13 @@
     {
       "repository": "CustomCodeCR/DholeDynamicsConnectorService",
       "component": "DholeDynamicsConnectorService",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "previousVersion": "1.5.2",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "0c2a652625a1d7e8a3c79685cb26df934dffeb05",
+      "candidateSha": "a92f0134218d03ac3538a3af9ec83f7007ea5ed2",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -371,7 +371,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 38,
-      "developCandidateSha": "0c2a652625a1d7e8a3c79685cb26df934dffeb05"
+      "developCandidateSha": "a92f0134218d03ac3538a3af9ec83f7007ea5ed2"
     },
     {
       "repository": "CustomCodeCR/DholeCRMService",
@@ -54087,5 +54087,41 @@
     "status": "candidate-ci-staging-pending",
     "productionDeploymentAuthorized": false,
     "notes": "22 distinct endpoint scopes; six retain secondary legacy requirements to avoid privilege expansion. Signed viewer transport and action-level domain safety preserved. Web guards and grant migration; runtime command subtypes share one endpoint. Full consumer, HTTP, UI and realtime validation remains pending. Web/System version reconciliation pending."
+  },
+  "granularDynamicsAdminCandidate": {
+    "addedScopes": 25,
+    "scopes": [
+      "dhole.dynamics.connections.view",
+      "dhole.dynamics.connections.upsert",
+      "dhole.dynamics.connections.rotate-secret",
+      "dhole.dynamics.connections.test",
+      "dhole.dynamics.legacy-connections.view",
+      "dhole.dynamics.legacy-connections.upsert",
+      "dhole.dynamics.legacy-connections.rotate-secret",
+      "dhole.dynamics.clients.view",
+      "dhole.dynamics.clients.register",
+      "dhole.dynamics.grants.view",
+      "dhole.dynamics.grants.upsert",
+      "dhole.dynamics.console.view-overview",
+      "dhole.dynamics.console.view-jobs",
+      "dhole.dynamics.console.view-audit",
+      "dhole.dynamics.console.view-observations",
+      "dhole.dynamics.console.view-schedules",
+      "dhole.dynamics.console.view-diagnostics",
+      "dhole.dynamics.records.search",
+      "dhole.dynamics.records.view-detail",
+      "dhole.dynamics.records.create",
+      "dhole.dynamics.records.edit",
+      "dhole.dynamics.records.delete",
+      "dhole.dynamics.event-automations.view",
+      "dhole.dynamics.event-automations.upsert",
+      "dhole.dynamics.event-automations.view-pricing-fields"
+    ],
+    "implementedEndpointCandidates": 328,
+    "confirmedEndpointCandidates": 168,
+    "remainingEndpointCandidates": 583,
+    "status": "candidate-ci-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "notes": "25 endpoint policies including 3 compatibility routes. Dhole bearer requires unique scope; legacy OIDC role scheme and SuperUsuario exception preserved. Existing grants migrated once. M2M untouched. Some Web legacy prerequisites for metadata and security screens remain. Complete staging, realtime, UI and external consumer validation pending."
   }
 }
