@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.0",
+      "version": "2.14.1",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "07c9382acc3fcb98ace7050956611745828d2a2e",
+      "candidateSha": "a4053709dd5897548ec3921f3362162760e1fcfa",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,7 +59,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "07c9382acc3fcb98ace7050956611745828d2a2e"
+      "developCandidateSha": "a4053709dd5897548ec3921f3362162760e1fcfa"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
@@ -424,13 +424,13 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "previousVersion": "0.12.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "900eb2febcea278ea73b611a91ba0ea2eeb1f56d",
+      "candidateSha": "0e9a084da0e91321b84c630a75d6d045c03720aa",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -443,7 +443,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 20,
-      "developCandidateSha": "900eb2febcea278ea73b611a91ba0ea2eeb1f56d"
+      "developCandidateSha": "0e9a084da0e91321b84c630a75d6d045c03720aa"
     },
     {
       "repository": "CustomCodeCR/GalagoWeb",
@@ -550,7 +550,8 @@
     "Batch 39: Storage route inventory dedicated machine JWT with conflicting subject rejection and explicit endpoint authentication; 194 of 911 endpoint candidates implemented, 717 pending, nine separately tracked technical permissions pending caller migration, 168 confirmed in manifest. Batch 38 Gateway CI completed successfully; Reports version, build/tests and CI passed, staging workflow last observed in progress. Coordinated authenticated staging not verified. Storage and Gateway current CI pending; no human-role grant; unmigrated catalogs retain legacy technical scope. Generic anonymous-capable file contracts and protected Operations document ACLs unchanged.",
     "Batch 44: AI master and develop diverge (20 master-only and 172 develop-only commits); reconcile and preserve production changes before promotion. AI/Gateway candidate CI and coordinated authenticated staging remain pending.",
     "Batch 45: Agent master and develop diverge (2 master-only and 743 develop-only commits); reconcile master-only deployment and version changes before promotion. Agent/Gateway candidate CI and coordinated authenticated staging remain pending.",
-    "Grouped batches 46–47: Dynamics master has three exclusive commits (including quote total endpoint/test changes), develop has 348; Analytics has one master-only and five develop-only commits. Reconcile before promotion. Six Analytics catalog scopes require Auth role/direct grant migration, authenticated staging, UI consumer audit and realtime regression validation. Runtime-only production remains unchanged. All four candidate CI checks pending."
+    "Grouped batches 46–47: Dynamics master has three exclusive commits (including quote total endpoint/test changes), develop has 348; Analytics has one master-only and five develop-only commits. Reconcile before promotion. Six Analytics catalog scopes require Auth role/direct grant migration, authenticated staging, UI consumer audit and realtime regression validation. Runtime-only production remains unchanged. All four candidate CI checks pending.",
+    "Analytics 1.0.0 initial CI build and 29 unit tests passed, but integration smoke used old JWT scopes. Updated smoke and added cross-scope denial assertions in 1.0.1. Current Analytics and Gateway 2.14.1 CI pending; no merge."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -53893,6 +53894,14 @@
     "analyticsPullRequest": 20,
     "authPullRequest": 128,
     "status": "candidate-ci-staging-pending",
-    "productionDeploymentAuthorized": false
+    "productionDeploymentAuthorized": false,
+    "integrationSmoke": {
+      "previousVersion": "1.0.0",
+      "previousRun": 49059725001,
+      "previousBuildAndUnitTests": "passed:29",
+      "previousIntegration": "failed: smoke used legacy JWT scopes",
+      "correctedVersion": "1.0.1",
+      "status": "rerun-pending"
+    }
   }
 }
