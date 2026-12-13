@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Grouped batches 46–47: register Dynamics 2.0.0, Analytics 1.0.0, Auth 3.9.0 and Gateway 2.14.0; seven independent scopes, role/direct grant migration and master reconciliation gates. No coordinated staging or production deployment.
+
 - Batch 45: register Agent 2.0.0 and Gateway 2.13.0 dedicated machine route inventory capability with canonical agents route key; record Agent branch divergence and require reconciliation before promotion. Preserve existing agent and realtime contracts.
 
 - Batch 44: register AI 2.0.0 and Gateway 2.12.0 dedicated machine route inventory capability; record AI branch divergence and require reconciliation before promotion. Preserve existing AI and realtime contracts.
