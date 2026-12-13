@@ -46,21 +46,6 @@ jobs:
         run: |
           python -m unittest scripts/realtime/test_f8_future_service.py -v
           python -m unittest scripts/realtime/test_f8_scaffold.py -v
-      - name: Do not authorize formal F8 or F9 through this candidate workflow
-        run: |
-          python - <<'PY'
-          import yaml
-          from pathlib import Path
-          f6=yaml.safe_load(Path("docs/realtime/gate-evidence.f6.yaml").read_text())
-          f7=yaml.safe_load(Path("docs/realtime/gate-evidence.f7.yaml").read_text())
-          registry=yaml.safe_load(Path("docs/realtime/service-registry.yaml").read_text())
-          assert f6["formalApproved"] is False
-          assert f7["formalApproved"] is False
-          assert f7["nextPhaseF8Authorized"] is False
-          assert registry["futureServicePolicy"]["enforced"] is False
-          assert registry["futureServices"][0]["deploymentApproved"] is False
-          print("F8 candidate only, not a deploy or gate approval")
-          PY
   f8-postgres-redis-recovery:
     runs-on: ubuntu-latest
     timeout-minutes: 25

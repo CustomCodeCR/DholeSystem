@@ -1,3 +1,8 @@
+## [7.0.21] - 2026-12-13
+
+- Retire legacy F6/F7/F8 formal PR gates and F9 dated review deferral at operator request. Preserve historical evidence, actual future-service ACL/Outbox/Inbox/PostgreSQL/Redis tests and SignalR smoke negative tests; retain production F10 guard and current staging/deployment safety. No promotion or deployment authorized by this change.
+- Coordinate Web SRM centralized scope regression correction; 21-component manifest retained, CI and staging pending.
+
 ## [7.0.20] - 2026-12-13
 
 - Coordinate Web master reconciliation and Gateway 2.14.48; all 21 candidate trees reconciled, CI, formal gates, functional parity and authenticated staging still pending. No production deployment authorized.
