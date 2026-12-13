@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (candidate batch 60)
+
+- Batch 60: nine additional Pangolin administrative route gates and three separate action capabilities for WebP apply and news/comment publication. 432/911 endpoint candidates implemented, 479 remaining; three additional action scopes tracked separately (45 total Pangolin codes across 42 endpoints and three action permissions). Previously confirmed global count 168 unchanged. Binary upload additionally needs media.create; social publishing requires site draft and publish scopes. Existing public routes, config flags, storage checks and SignalR notifications preserved. PostgreSQL publication row locks added. Backend 1.4.0 CI 49116977085 passed; batch 59 latest CI 49116472837 passed. Backend 1.4.1 exposes effective self scopes and bundled Vue frontend 1.2.0 gates CMS actions; current CI pending. Owner migration/runtime grants, all real route tests, independent editor view access, permissions administration, realtime recovery and coordinated staging remain blockers. No promotion authorized. Global release 4.0.0 remains unpublished and component reconciliation pending.
+
 ## [4.0.0] - 2026-12-13 (batch 59 validation follow-up)
 
 - Batch 59 follow-up: PangolinBackend 1.3.2, bundled Vue frontend 1.1.0 (previously 1.0.0); separate archived/detail views no longer require the active-list scope. Initial batch 59 .NET/HTTP CI 49116294163 passed; frontend build at 1.3.1 passed in 49116379790. Latest candidate CI and coordinated staging pending; no promotion. Scope counts unchanged (423/911).
