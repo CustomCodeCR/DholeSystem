@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Batch 30: track Auth 3.5.0 and DholeWeb candidate for independently scoped user realtime access and cross-user ACL; keep coordinated CI/staging and production authorization gates.
+
 - Track Auth 3.4.0 and DholeWeb granular database maintenance/recovery permissions (batch 29); retain system role restrictions and destructive-operation safety checks.
 
 - Track Auth 3.3.0 and DholeWeb Operations directory scopes (batch 28), with independent audit actor grants and team projection migration.
