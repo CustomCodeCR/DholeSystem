@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 67)
+
+- Record five protected document endpoint scopes across Storage and Operations, Auth catalog and grant migration, and shared Web guards. Candidate CI, cross-service regression tests, staging and Web/System version reconciliation remain mandatory before integration.
+
 ## [4.0.0] - 2026-12-13 (candidate batch 66 validation)
 
 - Batch 66 validation: Operations full build/test 49121682639 and version policy 49121682642 passed. Auth 3.25.0 build/test candidate passed but full CI 49121760291 failed exact cumulative SRM team-grant test expectations. Auth 3.25.1 updates expected explicit grant sets including reseed; version policy 49121979895 passed, full CI 49121979939 and candidate build 49121979881 pending at check. Gateway 2.14.25 synchronized Auth correction; CI 49122004075 and version policy 49122004009 pending. Static inspection confirms 19 backend guards, 14 frontend route mappings and 5 consolidation client guards. Web CI not observed. CRM batch 65 full CI 49121196266 passed. No coordinated staging validation or database migration performed.

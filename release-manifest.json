@@ -64,13 +64,13 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.25.1",
+      "version": "3.26.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "ba6413ecad430d09fae0dc03ab0aaedc2b8d230c",
+      "candidateSha": "4748a337cae0154ee267ca3493098650476873d1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "ba6413ecad430d09fae0dc03ab0aaedc2b8d230c"
+      "developCandidateSha": "4748a337cae0154ee267ca3493098650476873d1"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "ebfbcd8242e817424d3892e56772d9302f7d008e",
+      "candidateSha": "397826c47d7f02592afb16321607c0093bcdd761",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "ebfbcd8242e817424d3892e56772d9302f7d008e"
+      "developCandidateSha": "397826c47d7f02592afb16321607c0093bcdd761"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -232,13 +232,13 @@
     {
       "repository": "CustomCodeCR/DholeStorageService",
       "component": "DholeStorageService",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "previousVersion": "1.7.5",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "2dff96194bbd0cf812b3046e6d7e2ff8f0ac516e",
+      "candidateSha": "674796dea53ee169e9f757b4eee81a6cb97f4e3a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -251,7 +251,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 33,
-      "developCandidateSha": "2dff96194bbd0cf812b3046e6d7e2ff8f0ac516e"
+      "developCandidateSha": "674796dea53ee169e9f757b4eee81a6cb97f4e3a"
     },
     {
       "repository": "CustomCodeCR/DholeReportsService",
@@ -400,13 +400,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "previousVersion": "0.89.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "8add6d38b64089d3075e3f801686537aa956bf84",
+      "candidateSha": "3f86f776d683982cddfd9c674593039fe7bf0e56",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 209,
-      "developCandidateSha": "8add6d38b64089d3075e3f801686537aa956bf84"
+      "developCandidateSha": "3f86f776d683982cddfd9c674593039fe7bf0e56"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -55864,5 +55864,39 @@
       "verified": 19,
       "status": "static-only"
     }
+  },
+  "granularProtectedDocumentScopeCandidate": {
+    "batch": 67,
+    "scopeCount": 5,
+    "implementedEndpointsBeforeBatch": 593,
+    "implementedEndpointsAfterBatch": 598,
+    "remainingEndpoints": 313,
+    "status": "candidate-code-ci-and-staging-pending",
+    "components": {
+      "DholeStorageService": {
+        "version": "2.2.0",
+        "sha": "674796dea53ee169e9f757b4eee81a6cb97f4e3a"
+      },
+      "DholeOperationsService": {
+        "version": "1.4.0",
+        "sha": "3f86f776d683982cddfd9c674593039fe7bf0e56"
+      },
+      "DholeAuthService": {
+        "version": "3.26.0",
+        "sha": "4748a337cae0154ee267ca3493098650476873d1"
+      },
+      "DholeWeb": {
+        "version": "4.0.0",
+        "sha": "397826c47d7f02592afb16321607c0093bcdd761"
+      }
+    },
+    "scopes": [
+      "dhole.storage.operations-documents.create",
+      "dhole.storage.operations-documents.view-registration",
+      "dhole.storage.operations-documents.download",
+      "dhole.operations.document-access.check-upload",
+      "dhole.operations.document-access.check-read"
+    ],
+    "releaseNotes": "Preserve existing resource ACLs, upload idempotency, forwarded bearer, financial receipt read-only exception and realtime contracts. Auth compatibility migration and Web service guards; no production deployment. Unpublished Web/System version reconciliation required before release."
   }
 }
