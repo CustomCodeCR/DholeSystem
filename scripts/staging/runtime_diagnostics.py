@@ -35,6 +35,56 @@ def docker(*args):
     return subprocess.run(["docker", *args], check=True, capture_output=True,
                           text=True, timeout=20).stdout.strip()
 
+# Each named API must parse a large header itself, not only at the Gateway.
+API_CONTAINERS = {
+    "dhole-staging": ("auth-api","crm-api","operations-api","analytics-api","config-api",
+                      "auditlogs-api","pricing-api","dataextraction-api","ai-api","dhole-agent-api",
+                      "reports-api","notifications-api","storage-api","content-api","courier-api","api-gateway"),
+    "dhole-staging-integrations": ("integrations-api",),
+    "dhole-dynamics-staging": ("dynamics-api",),
+}
+
+def direct_status(url, size=0):
+    headers = {"Authorization": "Bearer " + "x" * size} if size else {}
+    try:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+        with opener.open(urllib.request.Request(url, headers=headers), timeout=3) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except (OSError, ValueError):
+        return None
+
+def probe_container(project, service):
+    try:
+        ids = docker("ps", "-q", "--filter", "label=com.docker.compose.project="+project,
+                     "--filter", "label=com.docker.compose.service="+service).splitlines()
+        if len(ids) != 1:
+            return service, "missing or ambiguous container", False
+        networks = json.loads(docker("inspect", "--format", "{{json .NetworkSettings.Networks}}", ids[0]))
+        ip = networks.get("dhole-staging", {}).get("IPAddress")
+        if not ip:
+            return service, "staging network unavailable", False
+        import ipaddress
+        if not ipaddress.ip_address(ip).is_private:
+            return service, "unexpected non-private address", False
+        exposed = json.loads(docker("inspect", "--format", "{{json .Config.ExposedPorts}}", ids[0])) or {}
+        ports = list(dict.fromkeys([int(p.split("/")[0]) for p in exposed if p.endswith("/tcp")] +
+                                   [8080, 5203, 5204, 5205, 5206, 5207, 5208, 5209]))
+        for port in ports:
+            for path in ("/health", "/ready", "/health/ready"):
+                url = f"http://{ip}:{port}{path}"
+                baseline = direct_status(url)
+                if baseline != 200:
+                    continue
+                values = [direct_status(url, size) for size in (1024, 48*1024, 96*1024)]
+                # Public health may return 200 or auth rejection with invalid credentials.
+                passed = all(v in (200, 401, 403) for v in values)
+                return service, f"baseline={baseline}, header probes={values}", passed
+        return service, "no reachable HTTP health endpoint", False
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError, TypeError):
+        return service, "direct probe unavailable", False
+
 def main():
     failures = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
@@ -50,6 +100,19 @@ def main():
             print(f"Header probe {base} {size} bytes: {code}")
             if code not in (401, 403):
                 failures.append(f"Header probe {base} {size}")
+    for size in (1024, 48*1024, 96*1024):
+        code = status(ORIGIN + "/api/auth/system-access/erp", {"Authorization": "Bearer " + "x" * size})
+        print(f"Delegated Auth header {size}: {code}")
+        if code not in (401,403):
+            failures.append("Delegated Auth header budget")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        futures = [pool.submit(probe_container, project, service)
+                   for project, services in API_CONTAINERS.items() for service in services]
+        for future in concurrent.futures.as_completed(futures):
+            service, evidence, passed = future.result()
+            print(f"Direct API header {service}: {evidence}")
+            if not passed:
+                failures.append("Direct API header " + service)
     for project in PROJECTS:
         rows = docker("ps", "-a", "--filter", "label=com.docker.compose.project=" + project,
                       "--format", '{{.Label "com.docker.compose.service"}}|{{.Status}}').splitlines()
@@ -82,6 +145,8 @@ if __name__ == "__main__":
         assert len(ALIASES) == 23 and len(set(ALIASES)) == 23
         assert all("staging" in p for p in PROJECTS)
         assert ORIGIN.endswith(":18080") and WEB.endswith(":18081")
+        assert sum(map(len, API_CONTAINERS.values())) == 18
+        assert set(API_CONTAINERS) == set(PROJECTS)
         print("PASS: staging-only diagnostics inventory")
     else:
         sys.exit(main())

@@ -1,3 +1,7 @@
+## [7.0.27] - 2026-12-13
+
+- Coordinate the finite 128 KiB granular JWT header budget across Auth and all remaining API hosts. Preserve existing authorization and realtime guards; add direct staging API transport probes and explicit delegated Auth diagnostics. CI and authenticated business validation pending. No production authorization.
+
 ## [7.0.26] - 2026-12-13
 
 - Coordinate Web, Gateway and Operations bounded granular-scope header repair; add staging-only runtime diagnostic for Gateway health aliases, isolated worker states, observer freshness and synthetic oversized invalid authorization rejection. Pricing and Reports deploys passed; authenticated UI and cross-service runtime validation pending. No production authorization.
