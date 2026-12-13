@@ -1,3 +1,7 @@
+## [7.0.7] - 2026-12-13 (candidate CI/security correction)
+
+- Coordinate Web credential refresh regression, Dynamics admin Vue I18n dependency security correction and Gateway component registry. Preserve CI audit gates and all scope/ACL/realtime policies. Original 911-row reconciliation, current-head CI, machine credentials and authenticated staging pending.
+
 ## [7.0.6] - 2026-12-13 (candidate CI correction)
 
 - Synchronize Web Dynamics metadata regression correction and record independent scope table validation. Advance central manifest before Web ref to avoid cross-repository version gate race. No new scope count. Full CI, proposal reconciliation and staging pending.
