@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.24",
+      "version": "2.14.25",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "584532154498fb21d94f6a53535f96ca1f40c182",
+      "candidateSha": "6beb48d5e99f7dbac7508429950d77bffd250ad2",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,18 +59,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "584532154498fb21d94f6a53535f96ca1f40c182"
+      "developCandidateSha": "6beb48d5e99f7dbac7508429950d77bffd250ad2"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.25.0",
+      "version": "3.25.1",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "7ab2da04d33c1b76666ae45e6d0044705c17e97f",
+      "candidateSha": "ba6413ecad430d09fae0dc03ab0aaedc2b8d230c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "7ab2da04d33c1b76666ae45e6d0044705c17e97f"
+      "developCandidateSha": "ba6413ecad430d09fae0dc03ab0aaedc2b8d230c"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -55630,7 +55630,7 @@
       "buildRun": 49121196281,
       "versionRun": 49121196271,
       "fullRun": 49121196266,
-      "fullStatus": "in_progress"
+      "fullStatus": "success"
     },
     "gatewayCi": {
       "buildRun": 49121317797,
@@ -55830,20 +55830,39 @@
         "sha": "8add6d38b64089d3075e3f801686537aa956bf84"
       },
       "DholeAuthService": {
-        "version": "3.25.0",
-        "sha": "7ab2da04d33c1b76666ae45e6d0044705c17e97f"
+        "version": "3.25.1",
+        "sha": "ba6413ecad430d09fae0dc03ab0aaedc2b8d230c"
       },
       "DholeWeb": {
         "version": "4.0.0",
         "sha": "ebfbcd8242e817424d3892e56772d9302f7d008e"
       },
       "DholeApiGateway": {
-        "version": "2.14.24",
-        "sha": "584532154498fb21d94f6a53535f96ca1f40c182"
+        "version": "2.14.25",
+        "sha": "6beb48d5e99f7dbac7508429950d77bffd250ad2"
       }
     },
     "status": "candidate-ci-staging-pending",
     "productionDeploymentAuthorized": false,
-    "notes": "Batch 66: 19 exact Operations transit, itinerary, consolidation and workflow endpoints; 593/911 candidate endpoints, 318 remaining, prior confirmed 168 unchanged. Existing transition checklist already granular and excluded. Preserve company, department, team, country, assignment, stage/checklist, concurrency and existing outbox/event contracts; old checks retained for conditional authorization. Auth adds role/direct and team-derived grants, no actual database migration executed. Web routes and consolidation client guarded; individual visual controls, direct calls, revocation, full CI and coordinated staging pending. Web/System retain unpublished 4.0.0 candidate pending individual version reconciliation; Dynamics dependency audit blocker remains. No develop/master merge or production deployment."
+    "notes": "Batch 66: 19 exact Operations transit, itinerary, consolidation and workflow endpoints; 593/911 candidate endpoints, 318 remaining, prior confirmed 168 unchanged. Existing transition checklist already granular and excluded. Preserve company, department, team, country, assignment, stage/checklist, concurrency and existing outbox/event contracts; old checks retained for conditional authorization. Auth adds role/direct and team-derived grants, no actual database migration executed. Web routes and consolidation client guarded; individual visual controls, direct calls, revocation, full CI and coordinated staging pending. Web/System retain unpublished 4.0.0 candidate pending individual version reconciliation; Dynamics dependency audit blocker remains. No develop/master merge or production deployment. Batch 66 validation: Operations full build/test 49121682639 and version policy 49121682642 passed. Auth 3.25.0 build/test candidate passed but full CI 49121760291 failed exact cumulative SRM team-grant test expectations. Auth 3.25.1 updates expected explicit grant sets including reseed; version policy 49121979895 passed, full CI 49121979939 and candidate build 49121979881 pending at check. Gateway 2.14.25 synchronized Auth correction; CI 49122004075 and version policy 49122004009 pending. Static inspection confirms 19 backend guards, 14 frontend route mappings and 5 consolidation client guards. Web CI not observed. CRM batch 65 full CI 49121196266 passed. No coordinated staging validation or database migration performed.",
+    "operationsCi": {
+      "runId": 49121682639,
+      "status": "success",
+      "versionRun": 49121682642
+    },
+    "authCi": {
+      "initialRun": 49121760291,
+      "initialStatus": "failure",
+      "correctedRun": 49121979939,
+      "status": "in_progress"
+    },
+    "gatewayCi": {
+      "runId": 49122004075,
+      "status": "in_progress"
+    },
+    "webRouteMapping": {
+      "verified": 19,
+      "status": "static-only"
+    }
   }
 }
