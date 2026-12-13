@@ -1,3 +1,7 @@
+## [6.0.0] - 2026-12-13 (breaking candidate batch 90)
+
+- Register fourteen independent DataExtraction email and document scopes; cumulative candidate 858 of 911. Explicit permission provisioning, consumer review and coordinated CI/staging pending. No production authorization.
+
 ## [5.12.0] - 2026-12-13 (candidate batch 89)
 
 - Register eight independent status, LCL and expired approval scopes; cumulative 844 of 911. Sensitive opt-in permissions require explicit provisioning; CI and staging pending. No production authorization.

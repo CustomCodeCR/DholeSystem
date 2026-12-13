@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "5.12.0",
+  "ecosystemVersion": "6.0.0",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "5.12.0",
+      "version": "6.0.0",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
@@ -26,7 +26,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-grant-migration-staging-pending",
+      "validationStatus": "candidate-ci-explicit-grant-provisioning-staging-pending",
       "observedDevelopVersion": "3.50.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -64,17 +64,17 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.45.0",
+      "version": "3.46.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "6a1f891efd0fde5e179bfc0534225e80bda63ec5",
+      "candidateSha": "c9b6491a7627aa40ddb15a0609100e1028e8066c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-grant-migration-staging-pending",
+      "validationStatus": "candidate-ci-explicit-grant-provisioning-staging-pending",
       "observedDevelopVersion": "2.6.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -83,22 +83,22 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "6a1f891efd0fde5e179bfc0534225e80bda63ec5"
+      "developCandidateSha": "c9b6491a7627aa40ddb15a0609100e1028e8066c"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "5.12.0",
+      "version": "6.0.0",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "4c7090666b965a0a83b3b3e247c81d05583ce17f",
+      "candidateSha": "c9f0361ea71a2cbd3ee546674dd635e57107e0f3",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-grant-migration-staging-pending",
+      "validationStatus": "candidate-ci-explicit-grant-provisioning-staging-pending",
       "observedDevelopVersion": "3.50.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "4c7090666b965a0a83b3b3e247c81d05583ce17f"
+      "developCandidateSha": "c9f0361ea71a2cbd3ee546674dd635e57107e0f3"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -160,17 +160,17 @@
     {
       "repository": "CustomCodeCR/DholeDataExtractionService",
       "component": "DholeDataExtractionService",
-      "version": "3.0.1",
+      "version": "4.0.0",
       "previousVersion": "1.9.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "5227aae00f8e16db24aa94fc252d82ce0a3158a4",
+      "candidateSha": "788b7d1e44a46fad24e19c4ff5474fd938fb3056",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-secret-provisioning-staging-pending",
+      "validationStatus": "candidate-ci-explicit-grant-provisioning-staging-pending",
       "observedDevelopVersion": "1.9.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -179,7 +179,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 60,
-      "developCandidateSha": "5227aae00f8e16db24aa94fc252d82ce0a3158a4"
+      "developCandidateSha": "788b7d1e44a46fad24e19c4ff5474fd938fb3056"
     },
     {
       "repository": "CustomCodeCR/DholePricingService",
@@ -569,7 +569,8 @@
     "Batch 61: 32 additional exact CRM lead, lead-contact/address, activity, bitacora, calendar and report endpoint scopes; 464/911 endpoint candidates implemented, 447 remaining; three Pangolin extra action scopes tracked separately; previous confirmed global count 168 unchanged. Existing Auth active-user lookup, legacy grants, ownership, record visibility and state guards remain mandatory. Auth migrates role/direct grants at introduction and preserves calendar role-based reads without adding role-based writes. Web REST guards added; detailed UI controls and cross-service callers pending. CRM 2.2.0, Auth 3.20.0, Gateway 2.14.16 candidate; Web and System retain unpublished 4.0.0 release candidate pending individual reconciliation. Pangolin 1.4.1 CI run 49117094471 passed. Current candidate CI, authenticated staging and realtime validation pending; no production promotion.",
     "Batch 62: 22 additional exact Operations collaboration, protected documents, terrestrial draft/preview/OCR/manifest, legacy documents/extraction and customer notification endpoint scopes; 486/911 endpoint candidates implemented, 425 remaining; previously confirmed global count 168 unchanged. Preserve existing company, membership, case/stage ACL, superuser policy, row versions, idempotency, audit and outbox. Compatibility migration from case.read for previously team-ACL-gated collaboration actions does not remove team management checks. Role/direct and team grants migrated using existing introduction-only seed/projection. Shared Storage owner authorization callbacks and cross-service consumers require separate coordinated audit; granular UI actions, actual endpoint revocation tests and realtime staging remain pending. CRM complete CI 49117805995 passed. Operations 1.2.0, Auth 3.21.0 and Gateway 2.14.17 candidates; Web/System retain unpublished 4.0.0 candidate pending component reconciliation. No promotion to production.",
     "Batch 62 validation correction: Operations build/test 49118733100 and version policy 49118733085 passed. Auth 3.21.0 CI failed on missing catalog separator (CS1003); corrected in 3.21.1, final CI pending. Gateway synchronized to 2.14.18. No deploy or merge; 486 endpoint candidates unchanged.",
-    "Batch 62 second CI correction: Auth 3.21.1 candidate compilation failed in new unit test because ConfigEndpointGrants is internal (CS0117). Corrected test via reflection in 3.21.2; final CI pending. Gateway synchronized to 2.14.19. No additional endpoints counted."
+    "Batch 62 second CI correction: Auth 3.21.1 candidate compilation failed in new unit test because ConfigEndpointGrants is internal (CS0117). Corrected test via reflection in 3.21.2; final CI pending. Gateway synchronized to 2.14.19. No additional endpoints counted.",
+    "Batch 90: 14 previously authenticated-only email management, source, job and document extraction endpoint capabilities. Explicit permission assignment, no automatic human baseline/legacy migration. Existing handlers and Outbox unchanged. Audit actual account, Pricing and Operations consumers before enforcing; verify actual HTTP denial/allow, grant provisioning, token refresh, realtime and staging. Four internal DataExtraction/Pricing/AI calls remain pending (distinct machine authorization and coordinated caller migration). Batch 89 push workflow runs not returned. Breaking candidate version 6.0.0; no production authorization."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -57753,5 +57754,99 @@
       }
     ],
     "notes": "Batch 89: status gate retains original conditional state checks, including CRM account-update AND quote-read. LCL legacy authenticated-only read/create operations now intentionally limited to equivalent legacy commercial grants; verify actual users and technical consumers before rollout. Coloader approval and two supervisor approval capabilities are opt-in with no automatic grants; provision explicitly to authorized principals before staging, retain supervisor identity checks. Expired approval history retains record ACL and revocable baseline. Existing handlers and Outbox contracts unchanged; CI, token refresh, staging and realtime not verified. Do not promote."
+  },
+  "granularDataExtractionEmailDocumentCandidate": {
+    "addedScopes": 14,
+    "candidateCount": 858,
+    "remaining": 53,
+    "status": "candidate-ci-explicit-grant-provisioning-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "GET",
+        "route": "/api/data-extraction/email/accounts",
+        "scope": "dhole.data-extraction.email-accounts.view",
+        "sources": []
+      },
+      {
+        "method": "POST",
+        "route": "/api/data-extraction/email/accounts",
+        "scope": "dhole.data-extraction.email-accounts.create",
+        "sources": []
+      },
+      {
+        "method": "PUT",
+        "route": "/api/data-extraction/email/accounts/{id:guid}",
+        "scope": "dhole.data-extraction.email-accounts.edit",
+        "sources": []
+      },
+      {
+        "method": "PATCH",
+        "route": "/api/data-extraction/email/accounts/{id:guid}/active",
+        "scope": "dhole.data-extraction.email-accounts.set-active",
+        "sources": []
+      },
+      {
+        "method": "DELETE",
+        "route": "/api/data-extraction/email/accounts/{id:guid}",
+        "scope": "dhole.data-extraction.email-accounts.delete",
+        "sources": []
+      },
+      {
+        "method": "GET",
+        "route": "/api/data-extraction/email/messages",
+        "scope": "dhole.data-extraction.email-messages.view",
+        "sources": []
+      },
+      {
+        "method": "GET",
+        "route": "/api/data-extraction/email/pricing-imports/{pricingImportBatchId:guid}/source",
+        "scope": "dhole.data-extraction.pricing-imports.view-email-source",
+        "sources": []
+      },
+      {
+        "method": "GET",
+        "route": "/api/data-extraction/email/messages/{id:guid}",
+        "scope": "dhole.data-extraction.email-messages.view-detail",
+        "sources": []
+      },
+      {
+        "method": "POST",
+        "route": "/api/data-extraction/email/messages/{id:guid}/ignore",
+        "scope": "dhole.data-extraction.email-messages.ignore",
+        "sources": []
+      },
+      {
+        "method": "POST",
+        "route": "/api/data-extraction/email/messages/{id:guid}/reprocess",
+        "scope": "dhole.data-extraction.email-messages.reprocess",
+        "sources": []
+      },
+      {
+        "method": "POST",
+        "route": "/api/data-extraction/email/extraction-jobs/{jobId:guid}/send-to-pricing",
+        "scope": "dhole.data-extraction.email-extractions.send-to-pricing",
+        "sources": []
+      },
+      {
+        "method": "GET",
+        "route": "/api/data-extraction/email/extraction-jobs",
+        "scope": "dhole.data-extraction.email-extractions.view",
+        "sources": []
+      },
+      {
+        "method": "POST",
+        "route": "/api/data-extraction/tabular/extract",
+        "scope": "dhole.data-extraction.tabular.extract",
+        "sources": []
+      },
+      {
+        "method": "POST",
+        "route": "/api/data-extraction/documents/analyze",
+        "scope": "dhole.data-extraction.documents.analyze",
+        "sources": []
+      }
+    ],
+    "notes": "Batch 90: 14 previously authenticated-only email management, source, job and document extraction endpoint capabilities. Explicit permission assignment, no automatic human baseline/legacy migration. Existing handlers and Outbox unchanged. Audit actual account, Pricing and Operations consumers before enforcing; verify actual HTTP denial/allow, grant provisioning, token refresh, realtime and staging. Four internal DataExtraction/Pricing/AI calls remain pending (distinct machine authorization and coordinated caller migration). Batch 89 push workflow runs not returned. Breaking candidate version 6.0.0; no production authorization."
   }
 }
