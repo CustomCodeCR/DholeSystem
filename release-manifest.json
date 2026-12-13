@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.0.19",
+  "ecosystemVersion": "7.0.20",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.0.19",
+      "version": "7.0.20",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.47",
+      "version": "2.14.48",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "cc7ee398989dce432d06ce954c47bea157b9f606",
+      "candidateSha": "415a04da5aa409683f6f0bd1235b573ac96ef845",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
@@ -56,10 +56,10 @@
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "1.18.3",
-      "masterCandidateSha": "cc7ee398989dce432d06ce954c47bea157b9f606",
+      "masterCandidateSha": "415a04da5aa409683f6f0bd1235b573ac96ef845",
       "masterPullRequest": 101,
       "developPullRequest": 100,
-      "developCandidateSha": "cc7ee398989dce432d06ce954c47bea157b9f606"
+      "developCandidateSha": "415a04da5aa409683f6f0bd1235b573ac96ef845"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.0.19",
+      "version": "7.0.20",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "4202f5623ca3ecd027f244175ced38aeb00989cd",
+      "candidateSha": "07a46b2d40b1a2c61189c9bc8368a17e801ef9e5",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
@@ -104,10 +104,10 @@
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "3.50.0",
-      "masterCandidateSha": "4202f5623ca3ecd027f244175ced38aeb00989cd",
+      "masterCandidateSha": "07a46b2d40b1a2c61189c9bc8368a17e801ef9e5",
       "masterPullRequest": 1624,
       "developPullRequest": 1622,
-      "developCandidateSha": "4202f5623ca3ecd027f244175ced38aeb00989cd"
+      "developCandidateSha": "07a46b2d40b1a2c61189c9bc8368a17e801ef9e5"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -638,7 +638,8 @@
     "Correct changelog heading format reported by mandatory semantic version CI; preserve gate and rerun candidate verification.",
     "Reconcile System master history and candidate: preserve production deployment lease and SLO, fail-closed Analytics runtime-only default with explicit staging override, retain both historical release records. CI, scope reconciliation and staging remain pending.",
     "Reconcile Operations master hosted exact-image production build, verified artifact retry/checksum, lease and SLO protections with current business and granular scope candidate. Preserve staging verification and historical master release metadata; CI and staging remain pending.",
-    "Pricing 4.0.1 master reconciliation: retain granular authorization, current commercial freight and Operations events, exact-image deployment retry, dedicated Reports credentials, container-local smoke output and historical records. CI and authenticated staging pending."
+    "Pricing 4.0.1 master reconciliation: retain granular authorization, current commercial freight and Operations events, exact-image deployment retry, dedicated Reports credentials, container-local smoke output and historical records. CI and authenticated staging pending.",
+    "Web master reconciliation: retain current granular permissions and DH workflows, restore hosted exact-image deployment and SLO guards, remove branch deletion, restore SRM attachment metadata and compact brand cache protection. All 21 candidate trees reconciled; CI and authenticated staging pending, no promotion."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -59364,8 +59365,8 @@
     "status": "candidate-current-head-ci-and-runtime-pending"
   },
   "granularMasterReconciliation": {
-    "status": "partial-candidate-do-not-merge",
-    "version": "7.0.19",
+    "status": "reconciled-tree-pending-ci-and-staging-do-not-merge",
+    "version": "7.0.20",
     "agent": {
       "masterParent": "503250849626a3480486249e73781aaa4ceb9519",
       "candidateParent": "8a94c3019515f81b3dfe88b4a6b1fa0f73f95c6f",
@@ -59397,9 +59398,7 @@
       "GalagoWeb": 53,
       "GalagoCourierService": 34
     },
-    "remainingMasterConflicts": [
-      "DholeWeb"
-    ],
+    "remainingMasterConflicts": [],
     "excluded": [
       "PangolinBackend",
       "PangolinFrontend"
@@ -59519,6 +59518,16 @@
       "ci": "pending",
       "status": "reconciled-tree-pending-ci",
       "historicalRecordsArchive": "docs/reconciliation/master-7d8897e/"
+    },
+    "DholeWeb": {
+      "masterParent": "e608eb9ffb1aeb0e7a916a938c1fb4407d1d5e9c",
+      "candidateParent": "4202f5623ca3ecd027f244175ced38aeb00989cd",
+      "commit": "07a46b2d40b1a2c61189c9bc8368a17e801ef9e5",
+      "version": "7.0.20",
+      "ci": "pending",
+      "status": "reconciled-tree-pending-ci",
+      "historicalRecordsArchive": "docs/reconciliation/master-e608eb9/",
+      "sourceReview": "candidate-first selective reconciliation; functional regression validation pending"
     }
   }
 }

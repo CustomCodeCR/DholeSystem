@@ -1,3 +1,7 @@
+## [7.0.20] - 2026-12-13
+
+- Coordinate Web master reconciliation and Gateway 2.14.48; all 21 candidate trees reconciled, CI, formal gates, functional parity and authenticated staging still pending. No production deployment authorized.
+
 ## [7.0.19] - 2026-12-13
 
 - Synchronize Pricing 4.0.1 master reconciliation and production deployment guards with Web and Gateway. Only Web master conflict remains; CI, formal gates and authenticated staging pending.
