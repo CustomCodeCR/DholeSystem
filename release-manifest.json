@@ -64,17 +64,17 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.31.0",
+      "version": "3.32.1",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "35dff0b72a6d79032befe3ee288fd890be783848",
+      "candidateSha": "bc470ab5c928a5f7946c0ea25a95564404bb3239",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "candidate-ci-secret-provisioning-staging-pending",
       "observedDevelopVersion": "2.6.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "35dff0b72a6d79032befe3ee288fd890be783848"
+      "developCandidateSha": "bc470ab5c928a5f7946c0ea25a95564404bb3239"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -160,17 +160,17 @@
     {
       "repository": "CustomCodeCR/DholeDataExtractionService",
       "component": "DholeDataExtractionService",
-      "version": "2.2.0",
+      "version": "3.0.1",
       "previousVersion": "1.9.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "7a44e058787cbd91a4e054a43654772f762fb7fa",
+      "candidateSha": "5227aae00f8e16db24aa94fc252d82ce0a3158a4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "candidate-ci-secret-provisioning-staging-pending",
       "observedDevelopVersion": "1.9.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -179,7 +179,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 60,
-      "developCandidateSha": "7a44e058787cbd91a4e054a43654772f762fb7fa"
+      "developCandidateSha": "5227aae00f8e16db24aa94fc252d82ce0a3158a4"
     },
     {
       "repository": "CustomCodeCR/DholePricingService",
@@ -232,17 +232,17 @@
     {
       "repository": "CustomCodeCR/DholeStorageService",
       "component": "DholeStorageService",
-      "version": "2.3.0",
+      "version": "3.0.0",
       "previousVersion": "1.7.5",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "219acc66b03b566673b647f8548d18bc9677f64e",
+      "candidateSha": "490046d1311101f3cdb0c6189c16b44bf7844c8f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "candidate-ci-secret-provisioning-staging-pending",
       "observedDevelopVersion": "1.7.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -251,7 +251,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 33,
-      "developCandidateSha": "219acc66b03b566673b647f8548d18bc9677f64e"
+      "developCandidateSha": "490046d1311101f3cdb0c6189c16b44bf7844c8f"
     },
     {
       "repository": "CustomCodeCR/DholeReportsService",
@@ -56242,5 +56242,30 @@
       }
     ],
     "notes": "Batch 73: 18 independent bearer M2M route roles including three active compatibility aliases; existing M2M scheme, resource/operation/field grants, quotas and business checks retained. External OAuth application-role provisioning and real consumer inventory are required before staging. No human DholeAuth grants or API-key changes. Dynamics 3.0.0 breaking candidate (previous 2.3.0); System/global retain unpublished 4.0.0 pending reconciliation. Existing dependency audit and coordinated staging remain blockers; no promotion authorized."
+  },
+  "granularEnvironmentRecoveryCandidate": {
+    "addedScopes": 2,
+    "candidateCount": 661,
+    "remaining": 250,
+    "status": "candidate-ci-secret-provisioning-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "POST",
+        "route": "/api/internal/storage/environment-reseed",
+        "scope": "dhole.storage.internal.environment-reseed",
+        "credential": "Storage:Internal:EnvironmentReseedKey",
+        "header": "X-Storage-Environment-Reseed-Key"
+      },
+      {
+        "method": "POST",
+        "route": "/api/internal/data-extraction/environment-reseed",
+        "scope": "dhole.data-extraction.internal.environment-reseed",
+        "credential": "DataExtraction:Internal:EnvironmentReseedKey",
+        "header": "X-DataExtraction-Environment-Reseed-Key"
+      }
+    ],
+    "consumer": "DholeAuthService /api/auth/database-maintenance/reseed-environment",
+    "notes": "Batch 74: two independent machine-only endpoint credentials (scope identifiers document capability; authorization is exact dedicated secret, not OAuth or human grants). Reject shared legacy credentials, duplicate headers and mixed user identity. Auth validates both local credentials and URLs before seeding and disables redirects; no cross-service atomicity or live preflight, remote failures can still yield partial recovery. Storage 3.0.0, Extraction 3.0.1, Auth 3.32.1. Separate secrets per environment must be provisioned and internal transport validated before staging. No actual reseed or production deployment."
   }
 }

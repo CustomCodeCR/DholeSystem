@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 74)
+
+- Track two independent technical recovery credentials and coordinated Auth caller changes. Secret provisioning, internal transport, CI and staging required; no actual reseed or production deployment.
+
 ## [4.0.0] - 2026-12-13 (unpublished candidate batch 73)
 
 - Track 18 exact Dynamics M2M endpoint roles and the breaking Dynamics 3.0.0 authorization contract. External OAuth provisioning, consumer inventory, CI and coordinated staging required; no human grants or production deployment.
