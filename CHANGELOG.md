@@ -1,3 +1,7 @@
+## [5.6.0] - 2026-12-13 (candidate batch 83)
+
+- Record eight specialized Pricing endpoint scopes, exact Auth source migration and regression correction, Web guards and component versions. Track 778/911 candidate endpoints. Batch 82 Pricing checks passed; Auth test correction and coordinated validation pending.
+
 ## [5.5.0] - 2026-12-13 (candidate batch 82)
 
 - Record 13 specialized Pricing endpoint scopes, Auth migration and cumulative integration-test corrections, Web guards and component versions. Track 770/911 candidate endpoints; coordinated validation pending.
