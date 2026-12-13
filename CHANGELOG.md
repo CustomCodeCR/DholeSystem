@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Batch 51: Agent 2.2.0, Auth 3.13.0, Gateway 2.14.6 and Web candidate; twenty-four extraction scope mappings, equivalent grant migration, independently gated DH actions. Runtime generation contracts unchanged.
+
 - Batch 50: Agent 2.1.1, Auth 3.12.0, Gateway 2.14.5 and Web candidate; sixteen catalog endpoint scopes and role migration. Existing profile/runtime permissions preserved pending subsequent segregation.
 
 - Batch 49: Analytics 1.1.0, Auth 3.11.1, Gateway 2.14.4 and Web candidate; six additional endpoint scopes and duplicate-safe transactional migration. Existing dashboard CRUD, source ACLs and runtime-only production retained. Integrations candidate CI passed.
