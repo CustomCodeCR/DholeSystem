@@ -1,0 +1,23 @@
+name: Realtime SignalR smoke contract tests
+on:
+  pull_request:
+    branches: [develop, master]
+    paths:
+      - 'scripts/realtime/**'
+      - '.github/workflows/realtime-signalr-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signalr-smoke-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate missing hub and unauthorized access fail closed
+        run: |
+          python -m py_compile scripts/realtime/f9_postdeploy_signalr_smoke.py scripts/realtime/test_f9_postdeploy_signalr_smoke.py
+          python -m unittest discover -s scripts/realtime -p test_f9_postdeploy_signalr_smoke.py -v

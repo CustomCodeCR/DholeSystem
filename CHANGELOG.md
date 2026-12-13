@@ -1,3 +1,408 @@
+## [7.0.22] - 2026-12-13
+
+- Coordinate CRM 2.3.3 isolated durability tests and Web version synchronization. Retain all actual realtime assertions, production safeguards and the 21-component candidate inventory. CI and staging pending.
+
+## [7.0.21] - 2026-12-13
+
+- Retire legacy F6/F7/F8 formal PR gates and F9 dated review deferral at operator request. Preserve historical evidence, actual future-service ACL/Outbox/Inbox/PostgreSQL/Redis tests and SignalR smoke negative tests; retain production F10 guard and current staging/deployment safety. No promotion or deployment authorized by this change.
+- Coordinate Web SRM centralized scope regression correction; 21-component manifest retained, CI and staging pending.
+
+## [7.0.20] - 2026-12-13
+
+- Coordinate Web master reconciliation and Gateway 2.14.48; all 21 candidate trees reconciled, CI, formal gates, functional parity and authenticated staging still pending. No production deployment authorized.
+
+## [7.0.19] - 2026-12-13
+
+- Synchronize Pricing 4.0.1 master reconciliation and production deployment guards with Web and Gateway. Only Web master conflict remains; CI, formal gates and authenticated staging pending.
+
+## [7.0.18] - 2026-12-13
+
+- Synchronize Operations 1.4.1 master reconciliation and retained production deployment safeguards; coordinate Web and Gateway versions. CI, formal evidence gates and authenticated staging pending.
+
+## [7.0.17] - 2026-12-13
+
+- Reconcile System master history: preserve production deployment lease checks and SLO telemetry, restore Analytics runtime-only production default with explicit staging override, retain both historical release records. Coordinated candidate only; CI and staging pending.
+
+## [7.0.16] - 2026-12-13
+
+- Correct release heading format and synchronize mandatory version gate metadata; candidate only.
+
+## [7.0.15] - 2026-12-13
+
+- Reconcile CRM master history and preserve geography integration coverage with granular authorization. Synchronize component manifest and gateway registry. Remaining conflicts, CI and coordinated staging pending.
+
+## [7.0.14] - 2026-12-13 (partial reconciliation candidate)
+
+- Record Auth 3.50.1 and GalagoWeb 1.1.3 reconciliation; synchronize Gateway 2.14.42 and Web 7.0.14. CI and authenticated staging remain pending.
+
+## [7.0.13] - 2026-12-13 (partial reconciliation candidate)
+
+- Record Config 2.1.1, Notifications 2.1.1, GalagoCourier 1.0.1, GalagoWeb 1.1.2 and Gateway 2.14.41 reconciliation; synchronize Web 7.0.13. CI and authenticated staging remain pending.
+
+## [7.0.12] - 2026-12-13 (partial reconciliation candidate)
+
+- Record Content 4.0.1 and Integrations 1.0.2 reconciliation; synchronize Gateway 2.14.40 and Web 7.0.12. CI and authenticated staging remain pending.
+
+## [7.0.11] - 2026-12-13 (partial reconciliation candidate)
+
+- Record AI and DataExtraction 5.0.1 reconciliation; synchronize Gateway 2.14.39 and Web 7.0.11. CI and authenticated staging remain pending.
+
+## [7.0.10] - 2026-12-13 (partial reconciliation candidate)
+
+- Record Reports and Dynamics 5.0.2 reconciliation; synchronize Gateway 2.14.38 and Web 7.0.10. CI and authenticated staging remain pending.
+
+## [7.0.9] - 2026-12-13 (partial reconciliation candidate)
+
+- Record AuditLogs 2.1.1 and Storage 3.0.1 master safeguard reconciliation, Storage metadata alias compatibility and Gateway 2.14.37/Web 7.0.9 registry synchronization. Retain incomplete release status; CI and authenticated staging pending.
+
+## [7.0.8] - 2026-12-13 (partial reconciliation candidate)
+
+- Record Agent 2.4.1 master safeguard reconciliation and Gateway 2.14.36/Web 7.0.8 registry synchronization. Retain incomplete release status; CI and authenticated staging pending. Operator confirmed credential source files; container injection not yet proven. Pangolin excluded.
+
+## [7.0.7] - 2026-12-13 (candidate CI/security correction)
+
+- Coordinate Web credential refresh regression, Dynamics admin Vue I18n dependency security correction and Gateway component registry. Preserve CI audit gates and all scope/ACL/realtime policies. Original 911-row reconciliation, current-head CI, machine credentials and authenticated staging pending.
+
+## [7.0.6] - 2026-12-13 (candidate CI correction)
+
+- Synchronize Web Dynamics metadata regression correction and record independent scope table validation. Advance central manifest before Web ref to avoid cross-repository version gate race. No new scope count. Full CI, proposal reconciliation and staging pending.
+
+## [7.0.5] - 2026-12-13 (candidate CI correction)
+
+- Synchronize Web package-lock and stronger destination-profile capability regression checks. SRM targeted CI passed on 7.0.4; current-head CI and original proposal reconciliation remain pending. No new scope count.
+
+## [7.0.4] - 2026-12-13 (candidate inventory recovery and CI correction)
+
+- Preserve all 911 original proposal rows with stable source identifiers; distinguish 617 originally located routes from 294 unverified proposals. Keep provisional candidate arithmetic separate from actual coverage. Synchronize Web SRM authorization regression correction and component manifest. CI, reconciliation and staging pending.
+
+## [7.0.3] - 2026-12-13 (candidate CI correction)
+
+- Reconcile the full release component list against the actual develop baseline and synchronize Web build correction. CI and authenticated staging pending; endpoint count unchanged.
+
+## [7.0.2] - 2026-12-13 (candidate CI correction)
+
+- Align Web and System global version following the version gate failure; record precise Agent permission and regression test corrections. CI and authenticated staging pending; provisional endpoint count unchanged.
+
+## [7.0.1] - 2026-12-13 (candidate reconciliation)
+
+- Reconcile develop Operations workspace release metadata with granular authorization release. Preserve historical release records and candidate scope accounting. CI, credential provisioning and authenticated staging pending.
+
+## [7.0.0] - 2026-12-13 (breaking candidate)
+
+- Map three independent Reports machine credentials to Reports and Pricing, reconcile component version registry and record three code-published machine capabilities. Protected per-environment provisioning, CI, full original inventory and authenticated staging remain pending. No deployment or merge.
+
+## [6.4.1] - 2026-12-13 (candidate batch 96)
+
+- Batch 96: static reconciliation review of 19 route records; zero new scopes. Identified three retired/unmapped route declarations, existing Analytics and Storage gates, three blocked internal Reports operations, mandatory audit telemetry and authentication/protocol exceptions. Original proposal rows not recovered; 897/911 remains provisional. Batch 94 all 11 retrieved workflows passed. Corrected invalid Storage candidate SHA against remote branch. No production or staging authorization.
+
+## [6.4.0] - 2026-12-13 (candidate batch 94)
+
+- Batch 94: authenticated tabular report generation previously had no operation-specific gate. New scope requires explicit assignment. Internal service-key route unchanged pending consumer and credential audit. Candidate arithmetic 897/911 is provisional, not a reconciled endpoint inventory. Legacy manifest validationEvidence recorded 45 candidates and 294 unverified proposal routes, inconsistent with current release counter; historical values retained separately, final route-by-route reconciliation mandatory. CI, actual frontend consumer coverage, JWT renewal and staging pending.
+
+## [6.3.0] - 2026-12-13 (candidate batch 93)
+
+- Record 14 independent AI catalog and content analytics reads, 896/911 code candidates, one-time equivalent AI grant migration and explicit report assignments. Synchronize component inventory. Batch 92 retrieved CI succeeded; new CI and coordinated staging pending.
+
+## [6.2.0] - 2026-12-13 (candidate batch 92)
+
+- Record 17 independent AI REST scopes, 882/911 code candidates, one-time legacy grant migration and synchronized component versions. Batch 91 retrieved CI completed successfully; coordinated staging and batch 92 CI pending.
+
+## [6.1.0] - 2026-12-13 (candidate batch 91)
+
+- Register four dedicated machine contracts and three independent realtime recovery scopes; 865/911 code candidates. Reconcile all 21 ecosystem component branch versions and Gateway inventory, and record Auth CI corrections. Explicit secret provisioning, CI and authenticated staging pending; no production authorization.
+
+## [6.0.0] - 2026-12-13 (breaking candidate batch 90)
+
+- Register fourteen independent DataExtraction email and document scopes; cumulative candidate 858 of 911. Explicit permission provisioning, consumer review and coordinated CI/staging pending. No production authorization.
+
+## [5.12.0] - 2026-12-13 (candidate batch 89)
+
+- Register eight independent status, LCL and expired approval scopes; cumulative 844 of 911. Sensitive opt-in permissions require explicit provisioning; CI and staging pending. No production authorization.
+
+## [5.11.0] - 2026-12-13 (candidate batch 88)
+
+- Register seven independent Pricing dashboard and auxiliary endpoint scopes; cumulative 836 of 911. Role/direct and authenticated baseline migration, Web authorization and tests. CI and staging pending. No production authorization.
+
+## [5.10.0] - 2026-12-13 (candidate batch 87)
+
+- Register three operational quotation read scopes, cumulative 829 of 911. Auth role/direct/team migration and Web REST authorization; full CI and staging pending. No production authorization.
+
+## [5.9.0] - 2026-12-13 (candidate batch 86)
+
+- Record 15 competitor tariff and analysis scopes, Auth migration, Web guards and component versions. Track 826/911 candidate endpoints. Batch 85 Pricing and Auth workflows passed; coordinated validation pending.
+
+## [5.8.0] - 2026-12-13 (candidate batch 85)
+
+- Record 16 core quotation scopes, Auth migration, Web guards and component versions. Track 811/911 candidate endpoints. Batch 84 Pricing and Auth workflows passed; coordinated validation pending.
+
+## [5.7.0] - 2026-12-13 (candidate batch 84)
+
+- Record 17 Pricing–Dynamics endpoint scopes, Auth migration and exact source tests, Web guards and component versions. Track 795/911 candidate endpoints. Batch 83 Pricing and Auth workflows passed; coordinated validation pending.
+
+## [5.6.0] - 2026-12-13 (candidate batch 83)
+
+- Record eight specialized Pricing endpoint scopes, exact Auth source migration and regression correction, Web guards and component versions. Track 778/911 candidate endpoints. Batch 82 Pricing checks passed; Auth test correction and coordinated validation pending.
+
+## [5.5.0] - 2026-12-13 (candidate batch 82)
+
+- Record 13 specialized Pricing endpoint scopes, Auth migration and cumulative integration-test corrections, Web guards and component versions. Track 770/911 candidate endpoints; coordinated validation pending.
+
+## [5.4.0] - 2026-12-13 (candidate batch 81)
+
+- Record 20 distinct active LCL endpoint scopes, Auth alternative-source migration, Web guards and candidate versions. Track 757/911 candidate endpoints; batch 80 Pricing and Auth CI passed; coordinated validation pending.
+
+## [5.3.0] - 2026-12-13 (candidate batch 80)
+
+- Record 17 additional imported-rate scopes, Auth migration, Web guards and candidate component versions. Track 737/911 candidate endpoints. Batch 79 Pricing and Auth CI passed; coordinated validation pending.
+
+## [5.2.0] - 2026-12-13 (candidate batch 79)
+
+- Record 28 additional Pricing endpoint policies, Auth migration, Web guards and candidate component versions. Track 720/911 candidate endpoints; CI and staging pending, no production deployment.
+
+## [5.1.0] - 2026-12-13 (candidate batch 78)
+
+- Track ten specialized Pricing cost and logistics-news scopes, Auth migration and shared Web guards. Record 692/911 candidate endpoints and prior Auth CI recovery. Dependency audit and coordinated staging pending; no production deployment.
+
+## [5.0.0] - 2026-12-13 (breaking candidate batch 77)
+
+- Record two distinct template-based Dynamics quote OAuth roles and Auth cumulative migration test correction. Track 682/911 candidate endpoints; synchronize System and Web version with the breaking Dynamics contract. External role provisioning, dependency audit, CI and staging remain pending; no production deployment.
+
+## [4.1.0] - 2026-12-13 (candidate batch 76)
+
+- Record eight Dynamics administrative write scopes, Auth grant migration, Web client guards and 680/911 candidate endpoints. Advance ecosystem and System candidate to 4.1.0; reconcile releaseComponents against develop. Other component ecosystem metadata, full CI and staging remain pending. No production deployment.
+
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 75)
+
+- Track 11 independently configured Dynamics API-key endpoint capabilities (672/911 candidate routes, 239 remaining, based on batch 74 count). Record Dynamics 4.0.0, explicit key grants and required staging provisioning; existing Auth roles unchanged. System/global candidate version reconciliation and CI remain pending; no production deployment.
+
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 74)
+
+- Track two independent technical recovery credentials and coordinated Auth caller changes. Secret provisioning, internal transport, CI and staging required; no actual reseed or production deployment.
+
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 73)
+
+- Track 18 exact Dynamics M2M endpoint roles and the breaking Dynamics 3.0.0 authorization contract. External OAuth provisioning, consumer inventory, CI and coordinated staging required; no human grants or production deployment.
+
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 72)
+
+- Track four independent rate comparison scopes, Auth migration and Web guards; preserve the additional FCL import authorization. CI, staging and version reconciliation pending.
+
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 71)
+
+- Track nine independent Market Benchmark and Auto Pricing endpoint scopes, Auth migration and Web guards. CI, staging and candidate version reconciliation pending.
+
+## [4.0.0] - 2026-12-13 (candidate batch 70 follow-up)
+
+- Record GalagoWeb 1.1.1 after synchronizing its local component manifest; original regression checks retained.
+
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 70)
+
+- Track three independent general Storage scopes, coordinated DataExtraction service credentials, Auth migrations and Dhole/Galago UI guards. Provision secrets and verify internal transport before staging. Record Dynamics frontend audit blocker; no production deployment.
+
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 69)
+
+- Track fifteen Dynamics saved-query, API key administration and legacy migration scopes. Preserve runtime technical identity contracts. CI, staging, existing security findings and component version reconciliation pending.
+
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 68)
+
+- Track twelve Pricing seller visibility and report scopes, Auth migration and Web guards. No production deployment. CI, staging and candidate version reconciliation pending.
+
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 67)
+
+- Record five protected document endpoint scopes across Storage and Operations, Auth catalog and grant migration, and shared Web guards. Candidate CI, cross-service regression tests, staging and Web/System version reconciliation remain mandatory before integration.
+
+## [4.0.0] - 2026-12-13 (candidate batch 66 validation)
+
+- Batch 66 validation: Operations full build/test 49121682639 and version policy 49121682642 passed. Auth 3.25.0 build/test candidate passed but full CI 49121760291 failed exact cumulative SRM team-grant test expectations. Auth 3.25.1 updates expected explicit grant sets including reseed; version policy 49121979895 passed, full CI 49121979939 and candidate build 49121979881 pending at check. Gateway 2.14.25 synchronized Auth correction; CI 49122004075 and version policy 49122004009 pending. Static inspection confirms 19 backend guards, 14 frontend route mappings and 5 consolidation client guards. Web CI not observed. CRM batch 65 full CI 49121196266 passed. No coordinated staging validation or database migration performed.
+
+## [4.0.0] - 2026-12-13 (candidate batch 66)
+
+- Batch 66: 19 exact Operations transit, itinerary, consolidation and workflow endpoints; 593/911 candidate endpoints, 318 remaining, prior confirmed 168 unchanged. Existing transition checklist already granular and excluded. Preserve company, department, team, country, assignment, stage/checklist, concurrency and existing outbox/event contracts; old checks retained for conditional authorization. Auth adds role/direct and team-derived grants, no actual database migration executed. Web routes and consolidation client guarded; individual visual controls, direct calls, revocation, full CI and coordinated staging pending. Web/System retain unpublished 4.0.0 candidate pending individual version reconciliation; Dynamics dependency audit blocker remains. No develop/master merge or production deployment.
+
+## [4.0.0] - 2026-12-13 (candidate batch 65 validation)
+
+- Batch 65 validation: Auth full CI 49121250052, realtime build/test 49121250039 and version policy 49121250045 passed. CRM realtime build/test 49121196281 and version policy 49121196271 passed; full CRM CI 49121196266 still running at check. Gateway realtime build/test 49121317797 passed; version policy 49121317829 still running at check. All 19 exact backend filters and 19 unique frontend method/path/scope matches statically verified. Web CI not observed. Coordinated staging, direct UI checks and dependency remediation in Dynamics remain pending.
+
+## [4.0.0] - 2026-12-13 (candidate batch 65)
+
+- Batch 65: 19 exact live-Auth CRM endpoint scopes for followup policies, followups, reminders and outbox; 574/911 candidate endpoints, 337 remaining; previously confirmed count 168 unchanged. Preserve conditional commercial, parent-activity, invitee, account and reminder-recipient access; legacy broad checks retained where they encode access branches. Replace uncatalogued crm.reminder.replay checks on outbox and replay with separate exact scope filters; migration only from a preexisting active legacy grant if present, never from commercial roles. Role-only calendar reads backfilled at introduction. Web crmApi route gates and tests added; individual UI, direct calls, realtime and end-to-end revocation validation pending. Web/System retain unpublished 4.0.0 pending individual version reconciliation. Dynamics dependency audit remains blocked. No develop/master merge or production deployment.
+
+## [4.0.0] - 2026-12-13 (candidate batch 64 validation)
+
+- Batch 64 validation: Auth 3.23.0 full CI 49120681656, realtime build 49120681680 and version policy 49120681644 passed, including prior batch 63 migration correction. Gateway 2.14.22 build/test 49120807069 and version policy 49120807123 passed. Dynamics .NET 49120648315 and version 49120648343 passed; connector-ci 49120648313 failed on production pnpm audit (3 high and 3 moderate vulnerabilities, GHSA-9qc3-h48f-7h96 in vue-i18n, @intlify/core-base and @intlify/shared; patched >=11.4.19). Do not waive audit. Connector release security 49120648310 pending. Static Web route mapping verified all 39 unique verb/path/scope matches; Web CI not observed. No merge or production promotion; coordinated staging remains pending.
+
+## [4.0.0] - 2026-12-13 (candidate batch 64)
+
+- Batch 64: 39 independent Dynamics metadata, template/reference/action and durable job admin endpoint scopes; 555/911 code candidates, 356 remaining, prior confirmed count 168 unchanged. Preserve legacy standalone cookie role boundaries, Dhole superuser exception, M2M runtime execution, rate limiting, CSRF, job leases, checkpoints, audit and outbox. Auth migrates existing role/direct grants (23 ordinary, 16 security-only). Web maps scopes and checks admin REST/download calls; individual UI controls, Gateway realtime subscription authorization, end-to-end revocation, CI and staging still require validation. Batch 63 Auth 3.22.1 realtime build passed but full CI 49120335112 failed an obsolete retained-grant count; corrected in Auth 3.23.0. Gateway 2.14.21 CI passed. Web/System retain unpublished 4.0.0 candidate pending reconciliation. No production authorization or merge.
+
+## [4.0.0] - 2026-12-13 (candidate batch 63 validation)
+
+- Pricing 2.2.0 passed version policy, PostgreSQL continuity, .NET build/test and multi-select CI (49120112829, 49120112860, 49120112879, 49120112931). Auth 3.22.0 compiled but four exact grant expectations failed (49120073995): two missed batch 62 Operations grants and two missed batch 63 Pricing read grants. Auth 3.22.1 updates exact expected sets without authorization changes; latest CI not yet confirmed. Gateway 2.14.20 passed build/version CI, 2.14.21 synchronizes Auth correction; latest CI pending. Web CI pending. No new endpoints counted; coordinated staging and production remain blocked.
+
+## [4.0.0] - 2026-12-13 (candidate batch 63)
+
+- Batch 63: 30 independent Pricing rate-request, lease, seller quote and seller status endpoint scopes. 516/911 code candidates, 395 remaining; previous confirmed count 168 unchanged. Auth maps role/direct grants from original rate.view, rate.update and rate-request.create; business handlers and their ownership, seller visibility, lease/state, idempotency, audit and outbox checks unchanged. Web registers scopes and gates callEndpoint; direct fetchClient consumers and visual controls pending. General commercial status, visibility and dashboard routes require separate conditional-authorization audit. Web/System retain unpublished global candidate 4.0.0 pending component reconciliation. All new CI, individual revocation and realtime/staging validation pending. No develop/master merge or production deployment.
+
+## [4.0.0] - 2026-12-13 (candidate batch 62 test correction)
+
+- Batch 62 second CI correction: Auth 3.21.1 candidate compilation failed in new unit test because ConfigEndpointGrants is internal (CS0117). Corrected test via reflection in 3.21.2; final CI pending. Gateway synchronized to 2.14.19. No additional endpoints counted.
+
+## [4.0.0] - 2026-12-13 (candidate batch 62 validation)
+
+- Batch 62 validation correction: Operations build/test 49118733100 and version policy 49118733085 passed. Auth 3.21.0 CI failed on missing catalog separator (CS1003); corrected in 3.21.1, final CI pending. Gateway synchronized to 2.14.18. No deploy or merge; 486 endpoint candidates unchanged.
+
+## [4.0.0] - 2026-12-13 (candidate batch 62)
+
+- Batch 62: 22 additional exact Operations collaboration, protected documents, terrestrial draft/preview/OCR/manifest, legacy documents/extraction and customer notification endpoint scopes; 486/911 endpoint candidates implemented, 425 remaining; previously confirmed global count 168 unchanged. Preserve existing company, membership, case/stage ACL, superuser policy, row versions, idempotency, audit and outbox. Compatibility migration from case.read for previously team-ACL-gated collaboration actions does not remove team management checks. Role/direct and team grants migrated using existing introduction-only seed/projection. Shared Storage owner authorization callbacks and cross-service consumers require separate coordinated audit; granular UI actions, actual endpoint revocation tests and realtime staging remain pending. CRM complete CI 49117805995 passed. Operations 1.2.0, Auth 3.21.0 and Gateway 2.14.17 candidates; Web/System retain unpublished 4.0.0 candidate pending component reconciliation. No promotion to production.
+
+## [4.0.0] - 2026-12-13 (candidate batch 61)
+
+- Batch 61: 32 additional exact CRM lead, lead-contact/address, activity, bitacora, calendar and report endpoint scopes; 464/911 endpoint candidates implemented, 447 remaining; three Pangolin extra action scopes tracked separately; previous confirmed global count 168 unchanged. Existing Auth active-user lookup, legacy grants, ownership, record visibility and state guards remain mandatory. Auth migrates role/direct grants at introduction and preserves calendar role-based reads without adding role-based writes. Web REST guards added; detailed UI controls and cross-service callers pending. CRM 2.2.0, Auth 3.20.0, Gateway 2.14.16 candidate; Web and System retain unpublished 4.0.0 release candidate pending individual reconciliation. Pangolin 1.4.1 CI run 49117094471 passed. Current candidate CI, authenticated staging and realtime validation pending; no production promotion.
+
+## [4.0.0] - 2026-12-13 (candidate batch 60)
+
+- Batch 60: nine additional Pangolin administrative route gates and three separate action capabilities for WebP apply and news/comment publication. 432/911 endpoint candidates implemented, 479 remaining; three additional action scopes tracked separately (45 total Pangolin codes across 42 endpoints and three action permissions). Previously confirmed global count 168 unchanged. Binary upload additionally needs media.create; social publishing requires site draft and publish scopes. Existing public routes, config flags, storage checks and SignalR notifications preserved. PostgreSQL publication row locks added. Backend 1.4.0 CI 49116977085 passed; batch 59 latest CI 49116472837 passed. Backend 1.4.1 exposes effective self scopes and bundled Vue frontend 1.2.0 gates CMS actions; current CI pending. Owner migration/runtime grants, all real route tests, independent editor view access, permissions administration, realtime recovery and coordinated staging remain blockers. No promotion authorized. Global release 4.0.0 remains unpublished and component reconciliation pending.
+
+## [4.0.0] - 2026-12-13 (batch 59 validation follow-up)
+
+- Batch 59 follow-up: PangolinBackend 1.3.2, bundled Vue frontend 1.1.0 (previously 1.0.0); separate archived/detail views no longer require the active-list scope. Initial batch 59 .NET/HTTP CI 49116294163 passed; frontend build at 1.3.1 passed in 49116379790. Latest candidate CI and coordinated staging pending; no promotion. Scope counts unchanged (423/911).
+
+## [4.0.0] - 2026-12-13 (candidate batch 59)
+
+- Batch 59: 13 additional Pangolin administrative endpoint gates (four users and nine official quote routes); 423/911 code candidates, 488 remaining, previously confirmed count 168 unchanged. Existing role grants seeded idempotently; existing explicit Dhole authorization remains mandatory. Restricted administrators cannot create/promote or modify administrator accounts, and archived purge requires both alias and canonical purge scopes. Existing user and quote Vue controls use additive capability flags. Batch 58 isolated CI run 49115757999 passed. PangolinBackend 1.3.1 candidate includes frontend build CI and extended HTTP fixture tests; current CI and real-route, migration-owner/runtime grants, full frontend, realtime and staging verification pending. No promotion authorized. Global 4.0.0 remains unpublished release candidate; individual manifest reconciliation pending.
+
+## [4.0.0] - 2026-12-13 (candidate batch 58)
+
+- Batch 58: 20 PangolinBackend local administrative endpoint gates for website CMS, news, comments, media records and itinerary writes. Accumulated code candidates 410/911, 501 remaining; previous confirmed count 168 unchanged. Pangolin uses local OTP/PostgreSQL roles and session identity, not DholeAuth scopes. Existing admin role grants seeded idempotently; individual overrides available in the database. No client or public privileges added. PangolinFrontend is empty; active SPA/Nuxt are in PangolinBackend. Candidate based on main-2 (three commits ahead of main); no develop or verified master staging flow, neither main nor main-2 changed. Backend 1.2.1 explicit SemVer initialized from default 1.0.0; isolated CI run 49115757999 pending. Full UI permissions, alternative media uploads and publication paths, user/role delegation, schema owner migration, realtime recovery and coordinated staging are blockers. No promotion authorized. CRM batch 57 corrected CI 49114978113 passed.
+
+## [4.0.0] - 2026-12-13 (batch 57 validation update)
+
+- Batch 57 validation follow-up: Auth 3.19.0 CI and realtime candidate build/tests passed. CRM 2.1.0 build passed but two real HTTP tests used pre-migration identities; CRM 2.1.1 supplies exact permissions and adds legacy-only denial assertion, while retaining ownership and Outbox checks. Gateway 2.14.15 synchronized. CRM rerun pending; no promotion until coordinated CI and staging pass.
+
+## [4.0.0] - 2026-12-13 (candidate batch 57)
+
+- Batch 57: 28 independent CRM account, contact and opportunity endpoint gates; 390/911 candidates implemented, 521 remaining, previously confirmed count unchanged. Original read/read-all, record ownership, contact and commercial authorization retained. Auth one-time explicit role/direct grant migration and Web REST checks plus selected UI controls added. Batch 56 Auth 3.18.1 CI and realtime candidate build/tests completed successfully. New CRM/Auth/Web/Gateway CI, cross-module technical consumers, realtime and authenticated staging not yet verified. Web/System retain unpublished global 4.0.0 pending individual version reconciliation. No promotion authorized.
+
+## [4.0.0] - 2026-12-13 (batch 56 validation update)
+
+- Batch 56 validation follow-up: Auth 3.18.0 compiled, but four preexisting exact-grant assertions failed after the batch 55/56 scope expansion. Auth 3.18.1 updates the expected exact grants and retains revocation/source checks; rerun pending. Gateway 2.14.13 synchronized. Do not promote until full CI and authenticated staging pass.
+
+## [4.0.0] - 2026-12-13 (candidate batch 56)
+
+- Batch 56: 20 granular Operations case, opening draft, origin and cost endpoint gates; 362/911 candidates implemented, 549 remaining, confirmed count unchanged. Original resource and department ACLs retained as secondary requirements. Team projection and one-time explicit grant migration extended separately; Web REST guards and selected controls added. Origin planning still accepts weight fields; endpoint capability is separated, full action/payload segregation remains pending. No authenticated staging, realtime or full CI verified. Web/System independent version reconciliation pending. Do not promote.
+
+## [4.0.0] - 2026-12-13 (candidate batch 55)
+
+- Batch 55: 14 distinct Pricing endpoint scopes, 342 of 911 candidate endpoints implemented and 569 pending; prior confirmed count unchanged. Existing grant boundaries and audit history migration preserved. Web duplicate/apply tariff and margin rejection controls updated; other UI actions and technical consumers pending audit. CI, HTTP authorization, realtime and authenticated staging not verified. Web/System remain at unpublished coordinated 4.0.0; independent version reconciliation pending. Do not promote.
+
+## [4.0.0] - 2026-12-12 (batch 54 validation update)
+
+- Record Auth 3.16.1 and Gateway 2.14.10; block promotion on Dynamics frontend dependency audit failure and pending CI.
+
+## [4.0.0] - 2026-12-12 (candidate batch 54)
+
+- Record 25 distinct Dynamics administration endpoint scopes; 328 of 911 candidate endpoints covered. Synchronize candidate refs; staging and CI pending.
+
+## [4.0.0] - 2026-12-12 (candidate batch 53)
+
+- Record 22 unique Agent runtime administration endpoint scopes; 303 of 911 candidate endpoints covered. Six retain legacy secondary prerequisites. Synchronize candidate versions and refs; CI and staging pending.
+
+## [4.0.0] - 2026-12-12 (candidate batch 52)
+
+- Record 18 independent Agent runtime endpoint scopes; 281 of 911 candidates implemented. Synchronize Agent/Auth/Gateway/Web candidate refs; coordinated CI and authenticated staging remain blocked.
+
+## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 51: Agent 2.2.0, Auth 3.13.0, Gateway 2.14.6 and Web candidate; twenty-four extraction scope mappings, equivalent grant migration, independently gated DH actions. Runtime generation contracts unchanged.
+
+- Batch 50: Agent 2.1.1, Auth 3.12.0, Gateway 2.14.5 and Web candidate; sixteen catalog endpoint scopes and role migration. Existing profile/runtime permissions preserved pending subsequent segregation.
+
+- Batch 49: Analytics 1.1.0, Auth 3.11.1, Gateway 2.14.4 and Web candidate; six additional endpoint scopes and duplicate-safe transactional migration. Existing dashboard CRUD, source ACLs and runtime-only production retained. Integrations candidate CI passed.
+
+- Batch 48 follow-up: synchronize Auth 3.10.1 and Gateway 2.14.3 after correcting fresh administrator initialization. Analytics candidate CI now passed; coordinated staging still pending.
+
+- Batch 48: register Integrations API/worker 1.0.1, Auth 3.10.0, Gateway 2.14.2 and Web candidate with ten independent staff scopes, one-time role grants, UI gates and master reconciliation requirement; no production deployment.
+
+- Synchronize Analytics 1.0.1 and Gateway 2.14.1 after correcting the integration smoke JWT fixtures; current CI must pass before promotion.
+
+- Grouped batches 46–47: register Dynamics 2.0.0, Analytics 1.0.0, Auth 3.9.0 and Gateway 2.14.0; seven independent scopes, role/direct grant migration and master reconciliation gates. No coordinated staging or production deployment.
+
+- Batch 45: register Agent 2.0.0 and Gateway 2.13.0 dedicated machine route inventory capability with canonical agents route key; record Agent branch divergence and require reconciliation before promotion. Preserve existing agent and realtime contracts.
+
+- Batch 44: register AI 2.0.0 and Gateway 2.12.0 dedicated machine route inventory capability; record AI branch divergence and require reconciliation before promotion. Preserve existing AI and realtime contracts.
+
+- Batch 43: register DataExtraction 2.1.0 and Gateway 2.11.0 dedicated machine route inventory scope using canonical data-extraction key; preserve queue scopes, retry idempotency and realtime contracts; retain coordinated CI and staging gates.
+
+- Batch 42: register Content 4.0.0 and Gateway 2.10.0 dedicated machine route inventory scope; retain all signature scopes and retired CMS state; preserve coordinated CI and staging gates.
+
+- Batch 41: register AuditLogs 2.1.0 and Gateway 2.9.0 dedicated machine route inventory scope; preserve existing audit read scopes, immutable records and realtime/outbox behavior; retain CI and authenticated staging gates.
+
+- Batch 40: register Notifications 2.1.0 and Gateway 2.8.0 dedicated machine route inventory scope and explicit endpoint authentication; preserve notification and SignalR contracts; retain CI and authenticated staging gates.
+
+- Batch 39: register Storage 2.1.0 and Gateway 2.7.0 dedicated route inventory capability and explicit endpoint authentication; preserve previous file scopes and protected document ACLs; retain coordinated CI and staging gates.
+
+- Batch 38: register Reports 2.1.0 and Gateway 2.6.0 dedicated route inventory capability, preserve previous report-template scopes and service-key contracts, and retain coordinated CI and staging gates.
+
+- Batch 37: register Operations 1.0.0 and Gateway 2.5.0 dedicated route inventory capability, mapped-subject and conflicting-identity checks; preserve case and stage ACLs and coordinated CI and staging gates.
+
+- Batch 36: register CRM 2.0.0 and Gateway 2.4.0 dedicated route inventory capability, mapped-subject and conflicting-identity checks; retain coordinated CI and staging gates.
+
+- Batch 35: register Pricing 2.0.0 and Gateway 2.3.0 dedicated route inventory capability; retain coordinated CI and staging gates.
+
+- Batch 34: track Config 2.1.0 and Gateway 2.2.0 dedicated Config route inventory scope; retain technical-only access and coordinated CI/staging gates.
+
+- Batch 33: record Auth 3.8.0/Gateway 2.1.0 dedicated route inventory capability; reconcile stale root candidate component versions and commits with the scoped release manifest.
+
+- Batch 32: record Auth 3.7.0 and DholeWeb/GalagoWeb account-security scopes; preserve session recovery paths and require coordinated staging validation.
+
+- Batch 31: track Auth 3.6.0 and DholeWeb/GalagoWeb owner profile endpoint scope candidates; correct previous grant-count expectations and retain release gates.
+
+- Batch 30: track Auth 3.5.0 and DholeWeb candidate for independently scoped user realtime access and cross-user ACL; keep coordinated CI/staging and production authorization gates.
+
+- Track Auth 3.4.0 and DholeWeb granular database maintenance/recovery permissions (batch 29); retain system role restrictions and destructive-operation safety checks.
+
+- Track Auth 3.3.0 and DholeWeb Operations directory scopes (batch 28), with independent audit actor grants and team projection migration.
+
+- Register Auth 3.2.0 and DholeWeb version-notification scope changes (batch 27); five additional implemented candidates await CI and staging verification.
+
+- Track Auth 3.1.0 batch 26 technical scoped-credential candidate; retain 168 confirmed scopes and block promotion until caller migration and strict-mode validation.
+
+- Coordinate three Operations configuration endpoint scopes, 168 of 911 candidates; retain case/geographic checks, generalize team-derived grant migration, keep forwarded JWT contracts and existing itinerary visibility. Auth-first rollout and staging pending.
+
+- Coordinate three cross-module supplier coverage scopes, 165 of 911 candidates; preserve team-derived origin assignments through a one-time projection backfill and future membership reconciliation. Auth-first rollout and staging remain pending.
+
+- Coordinate ten canonical SRM core/finance permissions, 162 of 911 candidates; retain separate bank read and full replacement, encryption and existing REST/realtime contracts. Remaining legacy attachment/realtime consumers, coverage routes and staging pending.
+
+- Coordinate six independent SRM supplier followup and route permissions, 152 of 911 candidates; preserve append-only history, audit/outbox and owner checks. Web controls and realtime reconciliation updated; full staging and remaining SRM scopes pending.
+
+- Coordinate four specialized SRM Config permissions, 146 of 911 candidates, with Auth grant migration and DholeWeb gates. Operations configuration requires separate team-derived permission reconciliation; remaining SRM routes and staging pending.
+
+- Coordinate two shared Config item selector/realtime ACL scopes with Auth and DholeWeb, 142 of 911 candidates. Preserve revocable authenticated baseline and existing REST/realtime contracts; technical callers and staging remain pending.
+
+- Coordinate five Notifications Hub scopes across Auth, Notifications, DholeWeb and GalagoWeb, 140 of 911 candidates; retain owner ACL and document remaining rollout and revocation checks.
+
+- Coordinate four owner-only personal notification inbox scopes with one-time direct grants and initial new-account provisioning, 135 of 911 candidates; preserve current hub transport pending separate review.
+
+- Coordinate six notification administrative message/history scopes, 131 of 911 candidates; preserve inbox owner access and credential delivery pending separate migration and authenticated staging.
+
+- Coordinate two independent Operations realtime edge scopes with Auth and Web, 125 of 911 candidates; retain owner ACL and ticket redemption, record dedicated authorization CI and remaining Notifications/owner work.
+
+- Coordinate 15 third-party API administration scopes with Auth and Web; 123 of 911 candidates. Preserve external API-key authorization and downstream discovery identity pending audit; CI and staging pending.
+
+- Synchronize Gateway's declared registry to the candidate component manifest (including same-source workers); preserve distinction from observed runtime versions.
+
+- Coordinate Gateway 2.0.0 and three monitoring status/subscription scopes with Auth and Web; 108 of 911 scope candidates. Public probes, third-party and realtime authorization remain pending.
+
+- Register six Auth session and security scopes, including separate active session read, revoke actions, impersonation start and administrative preferences; 105 of 911 proposal candidates. Preserve owner exit and profile dual authorization.
+
+- Register 25 granular identity administration endpoint candidates, with Auth/Web grant migration and related-data UI checks; 99 of 911 proposal candidates. Existing dual-policy profile, realtime and sessions remain pending.
+
+- Track Storage 2.0.0 and 12 additional independent endpoint scopes with Auth/Web candidate commits; 74 of 911 candidate scopes. Service-identity and document ACL review remains pending.
+
+- Register Config 2.0.0 and 17 catalog endpoint scope candidates, coordinated with existing role/direct grants and Web. 62 of 911 proposal candidates; shared select/realtime authorization remains pending.
+
+- Track the coordinated granular authorization candidate for Courier, Notifications, DataExtraction, report templates, corporate signatures and audit reads with existing-role migration and realtime controls. The full 911-scope proposal remains subject to endpoint and UI verification. No integration or production deployment authorized for this partial candidate.
+
 ## [3.50.1] - 2026-12-12 (staging candidate)
 
 - Coordinate DholeWeb 3.50.1 correction of the Operations team workspace. Preserve DholeOperationsService 0.89.0, authorization-bearing IDs, scoped mutations and existing realtime architecture. Verified all 21 develop baseline component versions. CI and authenticated staging visual review pending; no production authorization.

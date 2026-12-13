@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
+  "batch": 96,
+  "status": "partial-static-review",
+  "proposalCount": 911,
+  "provisionalCandidateCount": 897,
+  "provisionalUnresolvedCount": 14,
+  "addedScopes": 0,
+  "productionDeploymentAuthorized": false,
+  "originalProposalLocated": false,
+  "reviewedRoutes": [
+    {
+      "service": "DholeContentService",
+      "commit": "8be824ca469c1d5271878125ad3b72628ce9bac7",
+      "method": "GET",
+      "route": "/api/content/realtime-access/menu/{id:guid}",
+      "classification": "retired-unmapped",
+      "evidence": [
+        "src/Dhole.Content.Api/Program.cs",
+        "src/Dhole.Content.Api/Endpoints/RealtimeAccessEndpoints.cs"
+      ],
+      "scope": null,
+      "notes": "NavigationMenus snapshot source exists but extension is not registered. Do not reactivate or subtract from proposal without original row match."
+    },
+    {
+      "service": "DholeContentService",
+      "commit": "8be824ca469c1d5271878125ad3b72628ce9bac7",
+      "method": "GET",
+      "route": "/api/content/realtime-access/setting/{id:guid}",
+      "classification": "retired-unmapped",
+      "evidence": [
+        "src/Dhole.Content.Api/Program.cs",
+        "src/Dhole.Content.Api/Endpoints/RealtimeAccessEndpoints.cs"
+      ],
+      "scope": null,
+      "notes": "SiteSettings snapshot source exists but extension is not registered. Do not reactivate or subtract from proposal without original row match."
+    },
+    {
+      "service": "DholeAIService",
+      "commit": "3408f5edbdb3ee98fb2aa16988e68e47ad75fd22",
+      "method": "GET",
+      "route": "/api/ai/realtime-access/emailjob/{id:guid}",
+      "classification": "retired-unmapped",
+      "evidence": [
+        "src/Dhole.AI.Api/Program.cs",
+        "src/Dhole.AI.Api/Endpoints/RealtimeAccessEndpoints.cs"
+      ],
+      "scope": null,
+      "notes": "Extension not registered by current Program; do not count as active without runtime reconciliation."
+    },
+    {
+      "service": "DholeAnalyticsService",
+      "commit": "b5b62e778968b8dca60e6e6e42fe08ecc3e0f2bc",
+      "method": "GET",
+      "route": "/api/analytics/workspace",
+      "classification": "existing-granular",
+      "evidence": [
+        "src/Dhole.Analytics.Api/Program.cs",
+        "src/Dhole.Analytics.Application/AnalyticsEndpointScopes.cs",
+        "src/Dhole.Analytics.Application/Dashboards/DashboardWorkspace.cs"
+      ],
+      "scope": "dhole.analytics.workspace.view",
+      "notes": "Operation-specific application guard already present; feature registration conditional; no new count."
+    },
+    {
+      "service": "DholeAnalyticsService",
+      "commit": "b5b62e778968b8dca60e6e6e42fe08ecc3e0f2bc",
+      "method": "POST",
+      "route": "/api/analytics/workspace",
+      "classification": "existing-granular",
+      "evidence": [
+        "src/Dhole.Analytics.Api/Program.cs",
+        "src/Dhole.Analytics.Application/AnalyticsEndpointScopes.cs",
+        "src/Dhole.Analytics.Application/Dashboards/DashboardWorkspace.cs"
+      ],
+      "scope": "dhole.analytics.workspace.save",
+      "notes": "Operation-specific application guard already present; feature registration conditional; no new count."
+    },
+    {
+      "service": "DholeAnalyticsService",
+      "commit": "b5b62e778968b8dca60e6e6e42fe08ecc3e0f2bc",
+      "method": "POST",
+      "route": "/api/analytics/preview/formula",
+      "classification": "existing-granular",
+      "evidence": [
+        "src/Dhole.Analytics.Api/Program.cs",
+        "src/Dhole.Analytics.Application/AnalyticsEndpointScopes.cs",
+        "src/Dhole.Analytics.Api/Endpoints/PreviewEndpoints.cs"
+      ],
+      "scope": "dhole.analytics.formulas.preview",
+      "notes": "Operation-specific application guard already present; feature registration conditional; no new count."
+    },
+    {
+      "service": "DholeAnalyticsService",
+      "commit": "b5b62e778968b8dca60e6e6e42fe08ecc3e0f2bc",
+      "method": "GET",
+      "route": "/api/analytics/studio/datasets",
+      "classification": "existing-granular",
+      "evidence": [
+        "src/Dhole.Analytics.Api/Program.cs",
+        "src/Dhole.Analytics.Application/AnalyticsEndpointScopes.cs",
+        "src/Dhole.Analytics.Api/Endpoints/StudioEndpoints.cs"
+      ],
+      "scope": "dhole.analytics.studio.datasets.view",
+      "notes": "Operation-specific application guard already present; feature registration conditional; no new count."
+    },
+    {
+      "service": "DholeAnalyticsService",
+      "commit": "b5b62e778968b8dca60e6e6e42fe08ecc3e0f2bc",
+      "method": "POST",
+      "route": "/api/analytics/studio/query",
+      "classification": "existing-granular",
+      "evidence": [
+        "src/Dhole.Analytics.Api/Program.cs",
+        "src/Dhole.Analytics.Application/AnalyticsEndpointScopes.cs",
+        "src/Dhole.Analytics.Api/Endpoints/StudioEndpoints.cs"
+      ],
+      "scope": "dhole.analytics.studio.query.execute",
+      "notes": "Operation-specific application guard already present; feature registration conditional; no new count."
+    },
+    {
+      "service": "DholeStorageService",
+      "commit": "490046d1311101f3cdb0c6189c16b44bf7844c8f",
+      "method": "POST",
+      "route": "/api/v1/storage/files",
+      "classification": "existing-conditional",
+      "evidence": [
+        "src/Dhole.Storage.Api/Endpoints/StorageEndpoints.cs",
+        "src/Dhole.Storage.Api/Authorization/GeneralStorageAuthorization.cs"
+      ],
+      "scope": "dhole.storage.files.create",
+      "notes": "User policy or separately authenticated DataExtraction upload capability; credential provisioning and runtime verification pending."
+    },
+    {
+      "service": "DholeStorageService",
+      "commit": "490046d1311101f3cdb0c6189c16b44bf7844c8f",
+      "method": "GET",
+      "route": "/api/v1/storage/files/{fileId:guid}/content",
+      "classification": "existing-conditional",
+      "evidence": [
+        "src/Dhole.Storage.Api/Endpoints/StorageEndpoints.cs",
+        "src/Dhole.Storage.Api/Authorization/GeneralStorageAuthorization.cs"
+      ],
+      "scope": "dhole.storage.files.download",
+      "notes": "User policy or separately authenticated DataExtraction download capability; no new count."
+    },
+    {
+      "service": "DholeReportsService",
+      "commit": "bf1ee333ee270db24241ef76a6685eaf5e7c8bee",
+      "method": "POST",
+      "route": "/api/internal/reports/templates/{code}/generate",
+      "classification": "blocked-coordinated-change",
+      "evidence": [
+        "src/Dhole.Reports.Api/Endpoints/ReportTemplateEndpoints.cs",
+        "src/Dhole.Reports.Api/Endpoints/TabularReportEndpoints.cs"
+      ],
+      "scope": "dhole.reports.internal.templates.generate",
+      "notes": "Proposed machine capability in detached commit 51ab5f3b6ba9eb6c173c4e913bc6bcc1e00a17cf, not published on candidate branch; Pricing consumer, deployment checks and protected credentials pending."
+    },
+    {
+      "service": "DholeReportsService",
+      "commit": "bf1ee333ee270db24241ef76a6685eaf5e7c8bee",
+      "method": "POST",
+      "route": "/api/internal/reports/quote-groups/generate",
+      "classification": "blocked-coordinated-change",
+      "evidence": [
+        "src/Dhole.Reports.Api/Endpoints/ReportTemplateEndpoints.cs",
+        "src/Dhole.Reports.Api/Endpoints/TabularReportEndpoints.cs"
+      ],
+      "scope": "dhole.reports.internal.quote-groups.generate",
+      "notes": "Proposed machine capability in detached commit 51ab5f3b6ba9eb6c173c4e913bc6bcc1e00a17cf, not published on candidate branch; Pricing consumer, deployment checks and protected credentials pending."
+    },
+    {
+      "service": "DholeReportsService",
+      "commit": "bf1ee333ee270db24241ef76a6685eaf5e7c8bee",
+      "method": "POST",
+      "route": "/api/internal/reports/tabular/generate",
+      "classification": "blocked-coordinated-change",
+      "evidence": [
+        "src/Dhole.Reports.Api/Endpoints/ReportTemplateEndpoints.cs",
+        "src/Dhole.Reports.Api/Endpoints/TabularReportEndpoints.cs"
+      ],
+      "scope": "dhole.reports.internal.tabular.generate",
+      "notes": "Proposed machine capability in detached commit 51ab5f3b6ba9eb6c173c4e913bc6bcc1e00a17cf, not published on candidate branch; Pricing consumer, deployment checks and protected credentials pending."
+    },
+    {
+      "service": "DholeAuditLogsService",
+      "commit": "e03df3055579b56aa9083b27d076c5e06d9ceccd",
+      "method": "POST",
+      "route": "/api/auditlogs/access",
+      "classification": "requires-policy-decision",
+      "evidence": [
+        "src/Dhole.AuditLogs.Api/Program.cs",
+        "src/Dhole.AuditLogs.Api/Endpoints/AuditAccessEndpoints.cs"
+      ],
+      "scope": null,
+      "notes": "Authenticated access telemetry without independent scope. Avoid making mandatory audit collection revocable; design separate baseline capability or server-side audit before changing grants."
+    },
+    {
+      "service": "DholeAuthService",
+      "commit": "10ba390859805ccbacf013c2395f0050b27ad7ec",
+      "method": "POST",
+      "route": "/api/auth/login",
+      "classification": "security-flow-review",
+      "evidence": [
+        "src/Dhole.Auth.Api/Endpoints/AuthEndpoints.cs"
+      ],
+      "scope": null,
+      "notes": "Initial authentication; do not apply arbitrary RBAC gate."
+    },
+    {
+      "service": "DholeAuthService",
+      "commit": "10ba390859805ccbacf013c2395f0050b27ad7ec",
+      "method": "POST",
+      "route": "/api/auth/refresh",
+      "classification": "security-flow-review",
+      "evidence": [
+        "src/Dhole.Auth.Api/Endpoints/AuthEndpoints.cs"
+      ],
+      "scope": null,
+      "notes": "Refresh credential flow; do not apply arbitrary RBAC gate."
+    },
+    {
+      "service": "DholeAuthService",
+      "commit": "10ba390859805ccbacf013c2395f0050b27ad7ec",
+      "method": "POST",
+      "route": "/api/auth/impersonation/stop",
+      "classification": "security-flow-review",
+      "evidence": [
+        "src/Dhole.Auth.Api/Endpoints/AuthEndpoints.cs"
+      ],
+      "scope": null,
+      "notes": "Session recovery / stop impersonation; active session and impersonation identity required; do not apply arbitrary RBAC gate."
+    },
+    {
+      "service": "DholeIntegrationsService",
+      "commit": "4fec4348fadfb8ebbf21fca5d71c32345c809086",
+      "method": "POST",
+      "route": "/api/webhooks/oauth/token",
+      "classification": "external-protocol-review",
+      "evidence": [
+        "src/Dhole.Integrations.Api/Endpoints/WebhookOAuthEndpoints.cs",
+        "src/Dhole.Integrations.Api/Endpoints/WebhookEndpoints.cs"
+      ],
+      "scope": null,
+      "notes": "OAuth machine credential exchange; do not impose human JWT scope; runtime machine auth review pending."
+    },
+    {
+      "service": "DholeIntegrationsService",
+      "commit": "4fec4348fadfb8ebbf21fca5d71c32345c809086",
+      "method": "POST",
+      "route": "/api/webhooks/{provider}/{product}",
+      "classification": "external-protocol-review",
+      "evidence": [
+        "src/Dhole.Integrations.Api/Endpoints/WebhookOAuthEndpoints.cs",
+        "src/Dhole.Integrations.Api/Endpoints/WebhookEndpoints.cs"
+      ],
+      "scope": null,
+      "notes": "Provider webhook ingress; do not impose human JWT scope; runtime machine auth review pending."
+    }
+  ],
+  "previousBatchCi": {
+    "retrieved": 11,
+    "successful": 11,
+    "unrecovered": [
+      "DholeWeb",
+      "DholeSystem"
+    ]
+  },
+  "blockers": [
+    "Original route-by-route proposal has not been recovered; reviewed routes are not necessarily the 14 pending proposal rows.",
+    "Reports/Pricing coordinated change blocked; no branch was advanced for batch 95.",
+    "Authenticated staging, realtime, JWT refresh and full component CI pending."
+  ],
+  "referenceCorrections": [
+    {
+      "component": "DholeStorageService",
+      "previousManifestSha": "490046d1311101f3c6189c16b44bf7844c8f",
+      "verifiedCandidateSha": "490046d1311101f3cdb0c6189c16b44bf7844c8f"
+    }
+  ]
+}

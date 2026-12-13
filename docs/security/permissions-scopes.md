@@ -394,3 +394,17 @@ Se debe auditar:
 - Los scopes deben estar en inglés.
 - Los scopes deben ser consistentes entre servicios.
 - Los scopes deben ser auditables.
+
+
+## Batch 91: internal extraction credentials (candidate, not deployed)
+
+Provision four independent random secrets through the existing protected runtime configuration, with the same corresponding value only at the named producer and receiver. Do not reuse generic internal keys, human tokens or values across environments. Minimum length enforced: 32 characters. Use protected internal transport; no credentials in source, UI or logs. Missing credentials fail closed. The AI health probe uses the read key; learning context remains supplemental and may return no examples when unavailable.
+
+| Configuration | Consumer | Receiver |
+| --- | --- | --- |
+| `Pricing__Internal__ExtractionImportKey` | DholeDataExtractionService | DholePricingService |
+| `Pricing__Internal__ExtractionLearningKey` | DholeDataExtractionService | DholePricingService |
+| `DataExtraction__Internal__AiEmailReadKey` | DholeAIService | DholeDataExtractionService |
+| `DataExtraction__Internal__AiEmailReconcileKey` | DholeAIService | DholeDataExtractionService |
+
+Verify both authorized and unauthorized HTTP calls, idempotency replay denial before DB access, redirect rejection, token refresh and SignalR resource recovery before coordinated integration. Machine capability IDs are inventory labels, not human role grants. No actual secrets provisioned by this batch.
