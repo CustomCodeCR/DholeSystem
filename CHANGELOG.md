@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Batch 38: register Reports 2.1.0 and Gateway 2.6.0 dedicated route inventory capability, preserve previous report-template scopes and service-key contracts, and retain coordinated CI and staging gates.
+
 - Batch 37: register Operations 1.0.0 and Gateway 2.5.0 dedicated route inventory capability, mapped-subject and conflicting-identity checks; preserve case and stage ACLs and coordinated CI and staging gates.
 
 - Batch 36: register CRM 2.0.0 and Gateway 2.4.0 dedicated route inventory capability, mapped-subject and conflicting-identity checks; retain coordinated CI and staging gates.
