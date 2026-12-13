@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "5.6.0",
+  "ecosystemVersion": "5.7.0",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "5.6.0",
+      "version": "5.7.0",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
@@ -64,13 +64,13 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.39.0",
+      "version": "3.40.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "17ca3c4c6f6dfade47e112ea32735637ebb0a3b0",
+      "candidateSha": "f184e2938b8c508a81fede14480c375e45f20262",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,18 +83,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "17ca3c4c6f6dfade47e112ea32735637ebb0a3b0"
+      "developCandidateSha": "f184e2938b8c508a81fede14480c375e45f20262"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "5.6.0",
+      "version": "5.7.0",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "fd09e1d402ff1589bb936ffb480ae4cff6fda2a3",
+      "candidateSha": "8414912c7e8fcafeb5f031bfb572d3ae98f88ac0",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "fd09e1d402ff1589bb936ffb480ae4cff6fda2a3"
+      "developCandidateSha": "8414912c7e8fcafeb5f031bfb572d3ae98f88ac0"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,13 +184,13 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "2.11.0",
+      "version": "2.12.0",
       "previousVersion": "1.40.1",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "eabc7d981a39d0d82afe4a75b13f4f9feff64109",
+      "candidateSha": "d207183f11bc9e597bc1fd3bd5f1bc15427d326a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -203,7 +203,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 476,
-      "developCandidateSha": "eabc7d981a39d0d82afe4a75b13f4f9feff64109"
+      "developCandidateSha": "d207183f11bc9e597bc1fd3bd5f1bc15427d326a"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -57148,5 +57148,167 @@
       }
     ],
     "notes": "Batch 83: eight new distinct action scopes on comment editing, IDTRA assignment, expired-rate update requests, operations-review work leases and saved-revision publication. Preserve existing handler authorization and business constraints, including owner, tenant and lease checks as applicable. Legacy capabilities still required by handlers; migrated sources add the granular gate. Batch 82 Pricing four workflows passed; Auth version policy passed and .NET workflow 49135073358 failed on Rate_grants_match_previous_capabilities (7 expected, 9 actual). Updated exact rate-grant assertions and added eight exact-source tests. Defer LCL authenticated-only routes and supervisor/role-specific approvals pending explicit grant policy; technical caller audit, CI, visual and realtime staging pending. No production authorization."
+  },
+  "granularPricingDynamicsSyncCandidate": {
+    "addedScopes": 17,
+    "candidateCount": 795,
+    "remaining": 116,
+    "status": "candidate-ci-grant-migration-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/{rateId:guid}/dynamics-sync",
+        "scope": "dhole.pricing.dynamics-sync.view-detail",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/dynamics-sync/issues",
+        "scope": "dhole.pricing.dynamics-sync.view-issues",
+        "sources": [
+          "pricing.rate.approve-low-margin",
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/dynamics-sync/queue",
+        "scope": "dhole.pricing.dynamics-sync.view-queue",
+        "sources": [
+          "pricing.rate.approve-low-margin",
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/dynamics-sync/eligible-rates",
+        "scope": "dhole.pricing.dynamics-sync.view-eligible-rates",
+        "sources": [
+          "pricing.rate.approve-low-margin",
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/dynamics-sync/write-readiness",
+        "scope": "dhole.pricing.dynamics-sync.view-write-readiness",
+        "sources": [
+          "pricing.rate.approve-low-margin",
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/dynamics-sync/retry",
+        "scope": "dhole.pricing.dynamics-sync.retry",
+        "sources": [
+          "pricing.rate.approve-low-margin",
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/dynamics-sync/recover-rejected",
+        "scope": "dhole.pricing.dynamics-sync.recover-rejected",
+        "sources": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/dynamics-sync/reconcile-confirmed",
+        "scope": "dhole.pricing.dynamics-sync.reconcile-confirmed",
+        "sources": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/dynamics-sync/reconcile-existing",
+        "scope": "dhole.pricing.dynamics-sync.reconcile-existing",
+        "sources": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/dynamics-sync/reconcile-confirmed-revision",
+        "scope": "dhole.pricing.dynamics-sync.reconcile-confirmed-revision",
+        "sources": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/dynamics-sync/reconcile-existing-revision",
+        "scope": "dhole.pricing.dynamics-sync.reconcile-existing-revision",
+        "sources": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/dynamics-sync/close-superseded-revision",
+        "scope": "dhole.pricing.dynamics-sync.close-superseded-revision",
+        "sources": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/dynamics-sync/resume-partial",
+        "scope": "dhole.pricing.dynamics-sync.resume-partial",
+        "sources": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/dynamics-sync/adopt-single-line",
+        "scope": "dhole.pricing.dynamics-sync.adopt-single-line",
+        "sources": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/dynamics-sync/resume-linked-legacy",
+        "scope": "dhole.pricing.dynamics-sync.resume-linked-legacy",
+        "sources": [
+          "pricing.rate.approve-low-margin",
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/dynamics-sync/enqueue",
+        "scope": "dhole.pricing.dynamics-sync.enqueue",
+        "sources": [
+          "pricing.rate.approve-low-margin",
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/{rateId:guid}/dynamics-sync/validate",
+        "scope": "dhole.pricing.dynamics-sync.validate",
+        "sources": [
+          "pricing.rate.approve-low-margin",
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      }
+    ],
+    "notes": "Batch 84: 17 distinct Pricing–Dynamics synchronization endpoints. Preserve inspection vs elevated administrative recovery checks, revision and durable delivery safeguards. Explicit persisted legacy scope grants migrated; legacy wildcard-only principals and cross-service/UI callers require staging verification, and retained handler checks still require legacy capabilities. No live Dynamics requests or writes performed. Batch 83 Pricing and Auth each passed four workflows (including Auth CI 49135789313 and Pricing .NET 49135785826). Coordinated staging, UI actions, realtime, CI and grant reconciliation pending. LCL authenticated-only routes and supervisor identity restrictions deferred. No production authorization."
   }
 }
