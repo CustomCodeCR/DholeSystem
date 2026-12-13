@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Batch 43: register DataExtraction 2.1.0 and Gateway 2.11.0 dedicated machine route inventory scope using canonical data-extraction key; preserve queue scopes, retry idempotency and realtime contracts; retain coordinated CI and staging gates.
+
 - Batch 42: register Content 4.0.0 and Gateway 2.10.0 dedicated machine route inventory scope; retain all signature scopes and retired CMS state; preserve coordinated CI and staging gates.
 
 - Batch 41: register AuditLogs 2.1.0 and Gateway 2.9.0 dedicated machine route inventory scope; preserve existing audit read scopes, immutable records and realtime/outbox behavior; retain CI and authenticated staging gates.
