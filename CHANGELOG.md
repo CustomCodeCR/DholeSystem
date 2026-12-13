@@ -1,3 +1,7 @@
+## [7.0.25] - 2026-12-13
+
+- Coordinate Reports 5.0.3 staging infrastructure fix and credential checks; synchronize Web 7.0.25. Pricing 4.0.3 deployed and API healthy, but PDF smoke failed because Reports lacked the Template credential. CI and coordinated staging pending; no production deployment authorized.
+
 ## [7.0.24] - 2026-12-13
 
 - Coordinate Pricing 4.0.3 staging PR/deployment concurrency isolation and develop-only host deployment guard; synchronize Web 7.0.24. Preserve 21-component inventory, host lease and PDF smoke checks. Staging and CI pending; no production deployment authorized.

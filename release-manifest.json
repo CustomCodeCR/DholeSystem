@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.0.24",
+  "ecosystemVersion": "7.0.25",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.0.24",
+      "version": "7.0.25",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.0.24",
+      "version": "7.0.25",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "0b521a2e60a4f754ebabf7c7bde663d13e160cbf",
+      "candidateSha": "9fa5fd9b820acbde6e393370a72fa7ee5c896d86",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
@@ -104,10 +104,10 @@
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "3.50.0",
-      "masterCandidateSha": "0b521a2e60a4f754ebabf7c7bde663d13e160cbf",
+      "masterCandidateSha": "9fa5fd9b820acbde6e393370a72fa7ee5c896d86",
       "masterPullRequest": 1624,
       "developPullRequest": 1625,
-      "developCandidateSha": "0b521a2e60a4f754ebabf7c7bde663d13e160cbf"
+      "developCandidateSha": "9fa5fd9b820acbde6e393370a72fa7ee5c896d86"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -191,12 +191,12 @@
       "candidateBranch": "fix/pricing-staging-concurrency-4.0.3",
       "developCandidateBranch": "fix/pricing-staging-concurrency-4.0.3",
       "candidateSha": "24584bd637c7e4f009dda4bab884fefda9906b0e",
-      "developMergeSha": "e69f7c1bb46e480fbab71c869a25da5d8585bf33",
+      "developMergeSha": "5b36e85ad6b5b95a096c989cb4812d7586e8988f",
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "4.0.2",
-      "stagingRunId": null,
+      "validationStatus": "develop-merged-staging-pdf-smoke-failed",
+      "observedDevelopVersion": "4.0.3",
+      "stagingRunId": 49175218531,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "1.40.1",
@@ -256,13 +256,13 @@
     {
       "repository": "CustomCodeCR/DholeReportsService",
       "component": "DholeReportsService",
-      "version": "5.0.2",
+      "version": "5.0.3",
       "previousVersion": "1.8.5",
       "versionVerified": false,
       "mergeState": "intermediate-only",
-      "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "ea8bcd96d86f60de208a3770380a65ce68683874",
+      "candidateBranch": "fix/reports-staging-credentials-5.0.3",
+      "developCandidateBranch": "fix/reports-staging-credentials-5.0.3",
+      "candidateSha": "eddb73051ec93a1c096a45b5f5b9dfe929955284",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
@@ -274,8 +274,8 @@
       "observedVersion": "1.8.5",
       "masterCandidateSha": "ea8bcd96d86f60de208a3770380a65ce68683874",
       "masterPullRequest": 43,
-      "developPullRequest": 42,
-      "developCandidateSha": "ea8bcd96d86f60de208a3770380a65ce68683874"
+      "developPullRequest": 44,
+      "developCandidateSha": "eddb73051ec93a1c096a45b5f5b9dfe929955284"
     },
     {
       "repository": "CustomCodeCR/DholeNotificationsService",
@@ -581,7 +581,8 @@
     "Original 911 proposal rows recovered and preserved; 617 originally had literal routes and 294 were unverified. The previous arithmetic difference 11 is not an established missing set. Reconcile every proposal to active method/route/policy or documented alias/retired/nonexistent exception. Web SRM Hacienda assertions now require permission-aware watcher and revoked-permission response rejection; current CI, credentials and authenticated staging remain required.",
     "7.0.22 develop merges completed; 18/19 independent deploy workflows passed; Pricing PDF smoke failed twice, exact HTTP status not previously logged. Pricing 4.0.2 adds credential consistency checks and HTTP diagnostics, PDF requirement unchanged; 7.0.23 CI and staging pending.",
     "Observer staging evidence recovered from run 47682014366, protected file tree matches candidate; master gate rerun pending. Pricing 4.0.2 merged to develop, new deployment pending.",
-    "Pricing 4.0.2 staging push 49174225092 cancelled; PR staging run 49174230753 built successfully but deploy skipped. Pricing 4.0.3 candidate isolates PR concurrency. Actual host deployment and Reports PDF smoke pending; no production authorization."
+    "Pricing 4.0.2 staging push 49174225092 cancelled; PR staging run 49174230753 built successfully but deploy skipped. Pricing 4.0.3 candidate isolates PR concurrency. Actual host deployment and Reports PDF smoke pending; no production authorization.",
+    "Reports staging workflow used DholeSystem/master without credential mappings. Reports 5.0.3 candidate uses develop and verifies mappings and live credentials without disclosure. Pricing 4.0.3 deploy run 49175218531 passed health and failed PDF smoke (Reports Template credential missing). Retry after Reports deployment; production not authorized."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -59538,7 +59539,8 @@
     "8e90632799f786399361483325f3584c82e7179b": [
       "DholeSystem",
       "DholeWeb",
-      "DholePricingService"
+      "DholePricingService",
+      "DholeReportsService"
     ]
   },
   "pricingStagingConcurrencyCorrection": {
@@ -59550,6 +59552,17 @@
     "previousPricingDevelopMerge": "e69f7c1bb46e480fbab71c869a25da5d8585bf33",
     "cancelledPushRun": 49174225092,
     "prBuildRun": 49174230753,
+    "status": "candidate-ci-staging-pending",
+    "productionAuthorized": false
+  },
+  "reportsStagingCredentialCorrection": {
+    "ecosystemVersion": "7.0.25",
+    "reportsVersion": "5.0.3",
+    "reportsCandidate": "eddb73051ec93a1c096a45b5f5b9dfe929955284",
+    "reportsDevelopPR": 44,
+    "webCandidate": "9fa5fd9b820acbde6e393370a72fa7ee5c896d86",
+    "pricingDevelopMerge": "5b36e85ad6b5b95a096c989cb4812d7586e8988f",
+    "pricingFailedSmokeRun": 49175218531,
     "status": "candidate-ci-staging-pending",
     "productionAuthorized": false
   }
