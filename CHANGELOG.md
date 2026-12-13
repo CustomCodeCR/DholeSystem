@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Batch 34: track Config 2.1.0 and Gateway 2.2.0 dedicated Config route inventory scope; retain technical-only access and coordinated CI/staging gates.
+
 - Batch 33: record Auth 3.8.0/Gateway 2.1.0 dedicated route inventory capability; reconcile stale root candidate component versions and commits with the scoped release manifest.
 
 - Batch 32: record Auth 3.7.0 and DholeWeb/GalagoWeb account-security scopes; preserve session recovery paths and require coordinated staging validation.

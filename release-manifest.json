@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "f5875113dfea0562b54c1e32de0c77488ad81055",
+      "candidateSha": "ea6c51fd1a5af5bf5c9ff862c9573553307f5fe7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,7 +59,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "f5875113dfea0562b54c1e32de0c77488ad81055"
+      "developCandidateSha": "ea6c51fd1a5af5bf5c9ff862c9573553307f5fe7"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
@@ -112,13 +112,13 @@
     {
       "repository": "CustomCodeCR/DholeConfigService",
       "component": "DholeConfigService",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "previousVersion": "1.15.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "b1b8403f0a9395643b9c9c463ddba51961b7c29f",
+      "candidateSha": "22a6c31c4323f64c6fd5e34f74d70617c10d12f2",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -131,7 +131,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 62,
-      "developCandidateSha": "b1b8403f0a9395643b9c9c463ddba51961b7c29f"
+      "developCandidateSha": "22a6c31c4323f64c6fd5e34f74d70617c10d12f2"
     },
     {
       "repository": "CustomCodeCR/DholeAuditLogsService",
@@ -541,7 +541,8 @@
     "PangolinBackend uses distinct /api/hubs/updates; PangolinFrontend main unavailable, no changes.",
     "Existing ticket store uses cache get/remove rather than verified atomic consumption; immediate server-side revocation of already-connected JWT sessions not proven. Transport expiry enabled.",
     "SignalR transport endpoint shares HTTP methods by protocol; one transport policy, separate negotiate/ticket/method policies.",
-    "Batch 33: Auth route inventory strict dedicated machine JWT; 188 implemented endpoint candidates (including one migrated technical catalog endpoint), 724 prior pending reduced to 723, nine separately tracked technical permissions still pending caller migration. Confirmed count remains 168. Batch 32 Auth CI passed. Verify actual JWT claims and Auth/Gateway route discovery together in staging. Other service catalogs retain legacy technical scope until migrated."
+    "Batch 33: Auth route inventory strict dedicated machine JWT; 188 implemented endpoint candidates (including one migrated technical catalog endpoint), 724 prior pending reduced to 723, nine separately tracked technical permissions still pending caller migration. Confirmed count remains 168. Batch 32 Auth CI passed. Verify actual JWT claims and Auth/Gateway route discovery together in staging. Other service catalogs retain legacy technical scope until migrated.",
+    "Batch 34: Config route inventory now uses a dedicated exact machine capability, Gateway emits target-specific JWT. 189 of 911 endpoint candidates implemented; 722 pending, nine other technical permissions pending caller migration, 168 confirmed in manifest. Config/Gateway candidate CI and signed-JWT staging validation pending. Other unmigrated catalogs retain legacy technical scope; no human-role grants for the internal scope."
   ],
   "validationEvidence": {
     "status": "partial",
@@ -561,7 +562,9 @@
     "GalagoWeb",
     "DholeReportsService",
     "DholeContentService",
-    "DholeAuditLogsService"
+    "DholeAuditLogsService",
+    "DholeConfigService",
+    "DholeApiGateway"
   ],
   "changes": [
     "13 independent Courier endpoint scopes and server SignalR subscription authorization.",
@@ -53705,5 +53708,15 @@
       "Existing ticket store uses cache get/remove rather than verified atomic consumption; immediate server-side revocation of already-connected JWT sessions not proven. Transport expiry enabled.",
       "SignalR transport endpoint shares HTTP methods by protocol; one transport policy, separate negotiate/ticket/method policies."
     ]
+  },
+  "granularConfigRouteInventoryCandidate": {
+    "scope": "dhole.config.internal.third-party-route-catalog.view",
+    "method": "GET",
+    "endpoint": "/api/internal/third-party-route-catalog",
+    "implementedEndpointCandidates": 189,
+    "confirmedEndpointCandidates": 168,
+    "remainingEndpointCandidates": 722,
+    "productionDeploymentAuthorized": false,
+    "status": "candidate-ci-staging-pending"
   }
 }
