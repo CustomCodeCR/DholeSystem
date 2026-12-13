@@ -1,3 +1,7 @@
+## [6.2.0] - 2026-12-13 (candidate batch 92)
+
+- Record 17 independent AI REST scopes, 882/911 code candidates, one-time legacy grant migration and synchronized component versions. Batch 91 retrieved CI completed successfully; coordinated staging and batch 92 CI pending.
+
 ## [6.1.0] - 2026-12-13 (candidate batch 91)
 
 - Register four dedicated machine contracts and three independent realtime recovery scopes; 865/911 code candidates. Reconcile all 21 ecosystem component branch versions and Gateway inventory, and record Auth CI corrections. Explicit secret provisioning, CI and authenticated staging pending; no production authorization.
