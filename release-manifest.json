@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.12",
+      "version": "2.14.13",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "b292861896bfc7f8c93bf5284da3525789907571",
+      "candidateSha": "0d551bf1fe9c9941bb370d8050516debc68ca62b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,18 +59,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "b292861896bfc7f8c93bf5284da3525789907571"
+      "developCandidateSha": "0d551bf1fe9c9941bb370d8050516debc68ca62b"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.18.0",
+      "version": "3.18.1",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "08f7b1f390fe439b7cd91f9805e3770ba5da825c",
+      "candidateSha": "57131aae6cbca6fa214fa9c1b5d91a2bbfa8399d",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "08f7b1f390fe439b7cd91f9805e3770ba5da825c"
+      "developCandidateSha": "57131aae6cbca6fa214fa9c1b5d91a2bbfa8399d"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -558,7 +558,8 @@
     "Batch 50: verify latest Agent/Auth/Gateway/Web CI, cross-service consumers and authenticated coordinated staging before promotion. Legacy extraction-profile and runtime scopes remain until later batches.",
     "Batch 51: validate current Agent/Auth/Gateway/Web CI, authenticated staging, cross-service consumers, and frontend regression before promotion. Do not merge partial release.",
     "Batch 55: 14 distinct Pricing endpoint scopes, 342 of 911 candidate endpoints implemented and 569 pending; prior confirmed count unchanged. Existing grant boundaries and audit history migration preserved. Web duplicate/apply tariff and margin rejection controls updated; other UI actions and technical consumers pending audit. CI, HTTP authorization, realtime and authenticated staging not verified. Web/System remain at unpublished coordinated 4.0.0; independent version reconciliation pending. Do not promote.",
-    "Batch 56: 20 granular Operations case, opening draft, origin and cost endpoint gates; 362/911 candidates implemented, 549 remaining, confirmed count unchanged. Original resource and department ACLs retained as secondary requirements. Team projection and one-time explicit grant migration extended separately; Web REST guards and selected controls added. Origin planning still accepts weight fields; endpoint capability is separated, full action/payload segregation remains pending. No authenticated staging, realtime or full CI verified. Web/System independent version reconciliation pending. Do not promote."
+    "Batch 56: 20 granular Operations case, opening draft, origin and cost endpoint gates; 362/911 candidates implemented, 549 remaining, confirmed count unchanged. Original resource and department ACLs retained as secondary requirements. Team projection and one-time explicit grant migration extended separately; Web REST guards and selected controls added. Origin planning still accepts weight fields; endpoint capability is separated, full action/payload segregation remains pending. No authenticated staging, realtime or full CI verified. Web/System independent version reconciliation pending. Do not promote.",
+    "Batch 56 validation follow-up: Auth 3.18.0 compiled, but four preexisting exact-grant assertions failed after the batch 55/56 scope expansion. Auth 3.18.1 updates the expected exact grants and retains revocation/source checks; rerun pending. Gateway 2.14.13 synchronized. Do not promote until full CI and authenticated staging pass."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -54180,6 +54181,6 @@
     "remainingEndpointCandidates": 549,
     "status": "candidate-ci-staging-pending",
     "productionDeploymentAuthorized": false,
-    "notes": "Batch 56: 20 granular Operations case, opening draft, origin and cost endpoint gates; 362/911 candidates implemented, 549 remaining, confirmed count unchanged. Original resource and department ACLs retained as secondary requirements. Team projection and one-time explicit grant migration extended separately; Web REST guards and selected controls added. Origin planning still accepts weight fields; endpoint capability is separated, full action/payload segregation remains pending. No authenticated staging, realtime or full CI verified. Web/System independent version reconciliation pending. Do not promote."
+    "notes": "Batch 56: 20 granular Operations case, opening draft, origin and cost endpoint gates; 362/911 candidates implemented, 549 remaining, confirmed count unchanged. Original resource and department ACLs retained as secondary requirements. Team projection and one-time explicit grant migration extended separately; Web REST guards and selected controls added. Origin planning still accepts weight fields; endpoint capability is separated, full action/payload segregation remains pending. No authenticated staging, realtime or full CI verified. Web/System independent version reconciliation pending. Do not promote. Batch 56 validation follow-up: Auth 3.18.0 compiled, but four preexisting exact-grant assertions failed after the batch 55/56 scope expansion. Auth 3.18.1 updates the expected exact grants and retains revocation/source checks; rerun pending. Gateway 2.14.13 synchronized. Do not promote until full CI and authenticated staging pass."
   }
 }

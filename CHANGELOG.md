@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (batch 56 validation update)
+
+- Batch 56 validation follow-up: Auth 3.18.0 compiled, but four preexisting exact-grant assertions failed after the batch 55/56 scope expansion. Auth 3.18.1 updates the expected exact grants and retains revocation/source checks; rerun pending. Gateway 2.14.13 synchronized. Do not promote until full CI and authenticated staging pass.
+
 ## [4.0.0] - 2026-12-13 (candidate batch 56)
 
 - Batch 56: 20 granular Operations case, opening draft, origin and cost endpoint gates; 362/911 candidates implemented, 549 remaining, confirmed count unchanged. Original resource and department ACLs retained as secondary requirements. Team projection and one-time explicit grant migration extended separately; Web REST guards and selected controls added. Origin planning still accepts weight fields; endpoint capability is separated, full action/payload segregation remains pending. No authenticated staging, realtime or full CI verified. Web/System independent version reconciliation pending. Do not promote.
