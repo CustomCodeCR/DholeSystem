@@ -1,3 +1,7 @@
+## 7.0.15 - 2026-12-13
+
+- Reconcile CRM master history and preserve geography integration coverage with granular authorization. Synchronize component manifest and gateway registry. Remaining conflicts, CI and coordinated staging pending.
+
 ## [7.0.14] - 2026-12-13 (partial reconciliation candidate)
 
 - Record Auth 3.50.1 and GalagoWeb 1.1.3 reconciliation; synchronize Gateway 2.14.42 and Web 7.0.14. CI and authenticated staging remain pending.
