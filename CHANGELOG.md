@@ -1,3 +1,7 @@
+## [7.0.9] - 2026-12-13 (partial reconciliation candidate)
+
+- Record AuditLogs 2.1.1 and Storage 3.0.1 master safeguard reconciliation, Storage metadata alias compatibility and Gateway 2.14.37/Web 7.0.9 registry synchronization. Retain incomplete release status; CI and authenticated staging pending.
+
 ## [7.0.8] - 2026-12-13 (partial reconciliation candidate)
 
 - Record Agent 2.4.1 master safeguard reconciliation and Gateway 2.14.36/Web 7.0.8 registry synchronization. Retain incomplete release status; CI and authenticated staging pending. Operator confirmed credential source files; container injection not yet proven. Pangolin excluded.
