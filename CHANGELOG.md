@@ -1,3 +1,7 @@
+## [5.5.0] - 2026-12-13 (candidate batch 82)
+
+- Record 13 specialized Pricing endpoint scopes, Auth migration and cumulative integration-test corrections, Web guards and component versions. Track 770/911 candidate endpoints; coordinated validation pending.
+
 ## [5.4.0] - 2026-12-13 (candidate batch 81)
 
 - Record 20 distinct active LCL endpoint scopes, Auth alternative-source migration, Web guards and candidate versions. Track 757/911 candidate endpoints; batch 80 Pricing and Auth CI passed; coordinated validation pending.

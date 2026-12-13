@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "5.4.0",
+  "ecosystemVersion": "5.5.0",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "5.4.0",
+      "version": "5.5.0",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
@@ -64,13 +64,13 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.37.0",
+      "version": "3.38.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "6a407bc2965a1a6d2f4619994401a20159ae599e",
+      "candidateSha": "0ef98c0a42059910c9ff53ddd029f2e2549868ff",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,18 +83,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "6a407bc2965a1a6d2f4619994401a20159ae599e"
+      "developCandidateSha": "0ef98c0a42059910c9ff53ddd029f2e2549868ff"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "5.4.0",
+      "version": "5.5.0",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "5e0a65bc002419fb6fac6e9733a13a4f18d15a42",
+      "candidateSha": "6acd7e4d39f1c5937f5874eb762e9f413123a9ba",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "5e0a65bc002419fb6fac6e9733a13a4f18d15a42"
+      "developCandidateSha": "6acd7e4d39f1c5937f5874eb762e9f413123a9ba"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,13 +184,13 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "previousVersion": "1.40.1",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "f76445a079e867e9e788a848468e02c815c356ef",
+      "candidateSha": "467f5b46c33149eb28ace13ef6ecd823f5e9709b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -203,7 +203,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 476,
-      "developCandidateSha": "f76445a079e867e9e788a848468e02c815c356ef"
+      "developCandidateSha": "467f5b46c33149eb28ace13ef6ecd823f5e9709b"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -56957,5 +56957,120 @@
       }
     ],
     "notes": "Batch 81: 20 distinct active LCL routes. Three dormant duplicate mappings aligned, not counted. Preserve original OR grant sources via introduction-only migration. Batch 80 Pricing all four workflows and Auth general CI (49133227577) passed; Web/System CI and coordinated staging not verified. Cross-service callers, visual controls, realtime end-to-end, dependency audit and global metadata reconciliation remain pending; no production deployment."
+  },
+  "granularPricingSpecializedCatalogCandidate": {
+    "addedScopes": 13,
+    "candidateCount": 770,
+    "remaining": 141,
+    "status": "candidate-ci-grant-migration-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "GET",
+        "route": "/api/pricing/rate-term-items",
+        "scope": "dhole.pricing.rate-term-items.view",
+        "sources": [
+          "pricing.rate-term.view"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rate-term-items/select",
+        "scope": "dhole.pricing.rate-term-items.select",
+        "sources": [
+          "pricing.rate-term.select"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/rate-term-items",
+        "scope": "dhole.pricing.rate-term-items.create",
+        "sources": [
+          "pricing.rate-term.create"
+        ]
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/rate-term-items/{id:guid}",
+        "scope": "dhole.pricing.rate-term-items.edit",
+        "sources": [
+          "pricing.rate-term.update"
+        ]
+      },
+      {
+        "method": "PATCH",
+        "route": "/api/pricing/rate-term-items/{id:guid}/set-active",
+        "scope": "dhole.pricing.rate-term-items.set-active",
+        "sources": [
+          "pricing.rate-term.set-active"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "route": "/api/pricing/rate-term-items/{id:guid}",
+        "scope": "dhole.pricing.rate-term-items.delete",
+        "sources": [
+          "pricing.rate-term.delete"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/lcl-rate-sources/coloaders",
+        "scope": "dhole.pricing.lcl-rate-sources.view-coloaders",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/import-rates/panama-continuation",
+        "scope": "dhole.pricing.import-rates.view-panama-continuation",
+        "sources": [
+          "pricing.workspace.access"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/panama-continuation/land",
+        "scope": "dhole.pricing.panama-continuation.view-land",
+        "sources": [
+          "pricing.cost.select"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/import-rates/manual-ocean-freight",
+        "scope": "dhole.pricing.import-rates.create-manual-ocean-freight",
+        "sources": [
+          "pricing.manual-ocean-freight.create"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/cabys",
+        "scope": "dhole.pricing.cabys.search",
+        "sources": [
+          "pricing.workspace.access",
+          "operations.catalog.cabys.read"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/{rateId:guid}/comments",
+        "scope": "dhole.pricing.rates.view-comments",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/{rateId:guid}/update-eligibility",
+        "scope": "dhole.pricing.rates.view-update-eligibility",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      }
+    ],
+    "notes": "Batch 82: 13 distinct specialized Pricing routes. Preserve original CABYS alternative grants. Batch 81 Pricing four checks passed; Auth general CI 49134665109 failed in AuditScopeMigrationTests and GatewayMonitoringScopeMigrationTests due to eight expected read grants not listed. Correct exact cumulative test expectations for eight batch 81 plus three batch 82 read grants, retaining revocation and segregation assertions. Auth CI confirmation pending. Cross-service callers, visual controls, realtime end-to-end, dependency audit and coordinated staging remain pending; no production deployment."
   }
 }
