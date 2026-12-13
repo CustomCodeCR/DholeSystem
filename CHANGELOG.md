@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (candidate batch 56)
+
+- Batch 56: 20 granular Operations case, opening draft, origin and cost endpoint gates; 362/911 candidates implemented, 549 remaining, confirmed count unchanged. Original resource and department ACLs retained as secondary requirements. Team projection and one-time explicit grant migration extended separately; Web REST guards and selected controls added. Origin planning still accepts weight fields; endpoint capability is separated, full action/payload segregation remains pending. No authenticated staging, realtime or full CI verified. Web/System independent version reconciliation pending. Do not promote.
+
 ## [4.0.0] - 2026-12-13 (candidate batch 55)
 
 - Batch 55: 14 distinct Pricing endpoint scopes, 342 of 911 candidate endpoints implemented and 569 pending; prior confirmed count unchanged. Existing grant boundaries and audit history migration preserved. Web duplicate/apply tariff and margin rejection controls updated; other UI actions and technical consumers pending audit. CI, HTTP authorization, realtime and authenticated staging not verified. Web/System remain at unpublished coordinated 4.0.0; independent version reconciliation pending. Do not promote.
