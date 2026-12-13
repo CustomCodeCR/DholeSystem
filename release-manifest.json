@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.4",
+      "version": "2.14.5",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "8a5b6ae6d08a51de315838dae714edc88dde1609",
+      "candidateSha": "be0203c81bc1d45f1bb7444261d5b1030c392fa9",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,18 +59,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "8a5b6ae6d08a51de315838dae714edc88dde1609"
+      "developCandidateSha": "be0203c81bc1d45f1bb7444261d5b1030c392fa9"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.11.1",
+      "version": "3.12.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "e70c0480e73a64737c37ee79860e989f3dadf7f8",
+      "candidateSha": "d27520b6910abe06abd57c52eba10c0e208701f0",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "e70c0480e73a64737c37ee79860e989f3dadf7f8"
+      "developCandidateSha": "d27520b6910abe06abd57c52eba10c0e208701f0"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "6051d1ef12a10cc9be1917d94bc365bdbb27293f",
+      "candidateSha": "519700d0b51840504fe14b1ef2b8d557f6b8f6ce",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "6051d1ef12a10cc9be1917d94bc365bdbb27293f"
+      "developCandidateSha": "519700d0b51840504fe14b1ef2b8d557f6b8f6ce"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -328,13 +328,13 @@
     {
       "repository": "CustomCodeCR/DholeAgentService",
       "component": "DholeAgentService",
-      "version": "2.0.0",
+      "version": "2.1.1",
       "previousVersion": "1.6.2",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "2ee54d9fc9f22780563dc915c76f2801b0a56109",
+      "candidateSha": "063c8d011690fd5e7d058e63e0c22d499cdc58fa",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -347,7 +347,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 185,
-      "developCandidateSha": "2ee54d9fc9f22780563dc915c76f2801b0a56109"
+      "developCandidateSha": "063c8d011690fd5e7d058e63e0c22d499cdc58fa"
     },
     {
       "repository": "CustomCodeCR/DholeDynamicsConnectorService",
@@ -554,7 +554,8 @@
     "Analytics 1.0.0 initial CI build and 29 unit tests passed, but integration smoke used old JWT scopes. Updated smoke and added cross-scope denial assertions in 1.0.1. Current Analytics and Gateway 2.14.1 CI pending; no merge.",
     "Batch 48: Integrations develop/master diverge by 26/13 commits, including production carrier tracking and configuration; reconcile before promotion. Verify Auth role/direct grants, frontend partial grants, OAuth and Redis integration CI and authenticated staging. Do not merge partial candidate.",
     "Auth 3.10.1 corrects fresh administrator initialization; Gateway 2.14.3 registry synchronized. Recheck current CI and role revocation integration before promotion.",
-    "Batch 49: Analytics, Auth, Gateway and Web current candidate CI, authenticated staging, source service regression and branch reconciliation remain required. Do not merge incomplete ecosystem candidate."
+    "Batch 49: Analytics, Auth, Gateway and Web current candidate CI, authenticated staging, source service regression and branch reconciliation remain required. Do not merge incomplete ecosystem candidate.",
+    "Batch 50: verify latest Agent/Auth/Gateway/Web CI, cross-service consumers and authenticated coordinated staging before promotion. Legacy extraction-profile and runtime scopes remain until later batches."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -562,7 +563,7 @@
     "scopeCountProposal": 911,
     "unverifiedProposalRoutes": 294,
     "authenticatedStaging": "pending",
-    "webSystemVersionGate": "pending current Web candidate after batch 49"
+    "webSystemVersionGate": "pending current Web candidate after batch 50"
   },
   "releaseComponents": [
     "DholeSystem",
@@ -592,7 +593,8 @@
     "Seven independent audit read scopes; preserve Pricing rate-view prerequisite, existing role/direct grants and append-only audit records. Navigation telemetry and internal route inventory pending cross-service authorization design.",
     "Grouped batches 46–47: independent Dynamics technical catalog scope for both Gateway aliases; six independent Analytics semantic metadata/draft endpoint scopes with equivalent Auth role/direct grant migration.",
     "Ten independent Integrations staff REST scopes, corresponding one-time Auth migration and independent DholeWeb read/action gates, retained carrier OAuth/ingress security and existing realtime flow.",
-    "Batch 49: six independent remaining Analytics endpoint scopes; preserve dashboard owner and CRUD permissions, source ACLs, custom formula restriction, and add duplicate-safe role/direct grant migration."
+    "Batch 49: six independent remaining Analytics endpoint scopes; preserve dashboard owner and CRUD permissions, source ACLs, custom formula restriction, and add duplicate-safe role/direct grant migration.",
+    "Batch 50: sixteen independent Agent provider, definition and credential endpoint scopes; preserve existing CQRS and secret protection, migrate old grants once and gate Web actions."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -53959,5 +53961,32 @@
     "status": "candidate-ci-staging-pending",
     "productionDeploymentAuthorized": false,
     "notes": "All twelve mapped Analytics business endpoints have independent scopes; workspace CRUD actions retain existing separate permissions; direct owner-source metrics retain existing datasource action grant; health is anonymous technical readiness. No new API paths or production activation."
+  },
+  "granularAgentCatalogCandidate": {
+    "addedScopes": 16,
+    "scopes": [
+      "dhole.agent.providers.view",
+      "dhole.agent.providers.view-detail",
+      "dhole.agent.providers.create",
+      "dhole.agent.providers.edit",
+      "dhole.agent.providers.set-active",
+      "dhole.agent.definitions.view",
+      "dhole.agent.definitions.view-detail",
+      "dhole.agent.definitions.create",
+      "dhole.agent.definitions.edit",
+      "dhole.agent.definitions.set-active",
+      "dhole.agent.credentials.view",
+      "dhole.agent.credentials.view-detail",
+      "dhole.agent.credentials.create",
+      "dhole.agent.credentials.edit",
+      "dhole.agent.credentials.set-active",
+      "dhole.agent.credentials.verify"
+    ],
+    "implementedEndpointCandidates": 239,
+    "confirmedEndpointCandidates": 168,
+    "remainingEndpointCandidates": 672,
+    "status": "candidate-ci-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "notes": "Providers, definitions and credential endpoints; retained legacy profile and runtime scopes pending migration. Auth role/direct migration, Web action guards and source-level route contract tests."
   }
 }
