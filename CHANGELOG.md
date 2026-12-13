@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-12 (batch 54 validation update)
+
+- Record Auth 3.16.1 and Gateway 2.14.10; block promotion on Dynamics frontend dependency audit failure and pending CI.
+
 ## [4.0.0] - 2026-12-12 (candidate batch 54)
 
 - Record 25 distinct Dynamics administration endpoint scopes; 328 of 911 candidate endpoints covered. Synchronize candidate refs; staging and CI pending.
