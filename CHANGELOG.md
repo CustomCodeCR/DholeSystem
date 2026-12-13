@@ -1,3 +1,7 @@
+## [7.0.5] - 2026-12-13 (candidate CI correction)
+
+- Synchronize Web package-lock and stronger destination-profile capability regression checks. SRM targeted CI passed on 7.0.4; current-head CI and original proposal reconciliation remain pending. No new scope count.
+
 ## [7.0.4] - 2026-12-13 (candidate inventory recovery and CI correction)
 
 - Preserve all 911 original proposal rows with stable source identifiers; distinguish 617 originally located routes from 294 unverified proposals. Keep provisional candidate arithmetic separate from actual coverage. Synchronize Web SRM authorization regression correction and component manifest. CI, reconciliation and staging pending.
