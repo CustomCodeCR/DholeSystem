@@ -1,3 +1,7 @@
+## [7.0.6] - 2026-12-13 (candidate CI correction)
+
+- Synchronize Web Dynamics metadata regression correction and record independent scope table validation. Advance central manifest before Web ref to avoid cross-repository version gate race. No new scope count. Full CI, proposal reconciliation and staging pending.
+
 ## [7.0.5] - 2026-12-13 (candidate CI correction)
 
 - Synchronize Web package-lock and stronger destination-profile capability regression checks. SRM targeted CI passed on 7.0.4; current-head CI and original proposal reconciliation remain pending. No new scope count.
