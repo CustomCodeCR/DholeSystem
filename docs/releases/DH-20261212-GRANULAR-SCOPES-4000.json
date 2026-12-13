@@ -134,11 +134,11 @@
     {
       "component": "DholeDynamicsConnectorService",
       "previousVersion": "1.5.2",
-      "version": "3.0.0",
-      "candidateBranch": null,
-      "candidateSha": "d71b62b81ea4e6c27873efdefd8d438ced0d8944",
-      "developPullRequest": null,
-      "status": "unchanged"
+      "version": "4.0.0",
+      "candidateBranch": "feature/granular-scopes-courier-20261212",
+      "candidateSha": "34411924d71cbfd016b534b92f3bb486b3391e6d",
+      "developPullRequest": 38,
+      "status": "intermediate-only"
     },
     {
       "component": "DholeCRMService",
@@ -2159,5 +2159,81 @@
     ],
     "consumer": "DholeAuthService /api/auth/database-maintenance/reseed-environment",
     "notes": "Batch 74: two independent machine-only endpoint credentials (scope identifiers document capability; authorization is exact dedicated secret, not OAuth or human grants). Reject shared legacy credentials, duplicate headers and mixed user identity. Auth validates both local credentials and URLs before seeding and disables redirects; no cross-service atomicity or live preflight, remote failures can still yield partial recovery. Storage 3.0.0, Extraction 3.0.1, Auth 3.32.1. Separate secrets per environment must be provisioned and internal transport validated before staging. No actual reseed or production deployment."
+  },
+  "granularDynamicsApiKeyCandidate": {
+    "addedScopes": 11,
+    "candidateCount": 672,
+    "remaining": 239,
+    "status": "candidate-ci-key-grant-provisioning-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "POST",
+        "route": "/api/v1/keyed/saved-queries/{name}/execute",
+        "scope": "dhole.dynamics.apikey.saved-queries.execute",
+        "identity": "explicit API key UUID grant plus existing DB secret authentication"
+      },
+      {
+        "method": "POST",
+        "route": "/api/v1/keyed/templates/{name}/execute",
+        "scope": "dhole.dynamics.apikey.templates.execute",
+        "identity": "explicit API key UUID grant plus existing DB secret authentication"
+      },
+      {
+        "method": "GET",
+        "route": "/api/v1/keyed/templates/{name}/schema",
+        "scope": "dhole.dynamics.apikey.templates.view-schema",
+        "identity": "explicit API key UUID grant plus existing DB secret authentication"
+      },
+      {
+        "method": "POST",
+        "route": "/api/v1/keyed/templates/crear_oferta/execute-with-total",
+        "scope": "dhole.dynamics.apikey.quotes.execute-with-total",
+        "identity": "explicit API key UUID grant plus existing DB secret authentication"
+      },
+      {
+        "method": "POST",
+        "route": "/api/v1/keyed/templates/crear_oferta/execute-with-lines",
+        "scope": "dhole.dynamics.apikey.quotes.execute-with-lines",
+        "identity": "explicit API key UUID grant plus existing DB secret authentication"
+      },
+      {
+        "method": "GET",
+        "route": "/api/v1/keyed/templates/crear_oferta/write-readiness",
+        "scope": "dhole.dynamics.apikey.quotes.view-write-readiness",
+        "identity": "explicit API key UUID grant plus existing DB secret authentication"
+      },
+      {
+        "method": "GET",
+        "route": "/api/v1/keyed/templates/crear_oferta/write-result",
+        "scope": "dhole.dynamics.apikey.quotes.view-write-result",
+        "identity": "explicit API key UUID grant plus existing DB secret authentication"
+      },
+      {
+        "method": "GET",
+        "route": "/api/v1/keyed/templates/crear_oferta/resolve-currency",
+        "scope": "dhole.dynamics.apikey.quotes.resolve-currency",
+        "identity": "explicit API key UUID grant plus existing DB secret authentication"
+      },
+      {
+        "method": "GET",
+        "route": "/api/v1/keyed/templates/crear_oferta/recovery-eligibility",
+        "scope": "dhole.dynamics.apikey.quotes.view-recovery-eligibility",
+        "identity": "explicit API key UUID grant plus existing DB secret authentication"
+      },
+      {
+        "method": "POST",
+        "route": "/api/v1/keyed/templates/crear_oferta/validate-lookups",
+        "scope": "dhole.dynamics.apikey.quotes.validate-lookups",
+        "identity": "explicit API key UUID grant plus existing DB secret authentication"
+      },
+      {
+        "method": "GET",
+        "route": "/api/v1/keyed/templates/crear_oferta/legacy-link-status",
+        "scope": "dhole.dynamics.apikey.quotes.view-legacy-link-status",
+        "identity": "explicit API key UUID grant plus existing DB secret authentication"
+      }
+    ],
+    "notes": "Batch 75: independent per-route API key grants, no human migration or implicit access; all existing consumers must be provisioned in trusted per-environment configuration. Dynamics 4.0.0 (previous candidate 3.0.0); System/global remain unpublished 4.0.0 pending version reconciliation. Verify Pricing calls, rotation, deployment configuration, DB authentication, realtime and coordinated staging. No merge or production deployment."
   }
 }
