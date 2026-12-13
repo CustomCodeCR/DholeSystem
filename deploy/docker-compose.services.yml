@@ -2,6 +2,12 @@ include:
   - path: /opt/dhole/docker-compose.services.yml
 
 services:
+  reports-api:
+    environment:
+      Reports__InternalKeys__Template: "${DHOLE_REPORTS_TEMPLATE_KEY:-}"
+      Reports__InternalKeys__QuoteGroup: "${DHOLE_REPORTS_QUOTE_GROUP_KEY:-}"
+      Reports__InternalKeys__Tabular: "${DHOLE_REPORTS_TABULAR_KEY:-}"
+
   notifications-api:
     environment:
       Features__UniversalRealtimeEnabled: "${DHOLE_REALTIME_NOTIFICATIONS_ENABLED:-false}"
@@ -15,6 +21,9 @@ services:
 
   pricing-api:
     environment:
+      Reports__Client__InternalKeys__Template: "${DHOLE_REPORTS_TEMPLATE_KEY:-}"
+      Reports__Client__InternalKeys__QuoteGroup: "${DHOLE_REPORTS_QUOTE_GROUP_KEY:-}"
+      Reports__Client__InternalKeys__Tabular: "${DHOLE_REPORTS_TABULAR_KEY:-}"
       Features__UniversalRealtimeEnabled: "${DHOLE_REALTIME_BATCH_ENABLED:-false}"
       Realtime__Outbox__Enabled: "${DHOLE_REALTIME_PRICING_OUTBOX_ENABLED:-false}"
       Realtime__BatchApproved: "${DHOLE_REALTIME_BATCH_APPROVED:-false}"
@@ -22,6 +31,9 @@ services:
 
   pricing-workers:
     environment:
+      Reports__Client__InternalKeys__Template: "${DHOLE_REPORTS_TEMPLATE_KEY:-}"
+      Reports__Client__InternalKeys__QuoteGroup: "${DHOLE_REPORTS_QUOTE_GROUP_KEY:-}"
+      Reports__Client__InternalKeys__Tabular: "${DHOLE_REPORTS_TABULAR_KEY:-}"
       Features__UniversalRealtimeEnabled: "${DHOLE_REALTIME_BATCH_ENABLED:-false}"
       Realtime__Outbox__Enabled: "${DHOLE_REALTIME_PRICING_OUTBOX_ENABLED:-false}"
       Realtime__BatchApproved: "${DHOLE_REALTIME_BATCH_APPROVED:-false}"

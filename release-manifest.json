@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "6.4.1",
+  "ecosystemVersion": "7.0.0",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "6.4.1",
+      "version": "7.0.0",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
@@ -26,7 +26,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "candidate-ci-secret-provisioning-staging-pending",
       "observedDevelopVersion": "3.50.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -40,17 +40,17 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.30",
+      "version": "2.14.31",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "4a890390e17e6f130cc915d6ad1a7328fb8f64ff",
+      "candidateSha": "a07b6e77b343c39c644933aa13a41b80f606d3f6",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "candidate-ci-secret-provisioning-staging-pending",
       "observedDevelopVersion": "1.18.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -59,7 +59,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "4a890390e17e6f130cc915d6ad1a7328fb8f64ff"
+      "developCandidateSha": "a07b6e77b343c39c644933aa13a41b80f606d3f6"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
@@ -184,17 +184,17 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "3.0.0",
+      "version": "4.0.0",
       "previousVersion": "1.40.1",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "4a42aa50e0df2ad17109cd15122c2674eab895f3",
+      "candidateSha": "22ac35ca22fae137c9711e9b7f160becc8d9f0be",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-secret-provisioning-realtime-staging-pending",
+      "validationStatus": "candidate-ci-secret-provisioning-staging-pending",
       "observedDevelopVersion": "1.40.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -203,7 +203,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 476,
-      "developCandidateSha": "4a42aa50e0df2ad17109cd15122c2674eab895f3"
+      "developCandidateSha": "22ac35ca22fae137c9711e9b7f160becc8d9f0be"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -256,17 +256,17 @@
     {
       "repository": "CustomCodeCR/DholeReportsService",
       "component": "DholeReportsService",
-      "version": "4.0.0",
+      "version": "5.0.1",
       "previousVersion": "1.8.5",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "bf1ee333ee270db24241ef76a6685eaf5e7c8bee",
+      "candidateSha": "95ed21608da3b049b623c5e88436710f98cc38a9",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "candidate-ci-secret-provisioning-staging-pending",
       "observedDevelopVersion": "1.8.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -275,7 +275,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 42,
-      "developCandidateSha": "bf1ee333ee270db24241ef76a6685eaf5e7c8bee"
+      "developCandidateSha": "95ed21608da3b049b623c5e88436710f98cc38a9"
     },
     {
       "repository": "CustomCodeCR/DholeNotificationsService",
@@ -575,41 +575,26 @@
     "Batch 92: 17 active REST routes (882/911 accumulated code candidates, 29 remaining). AI executions, queue state/search, independent maintenance operations and logistics. Existing grants migrate once from the exact previous source; retain legacy scopes for existing navigation/other consumers. No change to gRPC/event contracts, business handlers or DH components. Auth/AI/Pricing/DataExtraction/Gateway batch 91 all 21 retrieved workflows succeeded, but authenticated staging and credential provisioning are not verified. Full batch 92 CI, token refresh, UI action-level permission visibility and service consumer authorization verification remain pending. AI realtime emailjob route source exists but is not mapped by Program.cs and is excluded; no new endpoint activated.",
     "Batch 93: nine AI catalog reads and five previously authenticated-only content analytics report reads. 896/911 accumulated code candidates, 15 remaining. AI equivalent legacy grants migrate once; reports require explicit assignment, no baseline grants. Existing report payloads and event consumption, AI mutation scopes, gRPC and DH components unchanged. Batch 92 all 11 retrieved workflows completed successfully. Token refresh, explicit report assignments, frontend action visibility, actual internal consumer authorization, protected secret provisioning from batch 91 and coordinated staging remain pending. Scope count is carried forward from prior candidate inventory; final endpoint reconciliation required.",
     "Batch 94: authenticated tabular report generation previously had no operation-specific gate. New scope requires explicit assignment. Internal service-key route unchanged pending consumer and credential audit. Candidate arithmetic 897/911 is provisional, not a reconciled endpoint inventory. Legacy manifest validationEvidence recorded 45 candidates and 294 unverified proposal routes, inconsistent with current release counter; historical values retained separately, final route-by-route reconciliation mandatory. CI, actual frontend consumer coverage, JWT renewal and staging pending.",
-    "Batch 96: static reconciliation review of 19 route records; zero new scopes. Identified three retired/unmapped route declarations, existing Analytics and Storage gates, three blocked internal Reports operations, mandatory audit telemetry and authentication/protocol exceptions. Original proposal rows not recovered; 897/911 remains provisional. Batch 94 all 11 retrieved workflows passed. No production or staging authorization."
+    "Batch 96: static reconciliation review of 19 route records; zero new scopes. Identified three retired/unmapped route declarations, existing Analytics and Storage gates, three blocked internal Reports operations, mandatory audit telemetry and authentication/protocol exceptions. Original proposal rows not recovered; 897/911 remains provisional. Batch 94 all 11 retrieved workflows passed. No production or staging authorization.",
+    "Three Reports internal machine capabilities published in candidate branches with Pricing client, deployment mappings and version registry. Original 911-row proposal not recovered; 900/911 remains arithmetic only. Protected per-environment keys, all consumers, candidate CI, coordinated authenticated staging and branch reconciliation pending. Do not merge partial release."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
-    "scopeCountCandidate": 897,
+    "scopeCountCandidate": 900,
     "scopeCountProposal": 911,
-    "unverifiedProposalRoutes": 14,
+    "unverifiedProposalRoutes": 11,
     "authenticatedStaging": "pending",
     "webSystemVersionGate": "pending current Web candidate after batch 51",
     "previousScopeCountCandidate": 45,
     "previousUnverifiedProposalRoutes": 294,
-    "scopeCountStatus": "provisional-arithmetic-not-route-reconciled"
+    "scopeCountStatus": "provisional-arithmetic-not-route-reconciled",
+    "reportsMachineAuthorization": "code-published-runtime-unverified"
   },
   "releaseComponents": [
-    "DholeSystem",
-    "DholeApiGateway",
-    "DholeAuthService",
-    "DholeWeb",
-    "DholeConfigService",
-    "DholeAuditLogsService",
-    "DholeDataExtractionService",
     "DholePricingService",
-    "DholeAIService",
-    "DholeStorageService",
     "DholeReportsService",
-    "DholeNotificationsService",
-    "DholeContentService",
-    "DholeAgentService",
-    "DholeDynamicsConnectorService",
-    "DholeCRMService",
-    "DholeOperationsService",
-    "DholeAnalyticsService",
-    "GalagoWeb",
-    "GalagoCourierService",
-    "DholeIntegrationsService"
+    "DholeApiGateway",
+    "DholeSystem"
   ],
   "changes": [
     "13 independent Courier endpoint scopes and server SignalR subscription authorization.",
@@ -58232,5 +58217,19 @@
         "verifiedCandidateSha": "490046d1311101f3cdb0c6189c16b44bf7844c8f"
       }
     ]
+  },
+  "granularReportsMachineAuthorizationCandidate": {
+    "addedMachineCapabilities": 3,
+    "previousProvisionalCandidateCount": 897,
+    "provisionalCandidateCount": 900,
+    "provisionalRemaining": 11,
+    "originalProposalLocated": false,
+    "status": "code-published-do-not-merge",
+    "evidencePath": "docs/security/reports-machine-credentials.md",
+    "pricingCommit": "22ac35ca22fae137c9711e9b7f160becc8d9f0be",
+    "reportsCommit": "95ed21608da3b049b623c5e88436710f98cc38a9",
+    "gatewayCommit": "a07b6e77b343c39c644933aa13a41b80f606d3f6",
+    "credentialProvisioning": "pending",
+    "staging": "pending"
   }
 }

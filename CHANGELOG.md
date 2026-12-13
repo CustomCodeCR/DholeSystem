@@ -1,3 +1,7 @@
+## [7.0.0] - 2026-12-13 (breaking candidate)
+
+- Map three independent Reports machine credentials to Reports and Pricing, reconcile component version registry and record three code-published machine capabilities. Protected per-environment provisioning, CI, full original inventory and authenticated staging remain pending. No deployment or merge.
+
 ## [6.4.1] - 2026-12-13 (candidate batch 96)
 
 - Batch 96: static reconciliation review of 19 route records; zero new scopes. Identified three retired/unmapped route declarations, existing Analytics and Storage gates, three blocked internal Reports operations, mandatory audit telemetry and authentication/protocol exceptions. Original proposal rows not recovered; 897/911 remains provisional. Batch 94 all 11 retrieved workflows passed. Corrected invalid Storage candidate SHA against remote branch. No production or staging authorization.
