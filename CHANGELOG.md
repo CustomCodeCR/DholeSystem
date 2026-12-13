@@ -1,3 +1,7 @@
+## [6.4.1] - 2026-12-13 (candidate batch 96)
+
+- Batch 96: static reconciliation review of 19 route records; zero new scopes. Identified three retired/unmapped route declarations, existing Analytics and Storage gates, three blocked internal Reports operations, mandatory audit telemetry and authentication/protocol exceptions. Original proposal rows not recovered; 897/911 remains provisional. Batch 94 all 11 retrieved workflows passed. Corrected invalid Storage candidate SHA against remote branch. No production or staging authorization.
+
 ## [6.4.0] - 2026-12-13 (candidate batch 94)
 
 - Batch 94: authenticated tabular report generation previously had no operation-specific gate. New scope requires explicit assignment. Internal service-key route unchanged pending consumer and credential audit. Candidate arithmetic 897/911 is provisional, not a reconciled endpoint inventory. Legacy manifest validationEvidence recorded 45 candidates and 294 unverified proposal routes, inconsistent with current release counter; historical values retained separately, final route-by-route reconciliation mandatory. CI, actual frontend consumer coverage, JWT renewal and staging pending.
