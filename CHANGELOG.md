@@ -1,3 +1,7 @@
+## [7.0.1] - 2026-12-13 (candidate reconciliation)
+
+- Reconcile develop Operations workspace release metadata with granular authorization release. Preserve historical release records and candidate scope accounting. CI, credential provisioning and authenticated staging pending.
+
 ## [7.0.0] - 2026-12-13 (breaking candidate)
 
 - Map three independent Reports machine credentials to Reports and Pricing, reconcile component version registry and record three code-published machine capabilities. Protected per-environment provisioning, CI, full original inventory and authenticated staging remain pending. No deployment or merge.
@@ -313,6 +317,10 @@
 - Register Config 2.0.0 and 17 catalog endpoint scope candidates, coordinated with existing role/direct grants and Web. 62 of 911 proposal candidates; shared select/realtime authorization remains pending.
 
 - Track the coordinated granular authorization candidate for Courier, Notifications, DataExtraction, report templates, corporate signatures and audit reads with existing-role migration and realtime controls. The full 911-scope proposal remains subject to endpoint and UI verification. No integration or production deployment authorized for this partial candidate.
+
+## [3.50.1] - 2026-12-12 (staging candidate)
+
+- Coordinate DholeWeb 3.50.1 correction of the Operations team workspace. Preserve DholeOperationsService 0.89.0, authorization-bearing IDs, scoped mutations and existing realtime architecture. Verified all 21 develop baseline component versions. CI and authenticated staging visual review pending; no production authorization.
 
 ## [3.50.0] - 2026-12-12 (staging candidate)
 
