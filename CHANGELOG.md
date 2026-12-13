@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (candidate batch 63 validation)
+
+- Pricing 2.2.0 passed version policy, PostgreSQL continuity, .NET build/test and multi-select CI (49120112829, 49120112860, 49120112879, 49120112931). Auth 3.22.0 compiled but four exact grant expectations failed (49120073995): two missed batch 62 Operations grants and two missed batch 63 Pricing read grants. Auth 3.22.1 updates exact expected sets without authorization changes; latest CI not yet confirmed. Gateway 2.14.20 passed build/version CI, 2.14.21 synchronizes Auth correction; latest CI pending. Web CI pending. No new endpoints counted; coordinated staging and production remain blocked.
+
 ## [4.0.0] - 2026-12-13 (candidate batch 63)
 
 - Batch 63: 30 independent Pricing rate-request, lease, seller quote and seller status endpoint scopes. 516/911 code candidates, 395 remaining; previous confirmed count 168 unchanged. Auth maps role/direct grants from original rate.view, rate.update and rate-request.create; business handlers and their ownership, seller visibility, lease/state, idempotency, audit and outbox checks unchanged. Web registers scopes and gates callEndpoint; direct fetchClient consumers and visual controls pending. General commercial status, visibility and dashboard routes require separate conditional-authorization audit. Web/System retain unpublished global candidate 4.0.0 pending component reconciliation. All new CI, individual revocation and realtime/staging validation pending. No develop/master merge or production deployment.

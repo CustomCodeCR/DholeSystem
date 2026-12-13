@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.20",
+      "version": "2.14.21",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "deeb601b96490395518284b1082a06354670b42e",
+      "candidateSha": "92f386194f0f241aa2e594a4f2c345a4762037e0",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,18 +59,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "deeb601b96490395518284b1082a06354670b42e"
+      "developCandidateSha": "92f386194f0f241aa2e594a4f2c345a4762037e0"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.22.0",
+      "version": "3.22.1",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "cbcf25069f5c1106d007421eae42cb66611365c2",
+      "candidateSha": "57ca07509e47174c0984c8864141070aa8e90ffa",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "cbcf25069f5c1106d007421eae42cb66611365c2"
+      "developCandidateSha": "57ca07509e47174c0984c8864141070aa8e90ffa"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -54925,20 +54925,42 @@
         "sha": "e89d0c4088964fcc2b1b2c1f7734ce51cf3c86d5"
       },
       "DholeAuthService": {
-        "version": "3.22.0",
-        "sha": "cbcf25069f5c1106d007421eae42cb66611365c2"
+        "version": "3.22.1",
+        "sha": "57ca07509e47174c0984c8864141070aa8e90ffa"
       },
       "DholeWeb": {
         "version": "4.0.0",
         "sha": "0381fb4349ea9db4d513d64edb178efe4730daf8"
       },
       "DholeApiGateway": {
-        "version": "2.14.20",
-        "sha": "deeb601b96490395518284b1082a06354670b42e"
+        "version": "2.14.21",
+        "sha": "92f386194f0f241aa2e594a4f2c345a4762037e0"
       }
     },
     "status": "candidate-ci-staging-pending",
     "productionDeploymentAuthorized": false,
-    "notes": "Batch 63: 30 independent Pricing rate-request, lease, seller quote and seller status endpoint scopes. 516/911 code candidates, 395 remaining; previous confirmed count 168 unchanged. Auth maps role/direct grants from original rate.view, rate.update and rate-request.create; business handlers and their ownership, seller visibility, lease/state, idempotency, audit and outbox checks unchanged. Web registers scopes and gates callEndpoint; direct fetchClient consumers and visual controls pending. General commercial status, visibility and dashboard routes require separate conditional-authorization audit. Web/System retain unpublished global candidate 4.0.0 pending component reconciliation. All new CI, individual revocation and realtime/staging validation pending. No develop/master merge or production deployment."
+    "notes": "Batch 63: 30 independent Pricing rate-request, lease, seller quote and seller status endpoint scopes. 516/911 code candidates, 395 remaining; previous confirmed count 168 unchanged. Auth maps role/direct grants from original rate.view, rate.update and rate-request.create; business handlers and their ownership, seller visibility, lease/state, idempotency, audit and outbox checks unchanged. Web registers scopes and gates callEndpoint; direct fetchClient consumers and visual controls pending. General commercial status, visibility and dashboard routes require separate conditional-authorization audit. Web/System retain unpublished global candidate 4.0.0 pending component reconciliation. All new CI, individual revocation and realtime/staging validation pending. No develop/master merge or production deployment. Pricing 2.2.0 passed version policy, PostgreSQL continuity, .NET build/test and multi-select CI (49120112829, 49120112860, 49120112879, 49120112931). Auth 3.22.0 compiled but four exact grant expectations failed (49120073995): two missed batch 62 Operations grants and two missed batch 63 Pricing read grants. Auth 3.22.1 updates exact expected sets without authorization changes; latest CI not yet confirmed. Gateway 2.14.20 passed build/version CI, 2.14.21 synchronizes Auth correction; latest CI pending. Web CI pending. No new endpoints counted; coordinated staging and production remain blocked.",
+    "pricingCi": {
+      "runs": [
+        49120112829,
+        49120112860,
+        49120112879,
+        49120112931
+      ],
+      "status": "success"
+    },
+    "authPreviousCi": {
+      "runId": 49120073995,
+      "status": "failure",
+      "fixedIn": "3.22.1"
+    },
+    "gatewayPreviousCi": {
+      "runs": [
+        49120196427,
+        49120196439
+      ],
+      "status": "success",
+      "version": "2.14.20"
+    }
   }
 }
