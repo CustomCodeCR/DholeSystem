@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 70)
+
+- Track three independent general Storage scopes, coordinated DataExtraction service credentials, Auth migrations and Dhole/Galago UI guards. Provision secrets and verify internal transport before staging. Record Dynamics frontend audit blocker; no production deployment.
+
 ## [4.0.0] - 2026-12-13 (unpublished candidate batch 69)
 
 - Track fifteen Dynamics saved-query, API key administration and legacy migration scopes. Preserve runtime technical identity contracts. CI, staging, existing security findings and component version reconciliation pending.
