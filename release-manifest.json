@@ -64,13 +64,13 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.29.0",
+      "version": "3.30.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "d40a53a91a11a70c7d13cc3e4528f93e7e4541fb",
+      "candidateSha": "8761b62072dc245fc314f7864260c4e65547aedc",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "d40a53a91a11a70c7d13cc3e4528f93e7e4541fb"
+      "developCandidateSha": "8761b62072dc245fc314f7864260c4e65547aedc"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "b3565ee1ef5df8ede87a5791460c3571b6379bdb",
+      "candidateSha": "9935c35f6b04d1f4d60d1a73c298c3a7a9b6c564",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "b3565ee1ef5df8ede87a5791460c3571b6379bdb"
+      "developCandidateSha": "9935c35f6b04d1f4d60d1a73c298c3a7a9b6c564"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,13 +184,13 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "previousVersion": "1.40.1",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "0943701e039aad026e081cbb6e21dd6724bddcfa",
+      "candidateSha": "1a3e5c686467506c650f315b7c7b08262d9c952b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -203,7 +203,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 476,
-      "developCandidateSha": "0943701e039aad026e081cbb6e21dd6724bddcfa"
+      "developCandidateSha": "1a3e5c686467506c650f315b7c7b08262d9c952b"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -56011,5 +56011,78 @@
       "dhole.storage.marketing-files.create"
     ],
     "releaseNotes": "Fail-closed general uploads/downloads and marketing upload. DataExtraction uses two distinct operation-specific secrets, restricted to its three known reference types. Technical credentials are not user scopes and are not counted as extra endpoints. Content CMS legacy endpoints are not mapped in candidate Program.cs; do not reactivate. Before staging provision matching independent secrets through protected configuration, ensure authenticated encrypted internal transport, inventory additional consumers, validate grant continuity and internal reseed, reconcile Web/System versions. Dynamics previous connector-ci blocked by dependency audit; no waiver. GalagoWeb initial CI detected a local manifest mismatch; synchronized it in 1.1.1 without changing the test. CI rerun pending."
+  },
+  "granularPricingMarketCandidate": {
+    "addedScopes": 9,
+    "candidateCount": 637,
+    "remaining": 274,
+    "status": "candidate-ci-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/MarketPricingEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/market-benchmark/calculate",
+        "scope": "dhole.pricing.market-benchmark.calculate",
+        "source": "pricing.market-benchmark.calculate"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/MarketPricingEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/market-benchmark/coverage",
+        "scope": "dhole.pricing.market-benchmark.view-coverage",
+        "source": "pricing.market-benchmark.calculate"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/MarketPricingEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/rates/{rateId:guid}/market-benchmark",
+        "scope": "dhole.pricing.market-benchmark.view",
+        "source": "pricing.market-benchmark.view"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/MarketPricingEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/auto-pricing/calculate",
+        "scope": "dhole.pricing.auto-pricing.calculate",
+        "source": "pricing.auto-pricing.calculate"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/MarketPricingEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/auto-pricing/recalculate",
+        "scope": "dhole.pricing.auto-pricing.recalculate",
+        "source": "pricing.auto-pricing.calculate"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/MarketPricingEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/rates/{rateId:guid}/auto-pricing",
+        "scope": "dhole.pricing.auto-pricing.view",
+        "source": "pricing.auto-pricing.view"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/MarketPricingEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/auto-pricing/apply",
+        "scope": "dhole.pricing.auto-pricing.apply",
+        "source": "pricing.auto-pricing.apply"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/MarketPricingEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/auto-pricing/override",
+        "scope": "dhole.pricing.auto-pricing.override",
+        "source": "pricing.auto-pricing.override"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/MarketPricingEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rates/{rateId:guid}/auto-pricing/approve",
+        "scope": "dhole.pricing.auto-pricing.approve",
+        "source": "pricing.auto-pricing.approve"
+      }
+    ],
+    "notes": "Batch 71: nine exact Market Benchmark and Auto Pricing route scopes; candidate count 637/911, 274 remaining based on batch 70 reported count 628. Existing scope grants migrated at introduction only. Existing REST/business handlers unchanged; Web shared guards and distinct coverage/recalculate checks added. Auth 3.30.0 and Pricing 2.4.0; Web/System retain unpublished 4.0.0, version reconciliation pending. CI, independent-only UI flows, revocation, realtime and coordinated staging pending; no promotion authorized."
   }
 }

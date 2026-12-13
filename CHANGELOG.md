@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 71)
+
+- Track nine independent Market Benchmark and Auto Pricing endpoint scopes, Auth migration and Web guards. CI, staging and candidate version reconciliation pending.
+
 ## [4.0.0] - 2026-12-13 (candidate batch 70 follow-up)
 
 - Record GalagoWeb 1.1.1 after synchronizing its local component manifest; original regression checks retained.
