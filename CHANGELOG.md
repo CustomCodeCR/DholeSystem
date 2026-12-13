@@ -1,3 +1,7 @@
+## [3.51.0-fennec.1] - 2026-12-13 (provisional isolated candidate)
+
+- Register FennecWeb 2.0.0 as the independent IT support and monitoring platform candidate; legacy website removed only from the feature tree. Preserve active 3.50.1 release metadata and current deployed branches. Reuse existing observer; Auth, realtime, notifications, staging and production gates pending. Final global release version must be reconciled.
+
 ## [3.50.1] - 2026-12-12 (staging candidate)
 
 - Coordinate DholeWeb 3.50.1 correction of the Operations team workspace. Preserve DholeOperationsService 0.89.0, authorization-bearing IDs, scoped mutations and existing realtime architecture. Verified all 21 develop baseline component versions. CI and authenticated staging visual review pending; no production authorization.
