@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.6",
+      "version": "2.14.7",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "686b111074fc8473cedc3d5623ab892a961761b2",
+      "candidateSha": "d1e7415f0f1fb698423d13c04ae88516cf574ad2",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,18 +59,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "686b111074fc8473cedc3d5623ab892a961761b2"
+      "developCandidateSha": "d1e7415f0f1fb698423d13c04ae88516cf574ad2"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.13.0",
+      "version": "3.14.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "cb1bbb381645dd6222712729435128b3f62f27b8",
+      "candidateSha": "932629701dc9e6ebc5e50907ac2356d15e700519",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "cb1bbb381645dd6222712729435128b3f62f27b8"
+      "developCandidateSha": "932629701dc9e6ebc5e50907ac2356d15e700519"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "63cf70644f44f55fffc5a7d82ae38faff13e19e0",
+      "candidateSha": "f07840506daf474e6a8d77e9cba0754f25d590c4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "63cf70644f44f55fffc5a7d82ae38faff13e19e0"
+      "developCandidateSha": "f07840506daf474e6a8d77e9cba0754f25d590c4"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -328,13 +328,13 @@
     {
       "repository": "CustomCodeCR/DholeAgentService",
       "component": "DholeAgentService",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "previousVersion": "1.6.2",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "157986573be79a3ef87bde6287b6df507d280d47",
+      "candidateSha": "66100054cb4046bbfac43713f8f01e81bbb273ab",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -347,7 +347,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 185,
-      "developCandidateSha": "157986573be79a3ef87bde6287b6df507d280d47"
+      "developCandidateSha": "66100054cb4046bbfac43713f8f01e81bbb273ab"
     },
     {
       "repository": "CustomCodeCR/DholeDynamicsConnectorService",
@@ -54025,5 +54025,34 @@
     "status": "candidate-ci-staging-pending",
     "productionDeploymentAuthorized": false,
     "notes": "Extraction profile, route, equipment, capture, field and prompt endpoints. Existing role/direct grants migrated once. Frontend controls and data loading separated; profile deletion endpoint has no new UI action. Legacy scopes retained until consumer audit. Runtime generation and browser endpoints unchanged."
+  },
+  "granularAgentRuntimeCandidate": {
+    "addedScopes": 18,
+    "scopes": [
+      "dhole.agent.browser-profiles.view",
+      "dhole.agent.browser-profiles.view-detail",
+      "dhole.agent.browser-profiles.create",
+      "dhole.agent.browser-profiles.authenticate",
+      "dhole.agent.browser-profiles.repair-session",
+      "dhole.agent.schedules.view",
+      "dhole.agent.schedules.view-detail",
+      "dhole.agent.schedules.create",
+      "dhole.agent.schedules.edit",
+      "dhole.agent.schedules.set-active",
+      "dhole.agent.schedules.execute",
+      "dhole.agent.executions.view",
+      "dhole.agent.executions.view-detail",
+      "dhole.agent.executions.view-prompt",
+      "dhole.agent.executions.view-result",
+      "dhole.agent.executions.create",
+      "dhole.agent.executions.cancel",
+      "dhole.agent.executions.cancel-queued"
+    ],
+    "implementedEndpointCandidates": 281,
+    "confirmedEndpointCandidates": 168,
+    "remainingEndpointCandidates": 630,
+    "status": "candidate-ci-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "notes": "Agent execution, schedule and browser profile endpoints; circuit, generation and recovery policies retained pending batch 53. No schedule deletion route exists. Auth migration and Web guards implemented; cross-service consumers, DTO field minimization and authenticated realtime validation pending. Web/System still share unpublished ecosystem 4.0.0; independent version reconciliation pending."
   }
 }

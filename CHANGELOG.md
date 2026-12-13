@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-12 (candidate batch 52)
+
+- Record 18 independent Agent runtime endpoint scopes; 281 of 911 candidates implemented. Synchronize Agent/Auth/Gateway/Web candidate refs; coordinated CI and authenticated staging remain blocked.
+
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Batch 51: Agent 2.2.0, Auth 3.13.0, Gateway 2.14.6 and Web candidate; twenty-four extraction scope mappings, equivalent grant migration, independently gated DH actions. Runtime generation contracts unchanged.
