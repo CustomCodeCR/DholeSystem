@@ -1,3 +1,7 @@
+## [7.0.10] - 2026-12-13 (partial reconciliation candidate)
+
+- Record Reports and Dynamics 5.0.2 reconciliation; synchronize Gateway 2.14.38 and Web 7.0.10. CI and authenticated staging remain pending.
+
 ## [7.0.9] - 2026-12-13 (partial reconciliation candidate)
 
 - Record AuditLogs 2.1.1 and Storage 3.0.1 master safeguard reconciliation, Storage metadata alias compatibility and Gateway 2.14.37/Web 7.0.9 registry synchronization. Retain incomplete release status; CI and authenticated staging pending.
