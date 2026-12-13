@@ -1,3 +1,7 @@
+## [7.0.11] - 2026-12-13 (partial reconciliation candidate)
+
+- Record AI and DataExtraction 5.0.1 reconciliation; synchronize Gateway 2.14.39 and Web 7.0.11. CI and authenticated staging remain pending.
+
 ## [7.0.10] - 2026-12-13 (partial reconciliation candidate)
 
 - Record Reports and Dynamics 5.0.2 reconciliation; synchronize Gateway 2.14.38 and Web 7.0.10. CI and authenticated staging remain pending.
