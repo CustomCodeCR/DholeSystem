@@ -17,18 +17,18 @@
     {
       "component": "DholeApiGateway",
       "previousVersion": "1.18.3",
-      "version": "2.14.19",
+      "version": "2.14.20",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "662ca7e2ceb8c8eb350d40d4012b7414c70adae2",
+      "candidateSha": "deeb601b96490395518284b1082a06354670b42e",
       "developPullRequest": 100,
       "status": "intermediate-only"
     },
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.21.2",
+      "version": "3.22.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "0a4fef40b2c7c7a1729764087dee2d11985a28e1",
+      "candidateSha": "cbcf25069f5c1106d007421eae42cb66611365c2",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,7 +37,7 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "8b79cd7baa32173a3599d063ba30e8afd5c41dcf",
+      "candidateSha": "0381fb4349ea9db4d513d64edb178efe4730daf8",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -71,9 +71,9 @@
     {
       "component": "DholePricingService",
       "previousVersion": "1.40.1",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "067452688d312014fe0cfcd4d35f8d377f55e8e7",
+      "candidateSha": "e89d0c4088964fcc2b1b2c1f7734ce51cf3c86d5",
       "developPullRequest": 476,
       "status": "intermediate-only"
     },
@@ -740,5 +740,244 @@
       "status": "failure",
       "fixedIn": "3.21.2"
     }
+  },
+  "granularPricingRequestCandidate": {
+    "addedScopes": 30,
+    "routes": [
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/rate-requests/linked",
+        "scope": "dhole.pricing.rate-requests.view-linked",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/rate-requests/{id:guid}",
+        "scope": "dhole.pricing.rate-requests.view-detail",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rate-requests/{id:guid}/attach-rate",
+        "scope": "dhole.pricing.rate-requests.attach-rate",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rate-requests/{id:guid}/complete",
+        "scope": "dhole.pricing.rate-requests.complete",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rate-requests/{id:guid}/cancel",
+        "scope": "dhole.pricing.rate-requests.cancel",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rate-requests/{id:guid}/return-to-seller",
+        "scope": "dhole.pricing.rate-requests.return-to-seller",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestEndpoints.cs",
+        "method": "PATCH",
+        "route": "/api/pricing/rate-requests/{id:guid}/work-status",
+        "scope": "dhole.pricing.rate-requests.edit-work-status",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestEndpoints.cs",
+        "method": "PATCH",
+        "route": "/api/pricing/rate-requests/{id:guid}/pricing-route",
+        "scope": "dhole.pricing.rate-requests.edit-pricing-route",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rate-requests/{id:guid}/prepare-modification",
+        "scope": "dhole.pricing.rate-requests.prepare-modification",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/rate-requests/by-rate/{rateId:guid}",
+        "scope": "dhole.pricing.rate-requests.view-by-rate",
+        "source": "pricing.rate.view"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/rate-requests/by-rate/{rateId:guid}/history",
+        "scope": "dhole.pricing.rate-requests.view-history",
+        "source": "pricing.rate.view"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/rate-requests/open",
+        "scope": "dhole.pricing.rate-requests.view-open",
+        "source": "pricing.rate.view"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestLeaseEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rate-requests/{id:guid}/claim",
+        "scope": "dhole.pricing.rate-requests.claim",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestLeaseEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rate-requests/{id:guid}/heartbeat",
+        "scope": "dhole.pricing.rate-requests.heartbeat",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestLeaseEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rate-requests/{id:guid}/release",
+        "scope": "dhole.pricing.rate-requests.release",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestLeaseEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rate-requests/{id:guid}/release-own",
+        "scope": "dhole.pricing.rate-requests.release-own",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestLeaseEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rate-requests/{id:guid}/release-stale",
+        "scope": "dhole.pricing.rate-requests.release-stale",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/RateRequestCompletionEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/rate-requests/{requestId:guid}/complete-rate",
+        "scope": "dhole.pricing.rate-requests.complete-rate",
+        "source": "pricing.rate.update"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/SellerRateRequestEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/rate-requests/mine",
+        "scope": "dhole.pricing.rate-requests.view-mine",
+        "source": "pricing.rate-request.create"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/SellerRateRequestEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/rate-requests/mine/{id:guid}",
+        "scope": "dhole.pricing.rate-requests.view-mine-detail",
+        "source": "pricing.rate-request.create"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/SellerRateRequestEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/pricing/rate-requests/mine/{id:guid}",
+        "scope": "dhole.pricing.rate-requests.edit-mine",
+        "source": "pricing.rate-request.create"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/SellerRateRequestEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/seller-rates/{rateId:guid}/modification-requests",
+        "scope": "dhole.pricing.seller-rates.create-modification",
+        "source": "pricing.rate-request.create"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/SellerRateRequestEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/seller-rates/{rateId:guid}/modification-source",
+        "scope": "dhole.pricing.seller-rates.view-modification-source",
+        "source": "pricing.rate-request.create"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/SellerRateEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/seller-rates",
+        "scope": "dhole.pricing.seller-rates.view",
+        "source": "pricing.rate-request.create"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/SellerRateEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/seller-rates/{rateId:guid}",
+        "scope": "dhole.pricing.seller-rates.view-detail",
+        "source": "pricing.rate-request.create"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/SellerRateEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/seller-rates/{rateId:guid}/document",
+        "scope": "dhole.pricing.seller-rates.view-document",
+        "source": "pricing.rate-request.create"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/SellerRateStatusEndpoints.cs",
+        "method": "PATCH",
+        "route": "/api/pricing/seller-rates/{rateId:guid}/received",
+        "scope": "dhole.pricing.seller-rates.mark-received",
+        "source": "pricing.rate-request.create"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/SellerRateStatusEndpoints.cs",
+        "method": "PATCH",
+        "route": "/api/pricing/seller-rates/{rateId:guid}/status",
+        "scope": "dhole.pricing.seller-rates.edit-status",
+        "source": "pricing.rate-request.create"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/SellerRateStatusEndpoints.cs",
+        "method": "GET",
+        "route": "/api/pricing/seller-rates/{rateId:guid}/options",
+        "scope": "dhole.pricing.seller-rates.view-options",
+        "source": "pricing.rate-request.create"
+      },
+      {
+        "file": "src/Dhole.Pricing.Api/Endpoints/SellerRateStatusEndpoints.cs",
+        "method": "POST",
+        "route": "/api/pricing/seller-rates/{rateId:guid}/group-select",
+        "scope": "dhole.pricing.seller-rates.select-group",
+        "source": "pricing.rate-request.create"
+      }
+    ],
+    "implementedEndpointCandidates": 516,
+    "remainingEndpointCandidates": 395,
+    "confirmedEndpointCandidates": 168,
+    "componentHeads": {
+      "DholePricingService": {
+        "version": "2.2.0",
+        "sha": "e89d0c4088964fcc2b1b2c1f7734ce51cf3c86d5"
+      },
+      "DholeAuthService": {
+        "version": "3.22.0",
+        "sha": "cbcf25069f5c1106d007421eae42cb66611365c2"
+      },
+      "DholeWeb": {
+        "version": "4.0.0",
+        "sha": "0381fb4349ea9db4d513d64edb178efe4730daf8"
+      },
+      "DholeApiGateway": {
+        "version": "2.14.20",
+        "sha": "deeb601b96490395518284b1082a06354670b42e"
+      }
+    },
+    "status": "candidate-ci-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "notes": "Batch 63: 30 independent Pricing rate-request, lease, seller quote and seller status endpoint scopes. 516/911 code candidates, 395 remaining; previous confirmed count 168 unchanged. Auth maps role/direct grants from original rate.view, rate.update and rate-request.create; business handlers and their ownership, seller visibility, lease/state, idempotency, audit and outbox checks unchanged. Web registers scopes and gates callEndpoint; direct fetchClient consumers and visual controls pending. General commercial status, visibility and dashboard routes require separate conditional-authorization audit. Web/System retain unpublished global candidate 4.0.0 pending component reconciliation. All new CI, individual revocation and realtime/staging validation pending. No develop/master merge or production deployment."
   }
 }

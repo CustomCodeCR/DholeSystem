@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (candidate batch 63)
+
+- Batch 63: 30 independent Pricing rate-request, lease, seller quote and seller status endpoint scopes. 516/911 code candidates, 395 remaining; previous confirmed count 168 unchanged. Auth maps role/direct grants from original rate.view, rate.update and rate-request.create; business handlers and their ownership, seller visibility, lease/state, idempotency, audit and outbox checks unchanged. Web registers scopes and gates callEndpoint; direct fetchClient consumers and visual controls pending. General commercial status, visibility and dashboard routes require separate conditional-authorization audit. Web/System retain unpublished global candidate 4.0.0 pending component reconciliation. All new CI, individual revocation and realtime/staging validation pending. No develop/master merge or production deployment.
+
 ## [4.0.0] - 2026-12-13 (candidate batch 62 test correction)
 
 - Batch 62 second CI correction: Auth 3.21.1 candidate compilation failed in new unit test because ConfigEndpointGrants is internal (CS0117). Corrected test via reflection in 3.21.2; final CI pending. Gateway synchronized to 2.14.19. No additional endpoints counted.
