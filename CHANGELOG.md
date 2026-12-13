@@ -1,3 +1,7 @@
+## [7.0.23] - 2026-12-13
+
+- Track Pricing 4.0.2 Reports deployment diagnostics and synchronize Web. Prior 7.0.22 staging had one unresolved Pricing PDF smoke failure. No production promotion or staging approval asserted.
+
 ## [7.0.22] - 2026-12-13
 
 - Coordinate CRM 2.3.3 isolated durability tests and Web version synchronization. Retain all actual realtime assertions, production safeguards and the 21-component candidate inventory. CI and staging pending.
