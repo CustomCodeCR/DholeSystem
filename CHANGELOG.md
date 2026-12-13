@@ -1,3 +1,7 @@
+## [7.0.3] - 2026-12-13 (candidate CI correction)
+
+- Reconcile the full release component list against the actual develop baseline and synchronize Web build correction. CI and authenticated staging pending; endpoint count unchanged.
+
 ## [7.0.2] - 2026-12-13 (candidate CI correction)
 
 - Align Web and System global version following the version gate failure; record precise Agent permission and regression test corrections. CI and authenticated staging pending; provisional endpoint count unchanged.
