@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 68)
+
+- Track twelve Pricing seller visibility and report scopes, Auth migration and Web guards. No production deployment. CI, staging and candidate version reconciliation pending.
+
 ## [4.0.0] - 2026-12-13 (unpublished candidate batch 67)
 
 - Record five protected document endpoint scopes across Storage and Operations, Auth catalog and grant migration, and shared Web guards. Candidate CI, cross-service regression tests, staging and Web/System version reconciliation remain mandatory before integration.

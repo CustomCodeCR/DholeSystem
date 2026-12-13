@@ -64,13 +64,13 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.26.0",
+      "version": "3.27.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "4748a337cae0154ee267ca3493098650476873d1",
+      "candidateSha": "e7bd1c842e53042b597f33a392adbc3c1b7cc574",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "4748a337cae0154ee267ca3493098650476873d1"
+      "developCandidateSha": "e7bd1c842e53042b597f33a392adbc3c1b7cc574"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "397826c47d7f02592afb16321607c0093bcdd761",
+      "candidateSha": "b6320dbfd9b5463815f77206b11ffe795d3a9a97",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "397826c47d7f02592afb16321607c0093bcdd761"
+      "developCandidateSha": "b6320dbfd9b5463815f77206b11ffe795d3a9a97"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,13 +184,13 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "previousVersion": "1.40.1",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "e89d0c4088964fcc2b1b2c1f7734ce51cf3c86d5",
+      "candidateSha": "0943701e039aad026e081cbb6e21dd6724bddcfa",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -203,7 +203,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 476,
-      "developCandidateSha": "e89d0c4088964fcc2b1b2c1f7734ce51cf3c86d5"
+      "developCandidateSha": "0943701e039aad026e081cbb6e21dd6724bddcfa"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -55898,5 +55898,42 @@
       "dhole.operations.document-access.check-read"
     ],
     "releaseNotes": "Preserve existing resource ACLs, upload idempotency, forwarded bearer, financial receipt read-only exception and realtime contracts. Auth compatibility migration and Web service guards; no production deployment. Unpublished Web/System version reconciliation required before release."
+  },
+  "granularPricingCommercialCandidate": {
+    "batch": 68,
+    "scopeCount": 12,
+    "implementedEndpointsBeforeBatch": 598,
+    "implementedEndpointsAfterBatch": 610,
+    "remainingEndpoints": 301,
+    "status": "candidate-code-ci-and-staging-pending",
+    "components": {
+      "DholePricingService": {
+        "version": "2.3.0",
+        "sha": "0943701e039aad026e081cbb6e21dd6724bddcfa"
+      },
+      "DholeAuthService": {
+        "version": "3.27.0",
+        "sha": "e7bd1c842e53042b597f33a392adbc3c1b7cc574"
+      },
+      "DholeWeb": {
+        "version": "4.0.0",
+        "sha": "b6320dbfd9b5463815f77206b11ffe795d3a9a97"
+      }
+    },
+    "scopes": [
+      "dhole.pricing.seller-visibility.view-mine",
+      "dhole.pricing.seller-visibility.view-mine-options",
+      "dhole.pricing.seller-visibility.view-assignment-options",
+      "dhole.pricing.seller-visibility.view-assignments",
+      "dhole.pricing.seller-visibility.edit-assignments",
+      "dhole.pricing.rate-requests.view-report",
+      "dhole.pricing.rate-requests.export-report",
+      "dhole.pricing.rate-requests.view-operational-report",
+      "dhole.pricing.quotation-reports.view-basic",
+      "dhole.pricing.quotation-reports.export-basic",
+      "dhole.pricing.quotation-reports.view-commercial",
+      "dhole.pricing.quotation-reports.export-commercial"
+    ],
+    "releaseNotes": "Retain existing seller ACLs, global/selected/own visibility, restricted category exports, and existing REST/realtime contracts. Shared rate-options consumer review, Web/System version reconciliation, CI and staging remain pending."
   }
 }
