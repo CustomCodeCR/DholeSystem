@@ -17,18 +17,18 @@
     {
       "component": "DholeApiGateway",
       "previousVersion": "1.18.3",
-      "version": "2.14.21",
+      "version": "2.14.22",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "92f386194f0f241aa2e594a4f2c345a4762037e0",
+      "candidateSha": "ae57a3ab27a2ce402bbbda1b8deee371038b1fdd",
       "developPullRequest": 100,
       "status": "intermediate-only"
     },
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.22.1",
+      "version": "3.23.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "57ca07509e47174c0984c8864141070aa8e90ffa",
+      "candidateSha": "e4de5ad89f0e682f6f6fcf80539d3751c5d62bb1",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,7 +37,7 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "0381fb4349ea9db4d513d64edb178efe4730daf8",
+      "candidateSha": "8765ad76846c7b5a6b674d1c954e7bc29f4f5e57",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -134,9 +134,9 @@
     {
       "component": "DholeDynamicsConnectorService",
       "previousVersion": "1.5.2",
-      "version": "1.5.2",
+      "version": "2.2.0",
       "candidateBranch": null,
-      "candidateSha": null,
+      "candidateSha": "ef4308383099d1ddc62538aaa746c72a36388a90",
       "developPullRequest": null,
       "status": "unchanged"
     },
@@ -1001,5 +1001,408 @@
       "status": "success",
       "version": "2.14.20"
     }
+  },
+  "granularDynamicsMetadataJobsCandidate": {
+    "addedScopes": 39,
+    "routes": [
+      {
+        "file": "src/Dhole.Dynamics.Api/MetadataEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/connections/{code}/metadata",
+        "scope": "dhole.dynamics.metadata.view",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/MetadataEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/connections/{code}/metadata/diff",
+        "scope": "dhole.dynamics.metadata.view-diff",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/MetadataEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/connections/{code}/metadata/policies",
+        "scope": "dhole.dynamics.metadata.view-policies",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/MetadataEndpoints.cs",
+        "method": "POST",
+        "route": "/api/admin/v1/connections/{code}/metadata/refresh",
+        "scope": "dhole.dynamics.metadata.refresh",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/MetadataEndpoints.cs",
+        "method": "POST",
+        "route": "/api/admin/v1/connections/{code}/metadata/entities/{entity}/choices",
+        "scope": "dhole.dynamics.metadata.view-choices",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/MetadataEndpoints.cs",
+        "method": "POST",
+        "route": "/api/admin/v1/connections/{code}/metadata/entities/{entity}/alternate-keys/refresh",
+        "scope": "dhole.dynamics.metadata.refresh-alternate-keys",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/MetadataEndpoints.cs",
+        "method": "POST",
+        "route": "/api/admin/v1/connections/{code}/metadata/entities/{entity}/alternate-keys",
+        "scope": "dhole.dynamics.metadata.create-alternate-key",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/MetadataEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/admin/v1/connections/{code}/metadata/entities/{entity}/enabled",
+        "scope": "dhole.dynamics.metadata.set-entity-enabled",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/MetadataEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/admin/v1/connections/{code}/metadata/entities/{entity}/fields/{field}/policy",
+        "scope": "dhole.dynamics.metadata.edit-field-policy",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/MetadataEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/admin/v1/connections/{code}/metadata/entities/{entity}/fields/bulk-enable",
+        "scope": "dhole.dynamics.metadata.bulk-enable-fields",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/MetadataEndpoints.cs",
+        "method": "POST",
+        "route": "/api/admin/v1/connections/{code}/metadata/quote-integration/prepare",
+        "scope": "dhole.dynamics.metadata.prepare-quote-integration",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/MetadataEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/connections/{code}/metadata/schedule",
+        "scope": "dhole.dynamics.metadata.view-schedule",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/MetadataEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/admin/v1/connections/{code}/metadata/schedule",
+        "scope": "dhole.dynamics.metadata.edit-schedule",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/TemplateEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/connections/{code}/templates",
+        "scope": "dhole.dynamics.templates.view",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/TemplateEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/connections/{code}/templates/{name}",
+        "scope": "dhole.dynamics.templates.view-detail",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/TemplateEndpoints.cs",
+        "method": "POST",
+        "route": "/api/admin/v1/connections/{code}/templates/{name}/versions",
+        "scope": "dhole.dynamics.templates.create-version",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/TemplateEndpoints.cs",
+        "method": "POST",
+        "route": "/api/admin/v1/connections/{code}/templates/{name}/versions/{version:int}/preview",
+        "scope": "dhole.dynamics.templates.preview-version",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/TemplateEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/admin/v1/connections/{code}/templates/{name}/active",
+        "scope": "dhole.dynamics.templates.activate",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/TemplateEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/connections/{code}/templates/{name}/export",
+        "scope": "dhole.dynamics.templates.export",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/TemplateEndpoints.cs",
+        "method": "POST",
+        "route": "/api/admin/v1/connections/{code}/templates/import",
+        "scope": "dhole.dynamics.templates.import",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/TemplateEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/connections/{code}/references/{space}/{entity}/{internalId}",
+        "scope": "dhole.dynamics.references.view",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/TemplateEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/admin/v1/connections/{code}/references",
+        "scope": "dhole.dynamics.references.upsert",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/TemplateEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/connections/{code}/allowed-actions",
+        "scope": "dhole.dynamics.allowed-actions.view",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/TemplateEndpoints.cs",
+        "method": "POST",
+        "route": "/api/admin/v1/connections/{code}/allowed-actions",
+        "scope": "dhole.dynamics.allowed-actions.upsert",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/TemplateEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/admin/v1/connections/{code}/allowed-actions/{entity}/{name}/enabled",
+        "scope": "dhole.dynamics.allowed-actions.set-enabled",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/operations/jobs",
+        "scope": "dhole.dynamics.jobs.view",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/operations/jobs/{id:guid}",
+        "scope": "dhole.dynamics.jobs.view-detail",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/operations/realtime/jobs/{id:guid}",
+        "scope": "dhole.dynamics.jobs.view-realtime",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/operations/sync/{code}",
+        "scope": "dhole.dynamics.sync.view",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/operations/sync/{code}/checkpoints",
+        "scope": "dhole.dynamics.sync.view-checkpoints",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/operations/stats",
+        "scope": "dhole.dynamics.jobs.view-stats",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/operations/alerts",
+        "scope": "dhole.dynamics.job-alerts.view",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "POST",
+        "route": "/api/admin/v1/operations/jobs/{code}",
+        "scope": "dhole.dynamics.jobs.enqueue",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "POST",
+        "route": "/api/admin/v1/operations/jobs/{code}/{id:guid}/replay",
+        "scope": "dhole.dynamics.jobs.replay",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/admin/v1/operations/sync/{code}",
+        "scope": "dhole.dynamics.sync.edit",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/admin/v1/operations/retention",
+        "scope": "dhole.dynamics.job-retention.edit",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "POST",
+        "route": "/api/admin/v1/operations/alerts/{id:guid}/ack",
+        "scope": "dhole.dynamics.job-alerts.acknowledge",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/operations/retention",
+        "scope": "dhole.dynamics.job-retention.view",
+        "source": [
+          "dynamics.admin",
+          "dynamics.security.admin"
+        ]
+      },
+      {
+        "file": "src/Dhole.Dynamics.Api/DurableJobEndpoints.cs",
+        "method": "GET",
+        "route": "/api/admin/v1/operations/audit/export",
+        "scope": "dhole.dynamics.job-audit.export",
+        "source": [
+          "dynamics.security.admin"
+        ]
+      }
+    ],
+    "implementedEndpointCandidates": 555,
+    "remainingEndpointCandidates": 356,
+    "confirmedEndpointCandidates": 168,
+    "componentHeads": {
+      "DholeDynamicsConnectorService": {
+        "version": "2.2.0",
+        "sha": "ef4308383099d1ddc62538aaa746c72a36388a90"
+      },
+      "DholeAuthService": {
+        "version": "3.23.0",
+        "sha": "e4de5ad89f0e682f6f6fcf80539d3751c5d62bb1"
+      },
+      "DholeWeb": {
+        "version": "4.0.0",
+        "sha": "8765ad76846c7b5a6b674d1c954e7bc29f4f5e57"
+      },
+      "DholeApiGateway": {
+        "version": "2.14.22",
+        "sha": "ae57a3ab27a2ce402bbbda1b8deee371038b1fdd"
+      }
+    },
+    "status": "candidate-ci-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "notes": "Batch 64: 39 independent Dynamics metadata, template/reference/action and durable job admin endpoint scopes; 555/911 code candidates, 356 remaining, prior confirmed count 168 unchanged. Preserve legacy standalone cookie role boundaries, Dhole superuser exception, M2M runtime execution, rate limiting, CSRF, job leases, checkpoints, audit and outbox. Auth migrates existing role/direct grants (23 ordinary, 16 security-only). Web maps scopes and checks admin REST/download calls; individual UI controls, Gateway realtime subscription authorization, end-to-end revocation, CI and staging still require validation. Batch 63 Auth 3.22.1 realtime build passed but full CI 49120335112 failed an obsolete retained-grant count; corrected in Auth 3.23.0. Gateway 2.14.21 CI passed. Web/System retain unpublished 4.0.0 candidate pending reconciliation. No production authorization or merge."
   }
 }
