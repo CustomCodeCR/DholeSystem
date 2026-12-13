@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-12 (candidate batch 53)
+
+- Record 22 unique Agent runtime administration endpoint scopes; 303 of 911 candidate endpoints covered. Six retain legacy secondary prerequisites. Synchronize candidate versions and refs; CI and staging pending.
+
 ## [4.0.0] - 2026-12-12 (candidate batch 52)
 
 - Record 18 independent Agent runtime endpoint scopes; 281 of 911 candidates implemented. Synchronize Agent/Auth/Gateway/Web candidate refs; coordinated CI and authenticated staging remain blocked.
