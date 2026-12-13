@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "5.2.0",
+  "ecosystemVersion": "5.3.0",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "5.2.0",
+      "version": "5.3.0",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
@@ -64,13 +64,13 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.35.0",
+      "version": "3.36.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "69fc0b0115e5ea090ea1f326c930dde72d3bba1c",
+      "candidateSha": "e53a38e0262374321fa4209ba34742a3823ce4a1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,18 +83,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "69fc0b0115e5ea090ea1f326c930dde72d3bba1c"
+      "developCandidateSha": "e53a38e0262374321fa4209ba34742a3823ce4a1"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "5.2.0",
+      "version": "5.3.0",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "d58cd7bcf884eb5de6dab1070938ade9c5463daf",
+      "candidateSha": "8c21ff278649c9101712377c47b917d14f3c3a4a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "d58cd7bcf884eb5de6dab1070938ade9c5463daf"
+      "developCandidateSha": "8c21ff278649c9101712377c47b917d14f3c3a4a"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,13 +184,13 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "2.7.0",
+      "version": "2.8.0",
       "previousVersion": "1.40.1",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "c92fa1acbb9f03ca0bb5f0baa988561e6fa8f4ba",
+      "candidateSha": "a20f5de8f583a228c0522394d6c15d7655715af6",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -203,7 +203,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 476,
-      "developCandidateSha": "c92fa1acbb9f03ca0bb5f0baa988561e6fa8f4ba"
+      "developCandidateSha": "a20f5de8f583a228c0522394d6c15d7655715af6"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -56664,5 +56664,117 @@
       }
     ],
     "notes": "Batch 79: exact authorization in Pricing, Auth source migration, Web route guards. Candidate counts based on previous reported 692; 28 new endpoint policies verified in commit diffs. CI, cross-service callers, realtime end-to-end, visual action guards, dependency audit and global metadata reconciliation pending; no deployment."
+  },
+  "granularPricingImportRatesCandidate": {
+    "addedScopes": 17,
+    "candidateCount": 737,
+    "remaining": 174,
+    "status": "candidate-ci-grant-migration-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "GET",
+        "route": "/api/pricing/import-rates",
+        "scope": "dhole.pricing.import-rates.view",
+        "source": "pricing.import-fcl-rate.review"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/import-rates/select",
+        "scope": "dhole.pricing.import-rates.select",
+        "source": "pricing.workspace.access"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/import-rates/decision-dashboard",
+        "scope": "dhole.pricing.import-rates.view-decision-dashboard",
+        "source": "pricing.workspace.access"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/import-rates/{importRateId:guid}",
+        "scope": "dhole.pricing.import-rates.view-detail",
+        "source": "pricing.workspace.access"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/import-rates",
+        "scope": "dhole.pricing.import-rates.create",
+        "source": "pricing.import-fcl-rate.create"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/import-rates/extract/jobs/{jobId:guid}",
+        "scope": "dhole.pricing.import-rates.view-extraction-job",
+        "source": "pricing.import-fcl-rate.create"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/import-rates/extract",
+        "scope": "dhole.pricing.import-rates.extract",
+        "source": "pricing.import-fcl-rate.create"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/import-rates/approve",
+        "scope": "dhole.pricing.import-rates.approve-batch",
+        "source": "pricing.import-fcl-rate.review"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/import-rates/{importRateId:guid}/approve",
+        "scope": "dhole.pricing.import-rates.approve",
+        "source": "pricing.import-fcl-rate.review"
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/import-rates/{importRateId:guid}/poe",
+        "scope": "dhole.pricing.import-rates.edit-poe",
+        "source": "pricing.import-fcl-rate.review"
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/import-rates/{importRateId:guid}/review",
+        "scope": "dhole.pricing.import-rates.review",
+        "source": "pricing.import-fcl-rate.review"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/import-rates/reject",
+        "scope": "dhole.pricing.import-rates.reject-batch",
+        "source": "pricing.import-fcl-rate.review"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/import-rates/{importRateId:guid}/reject",
+        "scope": "dhole.pricing.import-rates.reject",
+        "source": "pricing.import-fcl-rate.review"
+      },
+      {
+        "method": "DELETE",
+        "route": "/api/pricing/import-rates",
+        "scope": "dhole.pricing.import-rates.delete-batch",
+        "source": "pricing.import-fcl-rate.delete"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/import-rates/inactivate",
+        "scope": "dhole.pricing.import-rates.inactivate-batch",
+        "source": "pricing.import-fcl-rate.review"
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/import-rates/review-queue",
+        "scope": "dhole.pricing.import-rates.view-review-queue",
+        "source": "pricing.import-fcl-rate.review"
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/import-rates/{importRateId:guid}/inactivate",
+        "scope": "dhole.pricing.import-rates.inactivate",
+        "source": "pricing.import-fcl-rate.review"
+      }
+    ],
+    "notes": "Batch 80: exact imported rate endpoint policies, Auth source migration and shared Web guards. Batch 79 Pricing all four workflows and Auth general CI passed (49132818053); coordinated staging and Web/System CI not verified. Cross-service callers, visual controls, realtime end-to-end, dependency audit and global metadata reconciliation remain pending; no production deployment."
   }
 }

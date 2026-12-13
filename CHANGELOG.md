@@ -1,3 +1,7 @@
+## [5.3.0] - 2026-12-13 (candidate batch 80)
+
+- Record 17 additional imported-rate scopes, Auth migration, Web guards and candidate component versions. Track 737/911 candidate endpoints. Batch 79 Pricing and Auth CI passed; coordinated validation pending.
+
 ## [5.2.0] - 2026-12-13 (candidate batch 79)
 
 - Record 28 additional Pricing endpoint policies, Auth migration, Web guards and candidate component versions. Track 720/911 candidate endpoints; CI and staging pending, no production deployment.
