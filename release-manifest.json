@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "5.8.0",
+  "ecosystemVersion": "5.9.0",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "5.8.0",
+      "version": "5.9.0",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
@@ -64,13 +64,13 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.41.0",
+      "version": "3.42.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "783367003487a9a92b4927175b9ad0c3e599d9fb",
+      "candidateSha": "41f32ca2fff1d641c4e23fdfadac51933b13bc1e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,18 +83,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "783367003487a9a92b4927175b9ad0c3e599d9fb"
+      "developCandidateSha": "41f32ca2fff1d641c4e23fdfadac51933b13bc1e"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "5.8.0",
+      "version": "5.9.0",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "ca50636e994652b31c3002f481020ea01b7b43e8",
+      "candidateSha": "47a815e33446457558cd26bb9f7d8788719cd553",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "ca50636e994652b31c3002f481020ea01b7b43e8"
+      "developCandidateSha": "47a815e33446457558cd26bb9f7d8788719cd553"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,13 +184,13 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "2.13.0",
+      "version": "2.14.0",
       "previousVersion": "1.40.1",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "36eb99e33ff93db9638685bf93ff26bfe7cb8b8d",
+      "candidateSha": "da2817ee11f68daee9457cf90cfbe1bfe0bc2209",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -203,7 +203,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 476,
-      "developCandidateSha": "36eb99e33ff93db9638685bf93ff26bfe7cb8b8d"
+      "developCandidateSha": "da2817ee11f68daee9457cf90cfbe1bfe0bc2209"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -57448,5 +57448,135 @@
       }
     ],
     "notes": "Batch 85: 16 core quotation, CRM account/lead and historical reconciliation endpoints. Preserve five existing SuperAdmin filters, handlers, idempotency and realtime contracts. Exact persisted legacy grants migrated. Existing UI legacy permissions, technical consumers, wildcard-only principals and coordinated staging require verification. Batch 84 Pricing and Auth each passed four workflows. Remaining authenticated-only LCL/catalog routes, supervisor identity restrictions, conditional rate status authorization and technical operations quote contracts deferred. No production authorization."
+  },
+  "granularPricingCompetitorsCandidate": {
+    "addedScopes": 15,
+    "candidateCount": 826,
+    "remaining": 85,
+    "status": "candidate-ci-grant-migration-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "GET",
+        "route": "/api/pricing/competitor-analyses",
+        "scope": "dhole.pricing.competitor-analyses.view",
+        "sources": [
+          "pricing.competitor-analysis.manage"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/competitor-analyses",
+        "scope": "dhole.pricing.competitor-analyses.create",
+        "sources": [
+          "pricing.competitor-analysis.manage"
+        ]
+      },
+      {
+        "method": "PATCH",
+        "route": "/api/pricing/competitor-analyses/{id:guid}/validity",
+        "scope": "dhole.pricing.competitor-analyses.edit-validity",
+        "sources": [
+          "pricing.competitor-analysis.manage"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "route": "/api/pricing/competitor-analyses/{id:guid}",
+        "scope": "dhole.pricing.competitor-analyses.delete",
+        "sources": [
+          "pricing.competitor-analysis.manage"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/competitor-tariffs",
+        "scope": "dhole.pricing.competitor-tariffs.view",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/competitor-tariffs/matching",
+        "scope": "dhole.pricing.competitor-tariffs.view-matching",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/competitor-tariffs/import",
+        "scope": "dhole.pricing.competitor-tariffs.import",
+        "sources": [
+          "pricing.rate.create"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/competitor-tariffs/{competitorTariffId:guid}/retry",
+        "scope": "dhole.pricing.competitor-tariffs.retry-import",
+        "sources": [
+          "pricing.rate.create"
+        ]
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/competitor-tariffs/{competitorTariffId:guid}/routes",
+        "scope": "dhole.pricing.competitor-tariffs.edit-routes",
+        "sources": [
+          "pricing.rate.update"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/competitor-tariffs/{competitorTariffId:guid}/observations",
+        "scope": "dhole.pricing.competitor-tariffs.view-observations",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/competitor-tariffs/{competitorTariffId:guid}/observations/{observationId:guid}",
+        "scope": "dhole.pricing.competitor-tariffs.review-observation",
+        "sources": [
+          "pricing.rate.update"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/competitor-tariffs/{competitorTariffId:guid}",
+        "scope": "dhole.pricing.competitor-tariffs.view-detail",
+        "sources": [
+          "pricing.rate.view"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/competitor-tariffs",
+        "scope": "dhole.pricing.competitor-tariffs.create",
+        "sources": [
+          "pricing.rate.create"
+        ]
+      },
+      {
+        "method": "PUT",
+        "route": "/api/pricing/competitor-tariffs/{competitorTariffId:guid}",
+        "scope": "dhole.pricing.competitor-tariffs.edit",
+        "sources": [
+          "pricing.rate.update"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "route": "/api/pricing/competitor-tariffs/{competitorTariffId:guid}",
+        "scope": "dhole.pricing.competitor-tariffs.delete",
+        "sources": [
+          "pricing.rate.delete"
+        ]
+      }
+    ],
+    "notes": "Batch 86: 15 active competitor tariff and analysis endpoints. Replace old shared endpoint scopes with granular ones; exact persisted legacy grants migrated. Existing handlers, validation, idempotency, Storage metadata and import processing preserved. Batch 85 Pricing and Auth each passed four workflows. Existing legacy UI controls, wildcard-only principals, technical consumers, authenticated functional and realtime staging validation remain pending. Conditional state, LCL/auth-only, Operations contracts and supervisor identity endpoints deferred. No production authorization."
   }
 }

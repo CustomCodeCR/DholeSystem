@@ -1,3 +1,7 @@
+## [5.9.0] - 2026-12-13 (candidate batch 86)
+
+- Record 15 competitor tariff and analysis scopes, Auth migration, Web guards and component versions. Track 826/911 candidate endpoints. Batch 85 Pricing and Auth workflows passed; coordinated validation pending.
+
 ## [5.8.0] - 2026-12-13 (candidate batch 85)
 
 - Record 16 core quotation scopes, Auth migration, Web guards and component versions. Track 811/911 candidate endpoints. Batch 84 Pricing and Auth workflows passed; coordinated validation pending.
