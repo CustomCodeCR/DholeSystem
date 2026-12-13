@@ -8,7 +8,7 @@
     {
       "component": "DholeSystem",
       "previousVersion": "3.50.0",
-      "version": "4.0.0",
+      "version": "4.1.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "candidateSha": null,
       "developPullRequest": null,
@@ -26,18 +26,18 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.32.1",
+      "version": "3.33.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "bc470ab5c928a5f7946c0ea25a95564404bb3239",
+      "candidateSha": "cb5b763bd70341f07c8af28172121dbccaa878a7",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
     {
       "component": "DholeWeb",
       "previousVersion": "3.50.0",
-      "version": "4.0.0",
+      "version": "4.1.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "e015c1097e523bbacc1b43b29a28c0c88cf69d3d",
+      "candidateSha": "cf518ec1017a4d05a31c5d8485fed64b920272c1",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -134,9 +134,9 @@
     {
       "component": "DholeDynamicsConnectorService",
       "previousVersion": "1.5.2",
-      "version": "4.0.0",
+      "version": "4.1.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "34411924d71cbfd016b534b92f3bb486b3391e6d",
+      "candidateSha": "1fb2b55aae28c23a67a40d75ec8eb577341228a7",
       "developPullRequest": 38,
       "status": "intermediate-only"
     },
@@ -2235,5 +2235,55 @@
       }
     ],
     "notes": "Batch 75: independent per-route API key grants, no human migration or implicit access; all existing consumers must be provisioned in trusted per-environment configuration. Dynamics 4.0.0 (previous candidate 3.0.0); System/global remain unpublished 4.0.0 pending version reconciliation. Verify Pricing calls, rotation, deployment configuration, DB authentication, realtime and coordinated staging. No merge or production deployment."
+  },
+  "granularDynamicsWriteAdminCandidate": {
+    "addedScopes": 8,
+    "candidateCount": 680,
+    "remaining": 231,
+    "status": "candidate-ci-grant-migration-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "GET",
+        "route": "/api/admin/v1/connections/{code}/delete-policies/{entity}",
+        "scope": "dhole.dynamics.delete-policies.view"
+      },
+      {
+        "method": "PUT",
+        "route": "/api/admin/v1/connections/{code}/delete-policies/{entity}",
+        "scope": "dhole.dynamics.delete-policies.edit"
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/v1/connections/{code}/write-operations/{id:guid}",
+        "scope": "dhole.dynamics.write-operations.view"
+      },
+      {
+        "method": "POST",
+        "route": "/api/admin/v1/connections/{code}/write-operations/{id:guid}/reconcile",
+        "scope": "dhole.dynamics.write-operations.reconcile"
+      },
+      {
+        "method": "POST",
+        "route": "/api/admin/v1/connections/{code}/dhole/quotes/{rateId:guid}/reconcile",
+        "scope": "dhole.dynamics.quotes.reconcile"
+      },
+      {
+        "method": "POST",
+        "route": "/api/admin/v1/connections/{code}/quote-total-grants/{keyId:guid}",
+        "scope": "dhole.dynamics.quote-total-grants.create"
+      },
+      {
+        "method": "GET",
+        "route": "/api/admin/v1/connections/{code}/quote-sync-ledger/{rateId:guid}/{revision:int}",
+        "scope": "dhole.dynamics.quote-sync-ledger.view"
+      },
+      {
+        "method": "POST",
+        "route": "/api/admin/v1/connections/{code}/quote-sync-ledger/{rateId:guid}/{revision:int}/link-legacy",
+        "scope": "dhole.dynamics.quote-sync-ledger.link-legacy"
+      }
+    ],
+    "notes": "Batch 76: exact elevated admin endpoint scopes with migration only from existing dynamics.security.admin grants, retained standalone SecurityAdmin boundary, rate limit and CSRF. Special CRUD key issuance also checks quote-total-grants.create before creating key. Shared DholeWeb client route guards and prebuild test; individual visual actions, Gateway proxy and Auth migration must be verified in staging. Global candidate 4.1.0; unchanged components retain their individual versions and their ecosystem metadata requires reconciliation before final release. No deployment."
   }
 }

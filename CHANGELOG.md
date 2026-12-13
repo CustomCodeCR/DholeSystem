@@ -1,3 +1,7 @@
+## [4.1.0] - 2026-12-13 (candidate batch 76)
+
+- Record eight Dynamics administrative write scopes, Auth grant migration, Web client guards and 680/911 candidate endpoints. Advance ecosystem and System candidate to 4.1.0; reconcile releaseComponents against develop. Other component ecosystem metadata, full CI and staging remain pending. No production deployment.
+
 ## [4.0.0] - 2026-12-13 (unpublished candidate batch 75)
 
 - Track 11 independently configured Dynamics API-key endpoint capabilities (672/911 candidate routes, 239 remaining, based on batch 74 count). Record Dynamics 4.0.0, explicit key grants and required staging provisioning; existing Auth roles unchanged. System/global candidate version reconciliation and CI remain pending; no production deployment.
