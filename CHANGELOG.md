@@ -1,3 +1,7 @@
+## [5.11.0] - 2026-12-13 (candidate batch 88)
+
+- Register seven independent Pricing dashboard and auxiliary endpoint scopes; cumulative 836 of 911. Role/direct and authenticated baseline migration, Web authorization and tests. CI and staging pending. No production authorization.
+
 ## [5.10.0] - 2026-12-13 (candidate batch 87)
 
 - Register three operational quotation read scopes, cumulative 829 of 911. Auth role/direct/team migration and Web REST authorization; full CI and staging pending. No production authorization.

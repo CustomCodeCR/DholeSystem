@@ -3,12 +3,12 @@
   "status": "candidate-partial-do-not-merge",
   "productionDeploymentAuthorized": false,
   "scopeCountProposal": 911,
-  "scopeCountCandidate": 829,
+  "scopeCountCandidate": 836,
   "components": [
     {
       "component": "DholeSystem",
       "previousVersion": "3.50.0",
-      "version": "5.10.0",
+      "version": "5.11.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "candidateSha": null,
       "developPullRequest": null,
@@ -26,18 +26,18 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.43.0",
+      "version": "3.44.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "eac289ad8d7ecdea61f6fd10f2a63bc77c9d5f5b",
+      "candidateSha": "857495e8e96860f3bd1466d26f421d1f74f1d970",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
     {
       "component": "DholeWeb",
       "previousVersion": "3.50.0",
-      "version": "5.10.0",
+      "version": "5.11.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "76a195490f5ce6040c76ecf2be89012e320a4687",
+      "candidateSha": "74b6407265637ade69d99ca269725d44ad3fbc18",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -71,9 +71,9 @@
     {
       "component": "DholePricingService",
       "previousVersion": "1.40.1",
-      "version": "2.15.0",
+      "version": "2.16.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "554bbe9956db4cd020e71c08ac8fe04a0f5c070a",
+      "candidateSha": "6bbf82613d662de666234891f23807bbdae09d0f",
       "developPullRequest": 476,
       "status": "intermediate-only"
     },
@@ -3501,5 +3501,75 @@
       }
     ],
     "notes": "Batch 87: independent read-only operational quotation search, consolidation lookup and detail. Preserve logistics-only projections and original role/direct/team grant sources; no access to commercial amounts. Existing team projection/backfill extended. CI, wildcard and technical consumer audit, token renewal and authenticated realtime staging pending. Conditional status, dashboard role aliases, identity-based supervisor approvals and authenticated-only catalogs deferred. Do not promote."
+  },
+  "granularPricingDashboardLookupCandidate": {
+    "addedScopes": 7,
+    "candidateCount": 836,
+    "remaining": 75,
+    "status": "candidate-ci-grant-migration-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "GET",
+        "route": "/api/pricing/seller-rates/dashboard",
+        "scope": "dhole.pricing.seller-rates.view-dashboard",
+        "sources": [
+          "pricing.rate-request.view-all",
+          "role:SuperUsuario",
+          "role:SuperUser"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rate-requests/dashboard",
+        "scope": "dhole.pricing.rate-requests.view-dashboard",
+        "sources": [
+          "pricing.rate-request.view-all",
+          "role:SuperUsuario",
+          "role:SuperUser"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/lcl/route-rules",
+        "scope": "dhole.pricing.lcl.view-route-rules",
+        "sources": [
+          "authenticated-baseline"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/lcl/calculate-cargo",
+        "scope": "dhole.pricing.lcl.calculate-cargo",
+        "sources": [
+          "authenticated-baseline"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/config/catalogs/{groupSlug}",
+        "scope": "dhole.pricing.config.view-catalog",
+        "sources": [
+          "authenticated-baseline"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/config/health",
+        "scope": "dhole.pricing.config.view-health",
+        "sources": [
+          "authenticated-baseline"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/seller-visibility/rate-options",
+        "scope": "dhole.pricing.seller-visibility.view-rate-options",
+        "sources": [
+          "authenticated-baseline"
+        ]
+      }
+    ],
+    "notes": "Batch 88: two commercial dashboards retain original admin viewer checks and preserve exact prior role aliases and view-all assignments on first introduction. Five formerly authenticated-only reads/calculations receive revocable baseline grants on existing and new users; no mutation grants are introduced. Original DTOs, handlers, idempotency and realtime contracts unchanged. External/technical consumers and wildcard access audit, conditional status, identity-bound approvals, LCL writes and sensitive source reads remain pending. CI and coordinated staging not verified. Do not promote."
   }
 }
