@@ -46,7 +46,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "86ab834fd426971e5941e1b006c7cb528031d139",
+      "candidateSha": "c06e43c36ff9999694205a957b54e76d0755918d",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,7 +59,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "86ab834fd426971e5941e1b006c7cb528031d139"
+      "developCandidateSha": "c06e43c36ff9999694205a957b54e76d0755918d"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
@@ -70,7 +70,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "9d38d87f945bea4c555bf1cd3d49dd7a609035c8",
+      "candidateSha": "d7cc48c17cd38ba7f1f6b16d8b0dc3fe322f2c70",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "9d38d87f945bea4c555bf1cd3d49dd7a609035c8"
+      "developCandidateSha": "d7cc48c17cd38ba7f1f6b16d8b0dc3fe322f2c70"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "498bc026091fdd4b4c24e5a4a0ddb7eea83d3666",
+      "candidateSha": "66af0a941ccc7e923fd804b1416f89ce9de399fb",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "498bc026091fdd4b4c24e5a4a0ddb7eea83d3666"
+      "developCandidateSha": "66af0a941ccc7e923fd804b1416f89ce9de399fb"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -528,7 +528,10 @@
     "Coordinated Web/System integration, full CI and authenticated staging are not verified.",
     "Do not merge this partial coordinated candidate or deploy production.",
     "Third-party endpoint admin scopes require CI, role/direct grant integration tests and authenticated staging.",
-    "Verify route discovery service identity and downstream contracts, public API-key testing, realtime permission refresh and UI action coverage."
+    "Verify route discovery service identity and downstream contracts, public API-key testing, realtime permission refresh and UI action coverage.",
+    "Gateway Operations realtime ticket and event recovery require explicit edge scopes; owner Operations ACLs unchanged, owner migration and staging pending.",
+    "Notifications hub ticket/negotiate and resource subscription grants require authenticated-user baseline and owner review; universal Gateway hub source absent from candidate.",
+    "Dedicated Gateway authorization test project added to solution; prior legacy test project remains outside solution."
   ],
   "validationEvidence": {
     "status": "partial",
@@ -53651,6 +53654,16 @@
     "pending": [
       "Third-party endpoint admin scopes require CI, role/direct grant integration tests and authenticated staging.",
       "Verify route discovery service identity and downstream contracts, public API-key testing, realtime permission refresh and UI action coverage."
+    ]
+  },
+  "granularGatewayRealtimeScopeCandidate": {
+    "scopeCountCandidate": 125,
+    "addedScopes": 2,
+    "gatewayPullRequest": 100,
+    "pending": [
+      "Gateway Operations realtime ticket and event recovery require explicit edge scopes; owner Operations ACLs unchanged, owner migration and staging pending.",
+      "Notifications hub ticket/negotiate and resource subscription grants require authenticated-user baseline and owner review; universal Gateway hub source absent from candidate.",
+      "Dedicated Gateway authorization test project added to solution; prior legacy test project remains outside solution."
     ]
   }
 }
