@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Coordinate six notification administrative message/history scopes, 131 of 911 candidates; preserve inbox owner access and credential delivery pending separate migration and authenticated staging.
+
 - Coordinate two independent Operations realtime edge scopes with Auth and Web, 125 of 911 candidates; retain owner ACL and ticket redemption, record dedicated authorization CI and remaining Notifications/owner work.
 
 - Coordinate 15 third-party API administration scopes with Auth and Web; 123 of 911 candidates. Preserve external API-key authorization and downstream discovery identity pending audit; CI and staging pending.

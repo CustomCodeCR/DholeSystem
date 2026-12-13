@@ -3,7 +3,7 @@
   "status": "candidate-partial-do-not-merge",
   "productionDeploymentAuthorized": false,
   "scopeCountProposal": 911,
-  "scopeCountCandidate": 125,
+  "scopeCountCandidate": 131,
   "components": [
     {
       "component": "DholeSystem",
@@ -28,7 +28,7 @@
       "previousVersion": "2.6.0",
       "version": "3.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "d7cc48c17cd38ba7f1f6b16d8b0dc3fe322f2c70",
+      "candidateSha": "1ac33027c7790e30dbbf02fd53e51aca2b538f82",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,7 +37,7 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "66af0a941ccc7e923fd804b1416f89ce9de399fb",
+      "candidateSha": "669fa172c534ef68fd8dfeb45a6351afe21a6c68",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -109,7 +109,7 @@
       "previousVersion": "1.12.2",
       "version": "2.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "6c17a6d61380c4ccbf4b7e2410a0adecbfb2c355",
+      "candidateSha": "04ed31c61ebe69498d9f7d94d5dec8f404f38f5c",
       "developPullRequest": 47,
       "status": "intermediate-only"
     },
@@ -222,6 +222,9 @@
     "Verify route discovery service identity and downstream contracts, public API-key testing, realtime permission refresh and UI action coverage.",
     "Gateway Operations realtime ticket and event recovery require explicit edge scopes; owner Operations ACLs unchanged, owner migration and staging pending.",
     "Notifications hub ticket/negotiate and resource subscription grants require authenticated-user baseline and owner review; universal Gateway hub source absent from candidate.",
-    "Dedicated Gateway authorization test project added to solution; prior legacy test project remains outside solution."
+    "Dedicated Gateway authorization test project added to solution; prior legacy test project remains outside solution.",
+    "Notification recipient-owned inbox and hub require a baseline grant for existing and future authenticated users across systems; keep current owner restrictions.",
+    "Access credentials email needs separate Auth/service identity migration; audit technical message creation callers before rollout.",
+    "Message list/history DTOs still contain full fields; distinct detail endpoint is enforced but field-level data minimization remains separate."
   ]
 }
