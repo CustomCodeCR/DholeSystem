@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Coordinate 15 third-party API administration scopes with Auth and Web; 123 of 911 candidates. Preserve external API-key authorization and downstream discovery identity pending audit; CI and staging pending.
+
 - Synchronize Gateway's declared registry to the candidate component manifest (including same-source workers); preserve distinction from observed runtime versions.
 
 - Coordinate Gateway 2.0.0 and three monitoring status/subscription scopes with Auth and Web; 108 of 911 scope candidates. Public probes, third-party and realtime authorization remain pending.

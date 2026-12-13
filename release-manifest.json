@@ -46,7 +46,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "27bc7f5890b26e57844c98c60845b574f6130029",
+      "candidateSha": "86ab834fd426971e5941e1b006c7cb528031d139",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,7 +59,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "27bc7f5890b26e57844c98c60845b574f6130029"
+      "developCandidateSha": "86ab834fd426971e5941e1b006c7cb528031d139"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
@@ -70,7 +70,7 @@
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "e56e544577c1370312d8d780a92f89f4bffa3246",
+      "candidateSha": "3abb35f588e772cf5c8b81f425eb229fbc8d3f8a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "e56e544577c1370312d8d780a92f89f4bffa3246"
+      "developCandidateSha": "3abb35f588e772cf5c8b81f425eb229fbc8d3f8a"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "1b6650ce776dc5c88a515c8556e66c2263d5b4ea",
+      "candidateSha": "498bc026091fdd4b4c24e5a4a0ddb7eea83d3666",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "1b6650ce776dc5c88a515c8556e66c2263d5b4ea"
+      "developCandidateSha": "498bc026091fdd4b4c24e5a4a0ddb7eea83d3666"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -526,7 +526,9 @@
     "Existing role and direct grant migration must be validated on staging; retained legacy grants need consumer audit.",
     "Pangolin has independent authorization and requires separate migration; empty PangolinFrontend has no implementation.",
     "Coordinated Web/System integration, full CI and authenticated staging are not verified.",
-    "Do not merge this partial coordinated candidate or deploy production."
+    "Do not merge this partial coordinated candidate or deploy production.",
+    "Third-party endpoint admin scopes require CI, role/direct grant integration tests and authenticated staging.",
+    "Verify route discovery service identity and downstream contracts, public API-key testing, realtime permission refresh and UI action coverage."
   ],
   "validationEvidence": {
     "status": "partial",
@@ -53641,5 +53643,14 @@
       "Web CI and authenticated staging"
     ],
     "registrySync": "Declared candidate versions synchronized with central component manifest; not deployed runtime evidence."
+  },
+  "granularGatewayThirdPartyScopeCandidate": {
+    "scopeCountCandidate": 123,
+    "addedScopes": 15,
+    "gatewayPullRequest": 100,
+    "pending": [
+      "Third-party endpoint admin scopes require CI, role/direct grant integration tests and authenticated staging.",
+      "Verify route discovery service identity and downstream contracts, public API-key testing, realtime permission refresh and UI action coverage."
+    ]
   }
 }
