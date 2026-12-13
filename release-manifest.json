@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.3",
+      "version": "2.14.4",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "fe0b0bdc818af2ae18b8c2105a1a53745b07c451",
+      "candidateSha": "8a5b6ae6d08a51de315838dae714edc88dde1609",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,18 +59,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "fe0b0bdc818af2ae18b8c2105a1a53745b07c451"
+      "developCandidateSha": "8a5b6ae6d08a51de315838dae714edc88dde1609"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.10.1",
+      "version": "3.11.1",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "16118cea9491c92742bc074b37fe9467b92d4704",
+      "candidateSha": "e70c0480e73a64737c37ee79860e989f3dadf7f8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "16118cea9491c92742bc074b37fe9467b92d4704"
+      "developCandidateSha": "e70c0480e73a64737c37ee79860e989f3dadf7f8"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "9065de0875c9dfe1b37df5aaa8e5c4ae8a553fa6",
+      "candidateSha": "6051d1ef12a10cc9be1917d94bc365bdbb27293f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "9065de0875c9dfe1b37df5aaa8e5c4ae8a553fa6"
+      "developCandidateSha": "6051d1ef12a10cc9be1917d94bc365bdbb27293f"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -424,13 +424,13 @@
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
       "component": "DholeAnalyticsService",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "previousVersion": "0.12.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "0e9a084da0e91321b84c630a75d6d045c03720aa",
+      "candidateSha": "b5b62e778968b8dca60e6e6e42fe08ecc3e0f2bc",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -443,7 +443,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 20,
-      "developCandidateSha": "0e9a084da0e91321b84c630a75d6d045c03720aa"
+      "developCandidateSha": "b5b62e778968b8dca60e6e6e42fe08ecc3e0f2bc"
     },
     {
       "repository": "CustomCodeCR/GalagoWeb",
@@ -553,7 +553,8 @@
     "Grouped batches 46–47: Dynamics master has three exclusive commits (including quote total endpoint/test changes), develop has 348; Analytics has one master-only and five develop-only commits. Reconcile before promotion. Six Analytics catalog scopes require Auth role/direct grant migration, authenticated staging, UI consumer audit and realtime regression validation. Runtime-only production remains unchanged. All four candidate CI checks pending.",
     "Analytics 1.0.0 initial CI build and 29 unit tests passed, but integration smoke used old JWT scopes. Updated smoke and added cross-scope denial assertions in 1.0.1. Current Analytics and Gateway 2.14.1 CI pending; no merge.",
     "Batch 48: Integrations develop/master diverge by 26/13 commits, including production carrier tracking and configuration; reconcile before promotion. Verify Auth role/direct grants, frontend partial grants, OAuth and Redis integration CI and authenticated staging. Do not merge partial candidate.",
-    "Auth 3.10.1 corrects fresh administrator initialization; Gateway 2.14.3 registry synchronized. Recheck current CI and role revocation integration before promotion."
+    "Auth 3.10.1 corrects fresh administrator initialization; Gateway 2.14.3 registry synchronized. Recheck current CI and role revocation integration before promotion.",
+    "Batch 49: Analytics, Auth, Gateway and Web current candidate CI, authenticated staging, source service regression and branch reconciliation remain required. Do not merge incomplete ecosystem candidate."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -561,7 +562,7 @@
     "scopeCountProposal": 911,
     "unverifiedProposalRoutes": 294,
     "authenticatedStaging": "pending",
-    "webSystemVersionGate": "pending current Web candidate after batch 48"
+    "webSystemVersionGate": "pending current Web candidate after batch 49"
   },
   "releaseComponents": [
     "DholeSystem",
@@ -590,7 +591,8 @@
     "Six corporate signature REST scopes, first-introduction role and direct-grant migration, detail authorization and scoped SignalR. Legacy CMS remains retired; browser-only PNG/copy has no independent server endpoint.",
     "Seven independent audit read scopes; preserve Pricing rate-view prerequisite, existing role/direct grants and append-only audit records. Navigation telemetry and internal route inventory pending cross-service authorization design.",
     "Grouped batches 46–47: independent Dynamics technical catalog scope for both Gateway aliases; six independent Analytics semantic metadata/draft endpoint scopes with equivalent Auth role/direct grant migration.",
-    "Ten independent Integrations staff REST scopes, corresponding one-time Auth migration and independent DholeWeb read/action gates, retained carrier OAuth/ingress security and existing realtime flow."
+    "Ten independent Integrations staff REST scopes, corresponding one-time Auth migration and independent DholeWeb read/action gates, retained carrier OAuth/ingress security and existing realtime flow.",
+    "Batch 49: six independent remaining Analytics endpoint scopes; preserve dashboard owner and CRUD permissions, source ACLs, custom formula restriction, and add duplicate-safe role/direct grant migration."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -53935,6 +53937,27 @@
     "status": "candidate-ci-staging-pending",
     "productionDeploymentAuthorized": false,
     "notes": "Existing read prerequisites remain for staff mutations; OAuth provider ingress contract unchanged; Web/System share unpublished 4.0.0 release.",
-    "administratorInitialization": "Auth 3.10.1 seeds equivalent administrator defaults at first introduction only; current CI pending."
+    "administratorInitialization": "Auth 3.10.1 seeds equivalent administrator defaults at first introduction only; current CI pending.",
+    "ci": "passed PR run 49060470675; coordinated staging pending"
+  },
+  "granularAnalyticsWorkspaceCandidate": {
+    "addedScopes": 6,
+    "scopes": [
+      "dhole.analytics.status.view",
+      "dhole.analytics.workspace.view",
+      "dhole.analytics.workspace.save",
+      "dhole.analytics.formulas.preview",
+      "dhole.analytics.studio.datasets.view",
+      "dhole.analytics.studio.query.execute"
+    ],
+    "implementedEndpointCandidates": 223,
+    "confirmedEndpointCandidates": 168,
+    "remainingEndpointCandidates": 688,
+    "analyticsPullRequest": 20,
+    "authPullRequest": 128,
+    "webPullRequest": 1622,
+    "status": "candidate-ci-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "notes": "All twelve mapped Analytics business endpoints have independent scopes; workspace CRUD actions retain existing separate permissions; direct owner-source metrics retain existing datasource action grant; health is anonymous technical readiness. No new API paths or production activation."
   }
 }
