@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Track Auth 3.3.0 and DholeWeb Operations directory scopes (batch 28), with independent audit actor grants and team projection migration.
+
 - Register Auth 3.2.0 and DholeWeb version-notification scope changes (batch 27); five additional implemented candidates await CI and staging verification.
 
 - Track Auth 3.1.0 batch 26 technical scoped-credential candidate; retain 168 confirmed scopes and block promotion until caller migration and strict-mode validation.
