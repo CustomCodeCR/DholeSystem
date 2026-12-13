@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Batch 42: register Content 4.0.0 and Gateway 2.10.0 dedicated machine route inventory scope; retain all signature scopes and retired CMS state; preserve coordinated CI and staging gates.
+
 - Batch 41: register AuditLogs 2.1.0 and Gateway 2.9.0 dedicated machine route inventory scope; preserve existing audit read scopes, immutable records and realtime/outbox behavior; retain CI and authenticated staging gates.
 
 - Batch 40: register Notifications 2.1.0 and Gateway 2.8.0 dedicated machine route inventory scope and explicit endpoint authentication; preserve notification and SignalR contracts; retain CI and authenticated staging gates.
