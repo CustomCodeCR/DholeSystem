@@ -26,9 +26,9 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.3.0",
+      "version": "3.4.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "e95433ce1adb4ad949147171cad325cfd66899f5",
+      "candidateSha": "886b27f919f401c4601250aa79301a75082e053d",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -37,7 +37,7 @@
       "previousVersion": "3.50.0",
       "version": "4.0.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "6ba95375d0cdd6595b57a1e8153279d86a1e892d",
+      "candidateSha": "886f8c4c1d545b16c35470fb5e49b12a30a1582e",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -240,6 +240,7 @@
     "Batch 22: three Operations Config endpoint scopes, preserving case-read and geographic checks. Existing OperationsService integrations forward caller JWT; no REST contract changes. Generalized team projection migration; verify Auth-first rollout, actual memberships, mixed role/direct/team grants, region restrictions and Config-dependent Operations flows in staging. Earlier SRM coverage and generic catalog/technical identity audit blockers remain.",
     "Batch 26: Auth adds nine opt-in technical permissions; do not count toward completed scopeCountCandidate until callers migrate to distinct service credentials, strict mode and staging tests pass. Owner realtime authorization remains pending.",
     "Batch 27: five version-notification endpoint scopes implemented in Auth and DholeWeb; retain existing SuperUsuario boundary; count as 173 implemented candidates (168 previously confirmed + 5) only after CI validation. Verify baseline migration and realtime in staging. GalagoWeb currently uses local-only preferences; PangolinWeb access unresolved.",
-    "Batch 28: three additional Operations directory scopes implemented; verify role/direct migration, team audit projection and frontend CI/staging. Auth batch 27 CI passed; DholeWeb batch 27 CI not verified. Confirmed count remains 168 pending coordinated validation; 176 implemented candidates excluding nine technical pending migration."
+    "Batch 28: three additional Operations directory scopes implemented; verify role/direct migration, team audit projection and frontend CI/staging. Auth batch 27 CI passed; DholeWeb batch 27 CI not verified. Confirmed count remains 168 pending coordinated validation; 176 implemented candidates excluding nine technical pending migration.",
+    "Batch 29: three database maintenance scopes implemented, superseding batch 24 audit; existing scope selector not counted again. Auth batch 28 CI passed; frontend CI and coordinated staging validation remain pending. 179 implemented candidates excluding nine technical scopes pending migration; confirmed count remains 168. No destructive maintenance calls executed."
   ]
 }
