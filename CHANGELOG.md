@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (candidate batch 57)
+
+- Batch 57: 28 independent CRM account, contact and opportunity endpoint gates; 390/911 candidates implemented, 521 remaining, previously confirmed count unchanged. Original read/read-all, record ownership, contact and commercial authorization retained. Auth one-time explicit role/direct grant migration and Web REST checks plus selected UI controls added. Batch 56 Auth 3.18.1 CI and realtime candidate build/tests completed successfully. New CRM/Auth/Web/Gateway CI, cross-module technical consumers, realtime and authenticated staging not yet verified. Web/System retain unpublished global 4.0.0 pending individual version reconciliation. No promotion authorized.
+
 ## [4.0.0] - 2026-12-13 (batch 56 validation update)
 
 - Batch 56 validation follow-up: Auth 3.18.0 compiled, but four preexisting exact-grant assertions failed after the batch 55/56 scope expansion. Auth 3.18.1 updates the expected exact grants and retains revocation/source checks; rerun pending. Gateway 2.14.13 synchronized. Do not promote until full CI and authenticated staging pass.
