@@ -1,5 +1,7 @@
 ## [4.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Batch 33: record Auth 3.8.0/Gateway 2.1.0 dedicated route inventory capability; reconcile stale root candidate component versions and commits with the scoped release manifest.
+
 - Batch 32: record Auth 3.7.0 and DholeWeb/GalagoWeb account-security scopes; preserve session recovery paths and require coordinated staging validation.
 
 - Batch 31: track Auth 3.6.0 and DholeWeb/GalagoWeb owner profile endpoint scope candidates; correct previous grant-count expectations and retain release gates.

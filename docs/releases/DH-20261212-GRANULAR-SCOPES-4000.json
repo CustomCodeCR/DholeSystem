@@ -17,18 +17,18 @@
     {
       "component": "DholeApiGateway",
       "previousVersion": "1.18.3",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "c06e43c36ff9999694205a957b54e76d0755918d",
+      "candidateSha": "f5875113dfea0562b54c1e32de0c77488ad81055",
       "developPullRequest": 100,
       "status": "intermediate-only"
     },
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.7.0",
+      "version": "3.8.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "f03c9219b070a1f9b2f579a87033cbd000943ed5",
+      "candidateSha": "5642729a955655de33f9c65bbf5738eebe488acf",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
@@ -244,6 +244,7 @@
     "Batch 29: three database maintenance scopes implemented, superseding batch 24 audit; existing scope selector not counted again. Auth batch 28 CI passed; frontend CI and coordinated staging validation remain pending. 179 implemented candidates excluding nine technical scopes pending migration; confirmed count remains 168. No destructive maintenance calls executed.",
     "Batch 30: one Auth realtime-access endpoint plus one independent cross-user/impersonation ACL scope. 180 endpoint candidates implemented (plus supplemental ACL, excluding nine technical scopes pending migration); confirmed count remains 168 pending coordinated validation. Verify Auth-first scope migration, frontend build, all hub consumers, owner/admin denial, revocation, reconnect, token refresh and independent targeted security event delivery in staging.",
     "Batch 31: five owner profile endpoints independently scoped, 185 endpoint candidates implemented excluding nine technical pending migration; one supplemental realtime ACL. Confirmed count remains 168. Batch 30 Auth CI failed three outdated grant-count expectations; corrected in batch 31, rerun pending. Verify both frontend clients, cached profile access/revocation, pending preference reconciliation and cross-session realtime in staging; Pangolin consumers not verified.",
-    "Batch 32: two account endpoint scopes, 187 endpoint candidates implemented excluding nine technical scopes pending migration; mandatory own-password change remains server-verified recovery exception. Login, refresh and session-bound impersonation exit remain excluded from RBAC count. Batch 31 Auth CI and GalagoWeb Courier CI passed; DholeWeb CI not verified. Confirmed count remains 168. Verify Gateway delegation and system access for ERP/Courier/other consumers, old tokens, grant revocation and mandatory-password recovery in coordinated staging; no merge before validation."
+    "Batch 32: two account endpoint scopes, 187 endpoint candidates implemented excluding nine technical scopes pending migration; mandatory own-password change remains server-verified recovery exception. Login, refresh and session-bound impersonation exit remain excluded from RBAC count. Batch 31 Auth CI and GalagoWeb Courier CI passed; DholeWeb CI not verified. Confirmed count remains 168. Verify Gateway delegation and system access for ERP/Courier/other consumers, old tokens, grant revocation and mandatory-password recovery in coordinated staging; no merge before validation.",
+    "Batch 33: Auth route inventory strict dedicated machine JWT; 188 implemented endpoint candidates (including one migrated technical catalog endpoint), 724 prior pending reduced to 723, nine separately tracked technical permissions still pending caller migration. Confirmed count remains 168. Batch 32 Auth CI passed. Verify actual JWT claims and Auth/Gateway route discovery together in staging. Other service catalogs retain legacy technical scope until migrated."
   ]
 }
