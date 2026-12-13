@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.22",
+      "version": "2.14.23",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "ae57a3ab27a2ce402bbbda1b8deee371038b1fdd",
+      "candidateSha": "e609248bdbc444207c6f1ce255863f6326c0a333",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,18 +59,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "ae57a3ab27a2ce402bbbda1b8deee371038b1fdd"
+      "developCandidateSha": "e609248bdbc444207c6f1ce255863f6326c0a333"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.23.0",
+      "version": "3.24.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "e4de5ad89f0e682f6f6fcf80539d3751c5d62bb1",
+      "candidateSha": "70395ba27a5fbd2ad37a5737fbad543eb5481e81",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "e4de5ad89f0e682f6f6fcf80539d3751c5d62bb1"
+      "developCandidateSha": "70395ba27a5fbd2ad37a5737fbad543eb5481e81"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "8765ad76846c7b5a6b674d1c954e7bc29f4f5e57",
+      "candidateSha": "39654330ab4153a2de5e3077cb25f2fe2fd5c1b8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "8765ad76846c7b5a6b674d1c954e7bc29f4f5e57"
+      "developCandidateSha": "39654330ab4153a2de5e3077cb25f2fe2fd5c1b8"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -376,13 +376,13 @@
     {
       "repository": "CustomCodeCR/DholeCRMService",
       "component": "DholeCRMService",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "previousVersion": "1.49.1",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "9188279a32dcb1793e8503402bb3e0ec348bc52b",
+      "candidateSha": "7768e339a9d58b2359bdb7bc31afd32b00e49d91",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -395,7 +395,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 218,
-      "developCandidateSha": "9188279a32dcb1793e8503402bb3e0ec348bc52b"
+      "developCandidateSha": "7768e339a9d58b2359bdb7bc31afd32b00e49d91"
     },
     {
       "repository": "CustomCodeCR/DholeOperationsService",
@@ -55385,5 +55385,242 @@
       "verified": 39,
       "status": "static-only"
     }
+  },
+  "granularCrmFollowupCandidate": {
+    "addedScopes": 19,
+    "routes": [
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "GET",
+        "route": "/api/crm/accounts/{accountId:guid}/followup-policy",
+        "scope": "dhole.crm.followup-policies.view",
+        "source": [
+          "crm.followup.manage"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/crm/accounts/{accountId:guid}/followup-policy",
+        "scope": "dhole.crm.followup-policies.upsert",
+        "source": [
+          "crm.followup.manage"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "GET",
+        "route": "/api/crm/followups",
+        "scope": "dhole.crm.followups.view",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage",
+          "crm.activity.read",
+          "crm.activity.read-all",
+          "crm.account.read-all"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "GET",
+        "route": "/api/crm/followups/{id:guid}",
+        "scope": "dhole.crm.followups.view-detail",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage",
+          "crm.activity.read",
+          "crm.activity.read-all",
+          "crm.account.read-all"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "GET",
+        "route": "/api/crm/followups/{id:guid}/origin",
+        "scope": "dhole.crm.followups.view-origin",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage",
+          "crm.activity.read",
+          "crm.activity.read-all",
+          "crm.account.read-all"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "POST",
+        "route": "/api/crm/followups",
+        "scope": "dhole.crm.followups.create",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage",
+          "crm.activity.create"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "GET",
+        "route": "/api/crm/followups/{id:guid}/invitees",
+        "scope": "dhole.crm.followups.view-invitees",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage",
+          "crm.activity.read",
+          "crm.activity.read-all",
+          "crm.account.read-all"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/crm/followups/{id:guid}/invitees",
+        "scope": "dhole.crm.followups.edit-invitees",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage",
+          "crm.activity.create"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "PUT",
+        "route": "/api/crm/followups/{id:guid}/details",
+        "scope": "dhole.crm.followups.edit-details",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "POST",
+        "route": "/api/crm/followups/{id:guid}/reschedule",
+        "scope": "dhole.crm.followups.reschedule",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage",
+          "crm.activity.update"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "POST",
+        "route": "/api/crm/followups/{id:guid}/complete",
+        "scope": "dhole.crm.followups.complete",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage",
+          "crm.activity.update"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "POST",
+        "route": "/api/crm/followups/{id:guid}/reopen",
+        "scope": "dhole.crm.followups.reopen",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "POST",
+        "route": "/api/crm/followups/{id:guid}/cancel",
+        "scope": "dhole.crm.followups.cancel",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "POST",
+        "route": "/api/crm/followups/{id:guid}/archive",
+        "scope": "dhole.crm.followups.archive",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "GET",
+        "route": "/api/crm/followups/{id:guid}/history",
+        "scope": "dhole.crm.followups.view-history",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage",
+          "crm.activity.read",
+          "crm.activity.read-all",
+          "crm.account.read-all"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "GET",
+        "route": "/api/crm/followups/{id:guid}/parent-activity",
+        "scope": "dhole.crm.followups.view-parent-activity",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage",
+          "crm.activity.read",
+          "crm.activity.read-all",
+          "crm.account.read-all"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "GET",
+        "route": "/api/crm/reminders",
+        "scope": "dhole.crm.reminders.view",
+        "source": [
+          "crm.followup.manage",
+          "crm.task.manage"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "GET",
+        "route": "/api/crm/messaging/outbox",
+        "scope": "dhole.crm.messaging.view-outbox",
+        "source": [
+          "crm.reminder.replay"
+        ]
+      },
+      {
+        "file": "src/Dhole.Crm.Api/Endpoints/CrmFollowupEndpoints.cs",
+        "method": "POST",
+        "route": "/api/crm/reminders/{id:guid}/replay",
+        "scope": "dhole.crm.reminders.replay",
+        "source": [
+          "crm.reminder.replay"
+        ]
+      }
+    ],
+    "implementedEndpointCandidates": 574,
+    "remainingEndpointCandidates": 337,
+    "confirmedEndpointCandidates": 168,
+    "componentHeads": {
+      "DholeCRMService": {
+        "version": "2.3.0",
+        "sha": "7768e339a9d58b2359bdb7bc31afd32b00e49d91"
+      },
+      "DholeAuthService": {
+        "version": "3.24.0",
+        "sha": "70395ba27a5fbd2ad37a5737fbad543eb5481e81"
+      },
+      "DholeWeb": {
+        "version": "4.0.0",
+        "sha": "39654330ab4153a2de5e3077cb25f2fe2fd5c1b8"
+      },
+      "DholeApiGateway": {
+        "version": "2.14.23",
+        "sha": "e609248bdbc444207c6f1ce255863f6326c0a333"
+      }
+    },
+    "status": "candidate-ci-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "notes": "Batch 65: 19 exact live-Auth CRM endpoint scopes for followup policies, followups, reminders and outbox; 574/911 candidate endpoints, 337 remaining; previously confirmed count 168 unchanged. Preserve conditional commercial, parent-activity, invitee, account and reminder-recipient access; legacy broad checks retained where they encode access branches. Replace uncatalogued crm.reminder.replay checks on outbox and replay with separate exact scope filters; migration only from a preexisting active legacy grant if present, never from commercial roles. Role-only calendar reads backfilled at introduction. Web crmApi route gates and tests added; individual UI, direct calls, realtime and end-to-end revocation validation pending. Web/System retain unpublished 4.0.0 pending individual version reconciliation. Dynamics dependency audit remains blocked. No develop/master merge or production deployment."
   }
 }
