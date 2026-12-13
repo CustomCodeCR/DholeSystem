@@ -30,6 +30,19 @@ def previous_version(ref):
         return json.loads(old_pkg).get("version")
     return None
 
+def verify_component_versions(versions, previous, changed):
+    assert changed and len(set(changed)) == len(changed)
+    assert all(name in versions for name in changed)
+    assert set(previous) <= set(versions), "Existing component missing from release manifest"
+    for name, value in versions.items():
+        if name not in previous:
+            assert name in changed, f"{name} must be declared in release"
+        elif name in changed:
+            assert parse(value) > parse(previous[name]), f"{name} must increment SemVer"
+        else:
+            assert value == previous[name], f"{name} must retain prior version"
+
+
 def main():
     root = Path(__file__).resolve().parent.parent
     os.chdir(root)
@@ -80,16 +93,18 @@ def main():
         assert changed and all(name in versions for name in changed), (
             "Every released component must exist in the central manifest"
         )
-        old = source_at(os.environ.get("DH_VERSION_BASE", ""), "release-manifest.json")
+        ref = os.environ.get("DH_VERSION_BASE", "").strip()
+        per_base = manifest.get("releaseComponentsByBase", {})
+        assert isinstance(per_base, dict)
+        for base, names in per_base.items():
+            assert re.fullmatch(r"[0-9a-f]{40}", base), "Release baseline must be an exact commit SHA"
+            assert isinstance(names, list) and names and len(set(names)) == len(names)
+            assert set(names) <= set(changed), "Baseline components must be declared in overall release"
+        old = source_at(ref, "release-manifest.json")
         if old:
             previous = {item["component"]: item["version"]
                         for item in json.loads(old)["components"]}
-            for name, value in versions.items():
-                if name in previous:
-                    if name in changed:
-                        assert parse(value) > parse(previous[name]), f"{name} must increment SemVer"
-                    else:
-                        assert value == previous[name], f"{name} must retain prior version"
+            verify_component_versions(versions, previous, per_base.get(ref, changed))
 
     ref = os.environ.get("DH_VERSION_BASE", "").strip()
     prev = previous_version(ref)
