@@ -1,3 +1,7 @@
+## [5.10.0] - 2026-12-13 (candidate batch 87)
+
+- Register three operational quotation read scopes, cumulative 829 of 911. Auth role/direct/team migration and Web REST authorization; full CI and staging pending. No production authorization.
+
 ## [5.9.0] - 2026-12-13 (candidate batch 86)
 
 - Record 15 competitor tariff and analysis scopes, Auth migration, Web guards and component versions. Track 826/911 candidate endpoints. Batch 85 Pricing and Auth workflows passed; coordinated validation pending.

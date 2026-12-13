@@ -3,12 +3,12 @@
   "status": "candidate-partial-do-not-merge",
   "productionDeploymentAuthorized": false,
   "scopeCountProposal": 911,
-  "scopeCountCandidate": 826,
+  "scopeCountCandidate": 829,
   "components": [
     {
       "component": "DholeSystem",
       "previousVersion": "3.50.0",
-      "version": "5.9.0",
+      "version": "5.10.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "candidateSha": null,
       "developPullRequest": null,
@@ -26,18 +26,18 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.42.0",
+      "version": "3.43.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "41f32ca2fff1d641c4e23fdfadac51933b13bc1e",
+      "candidateSha": "eac289ad8d7ecdea61f6fd10f2a63bc77c9d5f5b",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
     {
       "component": "DholeWeb",
       "previousVersion": "3.50.0",
-      "version": "5.9.0",
+      "version": "5.10.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "47a815e33446457558cd26bb9f7d8788719cd553",
+      "candidateSha": "76a195490f5ce6040c76ecf2be89012e320a4687",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -71,9 +71,9 @@
     {
       "component": "DholePricingService",
       "previousVersion": "1.40.1",
-      "version": "2.14.0",
+      "version": "2.15.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "da2817ee11f68daee9457cf90cfbe1bfe0bc2209",
+      "candidateSha": "554bbe9956db4cd020e71c08ac8fe04a0f5c070a",
       "developPullRequest": 476,
       "status": "intermediate-only"
     },
@@ -3467,5 +3467,39 @@
       }
     ],
     "notes": "Batch 86: 15 active competitor tariff and analysis endpoints. Replace old shared endpoint scopes with granular ones; exact persisted legacy grants migrated. Existing handlers, validation, idempotency, Storage metadata and import processing preserved. Batch 85 Pricing and Auth each passed four workflows. Existing legacy UI controls, wildcard-only principals, technical consumers, authenticated functional and realtime staging validation remain pending. Conditional state, LCL/auth-only, Operations contracts and supervisor identity endpoints deferred. No production authorization."
+  },
+  "granularPricingOperationsQuoteCandidate": {
+    "addedScopes": 3,
+    "candidateCount": 829,
+    "remaining": 82,
+    "status": "candidate-ci-grant-migration-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "GET",
+        "route": "/api/pricing/operations-quotes",
+        "scope": "dhole.pricing.operations-quotes.search",
+        "sources": [
+          "operations.pricing.quote.read"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/operations-quotes/consolidations",
+        "scope": "dhole.pricing.operations-quotes.view-consolidations",
+        "sources": [
+          "operations.pricing.quote.read"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/operations-quotes/{rateId:guid}",
+        "scope": "dhole.pricing.operations-quotes.view-detail",
+        "sources": [
+          "operations.pricing.quote.read"
+        ]
+      }
+    ],
+    "notes": "Batch 87: independent read-only operational quotation search, consolidation lookup and detail. Preserve logistics-only projections and original role/direct/team grant sources; no access to commercial amounts. Existing team projection/backfill extended. CI, wildcard and technical consumer audit, token renewal and authenticated realtime staging pending. Conditional status, dashboard role aliases, identity-based supervisor approvals and authenticated-only catalogs deferred. Do not promote."
   }
 }
