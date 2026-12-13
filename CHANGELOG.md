@@ -1,3 +1,7 @@
+## [6.1.0] - 2026-12-13 (candidate batch 91)
+
+- Register four dedicated machine contracts and three independent realtime recovery scopes; 865/911 code candidates. Reconcile all 21 ecosystem component branch versions and Gateway inventory, and record Auth CI corrections. Explicit secret provisioning, CI and authenticated staging pending; no production authorization.
+
 ## [6.0.0] - 2026-12-13 (breaking candidate batch 90)
 
 - Register fourteen independent DataExtraction email and document scopes; cumulative candidate 858 of 911. Explicit permission provisioning, consumer review and coordinated CI/staging pending. No production authorization.
