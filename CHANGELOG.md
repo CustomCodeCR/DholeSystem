@@ -1,3 +1,7 @@
+## [4.0.0] - 2026-12-13 (unpublished candidate batch 69)
+
+- Track fifteen Dynamics saved-query, API key administration and legacy migration scopes. Preserve runtime technical identity contracts. CI, staging, existing security findings and component version reconciliation pending.
+
 ## [4.0.0] - 2026-12-13 (unpublished candidate batch 68)
 
 - Track twelve Pricing seller visibility and report scopes, Auth migration and Web guards. No production deployment. CI, staging and candidate version reconciliation pending.

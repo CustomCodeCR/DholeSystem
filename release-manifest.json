@@ -64,13 +64,13 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.27.0",
+      "version": "3.28.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "e7bd1c842e53042b597f33a392adbc3c1b7cc574",
+      "candidateSha": "4286306348a4a27990f6167c1e6819194ffb768c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "e7bd1c842e53042b597f33a392adbc3c1b7cc574"
+      "developCandidateSha": "4286306348a4a27990f6167c1e6819194ffb768c"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "b6320dbfd9b5463815f77206b11ffe795d3a9a97",
+      "candidateSha": "6290318c812ac406cfe67e58e679dd81eb2114b4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "b6320dbfd9b5463815f77206b11ffe795d3a9a97"
+      "developCandidateSha": "6290318c812ac406cfe67e58e679dd81eb2114b4"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -352,13 +352,13 @@
     {
       "repository": "CustomCodeCR/DholeDynamicsConnectorService",
       "component": "DholeDynamicsConnectorService",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "previousVersion": "1.5.2",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "ef4308383099d1ddc62538aaa746c72a36388a90",
+      "candidateSha": "c040cd5f7614cf39683419f57c2ef5e6c3cf7591",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -371,7 +371,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 38,
-      "developCandidateSha": "ef4308383099d1ddc62538aaa746c72a36388a90"
+      "developCandidateSha": "c040cd5f7614cf39683419f57c2ef5e6c3cf7591"
     },
     {
       "repository": "CustomCodeCR/DholeCRMService",
@@ -55935,5 +55935,45 @@
       "dhole.pricing.quotation-reports.export-commercial"
     ],
     "releaseNotes": "Retain existing seller ACLs, global/selected/own visibility, restricted category exports, and existing REST/realtime contracts. Shared rate-options consumer review, Web/System version reconciliation, CI and staging remain pending."
+  },
+  "granularDynamicsSavedQueryKeyCandidate": {
+    "batch": 69,
+    "scopeCount": 15,
+    "implementedEndpointsBeforeBatch": 610,
+    "implementedEndpointsAfterBatch": 625,
+    "remainingEndpoints": 286,
+    "status": "candidate-code-ci-and-staging-pending",
+    "components": {
+      "DholeDynamicsConnectorService": {
+        "version": "2.3.0",
+        "sha": "c040cd5f7614cf39683419f57c2ef5e6c3cf7591"
+      },
+      "DholeAuthService": {
+        "version": "3.28.0",
+        "sha": "4286306348a4a27990f6167c1e6819194ffb768c"
+      },
+      "DholeWeb": {
+        "version": "4.0.0",
+        "sha": "6290318c812ac406cfe67e58e679dd81eb2114b4"
+      }
+    },
+    "scopes": [
+      "dhole.dynamics.saved-queries.view",
+      "dhole.dynamics.saved-queries.upsert",
+      "dhole.dynamics.saved-queries.set-enabled",
+      "dhole.dynamics.integration-keys.view",
+      "dhole.dynamics.integration-keys.create",
+      "dhole.dynamics.integration-keys.edit-access",
+      "dhole.dynamics.integration-keys.revoke",
+      "dhole.dynamics.crud-keys.view",
+      "dhole.dynamics.crud-keys.create",
+      "dhole.dynamics.crud-keys.rebind",
+      "dhole.dynamics.crud-keys.revoke",
+      "dhole.dynamics.legacy-migration.view-inventory",
+      "dhole.dynamics.legacy-migration.view-preview",
+      "dhole.dynamics.legacy-migration.view-history",
+      "dhole.dynamics.legacy-migration.import"
+    ],
+    "releaseNotes": "Six ordinary and nine security-only legacy grant sources. Retain OIDC role boundaries, CSRF, throttling, keyed and M2M runtime contracts. Existing security findings, UI legacy tab gates, version reconciliation, CI and staging remain pending."
   }
 }
