@@ -1,3 +1,7 @@
+## [7.0.24] - 2026-12-13
+
+- Coordinate Pricing 4.0.3 staging PR/deployment concurrency isolation and develop-only host deployment guard; synchronize Web 7.0.24. Preserve 21-component inventory, host lease and PDF smoke checks. Staging and CI pending; no production deployment authorized.
+
 ## [7.0.23] - 2026-12-13
 
 - Recover verified Observer staging evidence (run 47682014366); protected code unchanged. Pricing 4.0.2 develop merge recorded; staging still pending.

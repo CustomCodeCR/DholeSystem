@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.0.23",
+  "ecosystemVersion": "7.0.24",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.0.23",
+      "version": "7.0.24",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.0.23",
+      "version": "7.0.24",
       "previousVersion": "3.50.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "d25febf52d00a1c04f5568ed70438a75c8e672db",
+      "candidateSha": "0b521a2e60a4f754ebabf7c7bde663d13e160cbf",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
@@ -104,10 +104,10 @@
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "3.50.0",
-      "masterCandidateSha": "d25febf52d00a1c04f5568ed70438a75c8e672db",
+      "masterCandidateSha": "0b521a2e60a4f754ebabf7c7bde663d13e160cbf",
       "masterPullRequest": 1624,
       "developPullRequest": 1625,
-      "developCandidateSha": "d25febf52d00a1c04f5568ed70438a75c8e672db"
+      "developCandidateSha": "0b521a2e60a4f754ebabf7c7bde663d13e160cbf"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,17 +184,17 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "4.0.2",
+      "version": "4.0.3",
       "previousVersion": "1.40.1",
       "versionVerified": false,
       "mergeState": "intermediate-only",
-      "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "80807c7191d9f426bb5df79ec35e29f70ce122f2",
+      "candidateBranch": "fix/pricing-staging-concurrency-4.0.3",
+      "developCandidateBranch": "fix/pricing-staging-concurrency-4.0.3",
+      "candidateSha": "24584bd637c7e4f009dda4bab884fefda9906b0e",
       "developMergeSha": "e69f7c1bb46e480fbab71c869a25da5d8585bf33",
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
-      "validationStatus": "develop-merged-staging-pending",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "4.0.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -202,8 +202,8 @@
       "observedVersion": "1.40.1",
       "masterCandidateSha": "80807c7191d9f426bb5df79ec35e29f70ce122f2",
       "masterPullRequest": 477,
-      "developPullRequest": 478,
-      "developCandidateSha": "80807c7191d9f426bb5df79ec35e29f70ce122f2"
+      "developPullRequest": 479,
+      "developCandidateSha": "24584bd637c7e4f009dda4bab884fefda9906b0e"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -580,7 +580,8 @@
     "Develop branch histories reconciled for Web and System, preserving Operations team workspace release and existing granular gates. CI, protected credential provisioning, inventory recovery, other branch reconciliation and authenticated staging remain required.",
     "Original 911 proposal rows recovered and preserved; 617 originally had literal routes and 294 were unverified. The previous arithmetic difference 11 is not an established missing set. Reconcile every proposal to active method/route/policy or documented alias/retired/nonexistent exception. Web SRM Hacienda assertions now require permission-aware watcher and revoked-permission response rejection; current CI, credentials and authenticated staging remain required.",
     "7.0.22 develop merges completed; 18/19 independent deploy workflows passed; Pricing PDF smoke failed twice, exact HTTP status not previously logged. Pricing 4.0.2 adds credential consistency checks and HTTP diagnostics, PDF requirement unchanged; 7.0.23 CI and staging pending.",
-    "Observer staging evidence recovered from run 47682014366, protected file tree matches candidate; master gate rerun pending. Pricing 4.0.2 merged to develop, new deployment pending."
+    "Observer staging evidence recovered from run 47682014366, protected file tree matches candidate; master gate rerun pending. Pricing 4.0.2 merged to develop, new deployment pending.",
+    "Pricing 4.0.2 staging push 49174225092 cancelled; PR staging run 49174230753 built successfully but deploy skipped. Pricing 4.0.3 candidate isolates PR concurrency. Actual host deployment and Reports PDF smoke pending; no production authorization."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -59539,5 +59540,17 @@
       "DholeWeb",
       "DholePricingService"
     ]
+  },
+  "pricingStagingConcurrencyCorrection": {
+    "ecosystemVersion": "7.0.24",
+    "pricingVersion": "4.0.3",
+    "pricingCandidate": "24584bd637c7e4f009dda4bab884fefda9906b0e",
+    "pricingDevelopPR": 479,
+    "webCandidate": "0b521a2e60a4f754ebabf7c7bde663d13e160cbf",
+    "previousPricingDevelopMerge": "e69f7c1bb46e480fbab71c869a25da5d8585bf33",
+    "cancelledPushRun": 49174225092,
+    "prBuildRun": 49174230753,
+    "status": "candidate-ci-staging-pending",
+    "productionAuthorized": false
   }
 }
