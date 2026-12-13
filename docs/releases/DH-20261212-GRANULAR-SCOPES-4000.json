@@ -3,12 +3,12 @@
   "status": "candidate-partial-do-not-merge",
   "productionDeploymentAuthorized": false,
   "scopeCountProposal": 911,
-  "scopeCountCandidate": 836,
+  "scopeCountCandidate": 844,
   "components": [
     {
       "component": "DholeSystem",
       "previousVersion": "3.50.0",
-      "version": "5.11.0",
+      "version": "5.12.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "candidateSha": null,
       "developPullRequest": null,
@@ -26,18 +26,18 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.44.0",
+      "version": "3.45.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "857495e8e96860f3bd1466d26f421d1f74f1d970",
+      "candidateSha": "6a1f891efd0fde5e179bfc0534225e80bda63ec5",
       "developPullRequest": 128,
       "status": "intermediate-only"
     },
     {
       "component": "DholeWeb",
       "previousVersion": "3.50.0",
-      "version": "5.11.0",
+      "version": "5.12.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "74b6407265637ade69d99ca269725d44ad3fbc18",
+      "candidateSha": "4c7090666b965a0a83b3b3e247c81d05583ce17f",
       "developPullRequest": 1622,
       "status": "intermediate-only"
     },
@@ -71,9 +71,9 @@
     {
       "component": "DholePricingService",
       "previousVersion": "1.40.1",
-      "version": "2.16.0",
+      "version": "2.17.0",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "6bbf82613d662de666234891f23807bbdae09d0f",
+      "candidateSha": "773580994bf94ada95178e5ad3f32b043484952e",
       "developPullRequest": 476,
       "status": "intermediate-only"
     },
@@ -3571,5 +3571,76 @@
       }
     ],
     "notes": "Batch 88: two commercial dashboards retain original admin viewer checks and preserve exact prior role aliases and view-all assignments on first introduction. Five formerly authenticated-only reads/calculations receive revocable baseline grants on existing and new users; no mutation grants are introduced. Original DTOs, handlers, idempotency and realtime contracts unchanged. External/technical consumers and wildcard access audit, conditional status, identity-bound approvals, LCL writes and sensitive source reads remain pending. CI and coordinated staging not verified. Do not promote."
+  },
+  "granularPricingConditionalLclCandidate": {
+    "addedScopes": 8,
+    "candidateCount": 844,
+    "remaining": 67,
+    "status": "candidate-ci-grant-migration-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "routes": [
+      {
+        "method": "PATCH",
+        "route": "/api/pricing/rates/{rateId:guid}/status",
+        "scope": "dhole.pricing.rates.edit-status",
+        "sources": [
+          "pricing.rate.update",
+          "pricing.rate.approve-low-margin",
+          "crm.quote.read"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/lcl/rate-sources",
+        "scope": "dhole.pricing.lcl.view-rate-sources",
+        "sources": [
+          "pricing.rate.view",
+          "pricing.own-lcl-consolidation.view"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/lcl/own-consolidations",
+        "scope": "dhole.pricing.lcl.create-own-consolidation",
+        "sources": [
+          "pricing.own-lcl-consolidation.create"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/lcl/coloader-rates",
+        "scope": "dhole.pricing.lcl.create-coloader-rate",
+        "sources": [
+          "pricing.rate.create"
+        ]
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/lcl/coloader-rates/{id:guid}/approve",
+        "scope": "dhole.pricing.lcl.approve-coloader-rate",
+        "sources": []
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/rates/{rateId:guid}/expired-update-approval",
+        "scope": "dhole.pricing.rates.view-expired-update-approval",
+        "sources": [
+          "authenticated-baseline-with-record-ACL"
+        ]
+      },
+      {
+        "method": "GET",
+        "route": "/api/pricing/expired-rate-updates/pending",
+        "scope": "dhole.pricing.expired-rate-updates.view-pending",
+        "sources": []
+      },
+      {
+        "method": "POST",
+        "route": "/api/pricing/expired-rate-updates/{approvalId:guid}/decision",
+        "scope": "dhole.pricing.expired-rate-updates.decide",
+        "sources": []
+      }
+    ],
+    "notes": "Batch 89: status gate retains original conditional state checks, including CRM account-update AND quote-read. LCL legacy authenticated-only read/create operations now intentionally limited to equivalent legacy commercial grants; verify actual users and technical consumers before rollout. Coloader approval and two supervisor approval capabilities are opt-in with no automatic grants; provision explicitly to authorized principals before staging, retain supervisor identity checks. Expired approval history retains record ACL and revocable baseline. Existing handlers and Outbox contracts unchanged; CI, token refresh, staging and realtime not verified. Do not promote."
   }
 }

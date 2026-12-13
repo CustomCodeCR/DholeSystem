@@ -1,3 +1,7 @@
+## [5.12.0] - 2026-12-13 (candidate batch 89)
+
+- Register eight independent status, LCL and expired approval scopes; cumulative 844 of 911. Sensitive opt-in permissions require explicit provisioning; CI and staging pending. No production authorization.
+
 ## [5.11.0] - 2026-12-13 (candidate batch 88)
 
 - Register seven independent Pricing dashboard and auxiliary endpoint scopes; cumulative 836 of 911. Role/direct and authenticated baseline migration, Web authorization and tests. CI and staging pending. No production authorization.
