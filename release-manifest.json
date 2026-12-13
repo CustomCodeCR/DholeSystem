@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.2",
+      "version": "2.14.3",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "bbfc7d5dd782c51648ef96c46c8527416d34d5bf",
+      "candidateSha": "fe0b0bdc818af2ae18b8c2105a1a53745b07c451",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,18 +59,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "bbfc7d5dd782c51648ef96c46c8527416d34d5bf"
+      "developCandidateSha": "fe0b0bdc818af2ae18b8c2105a1a53745b07c451"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.10.0",
+      "version": "3.10.1",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "da54abc14aa788da13c16a4f4004634086d2120c",
+      "candidateSha": "16118cea9491c92742bc074b37fe9467b92d4704",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "da54abc14aa788da13c16a4f4004634086d2120c"
+      "developCandidateSha": "16118cea9491c92742bc074b37fe9467b92d4704"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -552,7 +552,8 @@
     "Batch 45: Agent master and develop diverge (2 master-only and 743 develop-only commits); reconcile master-only deployment and version changes before promotion. Agent/Gateway candidate CI and coordinated authenticated staging remain pending.",
     "Grouped batches 46–47: Dynamics master has three exclusive commits (including quote total endpoint/test changes), develop has 348; Analytics has one master-only and five develop-only commits. Reconcile before promotion. Six Analytics catalog scopes require Auth role/direct grant migration, authenticated staging, UI consumer audit and realtime regression validation. Runtime-only production remains unchanged. All four candidate CI checks pending.",
     "Analytics 1.0.0 initial CI build and 29 unit tests passed, but integration smoke used old JWT scopes. Updated smoke and added cross-scope denial assertions in 1.0.1. Current Analytics and Gateway 2.14.1 CI pending; no merge.",
-    "Batch 48: Integrations develop/master diverge by 26/13 commits, including production carrier tracking and configuration; reconcile before promotion. Verify Auth role/direct grants, frontend partial grants, OAuth and Redis integration CI and authenticated staging. Do not merge partial candidate."
+    "Batch 48: Integrations develop/master diverge by 26/13 commits, including production carrier tracking and configuration; reconcile before promotion. Verify Auth role/direct grants, frontend partial grants, OAuth and Redis integration CI and authenticated staging. Do not merge partial candidate.",
+    "Auth 3.10.1 corrects fresh administrator initialization; Gateway 2.14.3 registry synchronized. Recheck current CI and role revocation integration before promotion."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -53903,7 +53904,7 @@
       "previousBuildAndUnitTests": "passed:29",
       "previousIntegration": "failed: smoke used legacy JWT scopes",
       "correctedVersion": "1.0.1",
-      "status": "rerun-pending"
+      "status": "passed current Analytics CI and staging workflow (candidate, not coordinated staging acceptance)"
     }
   },
   "granularIntegrationsStaffCandidate": {
@@ -53933,6 +53934,7 @@
     },
     "status": "candidate-ci-staging-pending",
     "productionDeploymentAuthorized": false,
-    "notes": "Existing read prerequisites remain for staff mutations; OAuth provider ingress contract unchanged; Web/System share unpublished 4.0.0 release."
+    "notes": "Existing read prerequisites remain for staff mutations; OAuth provider ingress contract unchanged; Web/System share unpublished 4.0.0 release.",
+    "administratorInitialization": "Auth 3.10.1 seeds equivalent administrator defaults at first introduction only; current CI pending."
   }
 }
