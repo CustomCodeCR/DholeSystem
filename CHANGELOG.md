@@ -1,3 +1,7 @@
+## [7.0.4] - 2026-12-13 (candidate inventory recovery and CI correction)
+
+- Preserve all 911 original proposal rows with stable source identifiers; distinguish 617 originally located routes from 294 unverified proposals. Keep provisional candidate arithmetic separate from actual coverage. Synchronize Web SRM authorization regression correction and component manifest. CI, reconciliation and staging pending.
+
 ## [7.0.3] - 2026-12-13 (candidate CI correction)
 
 - Reconcile the full release component list against the actual develop baseline and synchronize Web build correction. CI and authenticated staging pending; endpoint count unchanged.
