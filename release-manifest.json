@@ -40,13 +40,13 @@
     {
       "repository": "CustomCodeCR/DholeApiGateway",
       "component": "DholeApiGateway",
-      "version": "2.14.10",
+      "version": "2.14.11",
       "previousVersion": "1.18.3",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "4f9bc2ab03e2ea2012fbfc830a3e4a25e869995c",
+      "candidateSha": "85bec8c03cf5c8b1dca5687074effa4f904b4ad5",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -59,18 +59,18 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 100,
-      "developCandidateSha": "4f9bc2ab03e2ea2012fbfc830a3e4a25e869995c"
+      "developCandidateSha": "85bec8c03cf5c8b1dca5687074effa4f904b4ad5"
     },
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.16.1",
+      "version": "3.17.0",
       "previousVersion": "2.6.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "e7885eb9f74a8d3ab424841cce209e6094a62587",
+      "candidateSha": "0eb7e1a297b200cf4c15e6985a08273556af4af7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 128,
-      "developCandidateSha": "e7885eb9f74a8d3ab424841cce209e6094a62587"
+      "developCandidateSha": "0eb7e1a297b200cf4c15e6985a08273556af4af7"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "aeb8cf275c1af1eab19cc4bc5c9248ea5d988ed1",
+      "candidateSha": "f4a52685a0dafa86a631b63ffb65c0df61202d9e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1622,
-      "developCandidateSha": "aeb8cf275c1af1eab19cc4bc5c9248ea5d988ed1"
+      "developCandidateSha": "f4a52685a0dafa86a631b63ffb65c0df61202d9e"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,13 +184,13 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "previousVersion": "1.40.1",
       "versionVerified": false,
       "mergeState": "intermediate-only",
       "candidateBranch": "feature/granular-scopes-courier-20261212",
       "developCandidateBranch": "feature/granular-scopes-courier-20261212",
-      "candidateSha": "991e5f95c8e904db9f6c521710da06211297faca",
+      "candidateSha": "067452688d312014fe0cfcd4d35f8d377f55e8e7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -203,7 +203,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 476,
-      "developCandidateSha": "991e5f95c8e904db9f6c521710da06211297faca"
+      "developCandidateSha": "067452688d312014fe0cfcd4d35f8d377f55e8e7"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -556,7 +556,8 @@
     "Auth 3.10.1 corrects fresh administrator initialization; Gateway 2.14.3 registry synchronized. Recheck current CI and role revocation integration before promotion.",
     "Batch 49: Analytics, Auth, Gateway and Web current candidate CI, authenticated staging, source service regression and branch reconciliation remain required. Do not merge incomplete ecosystem candidate.",
     "Batch 50: verify latest Agent/Auth/Gateway/Web CI, cross-service consumers and authenticated coordinated staging before promotion. Legacy extraction-profile and runtime scopes remain until later batches.",
-    "Batch 51: validate current Agent/Auth/Gateway/Web CI, authenticated staging, cross-service consumers, and frontend regression before promotion. Do not merge partial release."
+    "Batch 51: validate current Agent/Auth/Gateway/Web CI, authenticated staging, cross-service consumers, and frontend regression before promotion. Do not merge partial release.",
+    "Batch 55: 14 distinct Pricing endpoint scopes, 342 of 911 candidate endpoints implemented and 569 pending; prior confirmed count unchanged. Existing grant boundaries and audit history migration preserved. Web duplicate/apply tariff and margin rejection controls updated; other UI actions and technical consumers pending audit. CI, HTTP authorization, realtime and authenticated staging not verified. Web/System remain at unpublished coordinated 4.0.0; independent version reconciliation pending. Do not promote."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -54123,5 +54124,30 @@
     "status": "candidate-ci-staging-pending",
     "productionDeploymentAuthorized": false,
     "notes": "25 endpoint policies including 3 compatibility routes. Dhole bearer requires unique scope; legacy OIDC role scheme and SuperUsuario exception preserved. Existing grants migrated once. M2M untouched. Some Web legacy prerequisites for metadata and security screens remain. Complete staging, realtime, UI and external consumer validation pending. Auth catalog test visibility corrected in 3.16.1; rerun pending. Dynamics .NET build/test passed but frontend pnpm audit high failed. Do not promote."
+  },
+  "granularPricingRateCandidate": {
+    "addedScopes": 14,
+    "scopes": [
+      "dhole.pricing.rates.view-dashboard",
+      "dhole.pricing.rates.view-detail",
+      "dhole.pricing.rates.view-revisions",
+      "dhole.pricing.rates.view-report-template",
+      "dhole.pricing.rates.view-usd-crc",
+      "dhole.pricing.rates.view-eur-usd",
+      "dhole.pricing.rates.create-group",
+      "dhole.pricing.rates.view-group",
+      "dhole.pricing.rates.select-group",
+      "dhole.pricing.rates.duplicate",
+      "dhole.pricing.rates.reject-margin",
+      "dhole.pricing.rates.resend-revision",
+      "dhole.pricing.rates.retry-acceptance-email",
+      "dhole.pricing.rates.resend-acceptance-email"
+    ],
+    "implementedEndpointCandidates": 342,
+    "confirmedEndpointCandidates": 168,
+    "remainingEndpointCandidates": 569,
+    "status": "candidate-ci-staging-pending",
+    "productionDeploymentAuthorized": false,
+    "notes": "Batch 55: 14 distinct Pricing endpoint scopes, 342 of 911 candidate endpoints implemented and 569 pending; prior confirmed count unchanged. Existing grant boundaries and audit history migration preserved. Web duplicate/apply tariff and margin rejection controls updated; other UI actions and technical consumers pending audit. CI, HTTP authorization, realtime and authenticated staging not verified. Web/System remain at unpublished coordinated 4.0.0; independent version reconciliation pending. Do not promote."
   }
 }
