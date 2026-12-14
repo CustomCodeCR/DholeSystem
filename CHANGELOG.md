@@ -2,6 +2,7 @@
 
 - Coordinate Operations 1.7.6 and Web/System 7.5.5 for authorized destination start, visible edit/save and gated completion. All 21 baseline develop versions verified. Backend-first staging, CI and authenticated acceptance pending; no production authorization.
 - Add targeted legacy Dynamics field parity for Costa Rica and Panama, document registration shortcut and explicit remaining acceptance matrix. Preserve owning-team ACL and checklist gates.
+- Document canonical ownership of repeated fields across tabs and services, shared write rules and realtime/migration acceptance; runtime verification pending.
 
 ## [7.5.4] - 2026-12-14
 
