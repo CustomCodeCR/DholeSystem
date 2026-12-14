@@ -1,3 +1,7 @@
+## [7.5.6] - 2026-12-14
+
+- Coordinate Web/System 7.5.6 and Operations 1.7.6; preserve prior 7.5.5 Pricing review release. Restore destination controls and targeted customs field parity, with canonical cross-tab/service ownership contract. CI and authenticated staging pending; no production authorization.
+
 ## [7.5.5] - 2026-12-14
 
 - Record the partial Web review-parity candidate. All other component versions retained from the 7.5.4 manifest; no claim of independent verification. Historical service conversion, CI and staging pending; do not merge an incomplete release. Production not authorized.
