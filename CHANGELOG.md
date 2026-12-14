@@ -1,3 +1,7 @@
+## [7.0.40] - 2026-12-14
+
+- Coordinate Operations 1.4.10 and Web 7.0.40 for destination checklist draft persistence, explicit outstanding requirements and arrival/documentary release presentation. Preserve DH datetime controls, authorization, REST compatibility and realtime Outbox. Record all 21 verified develop versions; preserve unrelated candidates. CI and authenticated staging pending; no production authorization.
+
 ## [7.0.39] - 2026-12-14
 
 - Coordinate Web 7.0.39 operational DH datetime and timezone controls. Record all 21 observed develop versions; preserve existing component candidates and API/evidence/realtime contracts. Require CI and authenticated staging acceptance; no production authorization.

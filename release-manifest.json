@@ -2,32 +2,32 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.0.39",
+  "ecosystemVersion": "7.0.40",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-datetime-7.0.39"
+    "candidate": "fix/destination-checklist-7.0.40"
   },
-  "candidateBranch": "fix/operations-datetime-7.0.39",
+  "candidateBranch": "fix/destination-checklist-7.0.40",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.0.39",
-      "previousVersion": "7.0.38",
+      "version": "7.0.40",
+      "previousVersion": "7.0.39",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-datetime-7.0.39",
-      "developCandidateBranch": "fix/operations-datetime-7.0.39",
+      "candidateBranch": "fix/destination-checklist-7.0.40",
+      "developCandidateBranch": "fix/destination-checklist-7.0.40",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.0.38",
+      "observedDevelopVersion": "7.0.39",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.43.1",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.0.39",
-      "previousVersion": "7.0.38",
+      "version": "7.0.40",
+      "previousVersion": "7.0.39",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-datetime-7.0.39",
-      "developCandidateBranch": "fix/operations-datetime-7.0.39",
-      "candidateSha": "533137a4357900e6c138af5516ec74100c1dfa32",
+      "candidateBranch": "fix/destination-checklist-7.0.40",
+      "developCandidateBranch": "fix/destination-checklist-7.0.40",
+      "candidateSha": "938e885a97511637433b728bf21635696b09fa07",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.0.38",
+      "observedDevelopVersion": "7.0.39",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "3.50.0",
       "masterCandidateSha": "9fa5fd9b820acbde6e393370a72fa7ee5c896d86",
       "masterPullRequest": 1624,
-      "developPullRequest": 1639,
-      "developCandidateSha": "533137a4357900e6c138af5516ec74100c1dfa32"
+      "developPullRequest": 1640,
+      "developCandidateSha": "938e885a97511637433b728bf21635696b09fa07"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,13 +400,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.4.9",
-      "previousVersion": "1.4.8",
+      "version": "1.4.10",
+      "previousVersion": "1.4.9",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/road-crm-addresses-7.0.37",
-      "developCandidateBranch": "fix/road-crm-addresses-7.0.37",
-      "candidateSha": "596d440f174e7688ff5c6169980ae1e66dd19a96",
+      "candidateBranch": "fix/destination-checklist-7.0.40",
+      "developCandidateBranch": "fix/destination-checklist-7.0.40",
+      "candidateSha": "03fc3803739b4eb0968e1231e707b1d88220868d",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
@@ -418,8 +418,8 @@
       "observedVersion": "0.89.0",
       "masterCandidateSha": "0c2b3223ef9722bbc16dc7601fa755c06983e60e",
       "masterPullRequest": 210,
-      "developPullRequest": 219,
-      "developCandidateSha": "596d440f174e7688ff5c6169980ae1e66dd19a96"
+      "developPullRequest": 220,
+      "developCandidateSha": "03fc3803739b4eb0968e1231e707b1d88220868d"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -59537,11 +59537,18 @@
     "4b8815606b5a53ea8dd42dd1d9232218c3af5984": [
       "DholeSystem",
       "DholeWeb",
-      "DholeConfigService"
+      "DholeConfigService",
+      "DholeOperationsService"
     ],
     "c9564ecda56a285771625c3d963713b13ec666e7": [
       "DholeSystem",
-      "DholeWeb"
+      "DholeWeb",
+      "DholeOperationsService"
+    ],
+    "292d04eef05a99eb5a26834570b73685be4dc8f8": [
+      "DholeSystem",
+      "DholeWeb",
+      "DholeOperationsService"
     ]
   },
   "pricingStagingConcurrencyCorrection": {
@@ -60186,6 +60193,53 @@
       "Authenticated staging verification of CP and single/grouped manifests",
       "Explicit address selection UI and realtime draft refresh not included in this patch"
     ],
+    "productionDeploymentAuthorized": false
+  },
+  "destinationChecklist740": {
+    "status": "candidate-ci-staging-pending",
+    "branch": "fix/destination-checklist-7.0.40",
+    "components": {
+      "DholeSystem": {
+        "version": "7.0.40",
+        "sha": null,
+        "pr": null
+      },
+      "DholeWeb": {
+        "version": "7.0.40",
+        "sha": "938e885a97511637433b728bf21635696b09fa07",
+        "pr": 1640
+      },
+      "DholeOperationsService": {
+        "version": "1.4.10",
+        "sha": "03fc3803739b4eb0968e1231e707b1d88220868d",
+        "pr": 220
+      }
+    },
+    "observedDevelopVersions": {
+      "DholeSystem": "7.0.39",
+      "DholeWeb": "7.0.39",
+      "DholeOperationsService": "1.4.9",
+      "DholeApiGateway": "2.14.51",
+      "DholeAuthService": "3.50.3",
+      "DholeConfigService": "2.1.5",
+      "DholeAuditLogsService": "2.1.3",
+      "DholeDataExtractionService": "5.0.3",
+      "DholePricingService": "4.0.4",
+      "DholeAIService": "5.0.3",
+      "DholeStorageService": "3.0.3",
+      "DholeReportsService": "5.0.5",
+      "DholeNotificationsService": "2.1.3",
+      "DholeContentService": "4.0.2",
+      "DholeAgentService": "2.4.3",
+      "DholeDynamicsConnectorService": "5.0.4",
+      "DholeCRMService": "2.3.5",
+      "DholeAnalyticsService": "1.1.1",
+      "GalagoWeb": "1.1.3",
+      "GalagoCourierService": "1.0.2",
+      "DholeIntegrationsService": "1.0.3"
+    },
+    "previousSystemDevelopSha": "292d04eef05a99eb5a26834570b73685be4dc8f8",
+    "scope": "Preserve valid destination progress when final validation is blocked via backward-compatible opt-in, authoritative pending checks, and explicit arrival/documentary release state. No weakening of checklist evidence or production authorization.",
     "productionDeploymentAuthorized": false
   }
 }
