@@ -1,3 +1,7 @@
+## [7.5.2] - 2026-12-14
+
+- Coordinate Operations 1.7.5 and Web metadata 7.5.2 for bounded cached road PDF CI preparation. Preserve all 7.5.1 responsibility changes and mandatory document verification; all 21 prior develop versions verified. CI and staging pending; no production authorization.
+
 ## [7.5.1] - 2026-12-14
 
 - Coordinate Operations 1.7.4 and Web 7.5.1 for primary operational responsibility, preserving 7.5.0 and parallel Documentation. Verified all 21 develop component versions against the preceding manifest; coordinated CI and authenticated staging pending. No production authorization.
