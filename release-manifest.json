@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/destination-operational-controls-755",
       "developCandidateBranch": "fix/destination-operational-controls-755",
-      "candidateSha": "f7ec072a294192459e82faa8f04c7293222cd372",
+      "candidateSha": "0a4dba36934f06c71178e45d650c4f67a74ce57e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1666,
-      "developCandidateSha": "f7ec072a294192459e82faa8f04c7293222cd372"
+      "developCandidateSha": "0a4dba36934f06c71178e45d650c4f67a74ce57e"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -406,7 +406,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/destination-operational-controls-755",
       "developCandidateBranch": "fix/destination-operational-controls-755",
-      "candidateSha": "da64e419b2ba95c001335c47172a5f8e0df34b63",
+      "candidateSha": "bced279a758a5f023bb5f782440a2725fa65285c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 239,
-      "developCandidateSha": "da64e419b2ba95c001335c47172a5f8e0df34b63"
+      "developCandidateSha": "bced279a758a5f023bb5f782440a2725fa65285c"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -1113,7 +1113,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Authorized destination stage start and visible edit/save controls based on Origin; baseline versions verified; CI/staging pending.",
+  "releaseSummary": "Authorized destination stage controls, targeted Dynamics field parity and protected document registration; full parity, CI and staging pending.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -61300,12 +61300,12 @@
     "components": {
       "DholeWeb": {
         "version": "7.5.5",
-        "sha": "f7ec072a294192459e82faa8f04c7293222cd372",
+        "sha": "0a4dba36934f06c71178e45d650c4f67a74ce57e",
         "pr": 1666
       },
       "DholeOperationsService": {
         "version": "1.7.6",
-        "sha": "da64e419b2ba95c001335c47172a5f8e0df34b63",
+        "sha": "bced279a758a5f023bb5f782440a2725fa65285c",
         "pr": 239
       },
       "DholeSystem": {
@@ -61321,6 +61321,19 @@
       "Deploy Operations before Web; verify CR/PA/Regional assigned team edit, start, save, completion gates, two-session realtime, responsive light/dark",
       "Review Origin parity for QUO, Documentation, Transit and all area-owned fields"
     ],
-    "productionDeploymentAuthorized": false
+    "productionDeploymentAuthorized": false,
+    "dynamicsParity": {
+      "reference": "docs/operations/dynamics-workspace-field-parity.md",
+      "implemented": [
+        "Costa Rica optional DUA anticipado/redestino and local reference fields",
+        "Panama outbound DMC, DUCA-T/F with verified road leg and conditional reexport certificate",
+        "Protected document registration shortcut from assigned destination stage"
+      ],
+      "pending": [
+        "Full field and owner reconciliation across QUO, Documentation, Origin, Transit, Costa Rica, Panama and Regional",
+        "Authenticated staging, all document classifications and historical migration"
+      ],
+      "mandatoryGatesChanged": false
+    }
   }
 }
