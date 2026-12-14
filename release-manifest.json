@@ -2,32 +2,32 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.0.43",
+  "ecosystemVersion": "7.0.45",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-quo-compact-7.0.43"
+    "candidate": "fix/operations-ci-render-timeout-7.0.45"
   },
-  "candidateBranch": "fix/operations-quo-compact-7.0.43",
+  "candidateBranch": "fix/operations-ci-render-timeout-7.0.45",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.0.43",
-      "previousVersion": "7.0.42",
+      "version": "7.0.45",
+      "previousVersion": "7.0.43",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-quo-compact-7.0.43",
-      "developCandidateBranch": "fix/operations-quo-compact-7.0.43",
+      "candidateBranch": "fix/operations-ci-render-timeout-7.0.45",
+      "developCandidateBranch": "fix/operations-ci-render-timeout-7.0.45",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.0.42",
+      "observedDevelopVersion": "7.0.43",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.43.1",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.0.43",
-      "previousVersion": "7.0.42",
+      "version": "7.0.45",
+      "previousVersion": "7.0.43",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-quo-compact-7.0.43",
-      "developCandidateBranch": "fix/operations-quo-compact-7.0.43",
-      "candidateSha": "07ff199c39b6fc484583001805b4f35345aef35d",
+      "candidateBranch": "fix/operations-ci-render-timeout-7.0.45",
+      "developCandidateBranch": "fix/operations-ci-render-timeout-7.0.45",
+      "candidateSha": "49f0b194c4a59a89e7d054d4cb6afb7a223c0855",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.0.42",
+      "observedDevelopVersion": "7.0.43",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "3.50.0",
       "masterCandidateSha": "9fa5fd9b820acbde6e393370a72fa7ee5c896d86",
       "masterPullRequest": 1624,
-      "developPullRequest": null,
-      "developCandidateSha": "07ff199c39b6fc484583001805b4f35345aef35d"
+      "developPullRequest": 1646,
+      "developCandidateSha": "49f0b194c4a59a89e7d054d4cb6afb7a223c0855"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.4.11",
-      "previousVersion": "1.4.10",
+      "version": "1.4.13",
+      "previousVersion": "1.4.11",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/destination-checklist-7.0.42",
-      "developCandidateBranch": "fix/destination-checklist-7.0.42",
-      "candidateSha": "9c93cfaa990e7aeda96caddad20e4c352310923c",
+      "candidateBranch": "fix/operations-ci-render-timeout-7.0.45",
+      "developCandidateBranch": "fix/operations-ci-render-timeout-7.0.45",
+      "candidateSha": "cf37782c480327b8997a8b28048cff62d83d1292",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.4.10",
+      "observedDevelopVersion": "1.4.11",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "0.89.0",
       "masterCandidateSha": "0c2b3223ef9722bbc16dc7601fa755c06983e60e",
       "masterPullRequest": 210,
-      "developPullRequest": 222,
-      "developCandidateSha": "9c93cfaa990e7aeda96caddad20e4c352310923c"
+      "developPullRequest": 224,
+      "developCandidateSha": "cf37782c480327b8997a8b28048cff62d83d1292"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -59558,6 +59558,11 @@
     "b03b1ad25feea8496e6a8376def8cea69667e258": [
       "DholeSystem",
       "DholeWeb"
+    ],
+    "689496661f9cc580c6f240783759c53caaa5cfc7": [
+      "DholeSystem",
+      "DholeWeb",
+      "DholeOperationsService"
     ]
   },
   "pricingStagingConcurrencyCorrection": {
@@ -60294,6 +60299,38 @@
       "Separate cost and historical detail tabs",
       "Suppress empty optional data",
       "Preserve cost validation scopes and realtime"
+    ],
+    "productionDeploymentAuthorized": false
+  },
+  "operationsCiRendering745": {
+    "status": "candidate-ci-staging-pending",
+    "version": "7.0.45",
+    "parallelCandidate": "7.0.44 / Operations 1.4.12; reconcile before integration",
+    "components": {
+      "DholeSystem": {
+        "version": "7.0.45",
+        "observed": "7.0.43",
+        "sha": null,
+        "pr": null
+      },
+      "DholeWeb": {
+        "version": "7.0.45",
+        "observed": "7.0.43",
+        "sha": "49f0b194c4a59a89e7d054d4cb6afb7a223c0855",
+        "pr": 1646
+      },
+      "DholeOperationsService": {
+        "version": "1.4.13",
+        "observed": "1.4.11",
+        "sha": "cf37782c480327b8997a8b28048cff62d83d1292",
+        "pr": 224
+      }
+    },
+    "scope": [
+      "Ubuntu 24.04 LTS",
+      "Skip installed APT packages",
+      "Bound setup to 3 minutes and rendering to 2 minutes",
+      "Preserve all PDF and .NET checks"
     ],
     "productionDeploymentAuthorized": false
   }
