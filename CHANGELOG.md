@@ -1,3 +1,7 @@
+## [7.5.5] - 2026-12-14
+
+- Record the partial Web review-parity candidate. All other component versions retained from the 7.5.4 manifest; no claim of independent verification. Historical service conversion, CI and staging pending; do not merge an incomplete release. Production not authorized.
+
 ## [7.5.4] - 2026-12-14
 
 - Coordinate Web/System 7.5.4 for the unified operations workspace, preserving the 7.5.3 cost and supplier fixes. Service versions retained from prior manifest; independent develop verification, CI and authenticated staging pending. Production not authorized.
