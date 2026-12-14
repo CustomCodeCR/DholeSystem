@@ -1,3 +1,7 @@
+## [7.0.37] - 2026-12-14
+
+- Coordinate CRM 2.3.5 and Operations 1.4.9 for authorized road document party address projection, with Web 7.0.37 metadata synchronization. Verify all 21 develop versions; preserve unrelated candidate records. CI and authenticated staging pending; no production authorization.
+
 ## [7.0.36] - 2026-12-14
 
 - Coordinate Config 2.1.4, Operations 1.4.8 and Web 7.0.36 for route recovery, Transit checklist evidence, observation ordering and arrival-notice workflow. Require CI and authenticated staging; no production authorization.
