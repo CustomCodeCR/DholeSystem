@@ -134,6 +134,24 @@ def main():
         print(f"Observer: fresh snapshot age {round(age)} seconds; {len(data['checks'])} checks")
         for key, check in sorted(data["checks"].items()):
             print(f"Observer {key}: {check.get('status')} ({check.get('reason') or 'ok'})")
+        # The 7.0.31 release may not claim health on an older running image.
+        manifest = json.loads((Path(__file__).resolve().parents[2] / "release-manifest.json").read_text())
+        worker_release = manifest.get("workerHealthRelease731", {})
+        for key, expected in worker_release.get("workers", {}).items():
+            check = data["checks"].get(key, {})
+            disabled = (expected.get("allowDisabled") is True and check.get("status") == "unknown"
+                        and check.get("reason") == "worker_probe_disabled")
+            valid = (check.get("verification") == "health"
+                     and check.get("version") == expected["version"]
+                     and (disabled or check.get("status") == "online")
+                     and set(expected["requiredEvidence"]) <= set(check.get("evidence", [])))
+            print(f"Worker functional {key}: version={check.get('version')}, verification={check.get('verification')}, accepted={valid}")
+            if not valid:
+                failures.append("Worker functional readiness " + key)
+        for key in worker_release.get("existingNativeWorkers", []):
+            check = data["checks"].get(key, {})
+            if check.get("status") != "online" or check.get("verification") != "health":
+                failures.append("Native worker readiness " + key)
     except (OSError, ValueError, TypeError, KeyError, AssertionError):
         failures.append("Observer missing, stale or invalid")
         print("Observer snapshot missing, stale or invalid")
