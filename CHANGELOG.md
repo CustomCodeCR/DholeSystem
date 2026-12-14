@@ -1,3 +1,7 @@
+## [7.0.34] - 2026-12-14
+
+- Coordinate Operations 1.4.6 worker workflow feature-flag parity and Web metadata; preserve unrelated candidate versions and record all 21 observed develop versions. CI and authenticated staging acceptance pending; no production authorization.
+
 ## [7.0.33] - 2026-12-14
 
 - Coordinate Operations 1.4.5 standard workflow team recovery and Web version metadata. Record all observed develop component versions; retain unrelated candidate versions and outstanding validation. CI and authenticated staging pending; no production authorization.
