@@ -1,3 +1,7 @@
+## [7.4.3] - 2026-12-14
+
+- Coordinate Operations 1.7.3 and Web 7.4.3 for operational charge catalog route identity recovery, preserving concurrent 7.4.2 deployment fixes. CI and authenticated staging pending; no production authorization.
+
 ## [7.4.2] - 2026-12-14
 
 - Coordinate Operations 1.7.2 and Web metadata 7.4.2. Align worker itinerary feature configuration with API; retain existing production settings and exact-case staging acceptance. CI and staging pending.
