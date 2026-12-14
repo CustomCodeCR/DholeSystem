@@ -1,3 +1,7 @@
+## [7.0.38] - 2026-12-14
+
+- Coordinate Config 2.1.5 POD metadata repair and Web 7.0.38 over the concurrently integrated CRM road document address release. Preserve CRM and Operations component records; require CI and authenticated staging acceptance. No production authorization.
+
 ## [7.0.37] - 2026-12-14
 
 - Coordinate CRM 2.3.5 and Operations 1.4.9 for authorized road document party address projection, with Web 7.0.37 metadata synchronization. Verify all 21 develop versions; preserve unrelated candidate records. CI and authenticated staging pending; no production authorization.
