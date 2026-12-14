@@ -1,3 +1,7 @@
+## [7.3.1] - 2026-12-14
+
+- Coordinate DholeWeb 7.3.1 and DholeOperationsService 1.6.1 for visible Transit-to-Destination controls and recovery of confirmed Panama arrival awaiting handoff. Preserve all 7.3.0 commercial changes and existing authorization/realtime. CI and staging pending; no production authorization.
+
 ## [7.3.0] - 2026-12-14
 
 - Coordinate Operations 1.6.0 and Web 7.3.0 for stage commercial review, per-container/trailer measurements, EXW collection location and verified pickup service; retain the unmerged 7.2.0 cost checklist. Preserve existing cost allocation and ACLs, immutable QUO, REST and outbox. CI and authenticated staging pending; no production authorization.
