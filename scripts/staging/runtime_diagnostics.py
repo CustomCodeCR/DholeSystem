@@ -91,7 +91,10 @@ def main():
         results = dict(zip(ALIASES, pool.map(lambda k: status(ORIGIN + "/api/health/" + k), ALIASES)))
     for key, code in results.items():
         print(f"Gateway health {key}: {code if code is not None else 'no response'}")
-        if key not in ("hermes", "galago-web", "pangolin-web") and code != 200:
+        if key in ("galago-web", "pangolin-web"):
+            if code == 424:
+                failures.append("Public web monitor not configured " + key)
+        elif key != "hermes" and code != 200:
             failures.append("Gateway health " + key)
     for base in (WEB, ORIGIN):
         for size in (1024, 48 * 1024, 96 * 1024):

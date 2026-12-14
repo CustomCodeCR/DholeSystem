@@ -8,13 +8,13 @@ Gateway reads a sanitized, environment-bound, freshness-checked snapshot from a 
 
 Users with monitoring access may subscribe to their own system alerts. Configured email and system recipients may be provided in protected environment files: DHOLE_MONITOR_ALERT_USER_IDS (comma-separated Auth user UUIDs), DHOLE_MONITOR_ALERT_EMAILS (comma-separated approved addresses). No recipients are hardcoded.
 
-The observer uses a persistent systemd user manager if available, otherwise the existing active crond service. Different runner accounts share only a dedicated /opt/dhole/monitoring environment directory owned by the existing Docker group. Shared locking and minimum sampling intervals prevent duplicates. Deployment fails if scheduling, Redis or fresh snapshot cannot be verified. DHOLE_MONITOR_REDIS_CONTAINER can override the environment's Redis container name; its network must match. COURIER_WEB_MONITOR_ORIGIN and DHOLE_MONITOR_PANGOLIN_ORIGIN are environment-specific, never production fallbacks in staging.
+The observer uses a persistent systemd user manager if available, otherwise the existing active crond service. Different runner accounts share only a dedicated /opt/dhole/monitoring environment directory owned by the existing Docker group. Shared locking and minimum sampling intervals prevent duplicates. Deployment fails if scheduling, Redis or fresh snapshot cannot be verified. DHOLE_MONITOR_REDIS_CONTAINER can override the environment's Redis container name; its network must match. ERP and API/worker checks remain environment-specific. Galago and Pangolin are production-only public sites, explicitly monitored from staging using anonymous read-only HTTPS requests.
 
 Two consecutive failures create an incident, two successes recover it; unknown does not resolve a pending incident. Failed publications remain queued; delivery depends on Redis/Notifications availability. Full host loss requires a monitor outside that host.
 
-Production Pangolin uses the WWW host https://www.logisticacastrofallas.com; no longer monitor the Fennec apex. Staging requires its own Pangolin origin. The existing production F10 gate must be satisfied before observer installation; an unavailable observer is not evidence that its workers are stopped or healthy.
+Pangolin uses https://logisticacastrofallas.com and Galago uses https://courier.logisticacastrofallas.com. Both are production-only public sites. The existing production F10 gate must be satisfied before observer installation; an unavailable observer is not evidence that its workers are stopped or healthy.
 
-Set `DHOLE_MONITOR_PANGOLIN_STAGING_ORIGIN` only when a separate staging Pangolin deployment exists. Never infer it from production WWW.
+The staging overlay and observer explicitly use these two public origins; this does not route staging business traffic or credentials into production. Production overrides remain configurable.
 
 ### Independent observer deployment
 

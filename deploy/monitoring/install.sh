@@ -45,8 +45,8 @@ if any("@" not in e or any(c in e for c in "\r\n") for e in emails): raise Value
 config = {"project":project,
           "apiOrigin":origin("https://api.logisticacastrofallas.com" if prod else "https://dhole-api.customcodecr.com"),
           "erpOrigin":origin("https://sistema.logisticacastrofallas.com" if prod else "https://dhole.customcodecr.com"),
-          "courierOrigin":origin(values.get("COURIER_WEB_MONITOR_ORIGIN","https://courier.logisticacastrofallas.com" if prod else "")),
-          "pangolinOrigin":origin(values.get("DHOLE_MONITOR_PANGOLIN_ORIGIN","https://www.logisticacastrofallas.com") if prod else values.get("DHOLE_MONITOR_PANGOLIN_STAGING_ORIGIN","")),
+          "courierOrigin":origin((values.get("COURIER_WEB_MONITOR_ORIGIN") or "https://courier.logisticacastrofallas.com") if prod else "https://courier.logisticacastrofallas.com"),
+          "pangolinOrigin":origin((values.get("DHOLE_MONITOR_PANGOLIN_ORIGIN") or "https://logisticacastrofallas.com") if prod else "https://logisticacastrofallas.com"),
           "userIds":users,"emails":emails,"redisContainer":values.get("DHOLE_MONITOR_REDIS_CONTAINER",""),
           "snapshotDir":str(root/"public")}
 path=root/"config.json"
