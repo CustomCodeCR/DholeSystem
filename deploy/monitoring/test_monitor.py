@@ -45,7 +45,7 @@ class MonitorTests(unittest.TestCase):
     def test_worker_inventory(self):
         self.assertEqual(len(m.WORKERS),17)
         self.assertEqual(m.WORKERS["dynamics-connector-workers"],"dynamics-worker")
-    def test_pangolin_probes_www_not_legacy_site(self):
+    def test_pangolin_probes_configured_public_site(self):
         from unittest.mock import patch
         config={"project":"dhole","apiOrigin":"https://api.example.test","erpOrigin":"https://erp.example.test","courierOrigin":"https://courier.example.test","pangolinOrigin":"https://www.example.test"}
         with patch.object(m,"probe_api",return_value=m.result("online","http")), patch.object(m,"probe_worker",side_effect=lambda *a:m.result("online","process")), patch.object(m,"probe_web",side_effect=lambda *a:m.result("online","http")):
@@ -73,5 +73,23 @@ class MonitorTests(unittest.TestCase):
         with patch.object(m,"docker",return_value="") as docker:
             self.assertEqual(m.probe_worker("dhole-staging","agent-workers","dhole-agent-workers")["status"],"offline")
             docker.assert_called_once_with("ps","-aq","--filter","label=com.docker.compose.project=dhole-staging","--filter","label=com.docker.compose.service=dhole-agent-workers")
+    def test_production_only_web_origins_match_staging_gateway_and_observer(self):
+        root=Path(__file__).resolve().parents[1]
+        overlay=(root/"docker-compose.staging.yml").read_text()
+        installer=Path(__file__).with_name("install.sh").read_text()
+        self.assertIn("DHOLE_MONITOR_PANGOLIN_ORIGIN: https://logisticacastrofallas.com",overlay)
+        self.assertIn("COURIER_WEB_MONITOR_ORIGIN: https://courier.logisticacastrofallas.com",overlay)
+        self.assertIn('else "https://logisticacastrofallas.com"',installer)
+        self.assertIn('else "https://courier.logisticacastrofallas.com"',installer)
+        self.assertIn('else "https://dhole-api.customcodecr.com"',installer)
+        self.assertIn('else "https://dhole.customcodecr.com"',installer)
+    def test_courier_worker_functional_readiness_is_not_inferred_for_other_workers(self):
+        config={"project":"dhole-staging","apiOrigin":"https://api.example.test","erpOrigin":"https://erp.example.test","courierOrigin":"https://courier.logisticacastrofallas.com","pangolinOrigin":"https://logisticacastrofallas.com"}
+        with patch.object(m,"probe_api",side_effect=lambda *a:m.result("online","http")), patch.object(m,"probe_worker",side_effect=lambda *a:m.result("online","process","process_only")), patch.object(m,"probe_web",side_effect=lambda *a:m.result("online","http")):
+            checks=m.scan(config)
+        self.assertEqual(checks["courier-workers"]["verification"],"health")
+        self.assertEqual(checks["pricing-workers"]["verification"],"process")
+        self.assertEqual(checks["pangolin-web"]["target"],config["pangolinOrigin"])
+        self.assertEqual(checks["galago-web"]["target"],config["courierOrigin"])
 if __name__=="__main__": unittest.main()
 

@@ -1,3 +1,7 @@
+## [7.0.30] - 2026-12-13
+
+- Configure staging Gateway and independent observer to check the two production-only public websites at their explicitly requested HTTPS origins. Keep API/worker environment isolation and distinguish functional readiness from process-only evidence. CI/staging pending; no production deployment authorized.
+
 ## [7.0.29] - 2026-12-13
 
 - Coordinate Agent 2.4.3 protected staging redeployment with exact image and synthetic header verification; retain all other component versions and isolate the unmerged 7.0.28 realtime candidate. Diagnostic attempt 3 still rejected large Agent headers. CI and staging pending; no production authorization.
