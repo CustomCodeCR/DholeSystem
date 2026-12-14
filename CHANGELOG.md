@@ -1,3 +1,7 @@
+## [7.4.4] - 2026-12-14
+
+- Coordinate Operations 1.7.4 and Web 7.4.4 for canonical primary operational responsibility; parallel Documentation no longer supersedes active cargo stages. CI, concurrent release and inherited manifest reconciliation, and authenticated staging pending. No production authorization.
+
 ## [7.4.3] - 2026-12-14
 
 - Coordinate Operations 1.7.3 and Web 7.4.3 for operational charge catalog route identity recovery, preserving concurrent 7.4.2 deployment fixes. CI and authenticated staging pending; no production authorization.
