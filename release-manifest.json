@@ -2,26 +2,26 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.2.0",
+  "ecosystemVersion": "7.3.0",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "feature/operations-cost-checklist-7.2.0"
+    "candidate": "feature/operations-stage-commercial-7.3.0"
   },
-  "candidateBranch": "feature/operations-cost-checklist-7.2.0",
+  "candidateBranch": "feature/operations-stage-commercial-7.3.0",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.2.0",
+      "version": "7.3.0",
       "previousVersion": "7.1.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-cost-checklist-7.2.0",
-      "developCandidateBranch": "feature/operations-cost-checklist-7.2.0",
+      "candidateBranch": "feature/operations-stage-commercial-7.3.0",
+      "developCandidateBranch": "feature/operations-stage-commercial-7.3.0",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.2.0",
+      "version": "7.3.0",
       "previousVersion": "7.1.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-cost-checklist-7.2.0",
-      "developCandidateBranch": "feature/operations-cost-checklist-7.2.0",
-      "candidateSha": "576e6e612e01e08593e5ea3a63bb3b8618a38820",
+      "candidateBranch": "feature/operations-stage-commercial-7.3.0",
+      "developCandidateBranch": "feature/operations-stage-commercial-7.3.0",
+      "candidateSha": "97ed095e5c556dd4b7c6a72a02035e78a4ca7127",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": "9fa5fd9b820acbde6e393370a72fa7ee5c896d86",
       "masterPullRequest": 1624,
       "developPullRequest": null,
-      "developCandidateSha": "576e6e612e01e08593e5ea3a63bb3b8618a38820"
+      "developCandidateSha": "97ed095e5c556dd4b7c6a72a02035e78a4ca7127"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,13 +400,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.5.0",
-      "previousVersion": "1.4.12",
+      "version": "1.6.0",
+      "previousVersion": "1.5.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-extra-costs-7.1.0",
-      "developCandidateBranch": "feature/operations-extra-costs-7.1.0",
-      "candidateSha": "6d555d8508d53447fa9c7200b62f4882f8550770",
+      "candidateBranch": "feature/operations-stage-commercial-7.3.0",
+      "developCandidateBranch": "feature/operations-stage-commercial-7.3.0",
+      "candidateSha": "754f05ed12255e2559360ac2f35dfded65dba8d9",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": "0c2b3223ef9722bbc16dc7601fa755c06983e60e",
       "masterPullRequest": 210,
       "developPullRequest": null,
-      "developCandidateSha": "6d555d8508d53447fa9c7200b62f4882f8550770"
+      "developCandidateSha": "754f05ed12255e2559360ac2f35dfded65dba8d9"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -59572,7 +59572,8 @@
     ],
     "c28140f59e19248a9045b96970080858fbe85127": [
       "DholeSystem",
-      "DholeWeb"
+      "DholeWeb",
+      "DholeOperationsService"
     ]
   },
   "pricingStagingConcurrencyCorrection": {
@@ -60481,6 +60482,52 @@
       "Select eligible pending rows and save once",
       "Sequential version-chained writes with one coalesced reconciliation",
       "Preserve permission checks and explicit discrepancies"
+    ],
+    "productionDeploymentAuthorized": false
+  },
+  "operationsStageCommercial730": {
+    "status": "candidate-ci-staging-pending",
+    "version": "7.3.0",
+    "previousDevelopVersion": "7.1.0",
+    "accumulatedCandidate": "7.2.0",
+    "candidateBranch": "feature/operations-stage-commercial-7.3.0",
+    "components": {
+      "DholeSystem": "7.3.0",
+      "DholeWeb": "7.3.0",
+      "DholeOperationsService": "1.6.0"
+    },
+    "candidateShas": {
+      "DholeWeb": "97ed095e5c556dd4b7c6a72a02035e78a4ca7127",
+      "DholeOperationsService": "754f05ed12255e2559360ac2f35dfded65dba8d9"
+    },
+    "observedDevelopVersions": {
+      "DholeSystem": "7.1.0",
+      "DholeWeb": "7.1.0",
+      "DholeApiGateway": "2.14.51",
+      "DholeAuthService": "3.50.3",
+      "DholeConfigService": "2.1.5",
+      "DholeAuditLogsService": "2.1.3",
+      "DholeDataExtractionService": "5.0.3",
+      "DholePricingService": "4.0.4",
+      "DholeAIService": "5.0.3",
+      "DholeStorageService": "3.0.3",
+      "DholeReportsService": "5.0.5",
+      "DholeNotificationsService": "2.1.3",
+      "DholeContentService": "4.0.2",
+      "DholeAgentService": "2.4.3",
+      "DholeDynamicsConnectorService": "5.0.4",
+      "DholeCRMService": "2.3.5",
+      "DholeOperationsService": "1.5.0",
+      "DholeAnalyticsService": "1.1.1",
+      "GalagoWeb": "1.1.3",
+      "GalagoCourierService": "1.0.2",
+      "DholeIntegrationsService": "1.0.3"
+    },
+    "scope": [
+      "Per-unit FCL/FTL measurements in Origin, shared read in Transit/Destination",
+      "EXW pickup point and verified catalog service",
+      "Transit freight and additional cost evidence with stage ACL",
+      "Preserve existing cost allocation restrictions and grouped cost confirmations"
     ],
     "productionDeploymentAuthorized": false
   }
