@@ -1,3 +1,7 @@
+## [7.3.0] - 2026-12-14
+
+- Coordinate Operations 1.6.0 and Web 7.3.0 for stage commercial review, per-container/trailer measurements, EXW collection location and verified pickup service; retain the unmerged 7.2.0 cost checklist. Preserve existing cost allocation and ACLs, immutable QUO, REST and outbox. CI and authenticated staging pending; no production authorization.
+
 ## [7.2.0] - 2026-12-14
 
 - Coordinate Web 7.2.0 and System 7.2.0 for a shared DH checklist and grouped QUO matching-cost confirmation. Preserve Operations 1.5.0, immutable commercial snapshot, authorization, version-controlled REST writes and existing realtime. All other component versions retained; CI and authenticated staging pending. No production authorization.
