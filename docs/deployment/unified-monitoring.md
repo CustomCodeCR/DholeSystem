@@ -2,7 +2,9 @@
 
 The observer runs on the existing deployment runner host, independently of browser and Gateway. It inspects the expected worker inventory via Docker CLI (no Docker socket in Gateway), probes APIs and public pages, stores incidents/outbox atomically and publishes to the existing Notifications stream with stable idempotency keys.
 
-Worker process-only evidence does not prove queue pump or dependency health. Courier also has its functional readiness endpoint. Workers with native Docker healthchecks use those checks.
+Worker process-only evidence does not prove queue pump or dependency health. Courier retains its functional readiness HTTP endpoint; CRM retains its native Docker health check. The other 15 workers use the common local readiness contract v1. Actual Outbox/Redis consumer cycles, service-specific queue cycles and existing registered native checks determine readiness. Idle cycles are legitimate evidence only when the actual poll succeeds; failed cycles and expired evidence cannot be healthy. Disabled work is not enabled by monitoring.
+
+The canonical source is in `scaffolds/worker-health`; each candidate compiles the same source with its existing worker dependencies and only the applicable adapters, avoiding an unpublished NuGet dependency. The reporter writes a bounded atomic JSON file to `/tmp/dhole-worker-health.json` inside its own container every 15 seconds. The observer reads a bounded tar stream from the exact Docker container, verifies the service identity, runtime version, start time, timestamp and evidence, and requires all replicas. No public health port, secret or business payload is exposed. Old images continue to show process-only evidence until upgraded. Stale or invalid evidence is unknown, not a fabricated healthy result. Agent uses its existing generation selector; Dynamics job flags and production write controls remain unchanged.
 
 Gateway reads a sanitized, environment-bound, freshness-checked snapshot from a read-only bind mount. The monitoring scope is required. No protected environment values, recipients or Docker credentials are returned.
 
