@@ -1,3 +1,7 @@
+## [7.1.1] - 2026-12-14
+
+- Coordinate automatic Panama operational ownership at actual maritime entry arrival, scoped road continuation permissions and final destination handoff with Operations 1.5.1, Auth 3.50.4 and Web 7.1.1. Preserve existing verified itineraries, business release history and other component versions. CI and authenticated staging pending; no production authorization.
+
 ## [7.1.0] - 2026-12-14
 
 - Coordinate Operations 1.5.0 and Web 7.1.0 for general additional-cost validation and Pricing review. Preserve existing permissions, immutable accepted QUO, REST and durable realtime. CI and authenticated staging pending; no production authorization.
