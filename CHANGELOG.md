@@ -1,3 +1,7 @@
+## [7.5.0] - 2026-12-14
+
+- Coordinate Web/System 7.5.0 for multiple contextual operational charges. Keep unchanged service versions; record five inherited manifest/develop discrepancies. CI and authenticated staging pending; no production authorization.
+
 ## [7.4.3] - 2026-12-14
 
 - Coordinate Operations 1.7.3 and Web 7.4.3 for operational charge catalog route identity recovery, preserving concurrent 7.4.2 deployment fixes. CI and authenticated staging pending; no production authorization.
