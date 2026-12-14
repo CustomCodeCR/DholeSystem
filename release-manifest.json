@@ -2,32 +2,32 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.4.1",
+  "ecosystemVersion": "7.4.2",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/explicit-transit-close-7.4.1"
+    "candidate": "fix/panama-worker-itinerary-7.4.2"
   },
-  "candidateBranch": "fix/explicit-transit-close-7.4.1",
+  "candidateBranch": "fix/panama-worker-itinerary-7.4.2",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.4.1",
-      "previousVersion": "7.4.0",
+      "version": "7.4.2",
+      "previousVersion": "7.4.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/explicit-transit-close-7.4.1",
-      "developCandidateBranch": "fix/explicit-transit-close-7.4.1",
+      "candidateBranch": "fix/panama-worker-itinerary-7.4.2",
+      "developCandidateBranch": "fix/panama-worker-itinerary-7.4.2",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.4.0",
+      "observedDevelopVersion": "7.4.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.43.1",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.4.1",
-      "previousVersion": "7.4.0",
+      "version": "7.4.2",
+      "previousVersion": "7.4.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/explicit-transit-close-7.4.1",
-      "developCandidateBranch": "fix/explicit-transit-close-7.4.1",
-      "candidateSha": "d100395f146b75cf447d7ebd0a2641bf343ac27a",
+      "candidateBranch": "fix/panama-worker-itinerary-7.4.2",
+      "developCandidateBranch": "fix/panama-worker-itinerary-7.4.2",
+      "candidateSha": "605989abf2a7579675ac9ec787dedc0bc507645d",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.4.0",
+      "observedDevelopVersion": "7.4.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "3.50.0",
       "masterCandidateSha": "9fa5fd9b820acbde6e393370a72fa7ee5c896d86",
       "masterPullRequest": 1624,
-      "developPullRequest": 1655,
-      "developCandidateSha": "d100395f146b75cf447d7ebd0a2641bf343ac27a"
+      "developPullRequest": null,
+      "developCandidateSha": "605989abf2a7579675ac9ec787dedc0bc507645d"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.7.1",
-      "previousVersion": "1.7.0",
+      "version": "1.7.2",
+      "previousVersion": "1.7.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/explicit-transit-close-7.4.1",
-      "developCandidateBranch": "fix/explicit-transit-close-7.4.1",
-      "candidateSha": "f6776e03e4b38b920529ba2275a1ac05f9a04264",
+      "candidateBranch": "fix/panama-worker-itinerary-7.4.2",
+      "developCandidateBranch": "fix/panama-worker-itinerary-7.4.2",
+      "candidateSha": "eeb56bc928b06ca6664b139c334bdda92f576125",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.7.0",
+      "observedDevelopVersion": "1.7.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "0.89.0",
       "masterCandidateSha": "0c2b3223ef9722bbc16dc7601fa755c06983e60e",
       "masterPullRequest": 210,
-      "developPullRequest": 232,
-      "developCandidateSha": "f6776e03e4b38b920529ba2275a1ac05f9a04264"
+      "developPullRequest": 234,
+      "developCandidateSha": "eeb56bc928b06ca6664b139c334bdda92f576125"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -633,7 +633,8 @@
     "7.0.44: validate completed historical transit legs from actual evidence, retain future-leg estimate checks and add authorized intermediate destination navigation; keep final handoff, permissions and realtime intact.",
     "7.1.1: verified maritime Panama entry arrival closes Transit and queues Panama; road actuals, estimates and tracking use Panama's assigned stage; road arrival completes Panama and queues the final destination. Existing verified cases are recovered by the worker.",
     "7.3.1: distinguish actual Panama arrival from persisted transfer, provide visible authorized handoff retry and server errors, retain 7.3.0 commercial workflow and realtime.",
-    "7.4.1: independent Transit closure action, checklist transfer command, actual stage and receiver consistency, historical repair and read-only acceptance for reported Panama case."
+    "7.4.1: independent Transit closure action, checklist transfer command, actual stage and receiver consistency, historical repair and read-only acceptance for reported Panama case.",
+    "7.4.2: bind itinerary flag to Operations worker and validate both workflow and itinerary flags in CI and runtime; keep strict case-level staging acceptance."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -1112,7 +1113,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Explicit independent Transit closure and reported Panama handoff acceptance; preserve 7.4.0 catalog costs. CI and staging pending; production not authorized.",
+  "releaseSummary": "Align Operations worker itinerary configuration with API; enforce both flags in CI and running containers. Retain strict reported-case staging acceptance. CI and staging pending.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -59537,6 +59538,11 @@
       "DholeSystem",
       "DholeWeb",
       "DholeOperationsService"
+    ],
+    "1d5a0c02297a3c991dab81018ef3d736cb61887c": [
+      "DholeSystem",
+      "DholeWeb",
+      "DholeOperationsService"
     ]
   },
   "pricingStagingConcurrencyCorrection": {
@@ -60803,6 +60809,55 @@
       "DholeIntegrationsService": "1.0.4"
     },
     "validation": "CI, PostgreSQL tests and reported-case staging closure/receiver assignment acceptance pending.",
+    "productionDeploymentAuthorized": false
+  },
+  "panamaWorkerItinerary742": {
+    "patchId": "DH-20261214-PANAMA-WORKER-ITINERARY-742",
+    "status": "candidate-ci-staging-pending",
+    "previousEcosystemVersion": "7.4.1",
+    "version": "7.4.2",
+    "branch": "fix/panama-worker-itinerary-7.4.2",
+    "components": {
+      "DholeSystem": {
+        "version": "7.4.2",
+        "sha": null,
+        "pr": null
+      },
+      "DholeWeb": {
+        "version": "7.4.2",
+        "sha": "605989abf2a7579675ac9ec787dedc0bc507645d",
+        "pr": null
+      },
+      "DholeOperationsService": {
+        "version": "1.7.2",
+        "sha": "eeb56bc928b06ca6664b139c334bdda92f576125",
+        "pr": 234
+      }
+    },
+    "previousManifestVersions": {
+      "DholeSystem": "7.4.1",
+      "DholeApiGateway": "2.14.52",
+      "DholeAuthService": "3.51.0",
+      "DholeWeb": "7.4.1",
+      "DholeConfigService": "2.1.5",
+      "DholeAuditLogsService": "2.1.3",
+      "DholeDataExtractionService": "5.0.3",
+      "DholePricingService": "4.1.0",
+      "DholeAIService": "5.0.3",
+      "DholeStorageService": "3.0.3",
+      "DholeReportsService": "5.0.5",
+      "DholeNotificationsService": "2.1.3",
+      "DholeContentService": "4.0.3",
+      "DholeAgentService": "2.4.4",
+      "DholeDynamicsConnectorService": "5.0.4",
+      "DholeCRMService": "2.3.5",
+      "DholeOperationsService": "1.7.1",
+      "DholeAnalyticsService": "1.1.2",
+      "GalagoWeb": "1.1.3",
+      "GalagoCourierService": "1.0.2",
+      "DholeIntegrationsService": "1.0.4"
+    },
+    "validation": "Verify both flags on running API and workers, then require persisted Transit closure, handoff checklist and Panama receiving assignment for the reported case. No production authorization.",
     "productionDeploymentAuthorized": false
   }
 }

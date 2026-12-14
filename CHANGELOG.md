@@ -1,3 +1,7 @@
+## [7.4.2] - 2026-12-14
+
+- Coordinate Operations 1.7.2 and Web metadata 7.4.2. Align worker itinerary feature configuration with API; retain existing production settings and exact-case staging acceptance. CI and staging pending.
+
 ## [7.4.1] - 2026-12-14
 
 - Coordinate Web 7.4.1 and Operations 1.7.1 for explicit Transit closure, authoritative Panama receiver state, transactional recovery and staging acceptance. Preserve 7.4.0 catalog costs; CI and staging pending; no production authorization.
