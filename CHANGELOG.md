@@ -1,3 +1,7 @@
+## [7.0.45] - 2026-12-14
+
+- Coordinate Operations 1.4.13 CI rendering limits and Web version metadata. Preserve all document QA and unrelated component records. Parallel 7.0.44 candidate must be reconciled before integration. CI/staging pending; production not authorized.
+
 ## [7.0.43] - 2026-12-14
 
 - Coordinate compact Operations QUO workspace in Web 7.0.43 on top of 7.0.42 destination checklist release; preserve other component candidates. No REST/realtime contract change; require CI and authenticated staging. No production authorization.
