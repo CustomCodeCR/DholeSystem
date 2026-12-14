@@ -1,3 +1,7 @@
+## [7.0.34] - 2026-12-14
+
+- Coordinate Transit-to-Destination corrections in Operations 1.4.6 and Web 7.0.34. Preserve unrelated candidates; require component version verification, CI and authenticated staging before promotion.
+
 ## [7.0.33] - 2026-12-14
 
 - Coordinate Operations 1.4.5 standard workflow team recovery and Web version metadata. Record all observed develop component versions; retain unrelated candidate versions and outstanding validation. CI and authenticated staging pending; no production authorization.
