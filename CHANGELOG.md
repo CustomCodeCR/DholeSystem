@@ -1,3 +1,7 @@
+## [7.5.3] - 2026-12-14
+
+- Coordinate Pricing 4.1.1 and Web/System 7.5.3 for QUO additional-charge currency Value and authorized supplier selection, preserving the integrated Operations 1.7.5 road CI optimization. All 21 previous develop versions verified; CI and staging pending; no production authorization.
+
 ## [7.5.2] - 2026-12-14
 
 - Coordinate Operations 1.7.5 and Web metadata 7.5.2 for bounded cached road PDF CI preparation. Preserve all 7.5.1 responsibility changes and mandatory document verification; all 21 prior develop versions verified. CI and staging pending; no production authorization.
