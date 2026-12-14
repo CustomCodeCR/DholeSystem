@@ -1,3 +1,7 @@
+## [7.0.36] - 2026-12-14
+
+- Coordinate Config 2.1.4, Operations 1.4.8 and Web 7.0.36 for route recovery, Transit checklist evidence, observation ordering and arrival-notice workflow. Require CI and authenticated staging; no production authorization.
+
 ## [7.0.35] - 2026-12-14
 
 - Coordinate Operations 1.4.7 workflow worker configuration parity and Web metadata over the separately integrated 7.0.34 transit checklist release. Preserve all parallel changes; require CI and actual staging acceptance. No production authorization.
