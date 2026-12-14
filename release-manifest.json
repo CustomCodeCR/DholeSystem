@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
+  "releaseId": "DH-20261214-MULTIMODAL-TRANSIT-744",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.0.43",
+  "ecosystemVersion": "7.0.44",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-quo-compact-7.0.43"
+    "candidate": "fix/multimodal-transit-handoff-7.0.44"
   },
-  "candidateBranch": "fix/operations-quo-compact-7.0.43",
+  "candidateBranch": "fix/multimodal-transit-handoff-7.0.44",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.0.43",
-      "previousVersion": "7.0.42",
+      "version": "7.0.44",
+      "previousVersion": "7.0.43",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-quo-compact-7.0.43",
-      "developCandidateBranch": "fix/operations-quo-compact-7.0.43",
+      "candidateBranch": "fix/multimodal-transit-handoff-7.0.44",
+      "developCandidateBranch": "fix/multimodal-transit-handoff-7.0.44",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.0.42",
+      "observedDevelopVersion": "7.0.43",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.43.1",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.0.43",
-      "previousVersion": "7.0.42",
+      "version": "7.0.44",
+      "previousVersion": "7.0.43",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-quo-compact-7.0.43",
-      "developCandidateBranch": "fix/operations-quo-compact-7.0.43",
-      "candidateSha": "07ff199c39b6fc484583001805b4f35345aef35d",
+      "candidateBranch": "fix/multimodal-transit-handoff-7.0.44",
+      "developCandidateBranch": "fix/multimodal-transit-handoff-7.0.44",
+      "candidateSha": "ff4b659ff86d618bf02b764ab328717869d86494",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.0.42",
+      "observedDevelopVersion": "7.0.43",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "3.50.0",
       "masterCandidateSha": "9fa5fd9b820acbde6e393370a72fa7ee5c896d86",
       "masterPullRequest": 1624,
-      "developPullRequest": null,
-      "developCandidateSha": "07ff199c39b6fc484583001805b4f35345aef35d"
+      "developPullRequest": 1645,
+      "developCandidateSha": "ff4b659ff86d618bf02b764ab328717869d86494"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.4.11",
-      "previousVersion": "1.4.10",
+      "version": "1.4.12",
+      "previousVersion": "1.4.11",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/destination-checklist-7.0.42",
-      "developCandidateBranch": "fix/destination-checklist-7.0.42",
-      "candidateSha": "9c93cfaa990e7aeda96caddad20e4c352310923c",
+      "candidateBranch": "fix/multimodal-transit-handoff-7.0.44",
+      "developCandidateBranch": "fix/multimodal-transit-handoff-7.0.44",
+      "candidateSha": "b853a4c9333cbcb84adcb47cc74f758a81b90205",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.4.10",
+      "observedDevelopVersion": "1.4.11",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "0.89.0",
       "masterCandidateSha": "0c2b3223ef9722bbc16dc7601fa755c06983e60e",
       "masterPullRequest": 210,
-      "developPullRequest": 222,
-      "developCandidateSha": "9c93cfaa990e7aeda96caddad20e4c352310923c"
+      "developPullRequest": 223,
+      "developCandidateSha": "b853a4c9333cbcb84adcb47cc74f758a81b90205"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -629,7 +629,8 @@
     "Reconcile System master history and candidate: preserve production deployment lease and SLO, fail-closed Analytics runtime-only default with explicit staging override, retain both historical release records. CI, scope reconciliation and staging remain pending.",
     "Reconcile Operations master hosted exact-image production build, verified artifact retry/checksum, lease and SLO protections with current business and granular scope candidate. Preserve staging verification and historical master release metadata; CI and staging remain pending.",
     "Pricing 4.0.1 master reconciliation: retain granular authorization, current commercial freight and Operations events, exact-image deployment retry, dedicated Reports credentials, container-local smoke output and historical records. CI and authenticated staging pending.",
-    "Web master reconciliation: retain current granular permissions and DH workflows, restore hosted exact-image deployment and SLO guards, remove branch deletion, restore SRM attachment metadata and compact brand cache protection. All 21 candidate trees reconciled; CI and authenticated staging pending, no promotion."
+    "Web master reconciliation: retain current granular permissions and DH workflows, restore hosted exact-image deployment and SLO guards, remove branch deletion, restore SRM attachment metadata and compact brand cache protection. All 21 candidate trees reconciled; CI and authenticated staging pending, no promotion.",
+    "7.0.44: validate completed historical transit legs from actual evidence, retain future-leg estimate checks and add authorized intermediate destination navigation; keep final handoff, permissions and realtime intact."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -59558,6 +59559,11 @@
     "b03b1ad25feea8496e6a8376def8cea69667e258": [
       "DholeSystem",
       "DholeWeb"
+    ],
+    "689496661f9cc580c6f240783759c53caaa5cfc7": [
+      "DholeWeb",
+      "DholeSystem",
+      "DholeOperationsService"
     ]
   },
   "pricingStagingConcurrencyCorrection": {
@@ -60295,6 +60301,58 @@
       "Suppress empty optional data",
       "Preserve cost validation scopes and realtime"
     ],
+    "productionDeploymentAuthorized": false
+  },
+  "multimodalTransitHandoff744": {
+    "status": "candidate-ci-staging-pending",
+    "previousEcosystemVersion": "7.0.43",
+    "version": "7.0.44",
+    "branch": "fix/multimodal-transit-handoff-7.0.44",
+    "baseSha": "689496661f9cc580c6f240783759c53caaa5cfc7",
+    "components": [
+      {
+        "component": "DholeWeb",
+        "version": "7.0.44",
+        "sha": "ff4b659ff86d618bf02b764ab328717869d86494",
+        "pr": 1645
+      },
+      {
+        "component": "DholeSystem",
+        "version": "7.0.44",
+        "sha": null,
+        "pr": null
+      },
+      {
+        "component": "DholeOperationsService",
+        "version": "1.4.12",
+        "sha": "b853a4c9333cbcb84adcb47cc74f758a81b90205",
+        "pr": 223
+      }
+    ],
+    "previousManifestVersions": {
+      "DholeSystem": "7.0.43",
+      "DholeApiGateway": "2.14.52",
+      "DholeAuthService": "3.50.3",
+      "DholeWeb": "7.0.43",
+      "DholeConfigService": "2.1.5",
+      "DholeAuditLogsService": "2.1.3",
+      "DholeDataExtractionService": "5.0.3",
+      "DholePricingService": "4.0.5",
+      "DholeAIService": "5.0.3",
+      "DholeStorageService": "3.0.3",
+      "DholeReportsService": "5.0.5",
+      "DholeNotificationsService": "2.1.3",
+      "DholeContentService": "4.0.3",
+      "DholeAgentService": "2.4.4",
+      "DholeDynamicsConnectorService": "5.0.4",
+      "DholeCRMService": "2.3.5",
+      "DholeOperationsService": "1.4.11",
+      "DholeAnalyticsService": "1.1.2",
+      "GalagoWeb": "1.1.3",
+      "GalagoCourierService": "1.0.2",
+      "DholeIntegrationsService": "1.0.4"
+    },
+    "validation": "CI, end-to-end authenticated staging and existing-case reconciliation pending",
     "productionDeploymentAuthorized": false
   }
 }
