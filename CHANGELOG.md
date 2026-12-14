@@ -1,3 +1,7 @@
+## [7.2.0] - 2026-12-14
+
+- Coordinate Web 7.2.0 and System 7.2.0 for a shared DH checklist and grouped QUO matching-cost confirmation. Preserve Operations 1.5.0, immutable commercial snapshot, authorization, version-controlled REST writes and existing realtime. All other component versions retained; CI and authenticated staging pending. No production authorization.
+
 ## [7.1.0] - 2026-12-14
 
 - Coordinate Operations 1.5.0 and Web 7.1.0 for general additional-cost validation and Pricing review. Preserve existing permissions, immutable accepted QUO, REST and durable realtime. CI and authenticated staging pending; no production authorization.
