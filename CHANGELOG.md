@@ -1,3 +1,7 @@
+## [7.5.1] - 2026-12-14
+
+- Coordinate Pricing 4.1.1 and Web/System 7.5.1 for authoritative Config currency Value, explicit missing-data validation and authorized SRM selection for unassigned providers. All 21 previous develop versions verified; CI and staging pending, no production authorization.
+
 ## [7.5.0] - 2026-12-14
 
 - Coordinate Web/System 7.5.0 for multiple contextual operational charges. Keep unchanged service versions; record five inherited manifest/develop discrepancies. CI and authenticated staging pending; no production authorization.

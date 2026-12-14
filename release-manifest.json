@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261214-OPS-ADDITIONAL-COST-MULTI-750",
+  "releaseId": "DH-20261214-OPS-CURRENCY-VALUE-751",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.5.0",
-  "status": "candidate-partial-do-not-merge",
+  "ecosystemVersion": "7.5.1",
+  "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "feature/operations-multiple-additional-costs"
+    "candidate": "fix/operations-cost-currency-value"
   },
-  "candidateBranch": "feature/operations-multiple-additional-costs",
+  "candidateBranch": "fix/operations-cost-currency-value",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.5.0",
-      "previousVersion": "7.4.3",
+      "version": "7.5.1",
+      "previousVersion": "7.5.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-multiple-additional-costs",
-      "developCandidateBranch": "feature/operations-multiple-additional-costs",
+      "candidateBranch": "fix/operations-cost-currency-value",
+      "developCandidateBranch": "fix/operations-cost-currency-value",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.4.3",
+      "observedDevelopVersion": "7.5.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.43.1",
       "observedVersion": "3.50.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1420,
+      "developPullRequest": null,
       "developCandidateSha": null
     },
     {
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.5.0",
-      "previousVersion": "7.4.3",
+      "version": "7.5.1",
+      "previousVersion": "7.5.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-multiple-additional-costs",
-      "developCandidateBranch": "feature/operations-multiple-additional-costs",
-      "candidateSha": "c8944da69240b780a2b57b5cc3a488835e1c9829",
+      "candidateBranch": "fix/operations-cost-currency-value",
+      "developCandidateBranch": "fix/operations-cost-currency-value",
+      "candidateSha": "8821a98778a905ed333e600a5550b9082e055858",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.4.3",
+      "observedDevelopVersion": "7.5.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "3.50.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1659,
-      "developCandidateSha": "c8944da69240b780a2b57b5cc3a488835e1c9829"
+      "developPullRequest": null,
+      "developCandidateSha": "8821a98778a905ed333e600a5550b9082e055858"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,15 +184,15 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "4.1.0",
-      "previousVersion": "4.0.5",
+      "version": "4.1.1",
+      "previousVersion": "4.1.0",
       "versionVerified": false,
       "mergeState": "intermediate-only",
-      "candidateBranch": "fix/ops-additional-cost-catalog-20261214",
-      "developCandidateBranch": "fix/ops-additional-cost-catalog-20261214",
-      "candidateSha": "88048f9a0b9d5025bb3c35ff636d6133703c0a11",
+      "candidateBranch": "fix/operations-cost-currency-value",
+      "developCandidateBranch": "fix/operations-cost-currency-value",
+      "candidateSha": "9b8320986ba8859a690c5654450961044bc032ef",
       "developMergeSha": null,
-      "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
+      "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "4.1.0",
@@ -200,10 +200,10 @@
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "1.40.1",
-      "masterCandidateSha": "80807c7191d9f426bb5df79ec35e29f70ce122f2",
-      "masterPullRequest": 477,
-      "developPullRequest": 482,
-      "developCandidateSha": "88048f9a0b9d5025bb3c35ff636d6133703c0a11"
+      "masterCandidateSha": null,
+      "masterPullRequest": null,
+      "developPullRequest": null,
+      "developCandidateSha": "9b8320986ba8859a690c5654450961044bc032ef"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -600,8 +600,9 @@
     "provisionalArithmeticDifference": 11
   },
   "releaseComponents": [
-    "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholePricingService",
+    "DholeSystem"
   ],
   "changes": [
     "13 independent Courier endpoint scopes and server SignalR subscription authorization.",
@@ -632,7 +633,8 @@
     "7.3.1: distinguish actual Panama arrival from persisted transfer, provide visible authorized handoff retry and server errors, retain 7.3.0 commercial workflow and realtime.",
     "7.4.1: independent Transit closure action, checklist transfer command, actual stage and receiver consistency, historical repair and read-only acceptance for reported Panama case.",
     "7.4.2: bind itinerary flag to Operations worker and validate both workflow and itinerary flags in CI and runtime; keep strict case-level staging acceptance.",
-    "7.5.0: DhMultiSelect for contextual operational additional charges; one explicit save, per-row financial metadata and stable IDs, optimistic concurrency and realtime coalescing."
+    "7.5.0: DhMultiSelect for contextual operational additional charges; one explicit save, per-row financial metadata and stable IDs, optimistic concurrency and realtime coalescing.",
+    "7.5.1: Config currency Value projection by CurrencyId for operational costs; conditional SRM selection for unassigned providers with existing authorization, explicit validation and unchanged QUO."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -684,7 +686,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261214-OPS-ADDITIONAL-COST-MULTI-750",
+  "businessReleaseId": "DH-20261214-OPS-CURRENCY-VALUE-751",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1111,7 +1113,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Multi-selection of contextual operational charges; independent actual costs, sequential version-checked writes and coalesced realtime refresh. Five inherited component version discrepancies reconciled in develop; coordinated CI and authenticated staging pending.",
+  "releaseSummary": "Resolve additional charge currency by Config Value and allow authorized SRM supplier selection only for unassigned charges. All 21 develop component versions verified against prior manifest; CI and authenticated staging pending.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -59525,9 +59527,10 @@
     }
   },
   "releaseComponentsByBase": {
-    "96237986f179f1f4fa1927d8bb0e90cf31d30876": [
-      "DholeSystem",
-      "DholeWeb"
+    "855304b3ed829b21994217fb2cc492411dadb59a": [
+      "DholeWeb",
+      "DholePricingService",
+      "DholeSystem"
     ]
   },
   "pricingStagingConcurrencyCorrection": {
@@ -60983,5 +60986,71 @@
         "version": "2.14.52"
       }
     ]
+  },
+  "operationsCurrencyValue751": {
+    "status": "candidate-ci-staging-pending",
+    "version": "7.5.1",
+    "candidateBranch": "fix/operations-cost-currency-value",
+    "previousManifestVersions": {
+      "DholeSystem": "7.5.0",
+      "DholeApiGateway": "2.14.52",
+      "DholeAuthService": "3.51.0",
+      "DholeWeb": "7.5.0",
+      "DholeConfigService": "2.1.5",
+      "DholeAuditLogsService": "2.1.3",
+      "DholeDataExtractionService": "5.0.3",
+      "DholePricingService": "4.1.0",
+      "DholeAIService": "5.0.3",
+      "DholeStorageService": "3.0.3",
+      "DholeReportsService": "5.0.5",
+      "DholeNotificationsService": "2.1.3",
+      "DholeContentService": "4.0.3",
+      "DholeAgentService": "2.4.4",
+      "DholeDynamicsConnectorService": "5.0.4",
+      "DholeCRMService": "2.3.5",
+      "DholeOperationsService": "1.7.3",
+      "DholeAnalyticsService": "1.1.2",
+      "GalagoWeb": "1.1.3",
+      "GalagoCourierService": "1.0.2",
+      "DholeIntegrationsService": "1.0.4"
+    },
+    "observedDevelopVersions": {
+      "DholeSystem": "7.5.0",
+      "DholeApiGateway": "2.14.52",
+      "DholeAuthService": "3.51.0",
+      "DholeWeb": "7.5.0",
+      "DholeConfigService": "2.1.5",
+      "DholeAuditLogsService": "2.1.3",
+      "DholeDataExtractionService": "5.0.3",
+      "DholePricingService": "4.1.0",
+      "DholeAIService": "5.0.3",
+      "DholeStorageService": "3.0.3",
+      "DholeReportsService": "5.0.5",
+      "DholeNotificationsService": "2.1.3",
+      "DholeContentService": "4.0.3",
+      "DholeAgentService": "2.4.4",
+      "DholeDynamicsConnectorService": "5.0.4",
+      "DholeCRMService": "2.3.5",
+      "DholeOperationsService": "1.7.3",
+      "DholeAnalyticsService": "1.1.2",
+      "GalagoWeb": "1.1.3",
+      "GalagoCourierService": "1.0.2",
+      "DholeIntegrationsService": "1.0.4"
+    },
+    "components": {
+      "DholeWeb": {
+        "version": "7.5.1",
+        "sha": "8821a98778a905ed333e600a5550b9082e055858"
+      },
+      "DholePricingService": {
+        "version": "4.1.1",
+        "sha": "9b8320986ba8859a690c5654450961044bc032ef"
+      },
+      "DholeSystem": {
+        "version": "7.5.1",
+        "sha": null
+      }
+    },
+    "productionDeploymentAuthorized": false
   }
 }
