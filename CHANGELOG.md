@@ -1,3 +1,7 @@
+## [7.4.0] - 2026-12-14
+
+- Coordinate Web 7.4.0, Operations 1.7.0, Pricing 4.1.0 and Auth 3.51.0 for contextual operational catalog charges without commercial amounts. Preserve accepted QUO, existing cost history and authorization. CI and authenticated staging pending; no production authorization.
+
 ## [7.3.1] - 2026-12-14
 
 - Coordinate DholeWeb 7.3.1 and DholeOperationsService 1.6.1 for visible Transit-to-Destination controls and recovery of confirmed Panama arrival awaiting handoff. Preserve all 7.3.0 commercial changes and existing authorization/realtime. CI and staging pending; no production authorization.
