@@ -1,3 +1,7 @@
+## [7.5.1] - 2026-12-14
+
+- Coordinate Operations 1.7.4 and Web 7.5.1 for primary operational responsibility, preserving 7.5.0 and parallel Documentation. Verified all 21 develop component versions against the preceding manifest; coordinated CI and authenticated staging pending. No production authorization.
+
 ## [7.5.0] - 2026-12-14
 
 - Coordinate Web/System 7.5.0 for multiple contextual operational charges. Keep unchanged service versions; record five inherited manifest/develop discrepancies. CI and authenticated staging pending; no production authorization.
