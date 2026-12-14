@@ -1,3 +1,7 @@
+## [7.0.42] - 2026-12-14
+
+- Coordinate Operations 1.4.11 and Web 7.0.42 for destination checklist persistence and actionable blockers. Preserve concurrent actual-confirmation 7.0.40 changes; 7.0.41 belongs to a separate candidate. Maintain REST compatibility, DH datetime and realtime outbox. CI and staging pending, no production authorization.
+
 ## [7.0.40] - 2026-12-14
 
 - Coordinate Web 7.0.40 and Operations 1.4.10 for actual departure and arrival validation and actionable errors. Preserve all unchanged component versions, ACLs, realtime and evidence. Require CI and authenticated staging before promotion; no production authorization.
