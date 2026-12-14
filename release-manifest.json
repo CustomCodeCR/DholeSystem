@@ -61319,7 +61319,8 @@
       "Operations tests and build",
       "Web type-check/build and regression suite",
       "Deploy Operations before Web; verify CR/PA/Regional assigned team edit, start, save, completion gates, two-session realtime, responsive light/dark",
-      "Review Origin parity for QUO, Documentation, Transit and all area-owned fields"
+      "Review Origin parity for QUO, Documentation, Transit and all area-owned fields",
+      "Verify canonical shared fields and cross-service ownership contract, including CRM/SRM/Config IDs, Pricing snapshot and document versions"
     ],
     "productionDeploymentAuthorized": false,
     "dynamicsParity": {
@@ -61334,6 +61335,22 @@
         "Authenticated staging, all document classifications and historical migration"
       ],
       "mandatoryGatesChanged": false
+    },
+    "sharedFieldContract": {
+      "reference": "docs/operations/dynamics-workspace-field-parity.md#cross-tab-and-cross-service-canonical-field-contract",
+      "status": "documented-runtime-acceptance-pending",
+      "verifiedAnchors": [
+        "OperationsOriginDetails.ReadShared/ProjectDetails/PreserveSharedFields",
+        "OperationsDestinationCommonPolicy.Scopes",
+        "DholeWeb originOperationalFields.canonicalCaseKeys",
+        "DholeWeb SrmApi /api/config/srm and CRM /api/crm"
+      ],
+      "acceptance": [
+        "One canonical owner/key per semantic fact; no independent tab copies",
+        "CRM/Config/SRM master references, Pricing accepted snapshot, Operations live execution, Storage protected document versions",
+        "Validate authorized edits across tabs and two sessions, Redis/Inbox replay and conflict recovery",
+        "Historical Dynamics duplicates reconcile with provenance, not last-column-wins"
+      ]
     }
   }
 }
