@@ -2,32 +2,32 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.0.36",
+  "ecosystemVersion": "7.0.37",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/transit-route-recovery-7.0.36"
+    "candidate": "fix/pod-catalog-metadata-7.0.37"
   },
-  "candidateBranch": "fix/transit-route-recovery-7.0.36",
+  "candidateBranch": "fix/pod-catalog-metadata-7.0.37",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.0.36",
-      "previousVersion": "7.0.35",
+      "version": "7.0.37",
+      "previousVersion": "7.0.36",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/transit-route-recovery-7.0.36",
-      "developCandidateBranch": "fix/transit-route-recovery-7.0.36",
+      "candidateBranch": "fix/pod-catalog-metadata-7.0.37",
+      "developCandidateBranch": "fix/pod-catalog-metadata-7.0.37",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.0.35",
+      "observedDevelopVersion": "7.0.36",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.43.1",
@@ -88,18 +88,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.0.36",
-      "previousVersion": "7.0.35",
+      "version": "7.0.37",
+      "previousVersion": "7.0.36",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/transit-route-recovery-7.0.36",
-      "developCandidateBranch": "fix/transit-route-recovery-7.0.36",
-      "candidateSha": "5e3e85e0616b3e6a68f52dab95e39ebe0c078af2",
+      "candidateBranch": "fix/pod-catalog-metadata-7.0.37",
+      "developCandidateBranch": "fix/pod-catalog-metadata-7.0.37",
+      "candidateSha": "a70d71113403bf9f5ff1be6e0c6a4180a2afed89",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.0.35",
+      "observedDevelopVersion": "7.0.36",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
@@ -107,23 +107,23 @@
       "masterCandidateSha": "9fa5fd9b820acbde6e393370a72fa7ee5c896d86",
       "masterPullRequest": 1624,
       "developPullRequest": null,
-      "developCandidateSha": "5e3e85e0616b3e6a68f52dab95e39ebe0c078af2"
+      "developCandidateSha": "a70d71113403bf9f5ff1be6e0c6a4180a2afed89"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
       "component": "DholeConfigService",
-      "version": "2.1.4",
-      "previousVersion": "2.1.3",
+      "version": "2.1.5",
+      "previousVersion": "2.1.4",
       "versionVerified": false,
       "mergeState": "intermediate-only",
-      "candidateBranch": "fix/transit-route-recovery-7.0.36",
-      "developCandidateBranch": "fix/transit-route-recovery-7.0.36",
-      "candidateSha": "1ab130796b62f97c2f8b358c95915660afbf8bac",
+      "candidateBranch": "fix/pod-catalog-metadata-7.0.37",
+      "developCandidateBranch": "fix/pod-catalog-metadata-7.0.37",
+      "candidateSha": "e542603edffaae3a6e7d9573c99928ead795968a",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "2.1.3",
+      "observedDevelopVersion": "2.1.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
@@ -131,7 +131,7 @@
       "masterCandidateSha": "f61897d91f1c78b0579851743a0a651e670226c1",
       "masterPullRequest": 63,
       "developPullRequest": null,
-      "developCandidateSha": "1ab130796b62f97c2f8b358c95915660afbf8bac"
+      "developCandidateSha": "e542603edffaae3a6e7d9573c99928ead795968a"
     },
     {
       "repository": "CustomCodeCR/DholeAuditLogsService",
@@ -411,7 +411,7 @@
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.4.7",
+      "observedDevelopVersion": "1.4.8",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
@@ -602,7 +602,6 @@
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
-    "DholeOperationsService",
     "DholeConfigService"
   ],
   "changes": [
@@ -59521,10 +59520,9 @@
     }
   },
   "releaseComponentsByBase": {
-    "7219983d026d48f0e763e52be8450c75cad78368": [
+    "5214e9e28f93781a5f6d0fc05a7fd4dccc7cb5ee": [
       "DholeSystem",
       "DholeWeb",
-      "DholeOperationsService",
       "DholeConfigService"
     ]
   },
@@ -60115,5 +60113,47 @@
       "DholeIntegrationsService": "1.0.3"
     },
     "otherComponentVersions": "Unrelated previous candidate versions preserved; verify observed develop again before integration."
+  },
+  "podCatalogRepair737": {
+    "branch": "fix/pod-catalog-metadata-7.0.37",
+    "components": {
+      "DholeSystem": {
+        "version": "7.0.37",
+        "sha": null
+      },
+      "DholeWeb": {
+        "version": "7.0.37",
+        "sha": "a70d71113403bf9f5ff1be6e0c6a4180a2afed89"
+      },
+      "DholeConfigService": {
+        "version": "2.1.5",
+        "sha": "e542603edffaae3a6e7d9573c99928ead795968a"
+      }
+    },
+    "status": "candidate-ci-staging-pending",
+    "scope": "Backfill missing historical POD country only from consensus of explicit active SD metadata; restore missing San Jose POD from both verified source IDs only if no prior record exists; preserve case and commercial data, clear POD cache. No production authorization.",
+    "observedDevelopVersions": {
+      "DholeSystem": "7.0.36",
+      "DholeApiGateway": "2.14.51",
+      "DholeAuthService": "3.50.3",
+      "DholeWeb": "7.0.36",
+      "DholeConfigService": "2.1.4",
+      "DholeAuditLogsService": "2.1.3",
+      "DholeDataExtractionService": "5.0.3",
+      "DholePricingService": "4.0.4",
+      "DholeAIService": "5.0.3",
+      "DholeStorageService": "3.0.3",
+      "DholeReportsService": "5.0.5",
+      "DholeNotificationsService": "2.1.3",
+      "DholeContentService": "4.0.2",
+      "DholeAgentService": "2.4.3",
+      "DholeDynamicsConnectorService": "5.0.4",
+      "DholeCRMService": "2.3.4",
+      "DholeOperationsService": "1.4.8",
+      "DholeAnalyticsService": "1.1.1",
+      "GalagoWeb": "1.1.3",
+      "GalagoCourierService": "1.0.2",
+      "DholeIntegrationsService": "1.0.3"
+    }
   }
 }

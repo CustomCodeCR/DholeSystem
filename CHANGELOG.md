@@ -1,3 +1,7 @@
+## [7.0.37] - 2026-12-14
+
+- Coordinate Config 2.1.5 and Web 7.0.37 for verified legacy POD catalog metadata repair. PostgreSQL regression and authenticated staging verification required; no production authorization.
+
 ## [7.0.36] - 2026-12-14
 
 - Coordinate Config 2.1.4, Operations 1.4.8 and Web 7.0.36 for route recovery, Transit checklist evidence, observation ordering and arrival-notice workflow. Require CI and authenticated staging; no production authorization.
