@@ -1,3 +1,7 @@
+## [7.0.41] - 2026-12-14
+
+- Coordinate compact Operations QUO workspace in Web 7.0.41; preserve all other component candidates and record observed develop versions. No REST/realtime contract change; require CI and authenticated staging. No production authorization.
+
 ## [7.0.40] - 2026-12-14
 
 - Coordinate Web 7.0.40 and Operations 1.4.10 for actual departure and arrival validation and actionable errors. Preserve all unchanged component versions, ACLs, realtime and evidence. Require CI and authenticated staging before promotion; no production authorization.
