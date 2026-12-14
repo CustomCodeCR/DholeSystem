@@ -1,3 +1,7 @@
+## [7.0.43] - 2026-12-14
+
+- Coordinate compact Operations QUO workspace in Web 7.0.43 on top of 7.0.42 destination checklist release; preserve other component candidates. No REST/realtime contract change; require CI and authenticated staging. No production authorization.
+
 ## [7.0.42] - 2026-12-14
 
 - Coordinate Operations 1.4.11 and Web 7.0.42 for destination checklist persistence and actionable blockers. Preserve concurrent actual-confirmation 7.0.40 changes; 7.0.41 belongs to a separate candidate. Maintain REST compatibility, DH datetime and realtime outbox. CI and staging pending, no production authorization.
