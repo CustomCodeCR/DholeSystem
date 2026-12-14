@@ -1,7 +1,7 @@
-## [7.0.43] - 2026-12-14
-
 ## [7.0.44] - 2026-12-14
 - Coordinate Operations 1.4.12 and Web 7.0.44 for multimodal transit checklist and intermediate destination navigation. No production promotion; CI and staging pending.
+
+## [7.0.43] - 2026-12-14
 
 - Coordinate compact Operations QUO workspace in Web 7.0.43 on top of 7.0.42 destination checklist release; preserve other component candidates. No REST/realtime contract change; require CI and authenticated staging. No production authorization.
 
