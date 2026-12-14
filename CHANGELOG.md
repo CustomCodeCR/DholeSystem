@@ -1,3 +1,7 @@
+## [7.0.39] - 2026-12-14
+
+- Coordinate Web 7.0.39 operational DH datetime and timezone controls. Record all 21 observed develop versions; preserve existing component candidates and API/evidence/realtime contracts. Require CI and authenticated staging acceptance; no production authorization.
+
 ## [7.0.38] - 2026-12-14
 
 - Coordinate Config 2.1.5 POD metadata repair and Web 7.0.38 over the concurrently integrated CRM road document address release. Preserve CRM and Operations component records; require CI and authenticated staging acceptance. No production authorization.
