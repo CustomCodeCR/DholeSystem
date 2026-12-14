@@ -1,3 +1,7 @@
+## [7.4.2] - 2026-12-14
+
+- Coordinate Web 7.4.2 and Operations 1.7.2 for additional cost catalog identity recovery using the accepted QUO and current operational route. Preserve 7.4.1 transit closure. CI and authenticated staging pending; no production authorization.
+
 ## [7.4.1] - 2026-12-14
 
 - Coordinate Web 7.4.1 and Operations 1.7.1 for explicit Transit closure, authoritative Panama receiver state, transactional recovery and staging acceptance. Preserve 7.4.0 catalog costs; CI and staging pending; no production authorization.
