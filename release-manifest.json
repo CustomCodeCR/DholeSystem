@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.0.27",
+  "ecosystemVersion": "7.0.29",
   "status": "candidate-partial-do-not-merge",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/granular-header-release-7.0.27"
+    "candidate": "fix/agent-staging-header-release-7.0.29"
   },
   "candidateBranch": "feature/granular-scopes-courier-20261212",
   "expectedRepositories": 21,
@@ -16,12 +16,12 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.0.27",
-      "previousVersion": "3.50.0",
+      "version": "7.0.29",
+      "previousVersion": "7.0.27",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/granular-header-release-7.0.27",
-      "developCandidateBranch": "fix/granular-header-release-7.0.27",
+      "candidateBranch": "fix/agent-staging-header-release-7.0.29",
+      "developCandidateBranch": "fix/agent-staging-header-release-7.0.29",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
@@ -34,7 +34,7 @@
       "observedVersion": "3.50.0",
       "masterCandidateSha": null,
       "masterPullRequest": 1387,
-      "developPullRequest": 1388,
+      "developPullRequest": null,
       "developCandidateSha": null
     },
     {
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.0.27",
-      "previousVersion": "3.50.0",
+      "version": "7.0.29",
+      "previousVersion": "7.0.27",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/granular-header-release-7.0.27",
-      "developCandidateBranch": "fix/granular-header-release-7.0.27",
-      "candidateSha": "386a1659c7026be8bf47ba74b43c0cbb7abd802a",
+      "candidateBranch": "fix/agent-staging-header-release-7.0.29",
+      "developCandidateBranch": "fix/agent-staging-header-release-7.0.29",
+      "candidateSha": "842f5ddc615253cf19876fc160ee2ad21de19095",
       "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
@@ -106,8 +106,8 @@
       "observedVersion": "3.50.0",
       "masterCandidateSha": "9fa5fd9b820acbde6e393370a72fa7ee5c896d86",
       "masterPullRequest": 1624,
-      "developPullRequest": 1626,
-      "developCandidateSha": "386a1659c7026be8bf47ba74b43c0cbb7abd802a"
+      "developPullRequest": 1627,
+      "developCandidateSha": "842f5ddc615253cf19876fc160ee2ad21de19095"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -328,17 +328,17 @@
     {
       "repository": "CustomCodeCR/DholeAgentService",
       "component": "DholeAgentService",
-      "version": "2.4.2",
-      "previousVersion": "1.6.2",
+      "version": "2.4.3",
+      "previousVersion": "2.4.2",
       "versionVerified": false,
       "mergeState": "intermediate-only",
-      "candidateBranch": "fix/granular-header-budget-2.4.2",
-      "developCandidateBranch": "fix/granular-header-budget-2.4.2",
-      "candidateSha": "0d8b550fb0f72f1db0ad8259c3dc5401a02f946e",
-      "developMergeSha": "a428f8c7f2a9ef0b54919f73e496fa0951999ad6",
+      "candidateBranch": "fix/agent-staging-header-2.4.3",
+      "developCandidateBranch": "fix/agent-staging-header-2.4.3",
+      "candidateSha": "1f52e99343e5a94b531698a18f5189c1504b6110",
+      "developMergeSha": null,
       "masterCandidateBranch": "feature/granular-scopes-courier-20261212",
       "masterMergeSha": null,
-      "validationStatus": "develop-merged-staging-pending",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "2.4.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -346,8 +346,8 @@
       "observedVersion": "1.6.2",
       "masterCandidateSha": "ba0571f3636147c78843601a50609de096c959f0",
       "masterPullRequest": 186,
-      "developPullRequest": 187,
-      "developCandidateSha": "0d8b550fb0f72f1db0ad8259c3dc5401a02f946e"
+      "developPullRequest": 188,
+      "developCandidateSha": "1f52e99343e5a94b531698a18f5189c1504b6110"
     },
     {
       "repository": "CustomCodeCR/DholeDynamicsConnectorService",
@@ -59566,6 +59566,11 @@
       "DholeAnalyticsService",
       "GalagoCourierService",
       "DholeIntegrationsService"
+    ],
+    "3eab194288a39cfa92ab63fc4aca974ef213f42f": [
+      "DholeSystem",
+      "DholeWeb",
+      "DholeAgentService"
     ]
   },
   "pricingStagingConcurrencyCorrection": {
@@ -59630,5 +59635,25 @@
       "DholeApiGateway": "ce4b73bba7f4831b08b4eb3ed5ea3928d3a5c115",
       "DholeIntegrationsService": "a5000e3da9cfabe79cd5df63e143368724ed3a02"
     }
+  },
+  "agentStagingHeaderRecovery729": {
+    "status": "candidate-ci-staging-pending",
+    "diagnosticRunId": 49180748001,
+    "failedAttempt": 3,
+    "agentPreviousVersion": "2.4.2",
+    "agentVersion": "2.4.3",
+    "agentCandidateSha": "1f52e99343e5a94b531698a18f5189c1504b6110",
+    "agentDevelopPR": 188,
+    "webCandidateSha": "842f5ddc615253cf19876fc160ee2ad21de19095",
+    "webDevelopPR": 1627,
+    "previousSystemDevelopSha": "3eab194288a39cfa92ab63fc4aca974ef213f42f",
+    "probeBytes": [
+      1024,
+      49152,
+      98304
+    ],
+    "headerBudgetBytes": 131072,
+    "productionAuthorized": false,
+    "productionGenerationChange": false
   }
 }
