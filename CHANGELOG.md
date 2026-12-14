@@ -1,3 +1,7 @@
+## [7.0.29] - 2026-12-13
+
+- Coordinate Agent 2.4.3 protected staging redeployment with exact image and synthetic header verification; retain all other component versions and isolate the unmerged 7.0.28 realtime candidate. Diagnostic attempt 3 still rejected large Agent headers. CI and staging pending; no production authorization.
+
 ## [7.0.27] - 2026-12-13
 
 - Coordinate the finite 128 KiB granular JWT header budget across Auth and all remaining API hosts. Preserve existing authorization and realtime guards; add direct staging API transport probes and explicit delegated Auth diagnostics. CI and authenticated business validation pending. No production authorization.
