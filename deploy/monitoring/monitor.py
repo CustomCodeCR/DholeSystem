@@ -4,6 +4,9 @@ import concurrent.futures
 import datetime as dt
 import fcntl
 import json
+import io
+import select
+import tarfile
 import os
 import re
 import subprocess
@@ -101,6 +104,113 @@ def worker_status(states):
     if all(h == "healthy" for h in health): return result("online", "health")
     return result("online", "process", "process_only")
 
+# Read-only, bounded local snapshots from actual worker loops. No HTTP port or
+# Docker socket is exposed to Gateway or browser. Old images retain process-only evidence.
+WORKER_HEALTH_PATH = "/tmp/dhole-worker-health.json"
+WORKER_PROBE_NAMES = frozenset(("outbox", "redis-stream", "realtime-outbox",
+    "notification-dispatch", "queue-dispatch", "schedule-dispatch", "durable-jobs"))
+NATIVE_WORKERS = frozenset(("crm-workers", "courier-workers"))
+
+def decode_worker_snapshot(raw, key, state, now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    try:
+        if len(raw) > 4096:
+            raise ValueError("oversized worker snapshot")
+        data = json.loads(raw)
+        if data["schemaVersion"] != 1 or data["service"] != key:
+            raise ValueError("wrong worker identity")
+        version = version_of(data)
+        if not version:
+            raise ValueError("missing runtime version")
+        checked = dt.datetime.fromisoformat(data["checkedAt"].replace("Z", "+00:00"))
+        started = dt.datetime.fromisoformat(state["StartedAt"].replace("Z", "+00:00"))
+        age = (now - checked).total_seconds()
+        if age < -10 or checked < started:
+            raise ValueError("snapshot predates active worker")
+        if age > 120:
+            return result("unknown", "health", "worker_probe_stale", version=version)
+        checks = data["checks"]
+        native = data["nativeHealth"]
+        if (not isinstance(checks, dict) or not set(checks) <= WORKER_PROBE_NAMES
+                or not all(v in ("ready", "failed", "stale", "starting") for v in checks.values())
+                or native not in ("ready", "failed", "not_configured")):
+            raise ValueError("invalid worker evidence")
+        values = set(checks.values())
+        expected = ("disabled" if not checks else
+                    "unhealthy" if native == "failed" or values & {"failed", "stale"} else
+                    "starting" if "starting" in values else "ready")
+        if data["status"] != expected:
+            raise ValueError("inconsistent worker health")
+        if expected == "ready":
+            check = result("online", "health", version=version)
+        elif expected == "unhealthy":
+            check = result("offline", "health", "worker_probe_failed", version=version)
+        elif expected == "disabled":
+            check = result("unknown", "health", "worker_probe_disabled", version=version)
+        else:
+            check = result("unknown", "health", "worker_probe_starting", version=version)
+        check["checkedAt"] = checked.isoformat()
+        check["evidence"] = sorted(checks)
+        return check
+    except (ValueError, TypeError, KeyError, AttributeError, UnicodeError, OverflowError):
+        return result("unknown", "health", "worker_probe_invalid")
+
+def read_worker_snapshot(container, key, state):
+    # docker cp streams a tar archive from the exact running container. Never
+    # extract to disk or follow links; bound both duration and memory.
+    try:
+        with subprocess.Popen(["docker", "cp", container + ":" + WORKER_HEALTH_PATH, "-"],
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
+            raw = bytearray()
+            deadline = time.monotonic() + 5
+            try:
+                while True:
+                    left = deadline - time.monotonic()
+                    if left <= 0 or not select.select([process.stdout], [], [], left)[0]:
+                        raise TimeoutError()
+                    chunk = os.read(process.stdout.fileno(), 4096)
+                    if not chunk:
+                        break
+                    raw.extend(chunk)
+                    if len(raw) > 32768:
+                        raise ValueError("oversized worker archive")
+                if process.wait(timeout=max(0.1, deadline-time.monotonic())) != 0:
+                    return None  # Legacy image without the readiness file.
+            except (ValueError, TimeoutError, subprocess.TimeoutExpired):
+                process.kill()
+                process.wait()
+                return result("unknown", "health", "worker_probe_invalid")
+        with tarfile.open(fileobj=io.BytesIO(raw), mode="r:") as archive:
+            members = archive.getmembers()
+            if len(members) != 1 or not members[0].isfile() or members[0].size > 4096:
+                raise ValueError("invalid worker archive")
+            if Path(members[0].name).name != Path(WORKER_HEALTH_PATH).name:
+                raise ValueError("wrong worker archive entry")
+            with archive.extractfile(members[0]) as stream:
+                return decode_worker_snapshot(stream.read(4097), key, state)
+    except (OSError, ValueError, tarfile.TarError, subprocess.SubprocessError, TypeError):
+        return result("unknown", "health", "worker_probe_invalid")
+
+def functional_worker_status(key, ids, states):
+    baseline = worker_status(states)
+    if baseline["status"] != "online" or key in NATIVE_WORKERS:
+        return baseline
+    checks = [read_worker_snapshot(cid, key, state) for cid, state in zip(ids, states)]
+    if all(check is None for check in checks):
+        return baseline
+    for status in ("offline", "unknown"):
+        for check in checks:
+            if check is not None and check["status"] == status:
+                return check
+    if any(check is None for check in checks):
+        return result("unknown", "health", "worker_probe_missing")
+    if len({check["version"] for check in checks}) != 1:
+        return result("unknown", "health", "worker_probe_invalid")
+    # All replicas must prove readiness, not just the first responding worker.
+    check = min(checks, key=lambda item: item["checkedAt"])
+    check["evidence"] = sorted(set.intersection(*(set(item.get("evidence", [])) for item in checks)))
+    return check
+
 def worker_project(project, key):
     if key == "dynamics-connector-workers":
         return "dhole-dynamics-staging" if project == "dhole-staging" else "dhole-dynamics-production"
@@ -127,7 +237,7 @@ def probe_active_agent():
     inspected = json.loads(docker("inspect", cid))[0]
     if "dhole" not in inspected["NetworkSettings"]["Networks"]:
         return result("unknown", "process", "observer_unavailable")
-    check = worker_status([inspected["State"]])
+    check = functional_worker_status("agent-workers", [cid], [inspected["State"]])
     check["target"] = project + "/" + service
     return check
 
@@ -143,7 +253,7 @@ def probe_worker(project, key, service):
                      "--filter", "label=com.docker.compose.service="+service).splitlines()
         if not ids: return worker_status([])
         states = [json.loads(line) for line in docker("inspect", "--format", "{{json .State}}", *ids).splitlines()]
-        return worker_status(states)
+        return functional_worker_status(key, ids, states)
     except (OSError, subprocess.SubprocessError, ValueError):
         return result("unknown", "process", "observer_unavailable")
 
@@ -164,7 +274,7 @@ def scan(config):
             tasks[pool.submit(probe_web, origin, version)] = key
         for task in concurrent.futures.as_completed(tasks):
             checks[tasks[task]] = task.result()
-    # Courier is the only existing worker with functional readiness in this release.
+    # Preserve Courier's existing HTTP readiness; CRM retains native Docker health.
     if gateway["status"] == "online" and checks["courier-workers"]["status"] == "online":
         readiness = probe_api(config["apiOrigin"], "courier-workers")
         if readiness["status"] != "unknown":

@@ -1,3 +1,11 @@
+## [7.0.32] - 2026-12-14
+
+- Coordinate Origin team routing corrections for Web and Operations, preserving the worker readiness baseline. Staging validation pending; no production authorization.
+
+## [7.0.31] - 2026-12-14
+
+- Coordinate functional readiness for all 17 workers: retain native CRM and Courier checks and add local cycle-based evidence to 15 worker services. Validate exact running service identity, version, start time, freshness and all replicas in the independent Observer; require functional evidence in staging diagnostics. No production authorization; CI and staging pending.
+
 ## [7.0.30] - 2026-12-13
 
 - Configure staging Gateway and independent observer to check the two production-only public websites at their explicitly requested HTTPS origins. Keep API/worker environment isolation and distinguish functional readiness from process-only evidence. CI/staging pending; no production deployment authorized.

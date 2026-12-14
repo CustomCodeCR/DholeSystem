@@ -64,7 +64,7 @@ class MonitorTests(unittest.TestCase):
     def test_agent_active_prod3_and_no_staging_cross_read(self):
         row = 'abc|dhole-agent-prod3|dhole-agent-workers'
         details = '[{"State":{"Running":true},"NetworkSettings":{"Networks":{"dhole":{}}}}]'
-        with patch.object(m,"docker",side_effect=[row,details]):
+        with patch.object(m,"docker",side_effect=[row,details]), patch.object(m,"read_worker_snapshot",return_value=None):
             check=m.probe_worker("dhole","agent-workers","dhole-agent-workers")
             self.assertEqual(check["status"],"online")
             self.assertEqual(check["target"],"dhole-agent-prod3/dhole-agent-workers")
@@ -91,5 +91,41 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(checks["pricing-workers"]["verification"],"process")
         self.assertEqual(checks["pangolin-web"]["target"],config["pangolinOrigin"])
         self.assertEqual(checks["galago-web"]["target"],config["courierOrigin"])
+    def test_worker_probe_requires_actual_cycle_and_runtime_identity(self):
+        now=m.dt.datetime.now(m.dt.timezone.utc)
+        state={"Running":True,"StartedAt":(now-m.dt.timedelta(minutes=5)).isoformat()}
+        data={"schemaVersion":1,"service":"auth-workers","version":"3.50.3",
+              "checkedAt":now.isoformat(),"checks":{"outbox":"ready","redis-stream":"ready"},
+              "nativeHealth":"ready","status":"ready"}
+        def check(**overrides):
+            return m.decode_worker_snapshot(m.json.dumps({**data,**overrides}).encode(),"auth-workers",state,now)
+        self.assertEqual(check()["status"],"online")
+        self.assertEqual(check()["version"],"3.50.3")
+        self.assertEqual(check()["evidence"],["outbox","redis-stream"])
+        self.assertEqual(check(service="pricing-workers")["reason"],"worker_probe_invalid")
+        self.assertEqual(check(checks={})["reason"],"worker_probe_invalid")
+        self.assertEqual(check(checks={"outbox":"failed"})["reason"],"worker_probe_invalid")
+        self.assertEqual(check(checks={"outbox":"failed"},status="unhealthy")["status"],"offline")
+        self.assertEqual(check(nativeHealth="failed",status="unhealthy")["status"],"offline")
+        self.assertEqual(check(checks={"outbox":"starting"},status="starting")["status"],"unknown")
+        self.assertEqual(check(checks={},status="disabled")["reason"],"worker_probe_disabled")
+        self.assertEqual(check(checkedAt=(now-m.dt.timedelta(seconds=121)).isoformat())["reason"],"worker_probe_stale")
+        self.assertEqual(check(checkedAt=(now-m.dt.timedelta(minutes=6)).isoformat())["reason"],"worker_probe_invalid")
+    def test_worker_probe_requires_all_replicas_and_preserves_native_health(self):
+        states=[{"Running":True},{"Running":True}]
+        ready=m.result("online","health",version="2.0.1")
+        ready["evidence"]=["outbox"]
+        failed=m.result("offline","health","worker_probe_failed",version="2.0.1")
+        with patch.object(m,"read_worker_snapshot",side_effect=[None,None]):
+            self.assertEqual(m.functional_worker_status("auth-workers",["a","b"],states)["verification"],"process")
+        with patch.object(m,"read_worker_snapshot",side_effect=[ready,None]):
+            self.assertEqual(m.functional_worker_status("auth-workers",["a","b"],states)["status"],"unknown")
+        with patch.object(m,"read_worker_snapshot",side_effect=[ready,failed]):
+            self.assertEqual(m.functional_worker_status("auth-workers",["a","b"],states)["status"],"offline")
+        with patch.object(m,"read_worker_snapshot",side_effect=[ready,ready.copy()]):
+            self.assertEqual(m.functional_worker_status("auth-workers",["a","b"],states)["verification"],"health")
+        with patch.object(m,"read_worker_snapshot") as probe:
+            self.assertEqual(m.functional_worker_status("crm-workers",["a"],[{"Running":True,"Health":{"Status":"healthy"}}])["status"],"online")
+            probe.assert_not_called()
 if __name__=="__main__": unittest.main()
 

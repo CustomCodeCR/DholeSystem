@@ -20,6 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Validate shared worker readiness contract
+        run: dotnet run --project scaffolds/worker-health/ReadinessTests.csproj --configuration Release
       - name: Validate observer and intact F10 guard
         run: |
           python3 -m unittest discover -s deploy/monitoring -p 'test_*.py'
