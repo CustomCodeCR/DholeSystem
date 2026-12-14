@@ -1,3 +1,7 @@
+## [7.0.35] - 2026-12-14
+
+- Coordinate Operations 1.4.7 workflow worker configuration parity and Web metadata over the separately integrated 7.0.34 transit checklist release. Preserve all parallel changes; require CI and actual staging acceptance. No production authorization.
+
 ## [7.0.34] - 2026-12-14
 
 - Coordinate Transit-to-Destination corrections in Operations 1.4.6 and Web 7.0.34. Preserve unrelated candidates; require component version verification, CI and authenticated staging before promotion.
