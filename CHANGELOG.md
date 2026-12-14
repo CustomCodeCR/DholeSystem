@@ -1,3 +1,7 @@
+## [7.5.4] - 2026-12-14
+
+- Coordinate Web/System 7.5.4 for the unified operations workspace, preserving the 7.5.3 cost and supplier fixes. Service versions retained from prior manifest; independent develop verification, CI and authenticated staging pending. Production not authorized.
+
 ## [7.5.3] - 2026-12-14
 
 - Coordinate Pricing 4.1.1 and Web/System 7.5.3 for QUO additional-charge currency Value and authorized supplier selection, preserving the integrated Operations 1.7.5 road CI optimization. All 21 previous develop versions verified; CI and staging pending; no production authorization.
