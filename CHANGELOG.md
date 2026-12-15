@@ -1,3 +1,7 @@
+## [7.8.11] - 2026-12-15
+
+- Coordinated candidate for Operations-to-Pricing historical QUO recovery. Verified versions of all 21 manifest components; preserve HBL 7.8.10. CI and authenticated staging acceptance pending.
+
 ## [7.8.10] - 2026-12-15
 
 - Coordinate HBL freight recovery with Operations 1.10.6, Pricing 4.1.10 and Web 7.8.10; preserve concurrent 7.8.9 commercial changes. All 21 develop versions checked; CI and authenticated staging pending.
