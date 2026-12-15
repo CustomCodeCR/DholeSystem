@@ -1,6 +1,10 @@
-## [7.7.6] - 2026-12-15
+## [7.8.1] - 2026-12-15
 
-- Partial candidate: Web shares Pricing screen 5–8 navigation restrictions with Operations modification requests. Canonical request API, Operations form and cost handoff are not implemented in this candidate; no merge or deployment authorized until the complete release passes CI and staging.
+- Candidate: reconcile Operations/Pricing shared navigation with 7.8.0; verified develop versions of all 21 components. Common modification API, Operations data capture, cost transfer, CI and staging pending; do not merge an incomplete release.
+
+## [7.8.0] - 2026-12-15
+
+- Coordinate the own maritime HBL draft release with protected save and original-layout Word/PDF generation, based on develop 7.7.5. All 21 component versions verified. Official issuance and multimodal selection are outside this draft release. CI and authenticated staging acceptance pending.
 
 ## [7.7.5] - 2026-12-15
 
