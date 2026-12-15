@@ -94,7 +94,7 @@
       "versionVerified": true,
       "candidateBranch": "fix/operations-cost-only-pricing-p7-20261215",
       "developCandidateBranch": "fix/operations-cost-only-pricing-p7-20261215",
-      "candidateSha": "158723c85faf2880785546017706884f7b387c55",
+      "candidateSha": "3ab1f62bf8233bbfd7e2d71a40abab95271fc33a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1684,
-      "developCandidateSha": "158723c85faf2880785546017706884f7b387c55"
+      "developCandidateSha": "3ab1f62bf8233bbfd7e2d71a40abab95271fc33a"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -61651,11 +61651,11 @@
       "DholeSystem": {
         "version": "7.7.1",
         "sha": null,
-        "pr": null
+        "pr": 1444
       },
       "DholeWeb": {
         "version": "7.7.1",
-        "sha": "158723c85faf2880785546017706884f7b387c55",
+        "sha": "3ab1f62bf8233bbfd7e2d71a40abab95271fc33a",
         "pr": 1684
       },
       "DholePricingService": {
@@ -61675,6 +61675,16 @@
     "blockers": [
       "Coordinated CI, build, unit/integration tests and staging acceptance pending",
       "Full Sales/Operations view unification and historical EXW recovery are not part of the cost-only candidate; do not claim completed"
-    ]
+    ],
+    "webCiCorrection": {
+      "previousHead": "158723c85faf2880785546017706884f7b387c55",
+      "failedRuns": [
+        49562776804,
+        49562776808
+      ],
+      "reason": "Vite own-LCL rebuild anchor and outdated P5-only test assertion",
+      "correctedHead": "3ab1f62bf8233bbfd7e2d71a40abab95271fc33a",
+      "status": "revalidation pending"
+    }
   }
 }
