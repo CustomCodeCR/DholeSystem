@@ -1,3 +1,7 @@
+## [7.7.4] - 2026-12-15
+
+- Pricing 4.1.6: isolate hosted pull-request Docker/EF validation from staging and production deployment workflows; eliminate PR artifact exports. Staging Node.js 24 actions; retain exact-image, lease, health and Reports safeguards. Web 7.7.4 metadata alignment only. All 21 develop component versions read; CI and staging pending. Production not authorized.
+
 ## [7.7.3] - 2026-12-15
 
 - Operations 1.9.3, Pricing 4.1.5 and Web 7.7.3: shared completion route, exact current accepted reference, scoped cost-only requests and visible before/after. All 21 develop versions verified; coordinated CI and authenticated staging pending.
