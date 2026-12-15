@@ -1,3 +1,7 @@
+## [7.8.7] - 2026-12-15
+
+- Coordinate historical Operations request recovery on the 7.8.6 baseline. Web 7.8.7, Pricing 4.1.8, Operations 1.10.3. Preserve existing FCA and HBL changes. CI/staging pending; full workflow parity not completed.
+
 ## [7.8.6] - 2026-12-15
 
 - Coordinate HBL automatic operational fields, Incoterm payment, cargo rows and totals; Web 7.8.6, Operations 1.10.2. Reconciled against Pricing 7.8.5; corrected unit-test assembly access. CI and staging pending.
