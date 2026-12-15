@@ -1,3 +1,7 @@
+## [7.9.1] - 2026-12-15
+
+- Coordinate Operations-requested agency service tier reconciliation in the existing Pricing wizard. Preserve previously negotiated sale values, avoid duplicate charges, and use the settled requested cargo context. All 21 develop component versions verified; CI and authenticated staging pending.
+
 ## [7.9.0] - 2026-12-15
 
 - Add optional EXW and THC/D amounts plus verified PTY–CRC international land freight to HBL. Preserve concurrent 7.8.14 auto-continue workflow. All 21 develop versions verified; CI and staging pending.
