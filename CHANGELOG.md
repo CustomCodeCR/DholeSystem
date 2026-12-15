@@ -1,3 +1,7 @@
+## [7.5.10] - 2026-12-15
+
+- Reconcile the Operations checklist ordering candidate onto integrated 7.5.9, preserving the direct quote wizard. All 21 develop component versions verified. Web regression correction published; full cross-stage parity, coordinated CI and authenticated staging acceptance pending.
+
 ## [7.5.9] - 2026-12-14
 
 - Coordinate Web 7.5.9: open the existing quote wizard for reserved linked Operations EXW requests, retain local drafts during evidence recovery and keep commercial saving protected. Verified all 21 develop component versions. CI and authenticated staging required; no production authorization.
