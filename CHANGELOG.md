@@ -1,3 +1,7 @@
+# 7.8.4 — 2026-12-15
+
+- Own HBL operational projection and document totals; coordinated Operations 1.10.2 and Web 7.8.4. Candidate staging only; official issuance unchanged.
+
 ## [7.8.3] - 2026-12-15
 
 - PATCH: coordinate reviewed air quotation save fallback for unchanged routes and services; preserve commercial lines and normal PUT validation. Record all 21 component baselines; CI and authenticated staging pending.
