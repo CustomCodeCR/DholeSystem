@@ -1,3 +1,7 @@
+## [7.8.0] - 2026-12-15
+
+- Coordinate the own maritime HBL draft release with protected save and original-layout Word/PDF generation, based on develop 7.7.5. All 21 component versions verified. Official issuance and multimodal selection are outside this draft release. CI and authenticated staging acceptance pending.
+
 ## [7.7.5] - 2026-12-15
 
 - Coordinate the Pricing quotation edit save patch. Preserve a successfully verified identical context if optional historical recovery fails; require new validation when the context changes. All 21 develop component versions checked. Candidate CI and authenticated staging pending.
