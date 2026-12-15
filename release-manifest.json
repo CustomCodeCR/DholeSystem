@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261211-PRICING-AIR-STACKABILITY-3431",
+  "releaseId": "DH-20261215-PRICING-SAVE-VERIFIED-CONTEXT-775",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "3.43.1",
+  "ecosystemVersion": "7.7.5",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/pricing-air-stackability-3431-master"
+    "candidate": "fix/pricing-save-verified-context-20261215-master"
   },
-  "candidateBranch": "fix/pricing-air-stackability-3431-master",
+  "candidateBranch": "fix/pricing-save-verified-context-20261215-master",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "3.43.1",
-      "previousVersion": "3.40.8",
+      "version": "7.7.5",
+      "previousVersion": "3.43.1",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
-      "candidateBranch": "fix/pricing-air-stackability-3431-master",
+      "versionVerified": true,
+      "candidateBranch": "fix/pricing-save-verified-context-20261215-master",
       "developCandidateBranch": null,
-      "masterCandidateBranch": "fix/pricing-air-stackability-3431-master",
+      "masterCandidateBranch": "fix/pricing-save-verified-context-20261215-master",
       "candidateSha": null,
-      "developMergeSha": null,
+      "developMergeSha": "fb85af57e98dc7b46520f0ea98f44b21b2e569a2",
       "masterMergeSha": null,
-      "validationStatus": "pending-current-head",
+      "validationStatus": "candidate-ci-staging-pending",
       "masterCandidateSha": null,
-      "masterPullRequest": 1370,
-      "stagingRunId": null,
+      "masterPullRequest": null,
+      "stagingRunId": 49579967922,
       "observedDevelopVersion": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "3.40.8",
+      "observedMasterVersion": "3.43.1",
       "observedVersion": "3.40.8",
-      "developPullRequest": null,
+      "developPullRequest": 1450,
       "developCandidateSha": null
     },
     {
@@ -89,25 +89,25 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "3.43.1",
-      "previousVersion": "3.40.8",
+      "version": "7.7.5",
+      "previousVersion": "3.43.1",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
-      "candidateBranch": "fix/pricing-air-stackability-3431-master",
+      "versionVerified": true,
+      "candidateBranch": "fix/pricing-save-verified-context-20261215-master",
       "developCandidateBranch": null,
-      "masterCandidateBranch": "fix/pricing-air-stackability-3431-master",
-      "candidateSha": "1201b09af68a54ca203e48598bdc5fecb73c7ea4",
-      "developMergeSha": null,
+      "masterCandidateBranch": "fix/pricing-save-verified-context-20261215-master",
+      "candidateSha": "b17705195d0e2f1c86f070a181945f92492f7e85",
+      "developMergeSha": "69d6b143207054b1d49766efe17fd8096c6738cb",
       "masterMergeSha": null,
-      "validationStatus": "pending-current-head",
-      "masterCandidateSha": "1201b09af68a54ca203e48598bdc5fecb73c7ea4",
-      "masterPullRequest": 1608,
-      "stagingRunId": null,
+      "validationStatus": "candidate-ci-staging-pending",
+      "masterCandidateSha": "b17705195d0e2f1c86f070a181945f92492f7e85",
+      "masterPullRequest": 1691,
+      "stagingRunId": 49579967922,
       "observedDevelopVersion": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "3.40.8",
+      "observedMasterVersion": "3.43.1",
       "observedVersion": "3.40.8",
-      "developPullRequest": null,
+      "developPullRequest": 1690,
       "developCandidateSha": null
     },
     {
@@ -524,22 +524,27 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Mandatory CI and authenticated staging/realtime regression checks pending. Do not merge master before develop/staging validation."
+    "Staging deployment and functional acceptance must be verified before merging master",
+    "Master CI pending"
   ],
   "validationEvidence": {
-    "status": "pending-current-heads",
+    "status": "candidate-ci-staging-pending",
     "baselineBranch": "master",
-    "baselineComponentsVerified": 21
+    "baselineComponentsVerified": 21,
+    "authenticatedStaging": "pending",
+    "webSystemVersionGate": "pending"
   },
   "releaseComponents": [
-    "DholeWeb",
-    "DholeSystem"
+    "DholeSystem",
+    "DholeWeb"
   ],
   "changes": [
-    "Preserve reviewed air quotation amounts for stackability and cargo corrections; retain catalog checks for actual route/service changes."
+    "Web: isolated backport of the verified edit save hotfix; no unrelated develop changes",
+    "System: align the master release manifest and versions without promoting unrelated components"
   ],
   "stagingValidation": {
-    "status": "not-run"
+    "status": "in-progress",
+    "runId": 49579967922
   },
   "f6F7F8": {
     "status": "pending"
@@ -588,7 +593,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261211-PRICING-AIR-STACKABILITY-3431",
+  "businessReleaseId": "DH-20261215-PRICING-SAVE-VERIFIED-CONTEXT-775",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -15675,5 +15680,57 @@
     },
     "authenticatedStaging": "pending",
     "masterIntegrationRequested": true
+  },
+  "releaseComponentsByBase": {},
+  "pricingSaveVerifiedContext775": {
+    "releaseId": "DH-20261215-PRICING-SAVE-VERIFIED-CONTEXT-775",
+    "baseline": "3.43.1",
+    "verifiedComponentCount": 21,
+    "observedMasterVersions": {
+      "DholeSystem": "3.43.1",
+      "DholeApiGateway": "1.17.0",
+      "DholeAuthService": "2.3.0",
+      "DholeWeb": "3.43.1",
+      "DholeConfigService": "1.15.0",
+      "DholeAuditLogsService": "1.6.4",
+      "DholeDataExtractionService": "1.9.4",
+      "DholePricingService": "1.40.1",
+      "DholeAIService": "1.9.4",
+      "DholeStorageService": "1.7.4",
+      "DholeReportsService": "1.8.6",
+      "DholeNotificationsService": "1.12.0",
+      "DholeContentService": "3.0.0",
+      "DholeAgentService": "1.6.3",
+      "DholeDynamicsConnectorService": "1.5.3",
+      "DholeCRMService": "1.49.1",
+      "DholeOperationsService": "0.49.3",
+      "GalagoWeb": "0.10.1",
+      "GalagoCourierService": "0.9.4",
+      "DholeAnalyticsService": "0.10.3",
+      "DholeIntegrationsService": "0.4.0"
+    },
+    "components": {
+      "DholeSystem": {
+        "version": "7.7.5",
+        "sha": null,
+        "pr": null
+      },
+      "DholeWeb": {
+        "version": "7.7.5",
+        "sha": "b17705195d0e2f1c86f070a181945f92492f7e85",
+        "pr": 1691
+      }
+    },
+    "developMergeShas": {
+      "DholeSystem": "fb85af57e98dc7b46520f0ea98f44b21b2e569a2",
+      "DholeWeb": "69d6b143207054b1d49766efe17fd8096c6738cb"
+    },
+    "validationStatus": "candidate-ci-staging-pending",
+    "authenticatedStagingAcceptance": false,
+    "productionDeploymentAuthorized": false,
+    "blockers": [
+      "Staging deployment and functional acceptance must be verified before merging master",
+      "Master CI pending"
+    ]
   }
 }
