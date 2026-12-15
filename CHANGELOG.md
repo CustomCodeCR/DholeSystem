@@ -1,3 +1,7 @@
+## [7.8.0] - 2026-12-15
+
+- Coordinated HBL candidate based on 7.7.2; full scope and CI/staging required before integration.
+
 ## [7.7.2] - 2026-12-15
 
 - Operations 1.9.2: hosted Buildx public PDF renderer cache with weekly refresh; preserve exact image artifacts and renderer smoke checks. Web 7.7.2 metadata synchronization only. 21 develop versions verified. CI and staging timings pending.
