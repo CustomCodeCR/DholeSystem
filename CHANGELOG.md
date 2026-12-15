@@ -1,6 +1,6 @@
 ## [7.8.1] - 2026-12-15
 
-- Partial candidate: rebase shared Sales/Operations Pricing navigation restriction onto 7.8.0, retaining HBL changes. Canonical request API and Operations form/cost integration are not implemented in this candidate. CI and staging pending; do not merge independently.
+- Coordinated candidate: Pricing 4.1.7 and Operations 1.10.1 route operational changes and cost-only submissions through the existing seller modification API, preserving case authorization, accepted-option binding, fingerprint and outbox; Web 7.8.1 uses shared navigation and blocks unresolved data. Full operational form parity and authenticated staging pending. Do not merge independently.
 
 ## [7.8.0] - 2026-12-15
 
