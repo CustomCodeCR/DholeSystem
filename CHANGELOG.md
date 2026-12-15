@@ -1,3 +1,7 @@
+## [7.5.9] - 2026-12-14
+
+- Coordinate Web 7.5.9: open the existing quote wizard for reserved linked Operations EXW requests, retain local drafts during evidence recovery and keep commercial saving protected. Verified all 21 develop component versions. CI and authenticated staging required; no production authorization.
+
 ## [7.5.8] - 2026-12-14
 
 - Coordinate Pricing 4.1.3 and Web 7.5.8: explicit EXW recovery Redis route, existing DH commercial preview during recovery, bounded retries. Verified 21 develop component versions; Operations 1.7.7 remains unchanged. CI and authenticated staging acceptance required; no production deployment authorized.

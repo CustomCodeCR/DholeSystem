@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261214-EXW-RECOVERY-ROUTING-758",
+  "releaseId": "DH-20261214-OPERATIONS-DIRECT-QUOTE-WIZARD-759",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.5.8",
+  "ecosystemVersion": "7.5.9",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/exw-recovery-routing-758"
+    "candidate": "fix/operations-direct-quote-wizard-759"
   },
-  "candidateBranch": "fix/exw-recovery-routing-758",
+  "candidateBranch": "fix/operations-direct-quote-wizard-759",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.5.8",
-      "previousVersion": "7.5.7",
+      "version": "7.5.9",
+      "previousVersion": "7.5.8",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/exw-recovery-routing-758",
-      "developCandidateBranch": "fix/exw-recovery-routing-758",
+      "candidateBranch": "fix/operations-direct-quote-wizard-759",
+      "developCandidateBranch": "fix/operations-direct-quote-wizard-759",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.5.7",
+      "observedDevelopVersion": "7.5.8",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.43.1",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.5.8",
-      "previousVersion": "7.5.7",
+      "version": "7.5.9",
+      "previousVersion": "7.5.8",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/exw-recovery-routing-758",
-      "developCandidateBranch": "fix/exw-recovery-routing-758",
-      "candidateSha": "6aca47e553f69cacd7f030086e9d1fabbf9c504c",
+      "candidateBranch": "fix/operations-direct-quote-wizard-759",
+      "developCandidateBranch": "fix/operations-direct-quote-wizard-759",
+      "candidateSha": "c91abdc7733352dd93dbf2361d29fa47abab488c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.5.7",
+      "observedDevelopVersion": "7.5.8",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "3.50.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1671,
-      "developCandidateSha": "6aca47e553f69cacd7f030086e9d1fabbf9c504c"
+      "developPullRequest": 1673,
+      "developCandidateSha": "c91abdc7733352dd93dbf2361d29fa47abab488c"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -187,16 +187,16 @@
       "version": "4.1.3",
       "previousVersion": "4.1.2",
       "versionVerified": true,
-      "mergeState": "intermediate-only",
+      "mergeState": "develop-merged",
       "candidateBranch": "fix/exw-recovery-routing-758",
       "developCandidateBranch": "fix/exw-recovery-routing-758",
       "candidateSha": "00834aebeca9a2e7669527a7c4bfa429eda7c15e",
-      "developMergeSha": null,
+      "developMergeSha": "8204ee71543cedcac3756a665173d35c0e3c5def",
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "4.1.2",
-      "stagingRunId": null,
+      "validationStatus": "ci-passed-staging-pending",
+      "observedDevelopVersion": "4.1.3",
+      "stagingRunId": 49465224302,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "1.40.1",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Final coordinated CI and authenticated staging acceptance pending"
+    "Final coordinated CI and authenticated staging acceptance pending; historical EXW evidence recovery must be verified before saving the reported revision"
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -539,13 +539,12 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb",
-    "DholePricingService"
+    "DholeWeb"
   ],
   "changes": [
-    "Route legacy EXW recovery requests to the Operations Redis stream in both Pricing hosts",
-    "Keep the existing shared DH commercial preview visible during recovery, with bounded fallback polling and one automatic retry",
-    "Preserve the original request, lease, immutable accepted-quote evidence and existing wizard"
+    "Open the existing Sales/Pricing wizard directly for reserved linked Operations EXW requests",
+    "Expose Editar QUO and retain the same keyed draft through verified realtime recovery",
+    "Keep commercial revision persistence protected by canonical evidence and the existing lease"
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -597,7 +596,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261214-EXW-RECOVERY-ROUTING-758",
+  "businessReleaseId": "DH-20261214-OPERATIONS-DIRECT-QUOTE-WIZARD-759",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1024,7 +1023,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "EXW commercial review recovery routing and unified preview; verified 21 develop component versions; Operations 1.7.7 unchanged.",
+  "releaseSummary": "Direct shared Pricing wizard for Operations modification requests; 21 component versions verified, final authenticated staging acceptance pending.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1416,16 +1415,12 @@
   },
   "versionChanges": {
     "DholeSystem": {
-      "from": "7.5.7",
-      "to": "7.5.8"
+      "from": "7.5.8",
+      "to": "7.5.9"
     },
     "DholeWeb": {
-      "from": "7.5.7",
-      "to": "7.5.8"
-    },
-    "DholePricingService": {
-      "from": "4.1.2",
-      "to": "4.1.3"
+      "from": "7.5.8",
+      "to": "7.5.9"
     }
   },
   "pricingP7EditRelease": {
@@ -26649,7 +26644,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261214-EXW-COMMERCIAL-REVIEW-757",
+  "previousReleaseId": "DH-20261214-EXW-RECOVERY-ROUTING-758",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -59447,10 +59442,9 @@
     }
   },
   "releaseComponentsByBase": {
-    "5a924670fed6abc0a3ac0c94459e6dffa95951d6": [
+    "bb6453acdcf1767ad43c717d388a4a823ee28853": [
       "DholeSystem",
-      "DholeWeb",
-      "DholePricingService"
+      "DholeWeb"
     ]
   },
   "pricingStagingConcurrencyCorrection": {
@@ -61379,5 +61373,15 @@
     "operationsVersion": "1.7.7",
     "validationStatus": "candidate-ci-staging-pending",
     "authenticatedStagingAcceptance": false
+  },
+  "operationsDirectQuoteWizard759": {
+    "releaseId": "DH-20261214-OPERATIONS-DIRECT-QUOTE-WIZARD-759",
+    "verifiedComponentCount": 21,
+    "webPullRequest": 1673,
+    "sharedComponent": "PricingAlternativeWizardCrystal",
+    "draftBeforeEvidence": true,
+    "commercialSaveRequiresVerifiedEvidence": true,
+    "authenticatedStagingAcceptance": false,
+    "systemPullRequest": 1434
   }
 }
