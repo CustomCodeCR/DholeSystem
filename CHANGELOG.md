@@ -1,3 +1,7 @@
+## [7.8.1] - 2026-12-15
+
+- Candidate: reconcile Operations/Pricing shared navigation with 7.8.0; verified develop versions of all 21 components. Common modification API, Operations data capture, cost transfer, CI and staging pending; do not merge an incomplete release.
+
 ## [7.8.0] - 2026-12-15
 
 - Coordinate the own maritime HBL draft release with protected save and original-layout Word/PDF generation, based on develop 7.7.5. All 21 component versions verified. Official issuance and multimodal selection are outside this draft release. CI and authenticated staging acceptance pending.

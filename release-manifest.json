@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261215-OPERATIONS-OWN-HBL-780",
+  "releaseId": "DH-20261215-COMMERCIAL-MODIFICATION-NAVIGATION-781",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.8.0",
+  "ecosystemVersion": "7.8.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "feature/operations-own-hbl-780"
+    "candidate": "fix/unified-commercial-modification-operations"
   },
-  "candidateBranch": "feature/operations-own-hbl-780",
+  "candidateBranch": "fix/unified-commercial-modification-operations",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.8.0",
-      "previousVersion": "7.7.5",
+      "version": "7.8.1",
+      "previousVersion": "7.8.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "feature/operations-own-hbl-780",
-      "developCandidateBranch": "feature/operations-own-hbl-780",
+      "candidateBranch": "fix/unified-commercial-modification-operations",
+      "developCandidateBranch": "fix/unified-commercial-modification-operations",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.7.5",
+      "observedDevelopVersion": "7.8.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.43.1",
       "observedVersion": "3.50.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1447,
+      "developPullRequest": 1452,
       "developCandidateSha": null
     },
     {
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.8.0",
-      "previousVersion": "7.7.5",
+      "version": "7.8.1",
+      "previousVersion": "7.8.0",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "feature/operations-own-hbl-780",
-      "developCandidateBranch": "feature/operations-own-hbl-780",
-      "candidateSha": "9c90f5d65b961a7ea77e400e73060d98b378290b",
+      "candidateBranch": "fix/unified-commercial-modification-operations",
+      "developCandidateBranch": "fix/unified-commercial-modification-operations",
+      "candidateSha": "a0a26b11322f8c06e0636dbc3c84c237d8a9b3f2",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.7.5",
+      "observedDevelopVersion": "7.8.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "3.50.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1687,
-      "developCandidateSha": "9c90f5d65b961a7ea77e400e73060d98b378290b"
+      "developPullRequest": 1692,
+      "developCandidateSha": "a0a26b11322f8c06e0636dbc3c84c237d8a9b3f2"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -411,7 +411,7 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.9.3",
+      "observedDevelopVersion": "1.10.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
@@ -522,9 +522,9 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Web and System CI pending",
-    "Authenticated staging acceptance of the affected quotation required; exact production cost endpoint failure not yet confirmed",
-    "Production promotion pending staging; master differs substantially from develop"
+    "Canonical modification endpoint and authorization for Operations pending",
+    "Operations editable screens 1–4 and verified cost payload pending",
+    "End-to-end CI, realtime and authenticated staging pending"
   ],
   "validationEvidence": {
     "status": "candidate-ci-staging-pending",
@@ -541,12 +541,11 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb",
-    "DholeOperationsService"
+    "DholeWeb"
   ],
   "changes": [
-    "Web: preserve verified quotation context during failed optional historical recovery; new context still requires live validation",
-    "System: coordinate version, manifest and release notes"
+    "Partial Web navigation guard for Sales and Operations request completion",
+    "No API or Operations implementation in this candidate"
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -598,7 +597,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261215-OPERATIONS-OWN-HBL-780",
+  "businessReleaseId": "DH-20261215-COMMERCIAL-MODIFICATION-NAVIGATION-781",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1025,7 +1024,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Pricing CI and CD event isolation; PR-only image validation without artifact export. Staging Node24 actions; Web metadata only.",
+  "releaseSummary": "Incomplete commercial modification unification; do not merge",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1417,20 +1416,12 @@
   },
   "versionChanges": {
     "DholeSystem": {
-      "from": "7.7.2",
-      "to": "7.7.3"
+      "from": "7.8.0",
+      "to": "7.8.1"
     },
     "DholeWeb": {
-      "from": "7.7.2",
-      "to": "7.7.3"
-    },
-    "DholePricingService": {
-      "from": "4.1.4",
-      "to": "4.1.5"
-    },
-    "DholeOperationsService": {
-      "from": "1.9.2",
-      "to": "1.9.3"
+      "from": "7.8.0",
+      "to": "7.8.1"
     }
   },
   "pricingP7EditRelease": {
@@ -61906,5 +61897,38 @@
     ],
     "verifiedDevelopComponents": 21,
     "stagingValidation": "pending"
+  },
+  "commercialModificationNavigation781": {
+    "previousRelease": "DH-20261215-OPERATIONS-OWN-HBL-780",
+    "status": "incomplete-do-not-merge",
+    "webCommit": "a0a26b11322f8c06e0636dbc3c84c237d8a9b3f2",
+    "observedDevelopVersions": {
+      "DholeSystem": "7.8.0",
+      "DholeApiGateway": "2.14.52",
+      "DholeAuthService": "3.51.0",
+      "DholeWeb": "7.8.0",
+      "DholeConfigService": "2.1.5",
+      "DholeAuditLogsService": "2.1.3",
+      "DholeDataExtractionService": "5.0.3",
+      "DholePricingService": "4.1.6",
+      "DholeAIService": "5.0.3",
+      "DholeStorageService": "3.0.3",
+      "DholeReportsService": "5.0.5",
+      "DholeNotificationsService": "2.1.3",
+      "DholeContentService": "4.0.3",
+      "DholeAgentService": "2.4.4",
+      "DholeDynamicsConnectorService": "5.0.4",
+      "DholeCRMService": "2.3.5",
+      "DholeOperationsService": "1.10.0",
+      "DholeAnalyticsService": "1.1.2",
+      "GalagoWeb": "1.1.3",
+      "GalagoCourierService": "1.0.2",
+      "DholeIntegrationsService": "1.0.4"
+    },
+    "blockers": [
+      "Canonical modification endpoint and authorization for Operations pending",
+      "Operations editable screens 1–4 and verified cost payload pending",
+      "End-to-end CI, realtime and authenticated staging pending"
+    ]
   }
 }
