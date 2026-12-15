@@ -1,3 +1,7 @@
+## [7.8.0] - 2026-12-15
+
+- Candidate coordination for own HBL preparation. All 21 develop versions verified. Full functionality, CI and staging acceptance required before merge.
+
 ## [7.7.0] - 2026-12-15
 
 - Coordinate QUO multiple service selection, atomic Operations batch registration and Web/System version alignment. Verified all 21 develop component versions. CI and staging acceptance pending.
