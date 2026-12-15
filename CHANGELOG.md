@@ -1,3 +1,7 @@
+## [7.7.3] - 2026-12-15
+
+- Operations 1.9.3, Pricing 4.1.5 and Web 7.7.3: shared completion route, exact current accepted reference, scoped cost-only requests and visible before/after. All 21 develop versions verified; coordinated CI and authenticated staging pending.
+
 ## [7.7.2] - 2026-12-15
 
 - Operations 1.9.2: hosted Buildx public PDF renderer cache with weekly refresh; preserve exact image artifacts and renderer smoke checks. Web 7.7.2 metadata synchronization only. 21 develop versions verified. CI and staging timings pending.
