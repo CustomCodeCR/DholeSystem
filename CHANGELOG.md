@@ -1,3 +1,7 @@
+## [7.8.6] - 2026-12-15
+
+- Coordinate HBL automatic operational fields, Incoterm payment, cargo rows and totals; Web 7.8.6, Operations 1.10.2. Reconciled against Pricing 7.8.5; corrected unit-test assembly access. CI and staging pending.
+
 ## [7.8.5] - 2026-12-15
 
 - PATCH: coordinate FCA pickup final snapshot reconciliation and historical charge restore action. No other component changes; CI and staging pending.
