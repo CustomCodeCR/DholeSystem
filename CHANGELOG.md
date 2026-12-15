@@ -1,3 +1,7 @@
+## [7.5.7] - 2026-12-14
+
+- Coordinate unified Sales/Operations commercial review, verified historical EXW recovery through outbox/inbox, and shared pricing wizard. Final CI and staging pending; production not authorized.
+
 ## [7.5.5] - 2026-12-14
 
 - Record the partial Web review-parity candidate. All other component versions retained from the 7.5.4 manifest; no claim of independent verification. Historical service conversion, CI and staging pending; do not merge an incomplete release. Production not authorized.
