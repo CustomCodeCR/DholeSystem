@@ -94,7 +94,7 @@
       "versionVerified": true,
       "candidateBranch": "fix/operations-mixed-handoff-7510",
       "developCandidateBranch": "fix/operations-mixed-handoff-7510",
-      "candidateSha": "db15682aabb914bcb83464cdd65763755e60ed2d",
+      "candidateSha": "ee1ee4b923b752fd891fe67367e00f14835b4a53",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1674,
-      "developCandidateSha": "db15682aabb914bcb83464cdd65763755e60ed2d"
+      "developCandidateSha": "ee1ee4b923b752fd891fe67367e00f14835b4a53"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.7.7",
-      "previousVersion": "1.7.6",
-      "mergeState": "develop-merged",
+      "version": "1.7.8",
+      "previousVersion": "1.7.7",
+      "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/exw-commercial-review-757",
-      "developCandidateBranch": "fix/exw-commercial-review-757",
-      "candidateSha": "123cd8d623e9c0534b4976c389fb3b41e90fc070",
-      "developMergeSha": "3d239316ed3ac6db63973d9507ae985010930908",
+      "candidateBranch": "fix/operations-mixed-handoff-7510",
+      "developCandidateBranch": "fix/operations-mixed-handoff-7510",
+      "candidateSha": "95a0e6ae5d3eed6f1ad50562445b0ca7e0ee17d9",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-passed-staging-pending",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.7.7",
-      "stagingRunId": 49454378835,
+      "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "0.89.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 241,
-      "developCandidateSha": "123cd8d623e9c0534b4976c389fb3b41e90fc070"
+      "developPullRequest": 242,
+      "developCandidateSha": "95a0e6ae5d3eed6f1ad50562445b0ca7e0ee17d9"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,8 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Partial implementation: structured P1–4 handoff, new catalog-linked charges, cost confirmation state, and verified historical EXW recovery remain incomplete.",
-    "CI, type check, build, end-to-end and authenticated staging acceptance pending. Do not merge."
+    "Remaining modality/equipment changes and historic requests without immutable evidence require explicit verified inputs; all affected CI and authenticated staging acceptance pending."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -540,11 +539,12 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeOperationsService"
   ],
   "changes": [
-    "Hydrate independently verified existing costs and EXW/weight proposals without discarding valid changes when unrelated charges remain pending.",
-    "Preserve existing wizard, sales amounts and evidence/lease guards."
+    "Persist exact changed catalog identities, source cost IDs and cost confirmations in commercial request evidence.",
+    "Automatically hydrate supported Operations field amendments and verified new charges in the shared Pricing wizard without changing prior sales."
   ],
   "stagingValidation": {
     "status": "not-run"

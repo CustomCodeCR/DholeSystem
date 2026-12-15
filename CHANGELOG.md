@@ -1,6 +1,6 @@
 ## [7.5.10] - 2026-12-15
 
-- Coordinate partial Web candidate #1674 for independent verified Operations modification hydration. Checked all 21 develop component versions; other services unchanged. Full structured handoff, additional charge hydration, legacy recovery, CI and staging remain pending. Do not merge; production not authorized.
+- Coordinate DholeOperationsService 1.7.8 and DholeWeb 7.5.10: structured catalog identities, operational costs and confirmations in the existing quote modification workflow. Existing accepted quote and sale amounts preserved. All 21 baseline versions checked; full modal/equipment coverage, historic evidence recovery and staging remain pending.
 
 ## [7.5.9] - 2026-12-14
 
