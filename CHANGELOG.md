@@ -1,3 +1,7 @@
+## [7.5.12] - 2026-12-15
+
+- Reconcile shared Destination workspace with integrated 7.5.11 quote handoff; verify all 21 develop versions. Coordinated CI and authenticated staging acceptance pending.
+
 ## [7.5.11] - 2026-12-15
 
 - Coordinate the rebased structured Operations QUO handoff: Web 7.5.11 and Operations 1.7.8. Preserve the already integrated 7.5.10 checklist release and its component versions. Remaining functional coverage and CI/staging acceptance pending.
