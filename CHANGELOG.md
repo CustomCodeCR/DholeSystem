@@ -1,5 +1,6 @@
 ## [7.5.8] - 2026-12-14
 
+- Extend the same unreleased 7.5.8 candidate with checklist-driven operational form ordering; preserve all verified component versions and existing server permissions, applicability and workflow. CI and full staging acceptance pending.
 - Record a partial Web/System candidate for Origin-style shared read-only route/equipment facts, future checklist reference rules, and Transit ordering. Verified the 21 existing develop version files against the 7.5.7 manifest. Full cross-stage editing, documentation, field previews, CI and staging are pending; do not merge. Production not authorized.
 
 ## [7.5.7] - 2026-12-14
