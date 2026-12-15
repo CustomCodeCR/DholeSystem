@@ -1,3 +1,7 @@
+## [7.8.4] - 2026-12-15
+
+- PATCH: coordinate isolated FCA pickup save reconciliation; verify all 21 component version baselines in develop and master. Preserve realtime and existing API contracts. CI and authenticated staging pending.
+
 ## [7.8.3] - 2026-12-15
 
 - PATCH: coordinate reviewed air quotation save fallback for unchanged routes and services; preserve commercial lines and normal PUT validation. Record all 21 component baselines; CI and authenticated staging pending.
