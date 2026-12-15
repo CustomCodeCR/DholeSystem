@@ -1,3 +1,7 @@
+## [7.8.3] - 2026-12-15
+
+- Isolated master candidate: coordinate reviewed air quotation save correction, record 21 actual component versions, retain existing commercial and backend validations. Staging acceptance and master CI pending.
+
 ## [3.43.1] - 2026-12-11 (candidate)
 
 - PATCH: coordinate DholeWeb 3.43.1 air quotation stackability/cargo edit regression fix. Preserve other component versions; validation and staging pending.
