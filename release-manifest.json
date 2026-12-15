@@ -522,30 +522,30 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Coordinated CI, TypeScript/.NET builds, unit/integration regressions and authenticated staging/realtime acceptance pending.",
-    "Existing IDTRA requires actual package distribution per container; no inferred cargo split.",
-    "Verify selected CRM party address and authorized quote/option allocation in staging, including rendering full addresses in pinned DOCX/PDF layout. Production deployment not authorized."
+    "Full canonical Sales/Operations request lifecycle and sender P1–4 editing remain incomplete.",
+    "Coordinated CI and authenticated staging/realtime acceptance pending."
   ],
   "validationEvidence": {
     "status": "candidate-ci-staging-pending",
     "authenticatedStaging": "pending",
+    "webPullRequest": 1704,
+    "pricingPullRequest": 493,
+    "operationsPullRequest": 258,
+    "systemPullRequest": 1464,
     "observedManifestComponents": 21,
-    "webPullRequest": 1705,
-    "operationsPullRequest": 259,
-    "crmPullRequest": 222,
-    "systemPullRequest": 1465,
-    "changelogGateCorrection": "Corrected release headings after initial CI rejection; reruns pending."
+    "webCiCorrection": "Updated exact heading assertions; revalidation pending.",
+    "reconciliation": "Preserved HBL 7.8.8 develop baseline and reconciled commercial candidate at 7.8.9."
   },
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
-    "DholeOperationsService",
-    "DholeCRMService"
+    "DholePricingService",
+    "DholeOperationsService"
   ],
   "changes": [
-    "Persist per-container package counts and cargo descriptions for FCL, retain unallocated legacy reference.",
-    "Use grouped thousands and decimal commas in HBL; project authorized international freight sale subtotals from the linked QUO.",
-    "Return complete geographic address fields from the selected CRM accounts without changing ACLs."
+    "Project requested operational changes using shared Sales handoff and exact accepted snapshot.",
+    "Share the wizard preparation layout and avoid presenting old equipment, measurements and addresses as requested values.",
+    "Preserve historical inland-service locations and verify unchanged EXW pickup."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -597,7 +597,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261215-HBL-CARGO-788",
+  "businessReleaseId": "DH-20261215-COMMERCIAL-HANDOFF-DATA-789",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1024,7 +1024,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Historical operational comparison recovery on 7.8.6 baseline",
+  "releaseSummary": "Shared commercial modification handoff and accurate requested data projection",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1416,20 +1416,20 @@
   },
   "versionChanges": {
     "DholeSystem": {
-      "from": "7.8.7",
-      "to": "7.8.8"
+      "from": "7.8.8",
+      "to": "7.8.9"
     },
     "DholeWeb": {
-      "from": "7.8.7",
-      "to": "7.8.8"
+      "from": "7.8.8",
+      "to": "7.8.9"
+    },
+    "DholePricingService": {
+      "from": "4.1.8",
+      "to": "4.1.9"
     },
     "DholeOperationsService": {
-      "from": "1.10.3",
-      "to": "1.10.4"
-    },
-    "DholeCRMService": {
-      "from": "2.3.5",
-      "to": "2.3.6"
+      "from": "1.10.4",
+      "to": "1.10.5"
     }
   },
   "pricingP7EditRelease": {
