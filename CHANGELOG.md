@@ -1,3 +1,9 @@
+## [7.8.4] - 2026-12-15
+
+- Candidato parcial coordinado: recuperación de comparativos históricos de Operations y EXW con dirección persistida verificada.
+- DholeWeb 7.8.4, DholePricingService 4.1.8, DholeOperationsService 1.10.2. Verificadas las versiones base de los 21 componentes.
+- Pendiente unificación completa del ciclo de solicitud, captura operativa P1–4, CI y staging. No integrar parcialmente.
+
 ## [7.8.3] - 2026-12-15
 
 - PATCH: coordinate reviewed air quotation save fallback for unchanged routes and services; preserve commercial lines and normal PUT validation. Record all 21 component baselines; CI and authenticated staging pending.
