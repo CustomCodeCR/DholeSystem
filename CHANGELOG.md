@@ -1,3 +1,7 @@
+## [7.8.8] - 2026-12-15
+
+- Shared modification preparation panel, accurate requested-data projection and historical inland-service pickup evidence. Web 7.8.8, Pricing 4.1.9, Operations 1.10.4. Full lifecycle parity and authenticated staging pending.
+
 ## [7.8.7] - 2026-12-15
 
 - Coordinate historical Operations request recovery on the 7.8.6 baseline. Web 7.8.7, Pricing 4.1.8, Operations 1.10.3. Preserve existing FCA and HBL changes. CI/staging pending; full workflow parity not completed.
