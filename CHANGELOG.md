@@ -1,6 +1,10 @@
+## [7.8.9] - 2026-12-15
+
+- Coordinate the commercial handoff data and shared Sales preview candidate after HBL 7.8.8; Web 7.8.9, Pricing 4.1.9 and Operations 1.10.5. Preserve HBL changes and prior release history. Full Operations capture/API parity and staging acceptance remain pending.
+
 ## [7.8.8] - 2026-12-15
 
-- Shared modification preparation panel, accurate requested-data projection and historical inland-service pickup evidence. Web 7.8.8, Pricing 4.1.9, Operations 1.10.4. Full lifecycle parity and authenticated staging pending.
+- Coordinated candidate for FCL per-container cargo, HBL number formatting, CRM geographic address and authorized QUO freight projection. Web 7.8.8, Operations 1.10.4, CRM 2.3.6; Pricing remains 4.1.8. CI and staging pending.
 
 ## [7.8.7] - 2026-12-15
 
