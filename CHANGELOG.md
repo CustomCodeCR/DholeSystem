@@ -1,3 +1,7 @@
+## [7.6.1] - 2026-12-15
+
+- Coordinate Operations 1.8.1 PostgreSQL service proposal constraint hotfix and Web 7.6.1 version alignment. Verify all 21 component versions; real PostgreSQL regression and staging acceptance required.
+
 ## [7.6.0] - 2026-12-15
 
 - Coordinate Operations QUO catalog service proposals, consolidated Pricing review and accepted revision reconciliation. Preserve 7.5.13 and verify 21 develop component versions. CI, staging, and retry incident confirmation pending.
