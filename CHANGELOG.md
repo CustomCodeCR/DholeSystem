@@ -1,3 +1,7 @@
+## [7.8.14] - 2026-12-15
+
+- Coordinate automatic navigation from legacy Operations EXW entry to the exact existing commercial review and shared wizard. Verified all 21 develop component versions. CI and authenticated staging acceptance pending.
+
 ## [7.8.13] - 2026-12-15
 
 - Coordinated candidate for authorized current Operations comparison and recovery of the existing legacy review through the shared Pricing API. Verified all 21 develop component versions; retain HBL 7.8.12. CI and authenticated staging acceptance pending.
