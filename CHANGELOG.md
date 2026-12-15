@@ -1,6 +1,6 @@
 ## [7.8.1] - 2026-12-15
 
-- Coordinated candidate: Pricing 4.1.7 and Operations 1.10.1 route operational changes and cost-only submissions through the existing seller modification API, preserving case authorization, accepted-option binding, fingerprint and outbox; Web 7.8.1 uses shared navigation and blocks unresolved data. Single-line LCL/LTL dimensions, derived physical volume and one existing delivery address are now supported in the candidate. Full operational form parity and authenticated staging remain pending. Do not merge independently.
+- Coordinated candidate: Pricing 4.1.7 and Operations 1.10.1 route operational changes and cost-only submissions through the existing seller modification API, preserving case authorization, accepted-option binding, fingerprint and outbox; Web 7.8.1 uses shared navigation and blocks unresolved data. Single-line LCL/LTL dimensions, derived physical volume and one existing delivery address are now supported in the candidate. Correct the cargo adapter's build-time runtime binding after raw Vue TypeScript validation failed. Full operational form parity and authenticated staging remain pending. Do not merge independently.
 
 ## [7.8.0] - 2026-12-15
 
