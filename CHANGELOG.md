@@ -1,3 +1,7 @@
+## [7.5.9] - 2026-12-14
+
+- Reconcile partial Operations origin parity and checklist-driven form ordering onto current develop 7.5.8. Preserve integrated EXW recovery routing and all 21 verified develop component versions. Full cross-stage field and action parity, CI and staging pending; production not authorized.
+
 ## [7.5.8] - 2026-12-14
 
 - Coordinate Pricing 4.1.3 and Web 7.5.8: explicit EXW recovery Redis route, existing DH commercial preview during recovery, bounded retries. Verified 21 develop component versions; Operations 1.7.7 remains unchanged. CI and authenticated staging acceptance required; no production deployment authorized.
