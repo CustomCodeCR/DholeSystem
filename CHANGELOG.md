@@ -1,3 +1,7 @@
+## [7.7.5] - 2026-12-15
+
+- Coordinate the Pricing quotation edit save patch. Preserve a successfully verified identical context if optional historical recovery fails; require new validation when the context changes. All 21 develop component versions checked. Candidate CI and authenticated staging pending.
+
 ## [7.7.4] - 2026-12-15
 
 - Pricing 4.1.6: isolate hosted pull-request Docker/EF validation from staging and production deployment workflows; eliminate PR artifact exports. Staging Node.js 24 actions; retain exact-image, lease, health and Reports safeguards. Web 7.7.4 metadata alignment only. All 21 develop component versions read; CI and staging pending. Production not authorized.
