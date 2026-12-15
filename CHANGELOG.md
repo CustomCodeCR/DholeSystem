@@ -1,4 +1,4 @@
-# 7.8.4 — 2026-12-15
+## [7.8.4] - 2026-12-15
 
 - Own HBL operational projection and document totals; coordinated Operations 1.10.2 and Web 7.8.4. Candidate staging only; official issuance unchanged.
 
