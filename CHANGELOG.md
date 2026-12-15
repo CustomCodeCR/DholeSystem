@@ -1,3 +1,7 @@
+## [7.8.12] - 2026-12-15
+
+- Complete FCL HBL package type capture and printing by physical container; Web 7.8.12 and Operations 1.10.8. All 21 develop versions verified. CI and staging acceptance pending; production not authorized.
+
 ## [7.8.11] - 2026-12-15
 
 - Coordinated candidate for Operations-to-Pricing historical QUO recovery. Verified versions of all 21 manifest components; preserve HBL 7.8.10. CI and authenticated staging acceptance pending.
