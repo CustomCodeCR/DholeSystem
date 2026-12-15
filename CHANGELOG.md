@@ -1,6 +1,10 @@
 ## [7.9.0] - 2026-12-15
 
-- Add optional EXW and THC/D amounts plus verified PTY–CRC international land freight to HBL. Pricing 4.2.0, Operations 1.11.0 and Web 7.9.0. All 21 develop versions verified. CI/staging pending; production not authorized.
+- Add optional EXW and THC/D amounts plus verified PTY–CRC international land freight to HBL. Preserve concurrent 7.8.14 auto-continue workflow. All 21 develop versions verified; CI and staging pending.
+
+## [7.8.14] - 2026-12-15
+
+- Coordinate automatic navigation from legacy Operations EXW entry to the exact existing commercial review and shared wizard. Verified all 21 develop component versions. CI and authenticated staging acceptance pending.
 
 ## [7.8.13] - 2026-12-15
 
