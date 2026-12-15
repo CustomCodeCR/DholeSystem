@@ -1,3 +1,7 @@
+## [7.5.13] - 2026-12-15
+
+- PATCH: coordinated destination stage header correction in DholeWeb. All 21 develop component versions checked; only DholeWeb and DholeSystem increment. CI and staging acceptance pending.
+
 ## [7.5.12] - 2026-12-15
 
 - Reconcile shared Destination workspace with integrated 7.5.11 quote handoff; verify all 21 develop versions. Coordinated CI and authenticated staging acceptance pending.
