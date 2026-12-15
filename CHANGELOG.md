@@ -1,3 +1,7 @@
+## [7.9.0] - 2026-12-15
+
+- Add optional EXW and THC/D amounts plus verified PTY–CRC international land freight to HBL. Pricing 4.2.0, Operations 1.11.0 and Web 7.9.0. All 21 develop versions verified. CI/staging pending; production not authorized.
+
 ## [7.8.13] - 2026-12-15
 
 - Coordinated candidate for authorized current Operations comparison and recovery of the existing legacy review through the shared Pricing API. Verified all 21 develop component versions; retain HBL 7.8.12. CI and authenticated staging acceptance pending.
