@@ -1,3 +1,7 @@
+## [7.8.9] - 2026-12-15
+
+- Coordinate HBL authoritative QUO freight recovery: Operations 1.10.5 and Pricing 4.1.9, with historical currency normalization and case-specific document authorization. CI and staging validation pending; production not authorized.
+
 ## [7.8.8] - 2026-12-15
 
 - Coordinated candidate for FCL per-container cargo, HBL number formatting, CRM geographic address and authorized QUO freight projection. Web 7.8.8, Operations 1.10.4, CRM 2.3.6; Pricing remains 4.1.8. CI and staging pending.
