@@ -1,3 +1,7 @@
+## [7.7.6] - 2026-12-15
+
+- Partial candidate: Web shares Pricing screen 5–8 navigation restrictions with Operations modification requests. Canonical request API, Operations form and cost handoff are not implemented in this candidate; no merge or deployment authorized until the complete release passes CI and staging.
+
 ## [7.7.5] - 2026-12-15
 
 - Coordinate the Pricing quotation edit save patch. Preserve a successfully verified identical context if optional historical recovery fails; require new validation when the context changes. All 21 develop component versions checked. Candidate CI and authenticated staging pending.
