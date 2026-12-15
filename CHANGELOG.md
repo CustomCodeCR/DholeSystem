@@ -1,3 +1,7 @@
+## [7.8.10] - 2026-12-15
+
+- Coordinate HBL freight recovery with Operations 1.10.6, Pricing 4.1.10 and Web 7.8.10; preserve concurrent 7.8.9 commercial changes. All 21 develop versions checked; CI and authenticated staging pending.
+
 ## [7.8.9] - 2026-12-15
 
 - Coordinate the commercial handoff data and shared Sales preview candidate after HBL 7.8.8; Web 7.8.9, Pricing 4.1.9 and Operations 1.10.5. Preserve HBL changes and prior release history. Full Operations capture/API parity and staging acceptance remain pending.
