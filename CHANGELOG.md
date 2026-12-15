@@ -1,3 +1,7 @@
+## [7.5.7] - 2026-12-14
+
+- Coordinate unified Sales/Operations commercial review, verified historical EXW recovery through outbox/inbox, and shared pricing wizard. Final CI and staging pending; production not authorized.
+
 ## [7.5.6] - 2026-12-14
 
 - Coordinate Web/System 7.5.6 and Operations 1.7.6; preserve prior 7.5.5 Pricing review release. Restore destination controls and targeted customs field parity, with canonical cross-tab/service ownership contract. CI and authenticated staging pending; no production authorization.
