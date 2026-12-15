@@ -1,3 +1,7 @@
+## [7.8.1] - 2026-12-15
+
+- Partial candidate: rebase shared Sales/Operations Pricing navigation restriction onto 7.8.0, retaining HBL changes. Canonical request API and Operations form/cost integration are not implemented in this candidate. CI and staging pending; do not merge independently.
+
 ## [7.8.0] - 2026-12-15
 
 - Coordinate the own maritime HBL draft release with protected save and original-layout Word/PDF generation, based on develop 7.7.5. All 21 component versions verified. Official issuance and multimodal selection are outside this draft release. CI and authenticated staging acceptance pending.
