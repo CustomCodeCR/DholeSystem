@@ -94,7 +94,7 @@
       "versionVerified": true,
       "candidateBranch": "fix/unified-commercial-modification-operations-781",
       "developCandidateBranch": "fix/unified-commercial-modification-operations-781",
-      "candidateSha": "97b8b199c8bea96258b7acf3d1451a45b995089d",
+      "candidateSha": "2a78a01802058323b97d98a7fb32fb6ded5a89c5",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1693,
-      "developCandidateSha": "97b8b199c8bea96258b7acf3d1451a45b995089d"
+      "developCandidateSha": "2a78a01802058323b97d98a7fb32fb6ded5a89c5"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -406,7 +406,7 @@
       "versionVerified": true,
       "candidateBranch": "fix/unified-commercial-modification-operations-781",
       "developCandidateBranch": "fix/unified-commercial-modification-operations-781",
-      "candidateSha": "22840f5757976ee2b9f741f7d24633685b883c76",
+      "candidateSha": "ffd0433c71305e29aa64a3b8399e78b1dc66cba1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 253,
-      "developCandidateSha": "22840f5757976ee2b9f741f7d24633685b883c76"
+      "developCandidateSha": "ffd0433c71305e29aa64a3b8399e78b1dc66cba1"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,8 +522,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Full operational editable form parity: modality, equipment, dimension, volume and delivery data still require structured handoff and regression coverage",
-    "Coordinated CI, authenticated staging and end-to-end realtime reconciliation not yet verified"
+    "Full operational wizard parity remains incomplete: modality, equipment, multi-line cargo, multiple pickup/delivery stops, service removal and explicit operational editing of every requested field are not yet implemented",
+    "CI of new Web and Operations heads and authenticated end-to-end staging/realtime acceptance pending"
   ],
   "validationEvidence": {
     "status": "candidate-ci-staging-pending",
@@ -547,7 +547,8 @@
   "changes": [
     "Shared Pricing seller modification POST accepts case-authorized Operations commands, including cost-only requests and amendments",
     "Operations verifies exact accepted option and preserves transactional outbox, fingerprint and requester authorization",
-    "Web sends both Operations request variants through the shared endpoint and retains the Pricing 5–8 navigation boundary; unresolved evidence stops save"
+    "Web sends both Operations request variants through the shared endpoint and retains the Pricing 5–8 navigation boundary; unresolved evidence stops save",
+    "Compare explicit single-line LCL/LTL dimensions and single existing delivery address; match historical values and validate calculated physical volume in the common wizard."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -1026,7 +1027,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Coordinated shared modification submission candidate; full editable operational form parity and staging still pending",
+  "releaseSummary": "Shared modification API and partial structured operational cargo/delivery handoff; full operational wizard parity remains incomplete",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -61949,7 +61950,7 @@
       },
       "DholeWeb": {
         "version": "7.8.1",
-        "sha": "97b8b199c8bea96258b7acf3d1451a45b995089d",
+        "sha": "2a78a01802058323b97d98a7fb32fb6ded5a89c5",
         "pr": 1693
       },
       "DholePricingService": {
@@ -61959,7 +61960,7 @@
       },
       "DholeOperationsService": {
         "version": "1.10.1",
-        "sha": "22840f5757976ee2b9f741f7d24633685b883c76",
+        "sha": "ffd0433c71305e29aa64a3b8399e78b1dc66cba1",
         "pr": 253
       }
     },
@@ -61967,8 +61968,8 @@
     "authenticatedStagingAcceptance": false,
     "productionDeploymentAuthorized": false,
     "blockers": [
-      "Full operational editable form parity: modality, equipment, dimension, volume and delivery data still require structured handoff and regression coverage",
-      "Coordinated CI, authenticated staging and end-to-end realtime reconciliation not yet verified"
+      "Full operational wizard parity remains incomplete: modality, equipment, multi-line cargo, multiple pickup/delivery stops, service removal and explicit operational editing of every requested field are not yet implemented",
+      "CI of new Web and Operations heads and authenticated end-to-end staging/realtime acceptance pending"
     ]
   }
 }
