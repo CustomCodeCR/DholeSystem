@@ -1,3 +1,7 @@
+## [7.7.2] - 2026-12-15
+
+- Operations 1.9.2: hosted Buildx public PDF renderer cache with weekly refresh; preserve exact image artifacts and renderer smoke checks. Web 7.7.2 metadata synchronization only. 21 develop versions verified. CI and staging timings pending.
+
 ## [7.7.1] - 2026-12-15
 
 - Coordinate cost-only Operations handoff to Pricing Screen 7 and mixed requests to Screen 5 (Web 7.7.1, Pricing 4.1.4, Operations 1.9.1). Verified 21 develop component versions. CI, authenticated staging, complete shared-view parity and historical EXW acceptance pending.
