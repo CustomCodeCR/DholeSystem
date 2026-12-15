@@ -1,3 +1,7 @@
+## [7.7.5] - 2026-12-15
+
+- Coordinate the isolated master backport of the verified quotation save patch from develop 7.7.5. All 21 master component versions verified; preserve existing production services. Staging and production CI pending.
+
 ## [3.43.1] - 2026-12-11 (candidate)
 
 - PATCH: coordinate DholeWeb 3.43.1 air quotation stackability/cargo edit regression fix. Preserve other component versions; validation and staging pending.
