@@ -1,3 +1,7 @@
+## [7.5.8] - 2026-12-14
+
+- Coordinate Pricing 4.1.3 and Web 7.5.8: explicit EXW recovery Redis route, existing DH commercial preview during recovery, bounded retries. Verified 21 develop component versions; Operations 1.7.7 remains unchanged. CI and authenticated staging acceptance required; no production deployment authorized.
+
 ## [7.5.7] - 2026-12-14
 
 - Coordinate unified Sales/Operations commercial review, verified historical EXW recovery through outbox/inbox, and shared pricing wizard. Final CI and staging pending; production not authorized.
