@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261215-PRICING-PICKUP-FINAL-SNAPSHOT-785",
+  "releaseId": "DH-20261215-OWN-HBL-FIELDS-786",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.8.5",
+  "ecosystemVersion": "7.8.6",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/pricing-pickup-final-snapshot-785"
+    "candidate": "fix/own-hbl-operational-fields-786"
   },
-  "candidateBranch": "fix/pricing-pickup-final-snapshot-785",
+  "candidateBranch": "fix/own-hbl-operational-fields-786",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.8.5",
-      "previousVersion": "7.8.4",
+      "version": "7.8.6",
+      "previousVersion": "7.8.5",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-pickup-final-snapshot-785",
-      "developCandidateBranch": "fix/pricing-pickup-final-snapshot-785",
+      "candidateBranch": "fix/own-hbl-operational-fields-786",
+      "developCandidateBranch": "fix/own-hbl-operational-fields-786",
       "candidateSha": null,
       "developMergeSha": null,
-      "masterCandidateBranch": "fix/pricing-pickup-final-snapshot-785-master",
+      "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.8.4",
+      "observedDevelopVersion": "7.8.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.8.4",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.8.5",
-      "previousVersion": "7.8.4",
+      "version": "7.8.6",
+      "previousVersion": "7.8.5",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-pickup-final-snapshot-785",
-      "developCandidateBranch": "fix/pricing-pickup-final-snapshot-785",
-      "candidateSha": "52b82210ab59172fd22872de49d11c53e4e7a738",
+      "candidateBranch": "fix/own-hbl-operational-fields-786",
+      "developCandidateBranch": "fix/own-hbl-operational-fields-786",
+      "candidateSha": "33006275bbeb64340be913e05c2ec5035e14add9",
       "developMergeSha": null,
-      "masterCandidateBranch": "fix/pricing-pickup-final-snapshot-785-master",
+      "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.8.4",
+      "observedDevelopVersion": "7.8.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.8.4",
       "observedVersion": "3.50.0",
-      "masterCandidateSha": "93813e3116df1a7a20fb08f932a9332bc7a1d776",
-      "masterPullRequest": 1701,
-      "developPullRequest": 1700,
-      "developCandidateSha": "52b82210ab59172fd22872de49d11c53e4e7a738"
+      "masterCandidateSha": null,
+      "masterPullRequest": null,
+      "developPullRequest": 1702,
+      "developCandidateSha": "33006275bbeb64340be913e05c2ec5035e14add9"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,17 +400,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.10.1",
+      "version": "1.10.2",
       "previousVersion": "1.10.1",
-      "mergeState": "unchanged",
+      "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "fix/own-hbl-operational-fields-786",
+      "developCandidateBranch": "fix/own-hbl-operational-fields-786",
+      "candidateSha": "1cbeb806af0ad82c3e688bd1225ba5c2a9c9064e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "baseline-version-verified",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.10.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -418,8 +418,8 @@
       "observedVersion": "0.89.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 256,
+      "developCandidateSha": "1cbeb806af0ad82c3e688bd1225ba5c2a9c9064e"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,22 +522,27 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI, staging deployment and authenticated save/reopen of the affected quotation pending",
-    "Actual authenticated production data not accessible in this session"
+    "Coordinated CI and PDF/Word visual verification pending",
+    "Authenticated staging and realtime refresh validation pending",
+    "Official BL issuance and multimodal leg selection remain outside existing draft feature scope"
   ],
   "validationEvidence": {
     "status": "candidate-ci-staging-pending",
     "authenticatedStaging": "pending",
-    "webDevelopPullRequest": 1700,
-    "webMasterPullRequest": 1701
+    "webPullRequest": 1702,
+    "operationsPullRequest": 256,
+    "verifiedDevelopComponents": 21
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeOperationsService"
   ],
   "changes": [
-    "FCA without contracted pickup uses actual outbound detail IDs at the final omission guard; no dependency on legacy EXW metadata.",
-    "Expose excluded historical pickup and restore via existing DhButton. Preserve independently contracted pickup and other historical charge safeguards."
+    "HBL: case IDTRA, active GCF, PO/invoice, POL/POE/POD, fixed agencies and CY-SD",
+    "Incoterm determines destination Collect or origin Prepaid",
+    "Individual equipment rows and global totals in Word/PDF and DH workspace",
+    "Fix test assembly access without exposing projection"
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -589,7 +594,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261215-PRICING-PICKUP-FINAL-SNAPSHOT-785",
+  "businessReleaseId": "DH-20261215-OWN-HBL-FIELDS-786",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -62158,6 +62163,59 @@
     "blockers": [
       "CI, staging deployment and authenticated save/reopen of the affected quotation pending",
       "Actual authenticated production data not accessible in this session"
+    ]
+  },
+  "operationsOwnHblFields786": {
+    "releaseId": "DH-20261215-OWN-HBL-FIELDS-786",
+    "baseline": "7.8.5",
+    "verifiedComponentCount": 21,
+    "observedDevelopVersions": {
+      "DholeSystem": "7.8.5",
+      "DholeApiGateway": "2.14.52",
+      "DholeAuthService": "3.51.0",
+      "DholeWeb": "7.8.5",
+      "DholeConfigService": "2.1.5",
+      "DholeAuditLogsService": "2.1.3",
+      "DholeDataExtractionService": "5.0.3",
+      "DholePricingService": "4.1.7",
+      "DholeAIService": "5.0.3",
+      "DholeStorageService": "3.0.3",
+      "DholeReportsService": "5.0.5",
+      "DholeNotificationsService": "2.1.3",
+      "DholeContentService": "4.0.3",
+      "DholeAgentService": "2.4.4",
+      "DholeDynamicsConnectorService": "5.0.4",
+      "DholeCRMService": "2.3.5",
+      "DholeOperationsService": "1.10.1",
+      "DholeAnalyticsService": "1.1.2",
+      "GalagoWeb": "1.1.3",
+      "GalagoCourierService": "1.0.2",
+      "DholeIntegrationsService": "1.0.4"
+    },
+    "components": {
+      "DholeSystem": {
+        "version": "7.8.6",
+        "sha": null,
+        "pr": null
+      },
+      "DholeWeb": {
+        "version": "7.8.6",
+        "sha": "33006275bbeb64340be913e05c2ec5035e14add9",
+        "pr": 1702
+      },
+      "DholeOperationsService": {
+        "version": "1.10.2",
+        "sha": "1cbeb806af0ad82c3e688bd1225ba5c2a9c9064e",
+        "pr": 256
+      }
+    },
+    "validationStatus": "candidate-ci-staging-pending",
+    "authenticatedStagingAcceptance": false,
+    "productionDeploymentAuthorized": false,
+    "blockers": [
+      "Coordinated CI and PDF/Word visual verification pending",
+      "Authenticated staging and realtime refresh validation pending",
+      "Official BL issuance and multimodal leg selection remain outside existing draft feature scope"
     ]
   }
 }
