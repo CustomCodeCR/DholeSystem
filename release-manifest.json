@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261215-PRICING-FCA-PICKUP-SAVE-784",
+  "releaseId": "DH-20261215-PRICING-PICKUP-FINAL-SNAPSHOT-785",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.8.4",
+  "ecosystemVersion": "7.8.5",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/pricing-fca-pickup-save-784-master"
+    "candidate": "fix/pricing-pickup-final-snapshot-785-master"
   },
-  "candidateBranch": "fix/pricing-fca-pickup-save-784-master",
+  "candidateBranch": "fix/pricing-pickup-final-snapshot-785-master",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.8.4",
-      "previousVersion": "7.8.3",
+      "version": "7.8.5",
+      "previousVersion": "7.8.4",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-fca-pickup-save-784-master",
-      "developCandidateBranch": "fix/pricing-fca-pickup-save-784",
-      "masterCandidateBranch": "fix/pricing-fca-pickup-save-784-master",
+      "candidateBranch": "fix/pricing-pickup-final-snapshot-785-master",
+      "developCandidateBranch": "fix/pricing-pickup-final-snapshot-785",
+      "masterCandidateBranch": "fix/pricing-pickup-final-snapshot-785-master",
       "candidateSha": null,
       "developMergeSha": null,
       "masterMergeSha": null,
@@ -30,9 +30,9 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "stagingRunId": null,
-      "observedDevelopVersion": "7.8.3",
+      "observedDevelopVersion": "7.8.4",
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.8.3",
+      "observedMasterVersion": "7.8.4",
       "observedVersion": "3.40.8",
       "developPullRequest": null,
       "developCandidateSha": null
@@ -89,26 +89,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.8.4",
-      "previousVersion": "7.8.3",
+      "version": "7.8.5",
+      "previousVersion": "7.8.4",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/pricing-fca-pickup-save-784-master",
-      "developCandidateBranch": "fix/pricing-fca-pickup-save-784",
-      "masterCandidateBranch": "fix/pricing-fca-pickup-save-784-master",
-      "candidateSha": "4e8f6856bf1c256f353cf7adf2194d2962a8c702",
+      "candidateBranch": "fix/pricing-pickup-final-snapshot-785-master",
+      "developCandidateBranch": "fix/pricing-pickup-final-snapshot-785",
+      "masterCandidateBranch": "fix/pricing-pickup-final-snapshot-785-master",
+      "candidateSha": "93813e3116df1a7a20fb08f932a9332bc7a1d776",
       "developMergeSha": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "masterCandidateSha": "4e8f6856bf1c256f353cf7adf2194d2962a8c702",
-      "masterPullRequest": 1699,
+      "masterCandidateSha": "93813e3116df1a7a20fb08f932a9332bc7a1d776",
+      "masterPullRequest": 1701,
       "stagingRunId": null,
-      "observedDevelopVersion": "7.8.3",
+      "observedDevelopVersion": "7.8.4",
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.8.3",
+      "observedMasterVersion": "7.8.4",
       "observedVersion": "3.40.8",
-      "developPullRequest": 1698,
-      "developCandidateSha": "8e50b6572b9a7a0f766c5b87837996b61db8e886"
+      "developPullRequest": 1700,
+      "developCandidateSha": "52b82210ab59172fd22872de49d11c53e4e7a738"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -524,22 +524,22 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Web and System CI and staging deployment pending",
-    "Authenticated real quotation save/reopen and realtime acceptance not verified; production error was observed in the user screenshot"
+    "CI, staging deployment and authenticated save/reopen of the affected quotation pending",
+    "Actual authenticated production data not accessible in this session"
   ],
   "validationEvidence": {
     "status": "candidate-ci-staging-pending",
     "authenticatedStaging": "pending",
-    "webDevelopPullRequest": 1698,
-    "webMasterPullRequest": 1699
+    "webDevelopPullRequest": 1700,
+    "webMasterPullRequest": 1701
   },
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb"
   ],
   "changes": [
-    "Explicit EXW to FCA without separately contracted pickup records only excluded historical pickup IDs as removals. Preserve all included negotiated charges, other missing-ID checks and existing REST/realtime contracts.",
-    "FCA no longer requires stale EXW pickup conditions."
+    "FCA without contracted pickup uses actual outbound detail IDs at the final omission guard; no dependency on legacy EXW metadata.",
+    "Expose excluded historical pickup and restore via existing DhButton. Preserve independently contracted pickup and other historical charge safeguards."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -591,7 +591,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261215-PRICING-FCA-PICKUP-SAVE-784",
+  "businessReleaseId": "DH-20261215-PRICING-PICKUP-FINAL-SNAPSHOT-785",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1018,7 +1018,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "FCA edit save reconciles excluded historical EXW pickup only",
+  "releaseSummary": "Reconcile missing FCA pickup against immutable final payload; expose excluded pickup to restore",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1031,7 +1031,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "User requested master promotion; keep deployment authorization fail-closed in candidate metadata; no production merge before CI and staging.",
+  "productionDeploymentAuthorization": "Requested production promotion; gate CI and staging before merge.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -1410,12 +1410,12 @@
   },
   "versionChanges": {
     "DholeSystem": {
-      "from": "7.8.3",
-      "to": "7.8.4"
+      "from": "7.8.4",
+      "to": "7.8.5"
     },
     "DholeWeb": {
-      "from": "7.8.3",
-      "to": "7.8.4"
+      "from": "7.8.4",
+      "to": "7.8.5"
     }
   },
   "pricingP7EditRelease": {
@@ -10793,7 +10793,7 @@
     "databaseMigration": false,
     "liveQuoteReconciled": false
   },
-  "previousReleaseId": "DH-20261215-PRICING-AIR-REVIEWED-SAVE-783",
+  "previousReleaseId": "DH-20261215-PRICING-FCA-PICKUP-SAVE-784",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "pricingMixedFclRequestSummaryRelease": {
     "releaseId": "DH-20261204-PRICING-MIXED-FCL-1921",
@@ -15684,7 +15684,7 @@
     "masterIntegrationRequested": true
   },
   "releaseComponentsByBase": {
-    "93cf8c50d1d551dd3ad6df741f3f6824f97212ba": [
+    "f102e3730ba8bfd2cb95e257cc15eba725ed2d96": [
       "DholeSystem",
       "DholeWeb"
     ]
@@ -15809,6 +15809,66 @@
     "blockers": [
       "Web and System CI and staging deployment pending",
       "Authenticated real quotation save/reopen and realtime acceptance not verified; production error was observed in the user screenshot"
+    ]
+  },
+  "pricingPickupFinalSnapshot785": {
+    "releaseId": "DH-20261215-PRICING-PICKUP-FINAL-SNAPSHOT-785",
+    "baselineComponentCount": 21,
+    "observedDevelopVersions": {
+      "DholeSystem": "7.8.4",
+      "DholeApiGateway": "2.14.52",
+      "DholeAuthService": "3.51.0",
+      "DholeWeb": "7.8.4",
+      "DholeConfigService": "2.1.5",
+      "DholeAuditLogsService": "2.1.3",
+      "DholeDataExtractionService": "5.0.3",
+      "DholePricingService": "4.1.7",
+      "DholeAIService": "5.0.3",
+      "DholeStorageService": "3.0.3",
+      "DholeReportsService": "5.0.5",
+      "DholeNotificationsService": "2.1.3",
+      "DholeContentService": "4.0.3",
+      "DholeAgentService": "2.4.4",
+      "DholeDynamicsConnectorService": "5.0.4",
+      "DholeCRMService": "2.3.5",
+      "DholeOperationsService": "1.10.1",
+      "DholeAnalyticsService": "1.1.2",
+      "GalagoWeb": "1.1.3",
+      "GalagoCourierService": "1.0.2",
+      "DholeIntegrationsService": "1.0.4"
+    },
+    "observedMasterVersions": {
+      "DholeSystem": "7.8.4",
+      "DholeApiGateway": "1.17.0",
+      "DholeAuthService": "2.3.0",
+      "DholeWeb": "7.8.4",
+      "DholeConfigService": "1.15.0",
+      "DholeAuditLogsService": "1.6.4",
+      "DholeDataExtractionService": "1.9.4",
+      "DholePricingService": "1.40.1",
+      "DholeAIService": "1.9.4",
+      "DholeStorageService": "1.7.4",
+      "DholeReportsService": "1.8.6",
+      "DholeNotificationsService": "1.12.0",
+      "DholeContentService": "3.0.0",
+      "DholeAgentService": "1.6.3",
+      "DholeDynamicsConnectorService": "1.5.3",
+      "DholeCRMService": "1.49.1",
+      "DholeOperationsService": "0.49.3",
+      "GalagoWeb": "0.10.1",
+      "GalagoCourierService": "0.9.4",
+      "DholeAnalyticsService": "0.10.3",
+      "DholeIntegrationsService": "0.4.0"
+    },
+    "webCandidateSha": "52b82210ab59172fd22872de49d11c53e4e7a738",
+    "webMasterCandidateSha": "93813e3116df1a7a20fb08f932a9332bc7a1d776",
+    "webDevelopPullRequest": 1700,
+    "webMasterPullRequest": 1701,
+    "validationStatus": "candidate-ci-staging-pending",
+    "authenticatedStagingAcceptance": false,
+    "blockers": [
+      "CI, staging deployment and authenticated save/reopen of the affected quotation pending",
+      "Actual authenticated production data not accessible in this session"
     ]
   }
 }

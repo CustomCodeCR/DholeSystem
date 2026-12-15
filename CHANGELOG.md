@@ -1,3 +1,7 @@
+## [7.8.5] - 2026-12-15
+
+- PATCH: coordinate FCA pickup final snapshot reconciliation and historical charge restore action. No other component changes; CI and staging pending.
+
 ## [7.8.4] - 2026-12-15
 
 - PATCH: coordinate isolated FCA pickup save reconciliation; verify all 21 component version baselines in develop and master. Preserve realtime and existing API contracts. CI and authenticated staging pending.
