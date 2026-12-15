@@ -1,3 +1,7 @@
+## [7.5.11] - 2026-12-15
+
+- Coordinate the shared Destination workspace, document registry and Origin-style edit/closure controls. Verified all 21 develop versions. CI, authenticated staging and visual acceptance pending.
+
 ## [7.5.10] - 2026-12-15
 
 - Reconcile the Operations checklist ordering candidate onto integrated 7.5.9, preserving the direct quote wizard. All 21 develop component versions verified. Web regression correction published; full cross-stage parity, coordinated CI and authenticated staging acceptance pending.
