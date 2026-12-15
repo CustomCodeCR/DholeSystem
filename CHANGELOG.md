@@ -1,3 +1,7 @@
+## [7.5.11] - 2026-12-15
+
+- Coordinate the rebased structured Operations QUO handoff: Web 7.5.11 and Operations 1.7.8. Preserve the already integrated 7.5.10 checklist release and its component versions. Remaining functional coverage and CI/staging acceptance pending.
+
 ## [7.5.10] - 2026-12-15
 
 - Reconcile the Operations checklist ordering candidate onto integrated 7.5.9, preserving the direct quote wizard. All 21 develop component versions verified. Web regression correction published; full cross-stage parity, coordinated CI and authenticated staging acceptance pending.
