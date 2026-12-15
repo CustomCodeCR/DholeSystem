@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261215-OPERATIONS-DESTINATION-STAGE-HEADER-7513",
+  "releaseId": "DH-20261215-OPERATIONS-QUO-SERVICE-PROPOSALS-760",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.5.13",
+  "ecosystemVersion": "7.6.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/destination-stage-header-7513"
+    "candidate": "feature/operations-quo-service-proposals-760"
   },
-  "candidateBranch": "fix/destination-stage-header-7513",
+  "candidateBranch": "feature/operations-quo-service-proposals-760",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.5.13",
-      "previousVersion": "7.5.12",
+      "version": "7.6.0",
+      "previousVersion": "7.5.13",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/destination-stage-header-7513",
-      "developCandidateBranch": "fix/destination-stage-header-7513",
+      "candidateBranch": "feature/operations-quo-service-proposals-760",
+      "developCandidateBranch": "feature/operations-quo-service-proposals-760",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.5.12",
+      "observedDevelopVersion": "7.5.13",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.43.1",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.5.13",
-      "previousVersion": "7.5.12",
+      "version": "7.6.0",
+      "previousVersion": "7.5.13",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/destination-stage-header-7513",
-      "developCandidateBranch": "fix/destination-stage-header-7513",
-      "candidateSha": "4747fd6307b9d068b20fe034279127e159fdf835",
+      "candidateBranch": "feature/operations-quo-service-proposals-760",
+      "developCandidateBranch": "feature/operations-quo-service-proposals-760",
+      "candidateSha": "2f4e6cbab95da5c65f4b9dfbb60a91d0b6dcf8af",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.5.12",
+      "observedDevelopVersion": "7.5.13",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "3.50.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "4747fd6307b9d068b20fe034279127e159fdf835"
+      "developPullRequest": 1680,
+      "developCandidateSha": "2f4e6cbab95da5c65f4b9dfbb60a91d0b6dcf8af"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,13 +400,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.7.8",
-      "previousVersion": "1.7.7",
+      "version": "1.8.0",
+      "previousVersion": "1.7.8",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-quote-handoff-7511",
-      "developCandidateBranch": "fix/operations-quote-handoff-7511",
-      "candidateSha": "5d6c1eb42427a2ed78759497da8c50e710530aa7",
+      "candidateBranch": "feature/operations-quo-service-proposals-760",
+      "developCandidateBranch": "feature/operations-quo-service-proposals-760",
+      "candidateSha": "1e1cb71fef5e642e6b7f8d0932eb0a5593e7d033",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -418,8 +418,8 @@
       "observedVersion": "0.89.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 243,
-      "developCandidateSha": "5d6c1eb42427a2ed78759497da8c50e710530aa7"
+      "developPullRequest": 244,
+      "developCandidateSha": "1e1cb71fef5e642e6b7f8d0932eb0a5593e7d033"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,7 +522,10 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated visual acceptance for Destination profiles and Origin/Transit regression pending"
+    "Coordinated CI, typecheck, .NET and integration tests pending",
+    "Authenticated staging: create service, revise Pricing, reconcile accepted quote, test retry and two-session realtime",
+    "Original HTTP 500 and realtime ticket HTTP 400 require staging logs; root cause not confirmed",
+    "Ambiguous multi-IDTRA allocations are not supported by the new proposal command"
   ],
   "validationEvidence": {
     "status": "candidate-ci-staging-pending",
@@ -539,12 +542,14 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeOperationsService"
   ],
   "changes": [
-    "Reconcile shared destination workspace on integrated quote handoff 7.5.11",
-    "Preserve shared grid, inherited cargo/road/itinerary references, in-place protected document registry and single editing/closure flow",
-    "Update preview structure regression while preserving access guards"
+    "Catalog service proposals in Operations QUO",
+    "Consolidated Pricing handoff and exact accepted revision reconciliation",
+    "Stable correlation-ID lookup for retry",
+    "Preserve concurrent 7.5.13 destination-stage headers"
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -596,7 +601,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261215-OPERATIONS-DESTINATION-WORKSPACE-7512",
+  "businessReleaseId": "DH-20261215-OPERATIONS-QUO-SERVICE-PROPOSALS-760",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -61450,5 +61455,59 @@
     "validationStatus": "candidate-ci-staging-pending",
     "authenticatedStagingAcceptance": false,
     "productionDeploymentAuthorized": false
+  },
+  "operationsQuoServiceProposals760": {
+    "releaseId": "DH-20261215-OPERATIONS-QUO-SERVICE-PROPOSALS-760",
+    "baseline": "7.5.13",
+    "verifiedComponentCount": 21,
+    "observedDevelopVersions": {
+      "DholeSystem": "7.5.13",
+      "DholeApiGateway": "2.14.52",
+      "DholeAuthService": "3.51.0",
+      "DholeWeb": "7.5.13",
+      "DholeConfigService": "2.1.5",
+      "DholeAuditLogsService": "2.1.3",
+      "DholeDataExtractionService": "5.0.3",
+      "DholePricingService": "4.1.3",
+      "DholeAIService": "5.0.3",
+      "DholeStorageService": "3.0.3",
+      "DholeReportsService": "5.0.5",
+      "DholeNotificationsService": "2.1.3",
+      "DholeContentService": "4.0.3",
+      "DholeAgentService": "2.4.4",
+      "DholeDynamicsConnectorService": "5.0.4",
+      "DholeCRMService": "2.3.5",
+      "DholeOperationsService": "1.7.8",
+      "DholeAnalyticsService": "1.1.2",
+      "GalagoWeb": "1.1.3",
+      "GalagoCourierService": "1.0.2",
+      "DholeIntegrationsService": "1.0.4"
+    },
+    "components": {
+      "DholeSystem": {
+        "version": "7.6.0",
+        "sha": null,
+        "pr": null
+      },
+      "DholeWeb": {
+        "version": "7.6.0",
+        "sha": "2f4e6cbab95da5c65f4b9dfbb60a91d0b6dcf8af",
+        "pr": 1680
+      },
+      "DholeOperationsService": {
+        "version": "1.8.0",
+        "sha": "1e1cb71fef5e642e6b7f8d0932eb0a5593e7d033",
+        "pr": 244
+      }
+    },
+    "validationStatus": "candidate-ci-staging-pending",
+    "authenticatedStagingAcceptance": false,
+    "productionDeploymentAuthorized": false,
+    "blockers": [
+      "Coordinated CI, typecheck, .NET and integration tests pending",
+      "Authenticated staging: create service, revise Pricing, reconcile accepted quote, test retry and two-session realtime",
+      "Original HTTP 500 and realtime ticket HTTP 400 require staging logs; root cause not confirmed",
+      "Ambiguous multi-IDTRA allocations are not supported by the new proposal command"
+    ]
   }
 }

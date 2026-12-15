@@ -1,3 +1,7 @@
+## [7.6.0] - 2026-12-15
+
+- Coordinate Operations QUO catalog service proposals, consolidated Pricing review and accepted revision reconciliation. Preserve 7.5.13 and verify 21 develop component versions. CI, staging, and retry incident confirmation pending.
+
 ## [7.5.13] - 2026-12-15
 
 - PATCH: coordinated destination stage header correction in DholeWeb. All 21 develop component versions checked; only DholeWeb and DholeSystem increment. CI and staging acceptance pending.
