@@ -1,3 +1,7 @@
+## [7.8.13] - 2026-12-15
+
+- Coordinated candidate for authorized current Operations comparison and recovery of the existing legacy review through the shared Pricing API. Verified all 21 develop component versions; retain HBL 7.8.12. CI and authenticated staging acceptance pending.
+
 ## [7.8.12] - 2026-12-15
 
 - Complete FCL HBL package type capture and printing by physical container; Web 7.8.12 and Operations 1.10.8. All 21 develop versions verified. CI and staging acceptance pending; production not authorized.
