@@ -1,3 +1,7 @@
+## [7.7.0] - 2026-12-15
+
+- Coordinate QUO multiple service selection, atomic Operations batch registration and Web/System version alignment. Verified all 21 develop component versions. CI and staging acceptance pending.
+
 ## [7.6.1] - 2026-12-15
 
 - Coordinate Operations 1.8.1 PostgreSQL service proposal constraint hotfix and Web 7.6.1 version alignment. Verify all 21 component versions; real PostgreSQL regression and staging acceptance required.
