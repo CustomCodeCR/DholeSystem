@@ -1,3 +1,7 @@
+## [7.7.1] - 2026-12-15
+
+- Coordinate cost-only Operations handoff to Pricing Screen 7 and mixed requests to Screen 5 (Web 7.7.1, Pricing 4.1.4, Operations 1.9.1). Verified 21 develop component versions. CI, authenticated staging, complete shared-view parity and historical EXW acceptance pending.
+
 ## [7.7.0] - 2026-12-15
 
 - Coordinate QUO multiple service selection, atomic Operations batch registration and Web/System version alignment. Verified all 21 develop component versions. CI and staging acceptance pending.
