@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261214-OPERATIONS-DIRECT-QUOTE-WIZARD-759",
+  "releaseId": "DH-20261215-OPERATIONS-MIXED-HANDOFF-7510",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.5.9",
+  "ecosystemVersion": "7.5.10",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-direct-quote-wizard-759"
+    "candidate": "fix/operations-mixed-handoff-7510"
   },
-  "candidateBranch": "fix/operations-direct-quote-wizard-759",
+  "candidateBranch": "fix/operations-mixed-handoff-7510",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.5.9",
-      "previousVersion": "7.5.8",
+      "version": "7.5.10",
+      "previousVersion": "7.5.9",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-direct-quote-wizard-759",
-      "developCandidateBranch": "fix/operations-direct-quote-wizard-759",
+      "candidateBranch": "fix/operations-mixed-handoff-7510",
+      "developCandidateBranch": "fix/operations-mixed-handoff-7510",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.5.8",
+      "observedDevelopVersion": "7.5.9",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.43.1",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.5.9",
-      "previousVersion": "7.5.8",
+      "version": "7.5.10",
+      "previousVersion": "7.5.9",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-direct-quote-wizard-759",
-      "developCandidateBranch": "fix/operations-direct-quote-wizard-759",
-      "candidateSha": "c91abdc7733352dd93dbf2361d29fa47abab488c",
+      "candidateBranch": "fix/operations-mixed-handoff-7510",
+      "developCandidateBranch": "fix/operations-mixed-handoff-7510",
+      "candidateSha": "db15682aabb914bcb83464cdd65763755e60ed2d",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.5.8",
+      "observedDevelopVersion": "7.5.9",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": "3.50.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1673,
-      "developCandidateSha": "c91abdc7733352dd93dbf2361d29fa47abab488c"
+      "developPullRequest": 1674,
+      "developCandidateSha": "db15682aabb914bcb83464cdd65763755e60ed2d"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -522,7 +522,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Final coordinated CI and authenticated staging acceptance pending; historical EXW evidence recovery must be verified before saving the reported revision"
+    "Partial implementation: structured P1–4 handoff, new catalog-linked charges, cost confirmation state, and verified historical EXW recovery remain incomplete.",
+    "CI, type check, build, end-to-end and authenticated staging acceptance pending. Do not merge."
   ],
   "validationEvidence": {
     "status": "partial-candidate-ci-staging-pending",
@@ -530,7 +531,7 @@
     "scopeCountProposal": 911,
     "unverifiedProposalRoutes": null,
     "authenticatedStaging": "pending",
-    "webSystemVersionGate": "pending reconciled candidates",
+    "webSystemVersionGate": "pending",
     "previousScopeCountCandidate": 45,
     "previousUnverifiedProposalRoutes": 294,
     "scopeCountStatus": "original-proposal-recovered-route-reconciliation-pending",
@@ -542,9 +543,8 @@
     "DholeWeb"
   ],
   "changes": [
-    "Open the existing Sales/Pricing wizard directly for reserved linked Operations EXW requests",
-    "Expose Editar QUO and retain the same keyed draft through verified realtime recovery",
-    "Keep commercial revision persistence protected by canonical evidence and the existing lease"
+    "Hydrate independently verified existing costs and EXW/weight proposals without discarding valid changes when unrelated charges remain pending.",
+    "Preserve existing wizard, sales amounts and evidence/lease guards."
   ],
   "stagingValidation": {
     "status": "not-run"

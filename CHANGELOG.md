@@ -1,3 +1,7 @@
+## [7.5.10] - 2026-12-15
+
+- Coordinate partial Web candidate #1674 for independent verified Operations modification hydration. Checked all 21 develop component versions; other services unchanged. Full structured handoff, additional charge hydration, legacy recovery, CI and staging remain pending. Do not merge; production not authorized.
+
 ## [7.5.9] - 2026-12-14
 
 - Coordinate Web 7.5.9: open the existing quote wizard for reserved linked Operations EXW requests, retain local drafts during evidence recovery and keep commercial saving protected. Verified all 21 develop component versions. CI and authenticated staging required; no production authorization.
