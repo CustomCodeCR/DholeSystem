@@ -1,3 +1,7 @@
+## [7.5.8] - 2026-12-14
+
+- Record a partial Web/System candidate for Origin-style shared read-only route/equipment facts, future checklist reference rules, and Transit ordering. Verified the 21 existing develop version files against the 7.5.7 manifest. Full cross-stage editing, documentation, field previews, CI and staging are pending; do not merge. Production not authorized.
+
 ## [7.5.7] - 2026-12-14
 
 - Coordinate unified Sales/Operations commercial review, verified historical EXW recovery through outbox/inbox, and shared pricing wizard. Final CI and staging pending; production not authorized.
