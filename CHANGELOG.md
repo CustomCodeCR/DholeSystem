@@ -1,3 +1,7 @@
+## [7.9.3] - 2026-12-15
+
+- Coordinate Courier 1.0.3 production authorization recovery; preserve the exact successful staged tree gate. Web metadata-only synchronization. Pricing Reports production credential provisioning remains a separate blocked dependency. CI and staging pending.
+
 ## [7.9.2] - 2026-12-15
 
 - Explicitly recover the authenticated owner’s Operations QUO reservation without permitting foreign lease takeover; preserve the existing revision evidence and shared wizard. CI and authenticated staging pending.
