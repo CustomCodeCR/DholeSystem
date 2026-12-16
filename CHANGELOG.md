@@ -1,3 +1,7 @@
+## [7.9.2] - 2026-12-15
+
+- Explicitly recover the authenticated owner’s Operations QUO reservation without permitting foreign lease takeover; preserve the existing revision evidence and shared wizard. CI and authenticated staging pending.
+
 ## [7.9.1] - 2026-12-15
 
 - Coordinate Operations-requested agency service tier reconciliation in the existing Pricing wizard. Preserve previously negotiated sale values, avoid duplicate charges, and use the settled requested cargo context. All 21 develop component versions verified; CI and authenticated staging pending.

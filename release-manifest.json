@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261215-OPERATIONS-CRC-TIER-791",
+  "releaseId": "DH-20261215-OPERATIONS-QUOTE-LEASE-792",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.9.1",
+  "ecosystemVersion": "7.9.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-crc-tier-charges-791"
+    "candidate": "fix/operations-quote-lease-792"
   },
-  "candidateBranch": "fix/operations-crc-tier-charges-791",
+  "candidateBranch": "fix/operations-quote-lease-792",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.9.1",
-      "previousVersion": "7.9.0",
+      "version": "7.9.2",
+      "previousVersion": "7.9.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-crc-tier-charges-791",
-      "developCandidateBranch": "fix/operations-crc-tier-charges-791",
+      "candidateBranch": "fix/operations-quote-lease-792",
+      "developCandidateBranch": "fix/operations-quote-lease-792",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.9.0",
+      "observedDevelopVersion": "7.9.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.8.4",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.9.1",
-      "previousVersion": "7.9.0",
+      "version": "7.9.2",
+      "previousVersion": "7.9.1",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-crc-tier-charges-791",
-      "developCandidateBranch": "fix/operations-crc-tier-charges-791",
-      "candidateSha": "5e312d5a1e3aef76f1cdc9d5fa7d5373106af0d5",
+      "candidateBranch": "fix/operations-quote-lease-792",
+      "developCandidateBranch": "fix/operations-quote-lease-792",
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.9.0",
+      "observedDevelopVersion": "7.9.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.8.4",
       "observedVersion": "3.50.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1713,
-      "developCandidateSha": "5e312d5a1e3aef76f1cdc9d5fa7d5373106af0d5"
+      "developPullRequest": null,
+      "developCandidateSha": null
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,17 +184,17 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "4.2.0",
+      "version": "4.2.1",
       "previousVersion": "4.2.0",
       "versionVerified": true,
-      "mergeState": "unchanged",
-      "candidateBranch": null,
-      "developCandidateBranch": null,
+      "mergeState": "intermediate-only",
+      "candidateBranch": "fix/operations-quote-lease-792",
+      "developCandidateBranch": "fix/operations-quote-lease-792",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "baseline-version-verified",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "4.2.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -522,24 +522,23 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Coordinated CI and authenticated staging/realtime acceptance pending.",
-    "Verify actual Costa Rica agency tier rows and configured prices in the reported Operations request; preserve existing negotiated values and prevent duplicates.",
+    "CI and authenticated staging acceptance pending; verify recovery of the reported request and foreign lease rejection.",
     "Production deployment not authorized."
   ],
   "validationEvidence": {
     "status": "candidate-ci-staging-pending",
     "authenticatedStaging": "pending",
-    "observedManifestComponents": 21,
-    "webPullRequest": 1713,
-    "systemPullRequest": 1474
+    "observedManifestComponents": 21
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholePricingService"
   ],
   "changes": [
-    "Reconcile explicitly requested Operations service additions even if the restored commercial draft already contains their service IDs.",
-    "Use the existing Pricing wizard-bundle tier calculation with the settled requested cargo inputs; preserve negotiated existing sale amounts and avoid duplicate rows."
+    "Explicit own-lease recovery",
+    "Specific reservation conflict feedback",
+    "Open existing shared QUO wizard with verified evidence"
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -591,7 +590,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261215-OPERATIONS-CRC-TIER-791",
+  "businessReleaseId": "DH-20261215-OPERATIONS-QUOTE-LEASE-792",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1410,12 +1409,16 @@
   },
   "versionChanges": {
     "DholeSystem": {
-      "from": "7.9.0",
-      "to": "7.9.1"
+      "from": "7.9.1",
+      "to": "7.9.2"
     },
     "DholeWeb": {
-      "from": "7.9.0",
-      "to": "7.9.1"
+      "from": "7.9.1",
+      "to": "7.9.2"
+    },
+    "DholePricingService": {
+      "from": "4.2.0",
+      "to": "4.2.1"
     }
   },
   "pricingP7EditRelease": {
@@ -3387,7 +3390,7 @@
     "productionAuthorized": false,
     "rollback": "Revert coordinated PRs; no migration."
   },
-  "notes": "Scoped historical recovery patch requested for develop; full interface and API parity is not complete.",
+  "notes": "All 21 develop component versions verified before candidate; only the three listed components change.",
   "operationsOpeningValidationRelease": {
     "releaseId": "DH-20261125-OPS-OPENING-VALIDATION",
     "ecosystemVersion": "1.128.0",
@@ -59436,12 +59439,7 @@
       "sourceReview": "candidate-first selective reconciliation; functional regression validation pending"
     }
   },
-  "releaseComponentsByBase": {
-    "af43a87ca5c74bfbb48345d50f8006ad09caa583": [
-      "DholeSystem",
-      "DholeWeb"
-    ]
-  },
+  "releaseComponentsByBase": {},
   "pricingStagingConcurrencyCorrection": {
     "ecosystemVersion": "7.0.24",
     "pricingVersion": "4.0.3",
@@ -63009,5 +63007,30 @@
         "DholeOperationsService"
       ]
     }
+  },
+  "operationsQuoteLease792": {
+    "previousReleaseId": "DH-20261215-OPERATIONS-CRC-TIER-791",
+    "previousVersionChanges": {
+      "DholeSystem": {
+        "from": "7.9.0",
+        "to": "7.9.1"
+      },
+      "DholeWeb": {
+        "from": "7.9.0",
+        "to": "7.9.1"
+      }
+    },
+    "previousValidationEvidence": {
+      "status": "candidate-ci-staging-pending",
+      "authenticatedStaging": "pending",
+      "observedManifestComponents": 21,
+      "webPullRequest": 1713,
+      "systemPullRequest": 1474
+    },
+    "scope": [
+      "Explicit own-lease recovery",
+      "Specific reservation conflict feedback",
+      "Open existing shared QUO wizard with verified evidence"
+    ]
   }
 }
