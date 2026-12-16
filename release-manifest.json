@@ -88,17 +88,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.9.15",
+      "version": "7.9.16",
       "previousVersion": "7.9.15",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/dynamics-pricing-quote-grants-7916",
+      "developCandidateBranch": "fix/dynamics-pricing-quote-grants-7916",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "7.9.15",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -529,7 +529,8 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeDynamicsConnectorService"
+    "DholeDynamicsConnectorService",
+    "DholeWeb"
   ],
   "changes": [
     "Forward granular Dynamics API key grants to Gateway-managed Compose.",
@@ -1404,6 +1405,10 @@
     "DholeDynamicsConnectorService": {
       "from": "5.0.5",
       "to": "5.0.6"
+    },
+    "DholeWeb": {
+      "from": "7.9.15",
+      "to": "7.9.16"
     }
   },
   "pricingP7EditRelease": {
@@ -63211,7 +63216,8 @@
   "dynamicsPricingQuoteGrants7916": {
     "scope": [
       "DholeSystem",
-      "DholeDynamicsConnectorService"
+      "DholeDynamicsConnectorService",
+      "DholeWeb (version alignment only)"
     ],
     "authorization": "Restore the designated Pricing quote integration only; no generic CRUD/delete grants or credential verification bypass.",
     "validation": "Python unit tests passed; staging and CI pending.",
