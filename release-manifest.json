@@ -3,7 +3,7 @@
   "releaseId": "DH-20261216-OPERATIONS-ADMIN-DOCUMENT-HISTORY-7914",
   "ecosystem": "Dhole",
   "ecosystemVersion": "7.9.14",
-  "status": "staging-deployed-authenticated-qa-pending",
+  "status": "develop-integrated-staging-deployed-authenticated-qa-pending",
   "branches": {
     "develop": null,
     "master": null,
@@ -242,7 +242,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": "fix/operations-opening-documentation-7911",
       "masterMergeSha": "3068caa1246315a061e712c9e8b1b8ba4453e0e0",
-      "validationStatus": "production deployment in progress",
+      "validationStatus": "production deployment successful",
       "observedDevelopVersion": "3.0.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -251,7 +251,8 @@
       "masterCandidateSha": "972d4899a4cba8f33bdac3e2b355010f3be61553",
       "masterPullRequest": 42,
       "developPullRequest": null,
-      "developCandidateSha": null
+      "developCandidateSha": null,
+      "productionRunId": 49863753091
     },
     {
       "repository": "CustomCodeCR/DholeReportsService",
@@ -519,11 +520,11 @@
     }
   ],
   "policyCheck": "pending",
-  "mergeState": "develop-integrated",
-  "productionDeploymentAuthorized": true,
+  "mergeState": "intermediate-only",
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Authenticated staging Operations QA pending.",
-    "Auth 3.51.2 requires explicit workflow_dispatch on master; Storage production deployment pending.",
+    "Auth 3.51.2 requires explicit workflow_dispatch on master.",
     "Web production gate requires exact System 7.9.14 on master."
   ],
   "validationEvidence": {
@@ -63218,6 +63219,8 @@
       "master merge and production verification"
     ],
     "replacementScope": "protected documents with eligible active storage owner",
-    "rollbackPlan": "Revert candidate binaries; retain files and document revision records."
+    "rollbackPlan": "Revert candidate binaries; retain files and document revision records.",
+    "productionPromotionRequested": true,
+    "productionPromotionScope": "Business release 7.9.14 only; independent universal realtime production remains fail closed."
   }
 }
