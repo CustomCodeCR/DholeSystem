@@ -1,3 +1,7 @@
+## [7.9.12] - 2026-12-16
+
+- Coordinate DholeWeb production build regression correction; preserve existing document functions.
+
 ## [7.9.11] - 2026-12-16
 
 - Coordinate Operations, Web, Storage and Auth hotfix; keep production promotion gated on authenticated staging and all checks. CI and staging pending.
