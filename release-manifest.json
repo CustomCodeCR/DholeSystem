@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261215-OPERATIONS-QUOTE-LEASE-792",
+  "releaseId": "DH-20261215-DEPLOY-RECOVERY-793",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.9.2",
+  "ecosystemVersion": "7.9.3",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-quote-lease-792"
+    "candidate": "fix/production-deploy-recovery-793"
   },
-  "candidateBranch": "fix/operations-quote-lease-792",
+  "candidateBranch": "fix/production-deploy-recovery-793",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.9.2",
-      "previousVersion": "7.9.1",
+      "version": "7.9.3",
+      "previousVersion": "7.9.2",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-quote-lease-792",
-      "developCandidateBranch": "fix/operations-quote-lease-792",
+      "candidateBranch": "fix/production-deploy-recovery-793",
+      "developCandidateBranch": "fix/production-deploy-recovery-793",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.9.1",
+      "observedDevelopVersion": "7.9.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.8.4",
@@ -88,18 +88,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.9.2",
-      "previousVersion": "7.9.1",
+      "version": "7.9.3",
+      "previousVersion": "7.9.2",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-quote-lease-792",
-      "developCandidateBranch": "fix/operations-quote-lease-792",
+      "candidateBranch": "fix/production-deploy-recovery-793",
+      "developCandidateBranch": "fix/production-deploy-recovery-793",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.9.1",
+      "observedDevelopVersion": "7.9.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.8.4",
@@ -185,17 +185,17 @@
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
       "version": "4.2.1",
-      "previousVersion": "4.2.0",
+      "previousVersion": "4.2.1",
       "versionVerified": true,
-      "mergeState": "intermediate-only",
-      "candidateBranch": "fix/operations-quote-lease-792",
-      "developCandidateBranch": "fix/operations-quote-lease-792",
+      "mergeState": "unchanged",
+      "candidateBranch": null,
+      "developCandidateBranch": null,
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "4.2.0",
+      "validationStatus": "baseline-version-verified",
+      "observedDevelopVersion": "4.2.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.40.1",
@@ -472,17 +472,17 @@
     {
       "repository": "CustomCodeCR/GalagoCourierService",
       "component": "GalagoCourierService",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "previousVersion": "1.0.2",
-      "mergeState": "unchanged",
+      "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "fix/production-deploy-recovery-793",
+      "developCandidateBranch": "fix/production-deploy-recovery-793",
+      "candidateSha": "b788bbebb8001421e06ad1c65d05d44998149ab6",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "baseline-version-verified",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.0.2",
       "observedMasterVersion": "0.9.4",
       "stagingRunId": null,
@@ -490,8 +490,8 @@
       "observedVersion": "0.9.4",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 37,
+      "developCandidateSha": "b788bbebb8001421e06ad1c65d05d44998149ab6"
     },
     {
       "repository": "CustomCodeCR/DholeIntegrationsService",
@@ -533,7 +533,7 @@
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
-    "DholePricingService"
+    "GalagoCourierService"
   ],
   "changes": [
     "Explicit own-lease recovery",
@@ -590,7 +590,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261215-OPERATIONS-QUOTE-LEASE-792",
+  "businessReleaseId": "DH-20261215-DEPLOY-RECOVERY-793",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -63032,5 +63032,13 @@
       "Specific reservation conflict feedback",
       "Open existing shared QUO wizard with verified evidence"
     ]
+  },
+  "courierProductionRecovery793": {
+    "authorizationScope": "Courier only; production remains gated by identical successful develop tree and required jobs",
+    "previousStagingRunId": 49181037737,
+    "failedProductionRunId": 49703792391,
+    "localGateTests": "5 passed",
+    "candidateSha": "b788bbebb8001421e06ad1c65d05d44998149ab6",
+    "pricingBlocker": "Production Reports 1.8.6 versus staging 5.0.5; protected production credential provisioning and compose mapping pending, excluded from this candidate until authorized"
   }
 }
