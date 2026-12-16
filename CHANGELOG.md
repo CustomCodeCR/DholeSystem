@@ -1,3 +1,7 @@
+## [7.9.4] - 2026-12-15
+
+- Coordinate scoped Reports/Pricing deployment credential overlay and read-only preflight; exclude Analytics from production and avoid automatic infrastructure redeploy. Record existing component versions; CI and staging pending.
+
 ## [7.8.4] - 2026-12-15
 
 - PATCH: coordinate isolated FCA pickup save reconciliation; verify all 21 component version baselines in develop and master. Preserve realtime and existing API contracts. CI and authenticated staging pending.
