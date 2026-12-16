@@ -520,7 +520,7 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": true,
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Full connector CI and authenticated staging verification pending."
   ],
@@ -63214,6 +63214,8 @@
       "DholeDynamicsConnectorService"
     ],
     "authorization": "Restore the designated Pricing quote integration only; no generic CRUD/delete grants or credential verification bypass.",
-    "validation": "Python unit tests passed; staging and CI pending."
+    "validation": "Python unit tests passed; staging and CI pending.",
+    "productionPromotionRequested": true,
+    "productionPromotionCondition": "Only after required CI and staging pass"
   }
 }
