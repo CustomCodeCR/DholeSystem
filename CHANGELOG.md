@@ -1,3 +1,7 @@
+## [7.9.11] - 2026-12-16
+
+- Candidate: transversal document access, production registry configuration and/or authorized PDF/image preview. Manual linked-document classification persistence and authenticated staging acceptance remain pending. Do not promote this incomplete candidate.
+
 ## [7.9.10] - 2026-12-16
 
 - Coordinate historical QUO document recovery; deploy the Operations consumer before enabling the Pricing replay and verify actual references and download authorization in staging. CI and staging pending.

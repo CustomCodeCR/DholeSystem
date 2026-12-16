@@ -2,6 +2,11 @@ include:
   - path: /opt/dhole/docker-compose.services.yml
 
 services:
+  storage-api:
+    environment:
+      OperationsDocuments__Enabled: "true"
+      OperationsDocuments__OperationsBaseUrl: "http://operations-api:8080"
+
   reports-api:
     environment:
       Reports__InternalKeys__Template: "${DHOLE_REPORTS_TEMPLATE_KEY:-}"
