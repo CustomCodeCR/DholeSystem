@@ -1,3 +1,7 @@
+## [7.9.11] - 2026-12-16
+
+- Coordinate Operations, Web, Storage and Auth hotfix; keep production promotion gated on authenticated staging and all checks. CI and staging pending.
+
 ## [7.9.10] - 2026-12-16
 
 - Coordinate historical QUO document recovery; deploy the Operations consumer before enabling the Pricing replay and verify actual references and download authorization in staging. CI and staging pending.
