@@ -3,7 +3,7 @@
   "releaseId": "DH-20261216-OPERATIONS-ADMIN-DOCUMENT-HISTORY-7914",
   "ecosystem": "Dhole",
   "ecosystemVersion": "7.9.14",
-  "status": "candidate-incomplete-ci-staging-pending",
+  "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
@@ -26,7 +26,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-incomplete-ci-staging-pending",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "7.9.13",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -34,7 +34,7 @@
       "observedVersion": "7.9.13",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1499,
       "developCandidateSha": null
     },
     {
@@ -94,11 +94,11 @@
       "versionVerified": false,
       "candidateBranch": "fix/operations-admin-document-history-7914",
       "developCandidateBranch": "fix/operations-admin-document-history-7914",
-      "candidateSha": "6f84d48f196d6089b899c3178c99e2e472fad919",
+      "candidateSha": "cce7646fe4777de4233981163c8592a6c818524e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-incomplete-ci-staging-pending",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "7.9.13",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1737,
-      "developCandidateSha": "6f84d48f196d6089b899c3178c99e2e472fad919"
+      "developCandidateSha": "cce7646fe4777de4233981163c8592a6c818524e"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -406,11 +406,11 @@
       "versionVerified": false,
       "candidateBranch": "fix/operations-admin-document-history-7914",
       "developCandidateBranch": "fix/operations-admin-document-history-7914",
-      "candidateSha": "4ae6fdef902174ff1876255d66728ee2ee6992e7",
+      "candidateSha": "2c63469c7d2649fc15a2ae54bc49c1e01a90adc4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-incomplete-ci-staging-pending",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.11.7",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 283,
-      "developCandidateSha": "4ae6fdef902174ff1876255d66728ee2ee6992e7"
+      "developCandidateSha": "2c63469c7d2649fc15a2ae54bc49c1e01a90adc4"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,11 +522,10 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Complete functional documentary checklists and document deletion (audited removal, without loss of history).",
     "Complete full build, backend integration tests, CI and authenticated staging."
   ],
   "validationEvidence": {
-    "status": "8/8 isolated Web document projection tests passed; full validation pending"
+    "status": "9/9 isolated Web document projection tests passed; full CI and authenticated staging pending"
   },
   "releaseComponents": [
     "DholeSystem",
@@ -535,7 +534,9 @@
   ],
   "changes": [
     "Preserve server-authorized SuperAdmin inspection of future departments.",
-    "Explicit protected document replacement bound to current version; retain historical files."
+    "Explicit protected document replacement bound to current version; retain historical files.",
+    "Persist transverse documentary checklist from opening with scoped administrator completion.",
+    "Audit logical withdrawal of protected documents; preserve all files and previous revisions; exclude withdrawals from active evidence."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -993,7 +994,7 @@
     "productionDeploymentAuthorized": false
   },
   "productionDeployment": {
-    "status": "blocked-incomplete-candidate"
+    "status": "pending-validation"
   },
   "crmAgendaNotesRelease": {
     "releaseId": "DH-20261113-CRM-AGENDA-NOTES-FILTERS-136",
@@ -1008,7 +1009,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Operations administrative navigation and protected document version replacement (incomplete candidate)",
+  "releaseSummary": "Operations administrator navigation, documentary checklist and protected document revision/removal",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -63193,7 +63194,7 @@
     ]
   },
   "operationsAdminDocumentHistory7914": {
-    "status": "incomplete-candidate",
+    "status": "candidate",
     "scope": [
       "DholeSystem",
       "DholeOperationsService",
@@ -63201,9 +63202,7 @@
     ],
     "productionDataVerified": false,
     "missing": [
-      "documentation checklist stage/task materialization",
-      "audited document removal",
-      "authenticated staging"
+      "authenticated staging and full CI"
     ],
     "replacementScope": "protected documents with eligible active storage owner",
     "rollbackPlan": "Revert candidate binaries; retain files and document revision records."
