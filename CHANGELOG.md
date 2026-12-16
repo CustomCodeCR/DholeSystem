@@ -1,3 +1,7 @@
+## [7.9.5] - 2026-12-15
+
+- Coordinate release 7.9.5 for all 21 Dhole and Galago repositories, including Analytics. Increment component patches, synchronize the Gateway registry, and retain all staging, production credential, lease and deployment validation gates. CI and staging pending.
+
 ## [7.9.4] - 2026-12-15
 
 - Coordinate scoped Reports/Pricing deployment credential overlay and read-only preflight; exclude Analytics from production and avoid automatic infrastructure redeploy. Record existing component versions; CI and staging pending.
