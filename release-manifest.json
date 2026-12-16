@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261216-OPERATIONS-UNIFIED-DOCUMENT-REGISTRY-7915",
+  "releaseId": "DH-20261216-DYNAMICS-PRICING-QUOTE-GRANTS-7916",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.9.15",
+  "ecosystemVersion": "7.9.16",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-unified-document-registry-7915"
+    "candidate": "fix/dynamics-pricing-quote-grants-7916"
   },
-  "candidateBranch": "fix/operations-unified-document-registry-7915",
+  "candidateBranch": "fix/dynamics-pricing-quote-grants-7916",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.9.15",
-      "previousVersion": "7.9.14",
+      "version": "7.9.16",
+      "previousVersion": "7.9.15",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-unified-document-registry-7915",
-      "developCandidateBranch": "fix/operations-unified-document-registry-7915",
+      "candidateBranch": "fix/dynamics-pricing-quote-grants-7916",
+      "developCandidateBranch": "fix/dynamics-pricing-quote-grants-7916",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.9.14",
+      "observedDevelopVersion": "7.9.15",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.9.14",
-      "observedVersion": "7.9.14",
+      "observedMasterVersion": "7.9.15",
+      "observedVersion": "7.9.15",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
@@ -88,22 +88,22 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.9.15",
-      "previousVersion": "7.9.14",
+      "version": "7.9.16",
+      "previousVersion": "7.9.15",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-unified-document-registry-7915",
-      "developCandidateBranch": "fix/operations-unified-document-registry-7915",
+      "candidateBranch": "fix/dynamics-pricing-quote-grants-7916",
+      "developCandidateBranch": "fix/dynamics-pricing-quote-grants-7916",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.9.14",
+      "observedDevelopVersion": "7.9.15",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.9.14",
-      "observedVersion": "7.9.14",
+      "observedMasterVersion": "7.9.15",
+      "observedVersion": "7.9.15",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
@@ -352,17 +352,17 @@
     {
       "repository": "CustomCodeCR/DholeDynamicsConnectorService",
       "component": "DholeDynamicsConnectorService",
-      "version": "5.0.5",
+      "version": "5.0.6",
       "previousVersion": "5.0.5",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/dynamics-pricing-quote-grants-7916",
+      "developCandidateBranch": "fix/dynamics-pricing-quote-grants-7916",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "5.0.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -522,17 +522,19 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Full Web CI and authenticated staging validation pending."
+    "Full connector CI and authenticated staging verification pending."
   ],
   "validationEvidence": {
-    "status": "11 focused projection tests passed locally; full CI pending"
+    "status": "Three Python unit tests passed locally; full CI and staging pending"
   },
   "releaseComponents": [
     "DholeSystem",
+    "DholeDynamicsConnectorService",
     "DholeWeb"
   ],
   "changes": [
-    "Unify the existing DH document table and filters across operational and inherited documents; preserve permission and version contracts."
+    "Forward granular Dynamics API key grants to Gateway-managed Compose.",
+    "Restore configured Pricing QUO capabilities without bypassing authentication, grants or idempotency."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -578,7 +580,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261216-OPERATIONS-UNIFIED-DOCUMENT-REGISTRY-7915",
+  "businessReleaseId": "DH-20261216-DYNAMICS-PRICING-QUOTE-GRANTS-7916",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1005,7 +1007,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Operations administrator navigation, documentary checklist and protected document revision/removal",
+  "releaseSummary": "Restore Pricing to Dynamics QUO endpoint authorization",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1397,12 +1399,16 @@
   },
   "versionChanges": {
     "DholeSystem": {
-      "from": "7.9.14",
-      "to": "7.9.15"
+      "from": "7.9.15",
+      "to": "7.9.16"
+    },
+    "DholeDynamicsConnectorService": {
+      "from": "5.0.5",
+      "to": "5.0.6"
     },
     "DholeWeb": {
-      "from": "7.9.14",
-      "to": "7.9.15"
+      "from": "7.9.15",
+      "to": "7.9.16"
     }
   },
   "pricingP7EditRelease": {
@@ -37242,7 +37248,7 @@
     },
     "validationObservation": "Previous Web, Operations and System CI passed. Manual LTL reference replaces Pricing LCL-only catalog by user instruction; new heads require CI."
   },
-  "rollbackPlan": "Revert candidate binaries; preserve all stored files, reviews and audit history.",
+  "rollbackPlan": "Revert Compose/workflow changes; retain durable Pricing queue, Dynamics keys, template grants and ledger.",
   "previousDocumentationBentoBaseline": {
     "releaseId": "DH-20261208-ORIGIN-AIR-BENTO-3240",
     "ecosystemVersion": "3.24.0",
@@ -63206,5 +63212,16 @@
       "DholeWeb"
     ],
     "rollbackPlan": "Revert Web and System release; no data migration or storage mutation."
+  },
+  "dynamicsPricingQuoteGrants7916": {
+    "scope": [
+      "DholeSystem",
+      "DholeDynamicsConnectorService",
+      "DholeWeb (version alignment only)"
+    ],
+    "authorization": "Restore the designated Pricing quote integration only; no generic CRUD/delete grants or credential verification bypass.",
+    "validation": "Python unit tests passed; staging and CI pending.",
+    "productionPromotionRequested": true,
+    "productionPromotionCondition": "Only after required CI and staging pass"
   }
 }
