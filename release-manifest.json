@@ -19,21 +19,21 @@
       "version": "7.9.17",
       "previousVersion": "7.9.16",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "fix/dynamics-quote-delivery-recovery-7917",
       "developCandidateBranch": "fix/dynamics-quote-delivery-recovery-7917",
       "candidateSha": null,
       "developMergeSha": "38ef6bff6a06dec08a19b8021440ace8cc889eea",
       "masterCandidateBranch": "release/dynamics-quote-delivery-recovery-7917-master",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.9.16",
+      "validationStatus": "staging-deployment-smoke-passed",
+      "observedDevelopVersion": "7.9.17",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.9.16",
       "observedVersion": "7.9.16",
       "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "masterPullRequest": 1506,
       "developPullRequest": 1505,
       "developCandidateSha": null
     },
@@ -91,21 +91,21 @@
       "version": "7.9.17",
       "previousVersion": "7.9.16",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "fix/dynamics-quote-delivery-recovery-7917",
       "developCandidateBranch": "fix/dynamics-quote-delivery-recovery-7917",
       "candidateSha": "d4be44e396fce9560ebcf7f6296e675c0d4162ac",
       "developMergeSha": "bef0407fc833b01c6f1fbf648e9a39301e04d083",
       "masterCandidateBranch": "release/dynamics-quote-delivery-recovery-7917-master",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.9.16",
-      "stagingRunId": null,
+      "validationStatus": "staging-deployment-smoke-passed",
+      "observedDevelopVersion": "7.9.17",
+      "stagingRunId": 49883400112,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.9.16",
       "observedVersion": "7.9.16",
       "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "masterPullRequest": 1744,
       "developPullRequest": 1743,
       "developCandidateSha": "d4be44e396fce9560ebcf7f6296e675c0d4162ac"
     },
@@ -187,21 +187,21 @@
       "version": "4.2.6",
       "previousVersion": "4.2.5",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "fix/dynamics-quote-delivery-recovery-7917",
       "developCandidateBranch": "fix/dynamics-quote-delivery-recovery-7917",
       "candidateSha": "76e052a9f4356e5431d50c71720fd11e53c30101",
       "developMergeSha": "f9ed3b00ebcc2e9800138f73fd17fcf9702dece8",
       "masterCandidateBranch": "release/dynamics-quote-delivery-recovery-7917-master",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "4.2.5",
-      "stagingRunId": null,
+      "validationStatus": "staging-deployment-smoke-passed",
+      "observedDevelopVersion": "4.2.6",
+      "stagingRunId": 49883387528,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "4.2.5",
       "observedVersion": "4.2.5",
       "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "masterPullRequest": 511,
       "developPullRequest": 510,
       "developCandidateSha": "76e052a9f4356e5431d50c71720fd11e53c30101"
     },
@@ -522,10 +522,11 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Full .NET and PostgreSQL CI and staging delivery verification pending."
+    "Production PR CI and promotion pending; actual production QUO delivery must be verified."
   ],
   "validationEvidence": {
-    "status": "Offline credential suite passed (10 cases); lease strategy and SemVer checks passed. .NET and PostgreSQL CI plus staging pending."
+    "status": "Development CI passed: Pricing 806 .NET tests, PostgreSQL recovery and ordering, Docker build; System and Web complete CI; staging Pricing and Web workflows succeeded.",
+    "stagingScope": "Deployment health and Reports PDF smoke verified; no real Dynamics quote sent as a staging test."
   },
   "releaseComponents": [
     "DholeSystem",
@@ -539,11 +540,20 @@
     "Align Web and System ecosystem metadata per mandatory shared SemVer gate; no UI change."
   ],
   "stagingValidation": {
-    "status": "pending",
+    "status": "deployment-smoke-passed",
     "workflowRuns": {
-      "DholePricingService": 49883387528,
-      "DholeWeb": 49883400112
-    }
+      "DholePricingService": {
+        "runId": 49883387528,
+        "conclusion": "success",
+        "mergeSha": "f9ed3b00ebcc2e9800138f73fd17fcf9702dece8"
+      },
+      "DholeWeb": {
+        "runId": 49883400112,
+        "conclusion": "success",
+        "mergeSha": "bef0407fc833b01c6f1fbf648e9a39301e04d083"
+      }
+    },
+    "dynamicsRealWrite": "not executed"
   },
   "f6F7F8": {
     "status": "partial"
