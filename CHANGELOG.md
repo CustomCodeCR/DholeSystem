@@ -1,3 +1,7 @@
+## [7.9.16] - 2026-12-16
+
+- Restore environment-specific granular Dynamics endpoint grants in the Gateway-managed Compose deployment; coordinate connector 5.0.6. CI and staging pending.
+
 ## [7.9.15] - 2026-12-16
 
 - Coordinate DholeWeb unified documentary registry; all 21 component versions verified in develop and master. No backend changes; 11 focused projection tests passed, full CI and authenticated staging pending.

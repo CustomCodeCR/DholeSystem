@@ -47,6 +47,8 @@ services:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:?}
       ASPNETCORE_URLS: http://+:8080
       DYNAMICS_AUTH_MODE: Dhole
+      # Preserve exact per-key endpoint grants from the environment-specific deployment.
+      DYNAMICS_API_KEY_ENDPOINT_GRANTS_JSON: ${DYNAMICS_API_KEY_ENDPOINT_GRANTS_JSON:-}
       # OAuth2 machine-to-machine issuer and API audience for external applications.
       # Empty by default: M2M remains disabled until Entra IDs are explicitly configured.
       M2m__Authority: ${DYNAMICS_M2M_AUTHORITY:-}
