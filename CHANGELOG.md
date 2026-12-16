@@ -1,3 +1,11 @@
+## [7.9.13] - 2026-12-16
+
+- Coordinate Operations 1.11.7 and Web 7.9.13; require CI and authenticated staging before production promotion. CI and staging pending.
+
+## [7.9.12] - 2026-12-16
+
+- Coordinate DholeWeb production build regression correction; preserve existing document functions.
+
 ## [7.9.11] - 2026-12-16
 
 - Coordinate Operations, Web, Storage and Auth hotfix; keep production promotion gated on authenticated staging and all checks. CI and staging pending.
