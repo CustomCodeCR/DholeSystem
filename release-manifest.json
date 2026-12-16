@@ -406,7 +406,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/operations-admin-document-history-7914",
       "developCandidateBranch": "fix/operations-admin-document-history-7914",
-      "candidateSha": "2c63469c7d2649fc15a2ae54bc49c1e01a90adc4",
+      "candidateSha": "242f6f29ffcd1e36c7363f2214e23c86ce48e2d7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 283,
-      "developCandidateSha": "2c63469c7d2649fc15a2ae54bc49c1e01a90adc4"
+      "developCandidateSha": "242f6f29ffcd1e36c7363f2214e23c86ce48e2d7"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,10 +522,13 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Complete full build, backend integration tests, CI and authenticated staging."
+    "Operations full build/test and authenticated staging pending.",
+    "Production dependency promotion: DholeAuthService #138 (3.51.2), DholeStorageService #42 (3.0.5); both staging deploys succeeded."
   ],
   "validationEvidence": {
-    "status": "9/9 isolated Web document projection tests passed; full CI and authenticated staging pending"
+    "status": "9/9 local projection tests; Web CI and version checks passed; Operations rebuild and staging pending",
+    "webRun": 49862467472,
+    "operationsRun": 49862932412
   },
   "releaseComponents": [
     "DholeSystem",
