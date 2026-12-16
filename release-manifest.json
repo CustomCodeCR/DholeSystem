@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261216-OPERATIONS-DESTINATION-CHECKLIST-798",
+  "releaseId": "DH-20261216-IDTRA-TAIL-RECOVERY-799",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.9.8",
+  "ecosystemVersion": "7.9.9",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-destination-checklist-798"
+    "candidate": "fix/idtra-tail-recovery-799"
   },
-  "candidateBranch": "fix/operations-destination-checklist-798",
+  "candidateBranch": "fix/idtra-tail-recovery-799",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.9.8",
-      "previousVersion": "7.9.7",
+      "version": "7.9.9",
+      "previousVersion": "7.9.8",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-destination-checklist-798",
-      "developCandidateBranch": "fix/operations-destination-checklist-798",
+      "candidateBranch": "fix/idtra-tail-recovery-799",
+      "developCandidateBranch": "fix/idtra-tail-recovery-799",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.9.7",
+      "observedDevelopVersion": "7.9.8",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.9.6",
-      "observedVersion": "7.9.7",
+      "observedMasterVersion": "7.9.8",
+      "observedVersion": "7.9.8",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.9.8",
-      "previousVersion": "7.9.7",
+      "version": "7.9.9",
+      "previousVersion": "7.9.8",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-destination-checklist-798",
-      "developCandidateBranch": "fix/operations-destination-checklist-798",
-      "candidateSha": null,
+      "candidateBranch": "fix/idtra-tail-recovery-799",
+      "developCandidateBranch": "fix/idtra-tail-recovery-799",
+      "candidateSha": "3a1d1a7170bdb7aebe90a3c36eb218e9e2ecb579",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.9.7",
+      "observedDevelopVersion": "7.9.8",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.9.6",
-      "observedVersion": "7.9.7",
+      "observedMasterVersion": "7.9.8",
+      "observedVersion": "7.9.8",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 1726,
+      "developCandidateSha": "3a1d1a7170bdb7aebe90a3c36eb218e9e2ecb579"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -198,7 +198,7 @@
       "observedDevelopVersion": "4.2.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "4.2.3",
+      "observedMasterVersion": "4.2.4",
       "observedVersion": "4.2.4",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.11.3",
-      "previousVersion": "1.11.2",
+      "version": "1.11.4",
+      "previousVersion": "1.11.3",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operations-destination-checklist-798",
-      "developCandidateBranch": "fix/operations-destination-checklist-798",
-      "candidateSha": null,
+      "candidateBranch": "fix/idtra-tail-recovery-799",
+      "developCandidateBranch": "fix/idtra-tail-recovery-799",
+      "candidateSha": "bb502c9fa935c643bdcc7560f9cebe114ead68be",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.11.2",
+      "observedDevelopVersion": "1.11.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.11.1",
-      "observedVersion": "1.11.2",
+      "observedMasterVersion": "1.11.3",
+      "observedVersion": "1.11.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 274,
+      "developCandidateSha": "bb502c9fa935c643bdcc7560f9cebe114ead68be"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,19 +522,20 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and authenticated staging validation pending; do not promote an unvalidated candidate."
+    "CI and staging validation required before production promotion; verify exact reconciled case and next IDTRA in production after deployment."
   ],
   "validationEvidence": {
-    "status": "CI and authenticated staging pending",
-    "observedManifestComponents": 21
+    "status": "CI and staging pending",
+    "observedManifestComponents": 21,
+    "authenticatedStaging": "pending"
   },
   "releaseComponents": [
-    "DholeWeb",
     "DholeOperationsService",
+    "DholeWeb",
     "DholeSystem"
   ],
   "changes": [
-    "Lock Destination with its own backend ACL; enable production checklist reconciliation and recognize the current Aperturas reviewer."
+    "Recover an invalid tail allocation only after verified historical case reconciliation and an unoccupied sequence; preserve general monotonic sequence configuration."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -543,9 +544,9 @@
     "status": "partial"
   },
   "businessPatchRelease": {
-    "releaseId": "DH-20261216-IDTRA-RECONCILIATION-797",
-    "from": "7.9.6",
-    "to": "7.9.7",
+    "releaseId": "DH-20261216-IDTRA-TAIL-RECOVERY-799",
+    "from": "7.9.8",
+    "to": "7.9.9",
     "productionDeploymentAuthorized": false,
     "validation": "pending"
   },
@@ -580,7 +581,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261216-OPERATIONS-DESTINATION-CHECKLIST-798",
+  "businessReleaseId": "DH-20261216-IDTRA-TAIL-RECOVERY-799",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1007,7 +1008,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Historical IDTRA reconciliation and duplicate prevention",
+  "releaseSummary": "Guarded recovery of incorrect IDTRA13073 as next number",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1360,7 +1361,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "Production correction requested; blocked until CI and staging validation.",
+  "productionAuthorizationScope": "User requested production next IDTRA13073; staging and CI required first.",
   "releaseMasterIntegrationRequested": false,
   "releaseProductionDeploymentPolicy": "Do not merge to master / deploy production before release validation and user approval.",
   "inlandStep67Release": {
@@ -1399,16 +1400,16 @@
   },
   "versionChanges": {
     "DholeSystem": {
-      "from": "7.9.7",
-      "to": "7.9.8"
+      "from": "7.9.8",
+      "to": "7.9.9"
     },
     "DholeWeb": {
-      "from": "7.9.7",
-      "to": "7.9.8"
+      "from": "7.9.8",
+      "to": "7.9.9"
     },
     "DholeOperationsService": {
-      "from": "1.11.2",
-      "to": "1.11.3"
+      "from": "1.11.3",
+      "to": "1.11.4"
     }
   },
   "pricingP7EditRelease": {
@@ -63152,5 +63153,14 @@
       "DholeIntegrationsService": "1.0.5"
     },
     "rollbackPlan": "Revert the coordinated patch without altering assignments or deleting checklist tasks. Revalidate staging before promotion."
+  },
+  "idtraTailRecovery799": {
+    "case": "QUO-00000-000722 / IDTRA999.12950",
+    "incorrect": "IDTRA13073",
+    "expectedNext": 13073,
+    "requiredPredecessor": 13072,
+    "scope": "Only audited, reconciled and unoccupied invalid tail; one-time immutable audit marker",
+    "productionDataVerified": false,
+    "status": "candidate"
   }
 }

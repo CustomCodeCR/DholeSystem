@@ -1,3 +1,7 @@
+## [7.9.9] - 2026-12-16
+
+- Coordinate the guarded IDTRA13073 tail recovery in Operations 1.11.4; preserve all other component versions. CI and staging pending.
+
 ## [7.9.8] - 2026-12-16
 
 - Coordinate Destination ACL and Aperturas checklist recovery in Web and Operations. CI and authenticated staging validation pending.
