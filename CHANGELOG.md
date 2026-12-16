@@ -1,3 +1,7 @@
+## [7.9.6] - 2026-12-15
+
+- Coordinate DholeWeb IDTRA/GCF numeric field correction. Verified all 21 develop and master component versions; only Web and System change. Targeted tests passed; CI and staging pending.
+
 ## [7.9.5] - 2026-12-15
 
 - Coordinate release 7.9.5 for all 21 Dhole and Galago repositories, including Analytics. Increment component patches, synchronize the Gateway registry, and retain all staging, production credential, lease and deployment validation gates. CI and staging pending.
