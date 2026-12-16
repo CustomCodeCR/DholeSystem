@@ -1,3 +1,7 @@
+## [7.9.8] - 2026-12-16
+
+- Coordinate Destination ACL and Aperturas checklist recovery in Web and Operations. CI and authenticated staging validation pending.
+
 ## [7.9.7] - 2026-12-16
 
 - Coordinate historical-IDTRA reconciliation in Pricing 4.2.4 and Operations 1.11.2. Preserve original IDTRA and existing case UUID; block ambiguous conflicts. All 21 component versions checked. CI/staging and production data verification pending.
