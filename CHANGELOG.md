@@ -1,3 +1,7 @@
+## [7.9.7] - 2026-12-16
+
+- Coordinate historical-IDTRA reconciliation in Pricing 4.2.4 and Operations 1.11.2. Preserve original IDTRA and existing case UUID; block ambiguous conflicts. All 21 component versions checked. CI/staging and production data verification pending.
+
 ## [7.9.6] - 2026-12-15
 
 - Coordinate DholeWeb IDTRA/GCF numeric field correction. Verified all 21 develop and master component versions; only Web and System change. Targeted tests passed; CI and staging pending.
