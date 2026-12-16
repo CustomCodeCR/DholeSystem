@@ -88,17 +88,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.9.6",
+      "version": "7.9.7",
       "previousVersion": "7.9.6",
-      "mergeState": "unchanged",
+      "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "fix/historical-idtra-reconciliation-797",
+      "developCandidateBranch": "fix/historical-idtra-reconciliation-797",
+      "candidateSha": "435993eceed2a8bca737a9f2601480cb01c5edfb",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "7.9.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -106,8 +106,8 @@
       "observedVersion": "7.9.6",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 1722,
+      "developCandidateSha": "435993eceed2a8bca737a9f2601480cb01c5edfb"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -406,7 +406,7 @@
       "versionVerified": true,
       "candidateBranch": "fix/historical-idtra-reconciliation-797",
       "developCandidateBranch": "fix/historical-idtra-reconciliation-797",
-      "candidateSha": "1558ed6ed53a070f4f0bad8cc7392c961425fa2f",
+      "candidateSha": "98c58ca469fb5338dab83012fa31b95fd62588cc",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 270,
-      "developCandidateSha": "1558ed6ed53a070f4f0bad8cc7392c961425fa2f"
+      "developCandidateSha": "98c58ca469fb5338dab83012fa31b95fd62588cc"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -531,7 +531,8 @@
   "releaseComponents": [
     "DholeSystem",
     "DholePricingService",
-    "DholeOperationsService"
+    "DholeOperationsService",
+    "DholeWeb"
   ],
   "changes": [
     "Preserve single IDTRA on acceptance, suppress stale auto-allocation, replay verified historical identifiers and reconcile safe unstarted duplicate openings."
@@ -1409,6 +1410,10 @@
     "DholeOperationsService": {
       "from": "1.11.1",
       "to": "1.11.2"
+    },
+    "DholeWeb": {
+      "from": "7.9.6",
+      "to": "7.9.7"
     }
   },
   "pricingP7EditRelease": {
@@ -63089,7 +63094,8 @@
     "scope": [
       "DholeSystem",
       "DholePricingService",
-      "DholeOperationsService"
+      "DholeOperationsService",
+      "DholeWeb"
     ],
     "status": "candidate",
     "observedDevelopVersions": {
@@ -63117,6 +63123,7 @@
     },
     "productionDataVerified": false,
     "pricingPR": 506,
-    "operationsPR": 270
+    "operationsPR": 270,
+    "webPR": 1722
   }
 }
