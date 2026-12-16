@@ -1,3 +1,7 @@
+## [7.9.15] - 2026-12-16
+
+- Coordinate DholeWeb unified documentary registry; all 21 component versions verified in develop and master. No backend changes; 11 focused projection tests passed, full CI and authenticated staging pending.
+
 ## [7.9.14] - 2026-12-16
 
 - Coordinate Operations 1.11.8 and Web 7.9.14 candidates for administrator navigation, transverse documentary checklist, protected document versions and audited document removal. Full CI and authenticated staging required before production.
