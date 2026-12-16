@@ -1,3 +1,7 @@
+## [7.9.4] - 2026-12-15
+
+- Coordinate scoped Reports/Pricing deployment credential overlay and read-only preflight; exclude Analytics from production and avoid automatic infrastructure redeploy. Record existing component versions; CI and staging pending.
+
 ## [7.9.3] - 2026-12-15
 
 - Coordinate Courier 1.0.3 production authorization recovery; preserve the exact successful staged tree gate. Web metadata-only synchronization. Pricing Reports production credential provisioning remains a separate blocked dependency. CI and staging pending.
