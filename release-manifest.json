@@ -88,17 +88,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.9.16",
+      "version": "7.9.17",
       "previousVersion": "7.9.16",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/dynamics-quote-delivery-recovery-7917",
+      "developCandidateBranch": "fix/dynamics-quote-delivery-recovery-7917",
+      "candidateSha": "d4be44e396fce9560ebcf7f6296e675c0d4162ac",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "7.9.16",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -106,8 +106,8 @@
       "observedVersion": "7.9.16",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 1743,
+      "developCandidateSha": "d4be44e396fce9560ebcf7f6296e675c0d4162ac"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -202,7 +202,7 @@
       "observedVersion": "4.2.5",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 510,
       "developCandidateSha": "76e052a9f4356e5431d50c71720fd11e53c30101"
     },
     {
@@ -529,12 +529,14 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholePricingService"
+    "DholePricingService",
+    "DholeWeb"
   ],
   "changes": [
     "Use environment-local Dynamics connector root consistently in Pricing delivery and diagnostics.",
     "Expose API-hosted Dynamics worker startup and heartbeat.",
-    "Recover confirmed GET authorization failures on readiness transition with existing job identity."
+    "Recover confirmed GET authorization failures on readiness transition with existing job identity.",
+    "Align Web and System ecosystem metadata per mandatory shared SemVer gate; no UI change."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -1405,6 +1407,10 @@
     "DholePricingService": {
       "from": "4.2.5",
       "to": "4.2.6"
+    },
+    "DholeWeb": {
+      "from": "7.9.16",
+      "to": "7.9.17"
     }
   },
   "pricingP7EditRelease": {
@@ -63223,7 +63229,8 @@
   "dynamicsQuoteDeliveryRecovery7917": {
     "scope": [
       "DholePricingService",
-      "DholeSystem"
+      "DholeSystem",
+      "DholeWeb version only"
     ],
     "connectorVersion": "5.0.6 (unchanged)",
     "productionPromotionCondition": "CI and isolated staging acceptance before master",

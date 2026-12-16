@@ -1,6 +1,6 @@
 ## [7.9.17] - 2026-12-16
 
-- Coordinate Pricing 4.2.6 for environment-local Dynamics quote delivery, explicit API-hosted heartbeat and safe recovery of confirmed pre-write authorization errors; preserve connector 5.0.6 and all other component versions. CI and staging pending.
+- Coordinate Pricing 4.2.6 for environment-local Dynamics quote delivery, explicit API-hosted heartbeat and safe recovery of confirmed pre-write authorization errors; align DholeWeb 7.9.17 metadata only; preserve connector 5.0.6 and all other component versions. CI and staging pending.
 
 ## [7.9.16] - 2026-12-16
 
