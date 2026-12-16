@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261216-DOCUMENTATION-BUILD-7912",
+  "releaseId": "DH-20261216-TRANSVERSAL-DOCUMENT-RECEIPT-7913",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.9.12",
+  "ecosystemVersion": "7.9.13",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/documentation-build-7912"
+    "candidate": "fix/transversal-document-receipt-7913"
   },
-  "candidateBranch": "fix/documentation-build-7912",
+  "candidateBranch": "fix/transversal-document-receipt-7913",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.9.12",
-      "previousVersion": "7.9.11",
+      "version": "7.9.13",
+      "previousVersion": "7.9.12",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/documentation-build-7912",
-      "developCandidateBranch": "fix/documentation-build-7912",
+      "candidateBranch": "fix/transversal-document-receipt-7913",
+      "developCandidateBranch": "fix/transversal-document-receipt-7913",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -88,12 +88,12 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.9.12",
-      "previousVersion": "7.9.11",
+      "version": "7.9.13",
+      "previousVersion": "7.9.12",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/documentation-build-7912",
-      "developCandidateBranch": "fix/documentation-build-7912",
+      "candidateBranch": "fix/transversal-document-receipt-7913",
+      "developCandidateBranch": "fix/transversal-document-receipt-7913",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -400,17 +400,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.11.6",
+      "version": "1.11.7",
       "previousVersion": "1.11.6",
-      "mergeState": "unchanged",
+      "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
+      "candidateBranch": "fix/transversal-document-receipt-7913",
+      "developCandidateBranch": "fix/transversal-document-receipt-7913",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.11.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -522,17 +522,19 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Complete the full production build and validate staging before promotion."
+    "CI and authenticated staging pending"
   ],
   "validationEvidence": {
-    "status": "targeted 21/21; full build, CI and staging pending"
+    "status": "7/7 focused Web tests passed; full build, CI and staging pending"
   },
   "releaseComponents": [
-    "DholeWeb",
-    "DholeSystem"
+    "DholeSystem",
+    "DholeOperationsService",
+    "DholeWeb"
   ],
   "changes": [
-    "Correct protected-document visibility regression assertions while retaining empty-register uploads and inline previews."
+    "Document upload authorization uses case visibility and explicit document write scopes, including aperture-review stages.",
+    "Storage-verified QUO receipts are visible separately from formal approval."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -578,7 +580,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261216-DOCUMENTATION-BUILD-7912",
+  "businessReleaseId": "DH-20261216-TRANSVERSAL-DOCUMENT-RECEIPT-7913",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1005,7 +1007,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "DholeWeb production build hotfix",
+  "releaseSummary": "Transversal Operations document upload and linked receipt status",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1397,12 +1399,16 @@
   },
   "versionChanges": {
     "DholeWeb": {
-      "from": "7.9.11",
-      "to": "7.9.12"
+      "from": "7.9.12",
+      "to": "7.9.13"
+    },
+    "DholeOperationsService": {
+      "from": "1.11.6",
+      "to": "1.11.7"
     },
     "DholeSystem": {
-      "from": "7.9.11",
-      "to": "7.9.12"
+      "from": "7.9.12",
+      "to": "7.9.13"
     }
   },
   "pricingP7EditRelease": {
@@ -37242,7 +37248,7 @@
     },
     "validationObservation": "Previous Web, Operations and System CI passed. Manual LTL reference replaces Pricing LCL-only catalog by user instruction; new heads require CI."
   },
-  "rollbackPlan": "Revert isolated hotfix through coordinated PRs with a new PATCH version; preserve quotation history.",
+  "rollbackPlan": "Revert candidate binaries; preserve all stored files, reviews and audit history.",
   "previousDocumentationBentoBaseline": {
     "releaseId": "DH-20261208-ORIGIN-AIR-BENTO-3240",
     "ecosystemVersion": "3.24.0",
@@ -63170,5 +63176,15 @@
   "documentationBuild7912": {
     "status": "candidate",
     "rollbackPlan": "Restore prior Web image only if it was successfully deployed; no database schema or permission changes."
+  },
+  "transversalDocumentReceipt7913": {
+    "status": "candidate",
+    "scope": [
+      "DholeOperationsService",
+      "DholeWeb",
+      "DholeSystem"
+    ],
+    "rollbackPlan": "Revert candidate binaries; preserve all stored files, reviews and audit history.",
+    "productionDataVerified": false
   }
 }
