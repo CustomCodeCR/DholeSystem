@@ -74,7 +74,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "candidate-ci-passed-staging-pending",
       "observedDevelopVersion": "3.54.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -94,11 +94,11 @@
       "versionVerified": false,
       "candidateBranch": "hotfix/7123-crm-pricing-inbox-recovery",
       "developCandidateBranch": "hotfix/7123-crm-pricing-inbox-recovery",
-      "candidateSha": "43c89258a2de478c0161e2e67b44434cc5ef830a",
+      "candidateSha": "1a6f5451e7380679ac05d96e502c3edebd3ac6a7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "7.12.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1771,
-      "developCandidateSha": "43c89258a2de478c0161e2e67b44434cc5ef830a"
+      "developCandidateSha": "1a6f5451e7380679ac05d96e502c3edebd3ac6a7"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -194,7 +194,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "candidate-ci-passed-staging-pending",
       "observedDevelopVersion": "4.3.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -386,7 +386,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "candidate-ci-passed-staging-pending",
       "observedDevelopVersion": "2.3.7",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -406,11 +406,11 @@
       "versionVerified": false,
       "candidateBranch": "hotfix/7123-crm-pricing-inbox-recovery",
       "developCandidateBranch": "hotfix/7123-crm-pricing-inbox-recovery",
-      "candidateSha": "717fe416e68911f5f997c41cc979ad9837961363",
+      "candidateSha": "aa3c1ab9e4458e81df50f54a3b6d576f665d4f8b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "1.14.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 306,
-      "developCandidateSha": "717fe416e68911f5f997c41cc979ad9837961363"
+      "developCandidateSha": "aa3c1ab9e4458e81df50f54a3b6d576f665d4f8b"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,18 +522,150 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Historical CRM executive identity conflicts (unassigned, inactive or ambiguous) require verified data recovery; no invented executive",
-    "Complete stage-aware terrestrial destination/intermediate routing, documentary workflow and general reconciliation pending",
-    "Dedicated CRM reader scope provisioning and real 403/409 scenarios not verified",
-    "CI and authenticated staging not yet verified; actual IDTRA13052 and pending Redis stream recovery not executed",
-    "Branch protection enforcement and production authorization pending"
+    "Historical CRM executive identity conflicts and scope provisioning require actual authorized account evidence",
+    "Full stage-aware terrestrial intermediate routing (Panama through Costa Rica), historical QUO–IDTRA repair and reconciliation dry-run on actual staging data still pending",
+    "Authenticated staging tests, actual pending event recovery, IDTRA13052 and documentary generation end-to-end evidence not yet available",
+    "Branch-protection enforcement and production authorization pending"
   ],
   "validationEvidence": {
     "status": "pending",
     "authenticatedStaging": "not-run",
     "productionDataMutated": false,
     "actualEventsRecovered": 0,
-    "actualCasesRecovered": 0
+    "actualCasesRecovered": 0,
+    "candidateWorkflowRuns": {
+      "DholeOperationsService": [
+        {
+          "id": 50161962180,
+          "name": "Dhole Operations Build and Test",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 50161962157,
+          "name": "Dhole Universal Version Policy",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "DholePricingService": [
+        {
+          "id": 50160932788,
+          "name": "Dhole Universal Version Policy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50160932543,
+          "name": "Commercial acceptance PostgreSQL continuity",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50160932614,
+          "name": "Pricing API release - .NET build and tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50160932546,
+          "name": "Realtime release candidate - .NET build and tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50160932989,
+          "name": "Pricing Docker image validation (PR)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "DholeCRMService": [
+        {
+          "id": 50159123842,
+          "name": "Dhole Universal Version Policy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50159123824,
+          "name": "CRM CI - .NET 10 and contracts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50159123959,
+          "name": "Realtime release candidate - .NET build and tests",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "DholeAuthService": [
+        {
+          "id": 50159126911,
+          "name": "Dhole Universal Version Policy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50159127034,
+          "name": "Dhole Auth CI",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50159126936,
+          "name": "Realtime release candidate - .NET build and tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50159127145,
+          "name": "Deploy Dhole Auth - Staging",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "DholeWeb": [
+        {
+          "id": 50161966151,
+          "name": "Validate Maersk Operations",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50161965887,
+          "name": "Dhole Web CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 50161966167,
+          "name": "Validate AI operations UI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 50161966024,
+          "name": "Dhole Universal Version Policy",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50161965935,
+          "name": "Verify Dhole Web Versioning",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    "previousOperationsBuild": {
+      "commit": "717fe416e68911f5f997c41cc979ad9837961363",
+      "run": 50160917795,
+      "unitPassed": 402,
+      "integrationPassed": 110,
+      "redisTestsPassed": 2
+    }
   },
   "releaseComponents": [
     "DholeOperationsService",
@@ -550,7 +682,9 @@
     "System: candidate tracking only",
     "Pricing: additive verified Config country metadata on live, historical and linked acceptance events",
     "Operations: recover missing land countries from accepted snapshot catalog IDs",
-    "Web: invalidate stale dashboard information after authorization changes without new DH components"
+    "Web: invalidate stale dashboard information after authorization changes without new DH components",
+    "Operations: opt-in recovery of missing documentary stages, isolated documentary-only checklist reconciliation, dashboard stage projections, read-only reconciliation SQL",
+    "Web: translate missing-stage status and strengthen bounded Chrome browser startup in existing P7 regression"
   ],
   "stagingValidation": {
     "status": "not-run"
