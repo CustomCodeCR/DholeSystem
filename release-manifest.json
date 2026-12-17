@@ -19,7 +19,7 @@
       "version": "7.11.4",
       "previousVersion": "7.11.3",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "fix/documentation-regional-origin-7114",
       "developCandidateBranch": "fix/documentation-regional-origin-7114",
       "candidateSha": null,
@@ -27,14 +27,14 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "7.11.2",
+      "observedDevelopVersion": "7.11.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.11.2",
       "observedVersion": "7.11.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1521,
       "developCandidateSha": null
     },
     {
@@ -67,14 +67,14 @@
       "version": "3.53.1",
       "previousVersion": "3.53.0",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "fix/documentation-regional-origin-7114",
       "developCandidateBranch": "fix/documentation-regional-origin-7114",
       "candidateSha": "3084b01fb012876db7dca072f7ea5911eb288c7b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "candidate-ci-passed-staging-pending",
       "observedDevelopVersion": "3.53.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -91,23 +91,23 @@
       "version": "7.11.4",
       "previousVersion": "7.11.3",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "fix/documentation-regional-origin-7114",
       "developCandidateBranch": "fix/documentation-regional-origin-7114",
-      "candidateSha": "ea502c58a989354d2df09d18c2a9202028370aa5",
+      "candidateSha": "3dfcf53655fe9a37ed83d320bc674b20dad422ee",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
-      "observedDevelopVersion": "7.11.2",
+      "validationStatus": "candidate-ci-passed-staging-pending",
+      "observedDevelopVersion": "7.11.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.11.1",
+      "observedMasterVersion": "7.11.2",
       "observedVersion": "7.11.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1759,
-      "developCandidateSha": "ea502c58a989354d2df09d18c2a9202028370aa5"
+      "developCandidateSha": "3dfcf53655fe9a37ed83d320bc674b20dad422ee"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -403,15 +403,15 @@
       "version": "1.13.2",
       "previousVersion": "1.13.1",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "fix/documentation-regional-origin-7114",
       "developCandidateBranch": "fix/documentation-regional-origin-7114",
       "candidateSha": "1a9ad816ca1ec6164beac6d18e3860396183d61a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
-      "observedDevelopVersion": "1.13.0",
+      "validationStatus": "candidate-ci-passed-staging-pending",
+      "observedDevelopVersion": "1.13.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.13.0",
@@ -522,10 +522,39 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Coordinated CI, authenticated staging and production deployment verification pending."
+    "Authenticated staging and IDTRA13052 repair verification pending.",
+    "Production deployment requires explicit authorization."
   ],
   "validationEvidence": {
-    "status": "pending"
+    "status": "candidate-ci-passed-staging-pending",
+    "candidateCI": [
+      {
+        "component": "DholeSystem",
+        "sha": "e43fffc9b47f85d7bcafabc66ad6e59e3a8a2af5",
+        "runId": 50094848036,
+        "conclusion": "success"
+      },
+      {
+        "component": "DholeAuthService",
+        "sha": "3084b01fb012876db7dca072f7ea5911eb288c7b",
+        "runId": 50093754262,
+        "conclusion": "success"
+      },
+      {
+        "component": "DholeWeb",
+        "sha": "3dfcf53655fe9a37ed83d320bc674b20dad422ee",
+        "runId": 50094970854,
+        "conclusion": "success"
+      },
+      {
+        "component": "DholeOperationsService",
+        "sha": "1a9ad816ca1ec6164beac6d18e3860396183d61a",
+        "runId": 50094803342,
+        "conclusion": "success"
+      }
+    ],
+    "authenticatedStaging": "pending",
+    "idtra13052": "unverified"
   },
   "releaseComponents": [
     "DholeOperationsService",
@@ -64576,8 +64605,8 @@
     }
   },
   "documentationRegionalOrigin7114": {
-    "productionRequestedByOwner": true,
-    "productionGate": "pending-staging",
+    "productionRequestedByOwner": false,
+    "productionGate": "explicit-authorization-and-staging-required",
     "scope": [
       "DholeOperationsService",
       "DholeAuthService",
