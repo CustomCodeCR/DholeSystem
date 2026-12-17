@@ -1,5 +1,6 @@
 ## [7.10.0] - 2026-12-16
 
+- Correct coordinated feature branch and CI checks; track pre-acceptance reservation candidate and explicit unlink/replace and staging blockers.
 - Coordinate partial QUO–IDTRA candidate. No staging or production validation claimed. CI and staging pending.
 
 ## [7.9.18] - 2026-12-16
