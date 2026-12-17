@@ -21,6 +21,7 @@ services:
 
   pricing-api:
     environment:
+      Operations__PricingDynamicsBinding__InternalServiceKey: "${DHOLE_PRICING_OPERATIONS_BINDING_KEY:-}"
       Reports__Client__InternalKeys__Template: "${DHOLE_REPORTS_TEMPLATE_KEY:-}"
       Reports__Client__InternalKeys__QuoteGroup: "${DHOLE_REPORTS_QUOTE_GROUP_KEY:-}"
       Reports__Client__InternalKeys__Tabular: "${DHOLE_REPORTS_TABULAR_KEY:-}"

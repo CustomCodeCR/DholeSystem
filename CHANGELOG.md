@@ -1,3 +1,8 @@
+## [7.12.4] - 2026-12-17
+
+- Coordinate candidate versions and dedicated Pricing/Operations binding credential; staging evidence remains pending.
+- Reconciled with the existing 7.12.3 CRM/Pricing Inbox release in both target branches; fresh CI and real staging evidence pending. Do not merge or deploy.
+
 ## [7.12.3] - 2026-12-17
 
 - Record incomplete CRM and Pricing Inbox recovery candidate, component revisions and validation blockers. No merge or production deployment until all gates are satisfied.
