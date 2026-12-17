@@ -1,5 +1,7 @@
+> Superseded by [7.12.4](DH-20261217-DYNAMICS-LIVE-OPERATIONS-BINDING-7124.md); kept for candidate history.
+
 # Dynamics live Operations binding — candidate 7.12.3 (DO NOT MERGE)
-   
+
 ## Verified static findings
 - Pricing `SearchEligibleRatesAsync` at develop c7b486f used only `ConfirmedOperationsIdtras`; the UI claimed confirmation without a live Operations request.
 - The delivery worker used the same projection immediately before the external POST. An outbox row is not proof that Pricing consumed its event.
