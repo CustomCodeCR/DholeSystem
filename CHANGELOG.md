@@ -1,3 +1,8 @@
+## [7.11.6] - 2026-12-17
+
+- Coordinate draft Operations-confirmed QUO–IDTRA sync across Pricing, Operations and Web; preserve the historical Dynamics reference and prevent sending an obsolete binding.
+- Pending historical reconciliation, connector UPSERT validation, CI and authenticated staging; no production mutation.
+
 ## [7.11.5] - 2026-12-17
 
 - Coordinate operational QUO–IDTRA binding release across Web, Pricing and Operations.
