@@ -359,19 +359,19 @@
       "candidateBranch": "fix/dynamics-quo-readiness-7918",
       "developCandidateBranch": "fix/dynamics-quo-readiness-7918",
       "candidateSha": null,
-      "developMergeSha": null,
-      "masterCandidateBranch": null,
+      "developMergeSha": "3e6521bfe07b857278f8471edc963be21c4ce62f",
+      "masterCandidateBranch": "fix/dynamics-quo-readiness-7918-master",
       "masterMergeSha": null,
-      "validationStatus": "pending",
-      "observedDevelopVersion": "5.0.6",
+      "validationStatus": "develop-integrated-staging-pending",
+      "observedDevelopVersion": "5.0.7",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "5.0.6",
       "observedVersion": "5.0.6",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 47,
+      "developCandidateSha": "d87a1df97501b6fdccce61c59ff9bd56c59ecbe8"
     },
     {
       "repository": "CustomCodeCR/DholeCRMService",
@@ -27277,11 +27277,11 @@
   "observerIndependentRelease": {
     "releaseId": "DH-20261206-INTEGRATIONS-READINESS-322",
     "scope": "observer-only Agent generation discovery; F10 unchanged",
-    "stagingRunId": 47682014366,
-    "stagingSha": "92a4fe83f4904580bba86c14f7081e7235f3fce2",
-    "previousSuccessfulStagingRunId": 47669116021,
+    "stagingRunId": 49329829542,
+    "stagingSha": "345e77db88e060cb0d5a5fefcc3ec24b2189e051",
+    "previousSuccessfulStagingRunId": 47682014366,
     "productionObserverVerified": false,
-    "evidenceNote": "Verified develop push workflow 47682014366 attempt 2 succeeded with two fresh staging snapshots through Gateway, Redis subscriptions and 17 online workers. Protected observer code unchanged; functional worker readiness is not implied. No production verification."
+    "evidenceNote": "Develop push workflow 49329829542 attempt 4 completed successfully, including staging installation and verification. Protected observer paths match the production PR test merge. No production observer deployment claimed."
   },
   "emailSignaturesOnlyRelease": {
     "releaseId": "DH-20261204-SIGNATURES-ONLY-2000",
@@ -63198,7 +63198,7 @@
     ]
   },
   "operationsAdminDocumentHistory7914": {
-    "status": "candidate",
+    "status": "staging-deployed",
     "scope": [
       "DholeSystem",
       "DholeOperationsService",
@@ -63206,10 +63206,13 @@
     ],
     "productionDataVerified": false,
     "missing": [
-      "authenticated staging and full CI"
+      "authenticated staging",
+      "master merge and production verification"
     ],
     "replacementScope": "protected documents with eligible active storage owner",
-    "rollbackPlan": "Revert candidate binaries; retain files and document revision records."
+    "rollbackPlan": "Revert candidate binaries; retain files and document revision records.",
+    "productionPromotionRequested": true,
+    "productionPromotionScope": "Business release 7.9.14 only; independent universal realtime production remains fail closed."
   },
   "operationsUnifiedDocumentRegistry7915": {
     "status": "candidate",
