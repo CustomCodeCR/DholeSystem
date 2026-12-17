@@ -34,7 +34,7 @@
       "observedVersion": "7.9.17",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1510,
       "developCandidateSha": null
     },
     {
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/pricing-quo-idtra-20261216",
       "developCandidateBranch": "feature/pricing-quo-idtra-20261216",
-      "candidateSha": "e77b352ad7d3e0bc4de1d3bad0198859c2084ea0",
+      "candidateSha": "4b7a5195ae04db7988d1fd0af549bafd818410d3",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -106,8 +106,8 @@
       "observedVersion": "7.9.17",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "e77b352ad7d3e0bc4de1d3bad0198859c2084ea0"
+      "developPullRequest": 1748,
+      "developCandidateSha": "4b7a5195ae04db7988d1fd0af549bafd818410d3"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -190,7 +190,7 @@
       "versionVerified": false,
       "candidateBranch": "feat/pricing-quo-idtra-20261216",
       "developCandidateBranch": "feat/pricing-quo-idtra-20261216",
-      "candidateSha": "a4e4d18484a5d72031a2e7bb187bc8d0a08a243e",
+      "candidateSha": "942a89bf1f35d13743ab677b8827359414c922c2",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -203,7 +203,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 512,
-      "developCandidateSha": "a4e4d18484a5d72031a2e7bb187bc8d0a08a243e"
+      "developCandidateSha": "942a89bf1f35d13743ab677b8827359414c922c2"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -406,7 +406,7 @@
       "versionVerified": false,
       "candidateBranch": "feat/pricing-quo-idtra-20261216",
       "developCandidateBranch": "feat/pricing-quo-idtra-20261216",
-      "candidateSha": "aaea7b8621362e09e5f4266d9d2404974ba53df3",
+      "candidateSha": "556e3e728bd81953122d2c41a32eebbe65b08a17",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 285,
-      "developCandidateSha": "aaea7b8621362e09e5f4266d9d2404974ba53df3"
+      "developCandidateSha": "556e3e728bd81953122d2c41a32eebbe65b08a17"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,11 +522,12 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Incomplete: reservation before acceptance with cross-service concurrency validation, unlink/replace commands and end-to-end history verification.",
-    "CI and staging must pass before promotion; preserve prior release's pending validation."
+    "Unlink and replace commands need coordinated Pricing/Operations acknowledgement and retained commercial history; must not promote incomplete release.",
+    "Pre-acceptance reservation/acceptance race regression test and all CI reruns require successful completion.",
+    "Authenticated staging validation required before production."
   ],
   "validationEvidence": {
-    "status": "Initial CI failures identified; regression checks corrected; candidate reruns pending. Production withheld until staging validation."
+    "status": "Prior Auth and System corrected CI green; latest Pricing/Operations/Web candidate CI in progress. No authenticated end-to-end staging validation claimed."
   },
   "releaseComponents": [
     "DholeAuthService",
@@ -537,7 +538,9 @@
   ],
   "changes": [
     "Role-gated QUO linkage and limited IDTRA search; accepted-case selector requests link on selection.",
-    "Reuse exact compatible manual historical IDTRA without new allocation; partial implementation only."
+    "Reuse exact compatible manual historical IDTRA without new allocation; partial implementation only.",
+    "Reserve compatible manual IDTRA for Open/Sent quotes, serialize pending reservation and acceptance on option key, and assert no sequence allocation on race.",
+    "CI fixes: use MSTest, align permission and selector regression tests, use required feature/ branch with production gate false."
   ],
   "stagingValidation": {
     "status": "pending"
