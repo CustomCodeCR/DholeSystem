@@ -1,3 +1,7 @@
+## [7.10.1] - 2026-12-16
+
+- Coordinate acceptance and IDTRA corrective PATCH; CI and authenticated staging validation pending.
+
 ## [7.10.0] - 2026-12-16
 
 - Correct coordinated feature branch and CI checks; track pre-acceptance reservation candidate and explicit unlink/replace and staging blockers.
