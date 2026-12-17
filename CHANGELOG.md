@@ -1,3 +1,7 @@
+## [7.12.2] - 2026-12-17
+
+- Incomplete candidate only; coordinate Operations, Auth and Web changes and record outstanding regression, reconciliation and authenticated staging gates. Do not merge or deploy.
+
 ## [7.12.1] - 2026-12-17
 
 - Coordinate the QUO–IDTRA authority and Dynamics normalization candidate; staging and production not validated.
