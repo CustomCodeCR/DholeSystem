@@ -1,3 +1,8 @@
+## [7.11.3] - 2026-12-17
+
+- Coordinate QUO–IDTRA replacement candidate across Web, Pricing and Operations; previous confirmed/multiple-case replacement and staging verification remain outside this candidate.
+- Candidate: CI and authenticated staging validation pending; no production changes.
+
 ## [7.11.2] - 2026-12-17
 
 - Coordinate DholeWeb and ecosystem PATCH for shared P7 sticky financial summary; preserve 19 other component versions verified in develop. Existing financial projections and realtime unchanged.
