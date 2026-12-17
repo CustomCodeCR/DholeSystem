@@ -1,3 +1,8 @@
+## [7.12.1] - 2026-12-17
+
+- Coordinate the QUO–IDTRA authority and Dynamics normalization candidate; staging and production not validated.
+- Candidate only: CI, real payload, authenticated staging, reconciliation and production authorization pending.
+
 ## [7.12.0] - 2026-12-17
 
 - Coordinate the internal operational log candidate across Web, Operations and Auth.
