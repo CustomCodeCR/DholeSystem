@@ -34,7 +34,7 @@
       "observedVersion": "7.11.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1516,
       "developCandidateSha": null
     },
     {
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/quo-idtra-acceptance-selection-20261217",
       "developCandidateBranch": "fix/quo-idtra-acceptance-selection-20261217",
-      "candidateSha": "e07e98fc9711b4a9fdd1dbbddab4be83cc6b4d3e",
+      "candidateSha": "9ca2059ed4fa85192f10c58211db97a8a4d5d60c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1754,
-      "developCandidateSha": "e07e98fc9711b4a9fdd1dbbddab4be83cc6b4d3e"
+      "developCandidateSha": "9ca2059ed4fa85192f10c58211db97a8a4d5d60c"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,17 +184,17 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "4.3.1",
+      "version": "4.3.2",
       "previousVersion": "4.3.1",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/quo-idtra-acceptance-selection-20261217",
+      "developCandidateBranch": "fix/quo-idtra-acceptance-selection-20261217",
+      "candidateSha": "1bd30ac8b9b67976938d906f5b0123b737d1210b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "pending",
       "observedDevelopVersion": "4.3.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -202,8 +202,8 @@
       "observedVersion": "4.3.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 516,
+      "developCandidateSha": "1bd30ac8b9b67976938d906f5b0123b737d1210b"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Create, edit and duplicate selectors; persistent replacement/unlink; coordinated service integration and authenticated staging tests are pending."
+    "Persistent IDTRA replacement/unlink, historical reconciliation, Operations/Dynamics end-to-end consistency, permission and staging verification remain pending."
   ],
   "validationEvidence": {
     "status": "pending",
@@ -530,12 +530,14 @@
     "initialWebCI": "failed on old selection test and missing DholeSystem candidate; rerun required"
   },
   "releaseComponents": [
-    "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholePricingService",
+    "DholeSystem"
   ],
   "changes": [
     "Defer provisional IDTRA reservation to confirmation; allow clearing uncommitted selection.",
-    "Coordinate 7.11.1 candidate; not authorized for production and not ready for merge."
+    "Coordinate 7.11.1 candidate; not authorized for production and not ready for merge.",
+    "Candidate: first-link selection on saved QUO and copies; allow reservation before management approval."
   ],
   "stagingValidation": {
     "status": "pending"
