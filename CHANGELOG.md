@@ -1,3 +1,8 @@
+## [7.12.5] - 2026-12-17
+
+- Reconcile the seller acceptance candidate with both 7.12.4 target trees, coordinate versions and preserve mandatory validation gates.
+- Candidate only: fresh CI, authenticated staging and production recovery evidence pending.
+
 ## [7.12.4] - 2026-12-17
 
 - Coordinate candidate versions and dedicated Pricing/Operations binding credential; staging evidence remains pending.
