@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/dynamics-quo-idtra-sync",
       "developCandidateBranch": "fix/dynamics-quo-idtra-sync",
-      "candidateSha": "414b00cf1600dee79e235e3b27e8d02625a76225",
+      "candidateSha": "df2254c5f577de7a6776cf7bb5ac9480a3c95fcf",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1763,
-      "developCandidateSha": "414b00cf1600dee79e235e3b27e8d02625a76225"
+      "developCandidateSha": "df2254c5f577de7a6776cf7bb5ac9480a3c95fcf"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -190,7 +190,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/dynamics-quo-idtra-sync",
       "developCandidateBranch": "fix/dynamics-quo-idtra-sync",
-      "candidateSha": "e2a8f1bb6a8a1d5d6661d3a006d512b530947efa",
+      "candidateSha": "52838f64fc31e56a83a7a8bf45bb8f56d9dc03ef",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -203,7 +203,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 522,
-      "developCandidateSha": "e2a8f1bb6a8a1d5d6661d3a006d512b530947efa"
+      "developCandidateSha": "52838f64fc31e56a83a7a8bf45bb8f56d9dc03ef"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -410,7 +410,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "candidate-ci-passed-staging-pending",
       "observedDevelopVersion": "1.13.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -523,7 +523,7 @@
   "productionDeploymentAuthorized": false,
   "blockers": [
     "Authenticated staging and historical read-only diagnosis pending",
-    "Rebind UPSERT/SignalR completion pending",
+    "Rebind UPSERT with existing Dataverse ledger identity pending",
     "Coordinated release promotion pending"
   ],
   "validationEvidence": {
@@ -540,7 +540,9 @@
   "changes": [
     "Operations-confirmed QUO–IDTRA snapshot, ordered and persisted via Outbox/Streams.",
     "Pricing projection and fail-closed Dynamics delivery; discovery by QUO and operational binding.",
-    "Historical reconciliation and safe replacement UPSERT remain pending."
+    "Bounded historical projection backfill without automatically enqueuing new historical offers.",
+    "Web uses DH SignalR invalidations with bounded fallback.",
+    "A changed binding of a previously attempted job requires reconciliation; same-revision UPSERT pending."
   ],
   "stagingValidation": {
     "status": "pending"
