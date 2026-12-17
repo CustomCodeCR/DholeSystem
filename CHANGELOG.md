@@ -1,3 +1,7 @@
+## [7.12.3] - 2026-12-17
+
+- Record incomplete CRM and Pricing Inbox recovery candidate, component revisions and validation blockers. No merge or production deployment until all gates are satisfied.
+
 ## [7.12.2] - 2026-12-17
 
 - Incomplete candidate only; coordinate Operations, Auth and Web changes and record outstanding regression, reconciliation and authenticated staging gates. Do not merge or deploy.
