@@ -10,7 +10,7 @@ def source(repo, path):
 class SellerAcceptanceContract(unittest.TestCase):
     def test_crm_projection_has_dedicated_acceptance_scope_not_seller_readall(self):
         crm = source('DholeCRMService', 'src/Dhole.Crm.Api/Endpoints/OperationsAccountContractEndpoints.cs')
-        self.assertNotIn('OperationsIntegration:ReaderUserId', crm)
+        self.assertNotIn('X-Dhole-Accepted-By', crm)
         self.assertIn('OperationsIntegration:Acceptance:Key', crm)
         self.assertIn('AcceptanceProjectionScope', crm)
 

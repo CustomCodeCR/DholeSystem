@@ -18,7 +18,7 @@ jobs:
           import json, os
           manifest = json.load(open('DholeSystem/release-manifest.json'))
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-              print('active=' + str(manifest['releaseId'] == 'DH-20261217-SELLER-ACCEPTANCE-IDTRA-7123').lower(), file=out)
+              print('active=' + str(manifest['releaseId'] == 'DH-20261217-SELLER-ACCEPTANCE-RECONCILIATION-7125').lower(), file=out)
           PY
       - uses: actions/checkout@v4
         if: steps.release.outputs.active == 'true'

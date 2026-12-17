@@ -21,6 +21,7 @@ services:
 
   pricing-api:
     environment:
+      Operations__PricingDynamicsBinding__InternalServiceKey: "${DHOLE_PRICING_OPERATIONS_BINDING_KEY:-}"
       Reports__Client__InternalKeys__Template: "${DHOLE_REPORTS_TEMPLATE_KEY:-}"
       Reports__Client__InternalKeys__QuoteGroup: "${DHOLE_REPORTS_QUOTE_GROUP_KEY:-}"
       Reports__Client__InternalKeys__Tabular: "${DHOLE_REPORTS_TABULAR_KEY:-}"
@@ -255,6 +256,7 @@ services:
       Auth__Client__InternalServiceKey: ${INTERNAL_SERVICE_KEY}
       # Dedicated technical acceptance projection; never reuse the shared key.
       # Provision securely before deploying the coordinated CRM/Operations release.
+      OperationsIntegration__ReaderUserId: ${OPERATIONS_CRM_READER_USER_ID:-}
       OperationsIntegration__Acceptance__Key: ${OPERATIONS_CRM_ACCEPTANCE_KEY:-}
       OperationsIntegration__Acceptance__Scopes__0: dhole.crm.internal.operations-acceptance.read
       Grpc__Clients__Config__Address: ${CONFIG_GRPC_URL:-http://config-api:8081}

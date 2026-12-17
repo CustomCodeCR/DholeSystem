@@ -1,7 +1,16 @@
+## [7.12.5] - 2026-12-17
+
+- Reconcile the seller acceptance candidate with both 7.12.4 target trees, coordinate versions and preserve mandatory validation gates.
+- Candidate only: fresh CI, authenticated staging and production recovery evidence pending.
+
+## [7.12.4] - 2026-12-17
+
+- Coordinate candidate versions and dedicated Pricing/Operations binding credential; staging evidence remains pending.
+- Reconciled with the existing 7.12.3 CRM/Pricing Inbox release in both target branches; fresh CI and real staging evidence pending. Do not merge or deploy.
+
 ## [7.12.3] - 2026-12-17
 
-- Coordinate the draft seller acceptance recovery candidate, isolated technical credential and cross-repository release contract; runtime verification pending.
-- Candidate only: CI, authenticated staging, production recovery evidence and coordinated promotion pending.
+- Record incomplete CRM and Pricing Inbox recovery candidate, component revisions and validation blockers. No merge or production deployment until all gates are satisfied.
 
 ## [7.12.2] - 2026-12-17
 
