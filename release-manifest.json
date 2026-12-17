@@ -34,7 +34,7 @@
       "observedVersion": "7.11.5",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1533,
       "developCandidateSha": null
     },
     {
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.12.2",
+      "version": "7.12.3",
       "previousVersion": "7.12.2",
-      "mergeState": "implementation-pending",
+      "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "hotfix/7123-crm-pricing-inbox-recovery",
+      "developCandidateBranch": "hotfix/7123-crm-pricing-inbox-recovery",
+      "candidateSha": "43c89258a2de478c0161e2e67b44434cc5ef830a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -106,8 +106,8 @@
       "observedVersion": "7.11.5",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 1771,
+      "developCandidateSha": "43c89258a2de478c0161e2e67b44434cc5ef830a"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,13 +184,13 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "4.3.6",
+      "version": "4.3.7",
       "previousVersion": "4.3.6",
-      "mergeState": "implementation-pending",
+      "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "hotfix/7123-crm-pricing-inbox-recovery",
+      "developCandidateBranch": "hotfix/7123-crm-pricing-inbox-recovery",
+      "candidateSha": "a6d793082365eaffc6c952b8d7513b25c64a4f80",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -202,8 +202,8 @@
       "observedVersion": "4.3.4",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 526,
+      "developCandidateSha": "a6d793082365eaffc6c952b8d7513b25c64a4f80"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -406,7 +406,7 @@
       "versionVerified": false,
       "candidateBranch": "hotfix/7123-crm-pricing-inbox-recovery",
       "developCandidateBranch": "hotfix/7123-crm-pricing-inbox-recovery",
-      "candidateSha": "400ce96a8da648a7318af718dfc71bbd054ed2ea",
+      "candidateSha": "717fe416e68911f5f997c41cc979ad9837961363",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 306,
-      "developCandidateSha": "400ce96a8da648a7318af718dfc71bbd054ed2ea"
+      "developCandidateSha": "717fe416e68911f5f997c41cc979ad9837961363"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,8 +522,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Pricing canonical catalog route enrichment and historical executive reconciliation pending",
-    "Full stage-aware terrestrial destination/intermediate routing, documented reconciliation and UI validation pending",
+    "Historical CRM executive identity conflicts (unassigned, inactive or ambiguous) require verified data recovery; no invented executive",
+    "Complete stage-aware terrestrial destination/intermediate routing, documentary workflow and general reconciliation pending",
     "Dedicated CRM reader scope provisioning and real 403/409 scenarios not verified",
     "CI and authenticated staging not yet verified; actual IDTRA13052 and pending Redis stream recovery not executed",
     "Branch protection enforcement and production authorization pending"
@@ -539,13 +539,18 @@
     "DholeOperationsService",
     "DholeCRMService",
     "DholeAuthService",
+    "DholePricingService",
+    "DholeWeb",
     "DholeSystem"
   ],
   "changes": [
     "Operations: retry classification, persisted retry state, quarantine and controlled replay, opt-in historical unassigned land Origin worker, Redis CI tests",
     "CRM: narrowly scoped configured service reader, existing security constraints, reader audit log",
     "Auth: dedicated scope catalog entry",
-    "System: candidate tracking only"
+    "System: candidate tracking only",
+    "Pricing: additive verified Config country metadata on live, historical and linked acceptance events",
+    "Operations: recover missing land countries from accepted snapshot catalog IDs",
+    "Web: invalidate stale dashboard information after authorization changes without new DH components"
   ],
   "stagingValidation": {
     "status": "not-run"
