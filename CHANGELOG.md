@@ -1,3 +1,8 @@
+## [7.12.6] - 2026-12-17
+
+- Coordinate DholeWeb edit-cost lookup hotfix and verified baseline versions for all 21 components.
+- Candidate only; CI and authenticated staging evidence pending. No production authorization.
+
 ## [7.12.5] - 2026-12-17
 
 - Reconcile the seller acceptance candidate with both 7.12.4 target trees, coordinate versions and preserve mandatory validation gates.
