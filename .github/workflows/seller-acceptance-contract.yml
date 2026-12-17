@@ -1,0 +1,55 @@
+name: Seller acceptance candidate contract
+on:
+  pull_request:
+    branches: [develop, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seller-acceptance-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: DholeSystem
+      - id: release
+        run: |
+          python3 - <<'PY'
+          import json, os
+          manifest = json.load(open('DholeSystem/release-manifest.json'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('active=' + str(manifest['releaseId'] == 'DH-20261217-SELLER-ACCEPTANCE-IDTRA-7123').lower(), file=out)
+          PY
+      - uses: actions/checkout@v4
+        if: steps.release.outputs.active == 'true'
+        with:
+          repository: CustomCodeCR/DholeCRMService
+          ref: hotfix/seller-acceptance-idtra-7123
+          path: DholeCRMService
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: steps.release.outputs.active == 'true'
+        with:
+          repository: CustomCodeCR/DholeOperationsService
+          ref: hotfix/seller-acceptance-idtra-7123
+          path: DholeOperationsService
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: steps.release.outputs.active == 'true'
+        with:
+          repository: CustomCodeCR/DholePricingService
+          ref: hotfix/seller-acceptance-idtra-7123
+          path: DholePricingService
+          persist-credentials: false
+      - name: Cross-repository source contract
+        if: steps.release.outputs.active == 'true'
+        run: python3 DholeSystem/scripts/test_seller_acceptance_contract.py
+      - name: Block production promotion without staging evidence
+        if: steps.release.outputs.active == 'true' && github.event_name == 'pull_request' && github.base_ref == 'master'
+        run: |
+          python3 - <<'PY'
+          import json
+          manifest = json.load(open('DholeSystem/release-manifest.json'))
+          if manifest['status'] == 'draft-incomplete-not-for-integration' or manifest['validationEvidence'].get('authenticatedStaging') != 'passed':
+              raise SystemExit('Seller acceptance candidate requires authenticated staging evidence before promotion')
+          PY
