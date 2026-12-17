@@ -1,3 +1,8 @@
+## [7.11.4] - 2026-12-17
+
+- Coordinate Operations, Auth and Web documentary/Regional Origin release; CI, staging and production verification pending.
+- Candidate; CI and staging validation pending.
+
 ## [7.11.3] - 2026-12-17
 
 - Coordinate QUO–IDTRA replacement candidate across Web, Pricing and Operations; previous confirmed/multiple-case replacement and staging verification remain outside this candidate.
