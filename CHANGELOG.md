@@ -1,3 +1,8 @@
+## [7.11.0] - 2026-12-17
+
+- Coordinate candidate customer-status and manual checklist release; CI/staging and production authorization pending.
+- Candidate; compilation, CI and staging validation pending.
+
 ## [7.10.1] - 2026-12-16
 
 - Coordinate acceptance and IDTRA corrective PATCH; CI and authenticated staging validation pending.
