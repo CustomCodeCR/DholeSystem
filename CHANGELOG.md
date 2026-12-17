@@ -1,3 +1,9 @@
+## [7.13.0] - 2026-12-17
+
+- Track coordinated IDTRA last-update release; prior 7.12.5 integration blockers and new CI/staging verification remain pending.
+- Candidate only; CI, authenticated staging and promotion pending.
+- Reconciled with current 7.12.5 develop and master trees; earlier hotfixes preserved.
+
 ## [7.12.5] - 2026-12-17
 
 - Reconcile the seller acceptance candidate with both 7.12.4 target trees, coordinate versions and preserve mandatory validation gates.

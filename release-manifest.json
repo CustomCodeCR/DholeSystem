@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261217-SELLER-ACCEPTANCE-RECONCILIATION-7125",
+  "releaseId": "DH-20261217-IDTRA-LAST-UPDATE-7130",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.12.5",
+  "ecosystemVersion": "7.13.0",
   "status": "draft-incomplete-not-for-integration",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "hotfix/seller-acceptance-idtra-7123"
+    "candidate": "feature/idtra-last-update-7130"
   },
-  "candidateBranch": "hotfix/seller-acceptance-idtra-7123",
+  "candidateBranch": "feature/idtra-last-update-7130",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.12.5",
-      "previousVersion": "7.12.4",
+      "version": "7.13.0",
+      "previousVersion": "7.12.5",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "hotfix/seller-acceptance-idtra-7123",
-      "developCandidateBranch": "hotfix/seller-acceptance-idtra-7123",
+      "candidateBranch": "feature/idtra-last-update-7130",
+      "developCandidateBranch": "feature/idtra-last-update-7130",
       "candidateSha": null,
       "developMergeSha": null,
-      "masterCandidateBranch": "hotfix/seller-acceptance-idtra-7123",
+      "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "7.12.4",
+      "observedDevelopVersion": "7.12.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.12.4",
+      "observedMasterVersion": "7.12.5",
       "observedVersion": "7.11.5",
       "masterCandidateSha": null,
-      "masterPullRequest": 1536,
-      "developPullRequest": 1535,
+      "masterPullRequest": null,
+      "developPullRequest": null,
       "developCandidateSha": null
     },
     {
@@ -88,25 +88,25 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.12.5",
-      "previousVersion": "7.12.4",
+      "version": "7.13.0",
+      "previousVersion": "7.12.5",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "hotfix/seller-acceptance-idtra-7123",
-      "developCandidateBranch": "hotfix/seller-acceptance-idtra-7123",
+      "candidateBranch": "feature/idtra-last-update-7130",
+      "developCandidateBranch": "feature/idtra-last-update-7130",
       "candidateSha": null,
       "developMergeSha": null,
-      "masterCandidateBranch": "hotfix/seller-acceptance-idtra-7123",
+      "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "7.12.4",
+      "observedDevelopVersion": "7.12.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.12.4",
+      "observedMasterVersion": "7.12.5",
       "observedVersion": "7.11.5",
       "masterCandidateSha": null,
-      "masterPullRequest": 1774,
-      "developPullRequest": 1773,
+      "masterPullRequest": null,
+      "developPullRequest": null,
       "developCandidateSha": null
     },
     {
@@ -400,25 +400,25 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.14.5",
-      "previousVersion": "1.14.4",
+      "version": "1.15.0",
+      "previousVersion": "1.14.5",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "hotfix/seller-acceptance-idtra-7123",
-      "developCandidateBranch": "hotfix/seller-acceptance-idtra-7123",
+      "candidateBranch": "feature/idtra-last-update-7130",
+      "developCandidateBranch": "feature/idtra-last-update-7130",
       "candidateSha": null,
       "developMergeSha": null,
-      "masterCandidateBranch": "hotfix/seller-acceptance-idtra-7123",
+      "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "1.14.4",
+      "observedDevelopVersion": "1.14.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.14.4",
+      "observedMasterVersion": "1.14.5",
       "observedVersion": "1.13.3",
       "masterCandidateSha": null,
-      "masterPullRequest": 309,
-      "developPullRequest": 308,
+      "masterPullRequest": null,
+      "developPullRequest": null,
       "developCandidateSha": null
     },
     {
@@ -526,7 +526,9 @@
     "Provision dedicated CRM acceptance credential or validate configured scoped service reader",
     "Authenticated seller staging acceptance, full opening status and historical recovery pending",
     "Prior Dynamics staging and production audit pending",
-    "Production deployment unauthorized until gates pass"
+    "Production deployment unauthorized until gates pass",
+    "7.12.5 DholeSystem staging Verify Hermes staging API failed; production F10 gate failed",
+    "IDTRA last-update fresh CI, authenticated staging and promotion pending"
   ],
   "validationEvidence": {
     "status": "pending",
@@ -534,11 +536,8 @@
     "productionDataMutated": false
   },
   "releaseComponents": [
-    "DholeAuthService",
-    "DholeCRMService",
-    "DholeOperationsService",
-    "DholePricingService",
     "DholeWeb",
+    "DholeOperationsService",
     "DholeSystem"
   ],
   "changes": [
@@ -592,7 +591,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261217-SELLER-ACCEPTANCE-RECONCILIATION-7125",
+  "businessReleaseId": "DH-20261217-IDTRA-LAST-UPDATE-7130",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1004,7 +1003,7 @@
     "productionDeploymentAuthorized": false
   },
   "productionDeployment": {
-    "status": "not-authorized"
+    "status": "pending-verification"
   },
   "crmAgendaNotesRelease": {
     "releaseId": "DH-20261113-CRM-AGENDA-NOTES-FILTERS-136",
@@ -1019,7 +1018,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Seller acceptance reconciliation on identical 7.12.4 develop/master trees; staging required",
+  "releaseSummary": "IDTRA last update reconciled with 7.12.5; fresh CI, authenticated staging and outstanding infrastructure gate required.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1410,21 +1409,17 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
-    "DholePricingService": {
-      "from": "4.3.7",
-      "to": "4.3.8"
+    "DholeWeb": {
+      "from": "7.12.5",
+      "to": "7.13.0"
     },
     "DholeOperationsService": {
-      "from": "1.14.3",
-      "to": "1.14.4"
-    },
-    "DholeWeb": {
-      "from": "7.12.3",
-      "to": "7.12.4"
+      "from": "1.14.5",
+      "to": "1.15.0"
     },
     "DholeSystem": {
-      "from": "7.12.3",
-      "to": "7.12.4"
+      "from": "7.12.5",
+      "to": "7.13.0"
     }
   },
   "pricingP7EditRelease": {
@@ -67043,5 +67038,35 @@
       "status": "not-run"
     },
     "releaseSummary": "Documentation and land routing draft; not approved for integration"
+  },
+  "idtraLastUpdate7130": {
+    "previousReleaseId": "DH-20261217-SELLER-ACCEPTANCE-RECONCILIATION-7125",
+    "previousBlockers": [
+      "Fresh CI on reconciled candidate pending",
+      "Provision dedicated CRM acceptance credential or validate configured scoped service reader",
+      "Authenticated seller staging acceptance, full opening status and historical recovery pending",
+      "Prior Dynamics staging and production audit pending",
+      "Production deployment unauthorized until gates pass"
+    ],
+    "status": "candidate-pending-validation",
+    "summary": "Read existing UTC audit clocks in IDTRA detail and display in Costa Rica timezone; existing realtime invalidation.",
+    "reconciledBase": "7.12.5",
+    "priorBaseDeploymentEvidence": {
+      "DholeWeb": {
+        "stagingRunId": 50176019707,
+        "productionRunId": 50178245381,
+        "status": "success"
+      },
+      "DholeOperationsService": {
+        "stagingRunId": 50175924921,
+        "productionRunId": 50178203866,
+        "status": "success"
+      },
+      "DholeSystem": {
+        "stagingRunId": 50175865960,
+        "productionRunId": 50177988868,
+        "status": "failure"
+      }
+    }
   }
 }
