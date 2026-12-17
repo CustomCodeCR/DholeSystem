@@ -1,3 +1,8 @@
+## [7.11.1] - 2026-12-17
+
+- Coordinate the QUO–IDTRA selection candidate and retain all 21 observed component versions.
+- Draft only: persistent linkage and authenticated staging checks pending; production not authorized.
+
 ## [7.11.0] - 2026-12-17
 
 - Coordinate candidate customer-status and manual checklist release; CI/staging and production authorization pending.
