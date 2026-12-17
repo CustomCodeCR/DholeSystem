@@ -1,3 +1,8 @@
+## [7.10.0] - 2026-12-16
+
+- Correct coordinated feature branch and CI checks; track pre-acceptance reservation candidate and explicit unlink/replace and staging blockers.
+- Coordinate partial QUO–IDTRA candidate. No staging or production validation claimed. CI and staging pending.
+
 ## [7.9.18] - 2026-12-16
 
 - Coordinate Dynamics Connector 5.0.7 QUO readiness on the internal Gateway and DholeWeb 7.9.18 metadata; preserve all other component versions. CI and staging pending.
