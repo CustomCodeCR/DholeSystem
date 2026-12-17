@@ -1,3 +1,8 @@
+## [7.13.0] - 2026-12-17
+
+- Track coordinated IDTRA last-update release; prior 7.12.4 integration blockers and new CI/staging verification remain pending.
+- Candidate only; CI, authenticated staging and promotion pending.
+
 ## [7.12.4] - 2026-12-17
 
 - Coordinate candidate versions and dedicated Pricing/Operations binding credential; staging evidence remains pending.
