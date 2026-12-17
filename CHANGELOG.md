@@ -1,3 +1,8 @@
+## [7.12.0] - 2026-12-17
+
+- Coordinate the internal operational log candidate across Web, Operations and Auth.
+- Candidate only; CI, previous release readiness, staging and production approval pending.
+
 ## [7.11.6] - 2026-12-17
 
 - Coordinate draft Operations-confirmed QUO–IDTRA sync across Pricing, Operations and Web; preserve the historical Dynamics reference and prevent sending an obsolete binding.
