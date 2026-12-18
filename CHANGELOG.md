@@ -1,3 +1,8 @@
+## [7.13.1] - 2026-12-17
+
+- Coordinate DholeWeb edit-cost hotfix on the newly integrated 7.13.0 ecosystem baseline; retain all 21 component versions.
+- Candidate only: complete CI and authenticated staging pending. No production authorization.
+
 ## [7.13.0] - 2026-12-17
 
 - Track coordinated IDTRA last-update release; prior 7.12.5 integration blockers and new CI/staging verification remain pending.
