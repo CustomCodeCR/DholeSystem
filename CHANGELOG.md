@@ -1,3 +1,8 @@
+## [7.14.0] - 2026-12-18
+
+- Coordinate the IDTRA quick summary expansion in DholeWeb; reuse Operations 1.15.8 read and realtime contracts without backend or infrastructure changes.
+- Candidate: CI and staging pending; production not authorized.
+
 ## [7.13.13] - 2026-12-18
 
 - Multiple customer selection and independent creation/update date ranges, server-side filtering and stable sorting.
