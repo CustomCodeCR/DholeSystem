@@ -35,7 +35,7 @@
       "observedVersion": "7.13.9",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1561,
       "developCandidateSha": null
     },
     {
@@ -95,7 +95,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/case-customer-created-filters-20261218",
       "developCandidateBranch": "fix/case-customer-created-filters-20261218",
-      "candidateSha": null,
+      "candidateSha": "8ec472fa2383dbc0e3782be4f836a4fd078ebfda",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,8 +107,8 @@
       "observedVersion": "7.13.9",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 1798,
+      "developCandidateSha": "8ec472fa2383dbc0e3782be4f836a4fd078ebfda"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -383,7 +383,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/case-customer-created-filters-20261218",
       "developCandidateBranch": "fix/case-customer-created-filters-20261218",
-      "candidateSha": null,
+      "candidateSha": "3bf8668b4e981792ec204675589af46673c6614c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -395,8 +395,8 @@
       "observedVersion": "2.3.11",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 234,
+      "developCandidateSha": "3bf8668b4e981792ec204675589af46673c6614c"
     },
     {
       "repository": "CustomCodeCR/DholeOperationsService",
@@ -407,7 +407,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/case-customer-created-filters-20261218",
       "developCandidateBranch": "fix/case-customer-created-filters-20261218",
-      "candidateSha": null,
+      "candidateSha": "8436409ca7b0fce85e0205545aa2950573bd9b77",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,8 +419,8 @@
       "observedVersion": "1.15.6",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 325,
+      "developCandidateSha": "8436409ca7b0fce85e0205545aa2950573bd9b77"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -530,7 +530,7 @@
     "authenticatedStaging": "not-run",
     "productionDataMutated": false,
     "observedComponentVersions": "21 components checked on develop and master; all match 7.13.9 baseline",
-    "webTargetedTests": "37 passed locally"
+    "webTargetedTests": "37 targeted tests passed; full Operations, CRM and Pricing suites executed (62, 300, 554 tests passed respectively after scope-preserving label fix). TypeScript and Vite build passed before final label adjustment; final CI pending."
   },
   "releaseComponents": [
     "DholeWeb",
@@ -1013,7 +1013,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "7.13.9: manual customer status save",
+  "releaseSummary": "7.13.10: Operations case customer search and creation-date filters",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1286,7 +1286,7 @@
     "productionDeploymentAuthorized": false
   },
   "releaseNotes": [
-    "Scope limited to completed presentation and read-only metrics. Existing workflow, permissions, realtime and REST compatibility retained. Full Transit business workflow is excluded and remains pending. No production authorization."
+    "Authorized CRM customer options and batched labels, original case creation date display, server filtering and sorting, and realtime-compatible list refresh. Production deployment not authorized."
   ],
   "expiredRateAuthorizationRelease": {
     "releaseId": "DH-20261120-EXPIRED-RATE-APPROVAL-301",
@@ -3390,7 +3390,7 @@
     "productionAuthorized": false,
     "rollback": "Revert coordinated PRs; no migration."
   },
-  "notes": "All 21 develop component versions verified before candidate; only the three listed components change.",
+  "notes": "All 21 component versions verified on develop and master before candidate; only four listed components change.",
   "operationsOpeningValidationRelease": {
     "releaseId": "DH-20261125-OPS-OPENING-VALIDATION",
     "ecosystemVersion": "1.128.0",
@@ -6349,7 +6349,7 @@
     "status": "candidate-ci-staging-pending"
   },
   "scope": [
-    "Transit inline editor parity with Origin on 3.40.4 baseline."
+    "Operations case list filters and shared DH controls; REST-compatible CRM picker and Operations query."
   ],
   "excludedScope": [
     "Per-leg multimodal ownership",
