@@ -1,3 +1,7 @@
+## [7.17.0] - 2026-12-18
+
+- Cancelación terminal de expedientes IDTRA, release coordinado 7.17.0.
+
 ## [7.16.0] - 2026-12-18
 
 - Candidato coordinado para timeline de Origen y corrección de gestión de equipos; sin modificar versiones de componentes no afectados.
