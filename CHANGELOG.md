@@ -1,3 +1,8 @@
+## [7.18.0] - 2026-12-18
+
+- Timeline operativa compartida, superficies Glass consistentes con checklist y preferencias de apariencia persistentes. DholeWeb 7.18.0 y Auth 3.55.1; Operations 1.18.0 sin cambios respecto a la cancelación.
+- Candidato, CI y staging pendientes.
+
 ## [7.17.0] - 2026-12-18
 
 - Cancelación terminal de expedientes IDTRA, release coordinado 7.17.0.
