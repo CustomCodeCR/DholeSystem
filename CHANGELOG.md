@@ -1,3 +1,8 @@
+## [7.16.0] - 2026-12-18
+
+- Candidato coordinado para timeline de Origen y corrección de gestión de equipos; sin modificar versiones de componentes no afectados.
+- Candidato: CI y staging pendientes.
+
 ## [7.15.0] - 2026-12-18
 
 - Coordinate special instruction management and always-visible IDTRA presentation; retain Auth and Gateway versions.
