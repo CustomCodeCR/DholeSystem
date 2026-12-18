@@ -1,3 +1,8 @@
+## [7.14.1] - 2026-12-18
+
+- Coordinate scoped global operational case access across Auth, Operations and Web. Gateway routing remains unchanged.
+- Candidate: CI and staging pending; production not authorized.
+
 ## [7.14.0] - 2026-12-18
 
 - Coordinate the IDTRA quick summary expansion in DholeWeb; reuse Operations 1.15.8 read and realtime contracts without backend or infrastructure changes.
