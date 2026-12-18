@@ -7,7 +7,8 @@
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "hotfix/idtra-recovery-7133"
+    "candidate": "hotfix/idtra-recovery-7133",
+    "webCandidate": "hotfix/idtra-opening-status-7133"
   },
   "candidateBranch": "hotfix/idtra-recovery-7133",
   "expectedRepositories": 21,
@@ -94,7 +95,7 @@
       "versionVerified": false,
       "candidateBranch": "hotfix/idtra-opening-status-7133",
       "developCandidateBranch": "hotfix/idtra-opening-status-7133",
-      "candidateSha": null,
+      "candidateSha": "7206fcb15b78c74833f3fa95d00cc6df20cf5f37",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -106,8 +107,8 @@
       "observedVersion": "7.13.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 1784,
+      "developCandidateSha": "7206fcb15b78c74833f3fa95d00cc6df20cf5f37"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -190,7 +191,7 @@
       "versionVerified": false,
       "candidateBranch": "hotfix/idtra-recovery-20261217",
       "developCandidateBranch": "hotfix/idtra-recovery-20261217",
-      "candidateSha": null,
+      "candidateSha": "9cc837db88fedeb44e26795f532cb2622b9d45eb",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -202,8 +203,8 @@
       "observedVersion": "4.3.9",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 532,
+      "developCandidateSha": "9cc837db88fedeb44e26795f532cb2622b9d45eb"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -382,7 +383,7 @@
       "versionVerified": false,
       "candidateBranch": "hotfix/idtra-recovery-7133",
       "developCandidateBranch": "hotfix/idtra-recovery-7133",
-      "candidateSha": null,
+      "candidateSha": "9019a6cb7e669f80c9b634fdba3a90093c3c1bf3",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -395,7 +396,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 230,
-      "developCandidateSha": null
+      "developCandidateSha": "9019a6cb7e669f80c9b634fdba3a90093c3c1bf3"
     },
     {
       "repository": "CustomCodeCR/DholeOperationsService",
@@ -406,7 +407,7 @@
       "versionVerified": false,
       "candidateBranch": "hotfix/idtra-acceptance-recovery",
       "developCandidateBranch": "hotfix/idtra-acceptance-recovery",
-      "candidateSha": null,
+      "candidateSha": "08e72ad2fa8a6e812f5313d7a42e1840872e5be7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -418,8 +419,8 @@
       "observedVersion": "1.15.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 314,
+      "developCandidateSha": "08e72ad2fa8a6e812f5313d7a42e1840872e5be7"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -520,7 +521,7 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": true,
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Cross-repository CI, staging deployment and authenticated IDTRA recovery evidence pending",
     "Production promotion requires successful staging"
@@ -68186,7 +68187,9 @@
     ],
     "quarantineEvent": "64825f76-8d2b-424a-9acf-fea2003d2917",
     "authenticatedStaging": false,
-    "productionDeploymentAuthorized": true,
-    "rollback": "Revert coordinated code changes via PRs; retain any already committed valid IDTRA and the dedicated credential."
+    "productionDeploymentAuthorized": false,
+    "rollback": "Revert coordinated code changes via PRs; retain any already committed valid IDTRA and the dedicated credential.",
+    "productionPromotionRequestedByUser": true,
+    "productionApprovalNote": "Business deployment authorized by user, technical staging/CI gates pending; no universal realtime F10 authorization inferred."
   }
 }
