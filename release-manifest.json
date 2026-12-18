@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261218-DYNAMICS-POSTGRES-71310",
+  "releaseId": "DH-20261218-OWN-LCL-COMMERCIAL-ELIGIBILITY-71312",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.13.10",
+  "ecosystemVersion": "7.13.12",
   "status": "candidate-ci-staging-pending",
   "branches": {
-    "develop": null,
+    "develop": "abe4cac9c49512afb191e22b28fb7086f18e06a8",
     "master": null,
-    "candidate": "hotfix/dynamics-postgres-retry-71310",
-    "webCandidate": "hotfix/dynamics-postgres-retry-71310"
+    "candidate": "fix/own-lcl-commercial-eligibility-20261218-master",
+    "webCandidate": "fix/own-lcl-commercial-eligibility-20261218-master"
   },
-  "candidateBranch": "hotfix/dynamics-postgres-retry-71310",
+  "candidateBranch": "fix/own-lcl-commercial-eligibility-20261218-master",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.13.10",
-      "previousVersion": "7.13.9",
-      "mergeState": "intermediate-only",
+      "version": "7.13.12",
+      "previousVersion": "7.13.10",
+      "mergeState": "intermediate-master-backport",
       "versionVerified": false,
-      "candidateBranch": "hotfix/dynamics-postgres-retry-71310",
-      "developCandidateBranch": "hotfix/dynamics-postgres-retry-71310",
+      "candidateBranch": "fix/own-lcl-commercial-eligibility-20261218-master",
+      "developCandidateBranch": "fix/own-lcl-commercial-eligibility-20261218",
       "candidateSha": null,
-      "developMergeSha": null,
-      "masterCandidateBranch": null,
+      "developMergeSha": "abe4cac9c49512afb191e22b28fb7086f18e06a8",
+      "masterCandidateBranch": "fix/own-lcl-commercial-eligibility-20261218-master",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "7.13.9",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.13.9",
+      "observedMasterVersion": "7.13.10",
       "observedVersion": "7.13.9",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -89,21 +89,21 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.13.10",
-      "previousVersion": "7.13.9",
-      "mergeState": "intermediate-only",
+      "version": "7.13.12",
+      "previousVersion": "7.13.10",
+      "mergeState": "intermediate-master-backport",
       "versionVerified": false,
-      "candidateBranch": "hotfix/dynamics-postgres-retry-71310",
-      "developCandidateBranch": "hotfix/dynamics-postgres-retry-71310",
-      "candidateSha": "3ce26ba8236eaab935c1350dd044c61c4d9d8cd1",
-      "developMergeSha": null,
-      "masterCandidateBranch": null,
+      "candidateBranch": "fix/own-lcl-commercial-eligibility-20261218-master",
+      "developCandidateBranch": "fix/own-lcl-commercial-eligibility-20261218",
+      "candidateSha": null,
+      "developMergeSha": "d1fa705568f9f779fdfcc773b78de7c6f4f3f709",
+      "masterCandidateBranch": "fix/own-lcl-commercial-eligibility-20261218-master",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "7.13.9",
-      "stagingRunId": null,
+      "stagingRunId": 50345708304,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.13.9",
+      "observedMasterVersion": "7.13.10",
       "observedVersion": "7.13.9",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -185,21 +185,21 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "4.3.12",
-      "previousVersion": "4.3.11",
-      "mergeState": "intermediate-only",
+      "version": "4.3.13",
+      "previousVersion": "4.3.12",
+      "mergeState": "intermediate-master-backport",
       "versionVerified": false,
-      "candidateBranch": "hotfix/dynamics-postgres-retry-71310",
-      "developCandidateBranch": "hotfix/dynamics-postgres-retry-71310",
-      "candidateSha": "4901aa9cb74bf1543ecc3af27882d216e5de14a1",
-      "developMergeSha": null,
-      "masterCandidateBranch": null,
+      "candidateBranch": "fix/own-lcl-commercial-eligibility-20261218-master",
+      "developCandidateBranch": "fix/own-lcl-commercial-eligibility-20261218",
+      "candidateSha": null,
+      "developMergeSha": "be911e4271bd8b156293c1f4078468d6c2679097",
+      "masterCandidateBranch": "fix/own-lcl-commercial-eligibility-20261218-master",
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "4.3.11",
-      "stagingRunId": null,
+      "stagingRunId": 50345700694,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "4.3.11",
+      "observedMasterVersion": "4.3.12",
       "observedVersion": "4.3.11",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -520,28 +520,26 @@
     }
   ],
   "policyCheck": "pending-ci",
-  "mergeState": "intermediate-only",
+  "mergeState": "intermediate-master-backport",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Required CI and authenticated staging verification pending.",
-    "Live Dynamics reconciliation and external identifiers not yet verified."
+    "Mandatory CI and authenticated staging verification"
   ],
   "validationEvidence": {
     "status": "pending",
     "authenticatedStaging": "not-run",
-    "productionDataMutated": false,
-    "observedComponentVersions": "21 repositories verified on develop and master; all match per-component baseline."
+    "webTargetedTests": "13 passed; both selector transforms passed",
+    "productionDataMutated": false
   },
   "releaseComponents": [
-    "DholePricingService",
     "DholeWeb",
+    "DholePricingService",
     "DholeSystem"
   ],
   "changes": [
-    "Retry Dynamics manual enqueue and historical closure transactions using Npgsql execution strategy; authoritative binding lookup outside DB retries.",
-    "Isolate expiry reminder service scopes, test PostgreSQL concurrency and rollback, gate credentials without logging secrets.",
-    "Reconcile failed jobs only after unique external evidence; production validation remains pending.",
-    "Synchronize DholeWeb SemVer metadata only: required by universal version policy."
+    "Route-compatible own LCL rates remain selectable with expired ETD/cutoff or insufficient capacity.",
+    "Preserve signed available capacity; no operational reservations or policy changes.",
+    "Guard stale preview and selection state."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -587,7 +585,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261218-DYNAMICS-POSTGRES-71310",
+  "businessReleaseId": "DH-20261218-OWN-LCL-COMMERCIAL-ELIGIBILITY-71312",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1012,7 +1010,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "7.13.9: manual customer status save",
+  "releaseSummary": "7.13.12: Own LCL commercial eligibility independent of dates and capacity",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1084,7 +1082,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "Production authorization pending",
+  "productionAuthorizationNote": "User authorized production with CI, regression and staging health; authenticated CNCA-032 probe pending. Fail-closed manifest during PR CI.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -1175,7 +1173,7 @@
     "stagingValidation": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionAuthorization": "User explicitly approved production conditional on CI and authenticated staging; deployment gate remains closed until validation.",
+  "productionAuthorization": false,
   "pricingRateRequestReturnPromotion": {
     "releaseId": "DH-20261119-PRICING-RETURN-PROMOTION-272",
     "description": "Pricing can return an incorrect seller request with a required reason, send system/email notification and allow seller correction and resubmission.",
@@ -1364,10 +1362,10 @@
     "pricingAutomaticIntegration": "pending",
     "legacyDynamicsBackfill": "pending"
   },
-  "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "DholePricingService and DholeSystem Dynamics PostgreSQL hotfix 7.13.10",
-  "releaseMasterIntegrationRequested": false,
-  "releaseProductionDeploymentPolicy": "Do not merge to master / deploy production before release validation and user approval.",
+  "businessReleaseMasterPromotionRequested": true,
+  "productionAuthorizationScope": "DH-20261218-OWN-LCL-COMMERCIAL-ELIGIBILITY-71312",
+  "releaseMasterIntegrationRequested": true,
+  "releaseProductionDeploymentPolicy": "Merge only after staging deployment and health validation; authenticated CNCA-032 probe deferred by user.",
   "inlandStep67Release": {
     "releaseId": "DH-20261120-PRICING-INLAND-STEP67-357",
     "from": {
@@ -2541,7 +2539,7 @@
       "Expose commercial metadata and capture pickup data with shared DH components"
     ]
   },
-  "productionPromotionRequested": false,
+  "productionPromotionRequested": true,
   "previousApprovedReferenceBaseline": {
     "releaseId": "DH-20261125-OWN-LCL-MAERSK-BALBOA",
     "ecosystemVersion": "1.126.1",
@@ -26637,7 +26635,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261216-OPERATIONS-ADMIN-DOCUMENT-HISTORY-7914",
+  "previousReleaseId": "DH-20261218-DYNAMICS-POSTGRES-71310",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -68268,5 +68266,10 @@
     "verifiedExternalIds": [],
     "recoveryPolicy": "No replay of uncertain writes; verify exact Dynamics ledger and external identifiers before recovery.",
     "webMetadataOnly": true
+  },
+  "ownLclCommercialEligibility71312": {
+    "status": "candidate",
+    "authenticatedStaging": false,
+    "productionVerified": false
   }
 }
