@@ -1,3 +1,8 @@
+## [7.13.10] - 2026-12-18
+
+- Coordinate the Operations case customer and creation-date filter release; production authorization and authenticated staging validation remain pending.
+- Candidate: CI and staging pending; production not authorized.
+
 ## [7.13.9] - 2026-12-18
 
 - Coordinate manual Status Cliente save and confirmed collaboration history/realtime validation.
