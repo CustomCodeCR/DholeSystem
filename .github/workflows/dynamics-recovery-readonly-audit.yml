@@ -49,7 +49,15 @@ jobs:
           sql='''BEGIN READ ONLY;
           SELECT json_build_object(
             'status_counts',(SELECT json_object_agg(status,n) FROM (SELECT "Status" status,count(*) n FROM pricing."DynamicsQuoteSyncJobs" GROUP BY 1) s),
-            'jobs',(SELECT COALESCE(json_agg(json_build_object('rate',j."RateId",'revision',j."RevisionNumber",'attempt',j."RecoveryAttempt",
+            'groups',(SELECT COALESCE(json_agg(row_to_json(g)), '[]'::json) FROM (
+                SELECT CASE WHEN j."ResponseJson" IS JSON OBJECT THEN j."ResponseJson"::jsonb->>'stage' ELSE NULL END stage,
+                  CASE WHEN j."ResponseJson" IS JSON OBJECT THEN j."ResponseJson"::jsonb->>'code' ELSE NULL END code,
+                  CASE WHEN j."ResponseJson" IS JSON OBJECT THEN j."ResponseJson"::jsonb->>'postAttempted' ELSE NULL END attempted,
+                  (r.revision_number = j."RevisionNumber" AND r.status='AcceptedByClient' AND NOT r.is_deleted) current_accepted,
+                  count(*) n
+                FROM pricing."DynamicsQuoteSyncJobs" j LEFT JOIN pricing."RateHeaders" r ON r.id=j."RateId"
+                WHERE j."Status"='NeedsAttention' GROUP BY 1,2,3,4) g),
+              'jobs',(SELECT COALESCE(json_agg(json_build_object('rate',j."RateId",'revision',j."RevisionNumber",'attempt',j."RecoveryAttempt",
               'amount',CASE WHEN j."PayloadJson" IS JSON OBJECT THEN j."PayloadJson"::jsonb->>'totalSaleAmount' ELSE NULL END)), '[]'::json)
               FROM (SELECT * FROM pricing."DynamicsQuoteSyncJobs" WHERE "Status"='NeedsAttention' ORDER BY "CreatedAtUtc" LIMIT 200) j));
           ROLLBACK;'''
@@ -58,6 +66,11 @@ jobs:
           try: data=json.loads(q.stdout.strip())
           except Exception: raise SystemExit("Unexpected Pricing query response")
           print("status_counts="+json.dumps(data["status_counts"],sort_keys=True))
+          def safe_field(v):
+              if v is None: return None
+              if isinstance(v,bool): return v
+              return v if isinstance(v,str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}",v) else "other"
+          print("failure_groups="+json.dumps([{**{k:safe_field(v) for k,v in g.items() if k!="n"},"n":g["n"]} for g in data["groups"]],sort_keys=True))
           jobs=data["jobs"]
           def get(path,params):
               url="http://api-gateway:8080/api/dynamics-connector/keyed/templates/crear_oferta/"+path+"?"+urllib.parse.urlencode(params)
