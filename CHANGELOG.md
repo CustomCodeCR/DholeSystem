@@ -1,7 +1,17 @@
+## [7.13.13] - 2026-12-18
+
+- Multiple customer selection and independent creation/update date ranges, server-side filtering and stable sorting.
+- Candidate: mandatory CI and staging pending; production not authorized.
+
 ## [7.13.12] - 2026-12-18
 
 - Coordinate commercial eligibility hotfix; preserve operational availability rules and all other component versions.
 - Candidate: CI, authenticated staging and production checks pending.
+
+## [7.13.11] - 2026-12-18
+
+- Coordinate the Operations case customer and creation-date filter release; production authorization and authenticated staging validation remain pending.
+- Candidate: CI and staging pending; production not authorized.
 
 ## [7.13.10] - 2026-12-18
 
