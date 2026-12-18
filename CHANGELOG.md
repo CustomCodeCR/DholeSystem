@@ -1,3 +1,7 @@
+## [7.13.3] - 2026-12-17
+
+- Coordinate IDTRA acceptance recovery and provision the separate CRM projection credential in each environment without logging or rotating existing keys. Track all 21 observed component versions and gate production promotion on CI and authenticated staging.
+
 ## [7.13.2] - 2026-12-17
 
 - Coordinate Web hotfix for reviewed service and declared cargo amendments, including optional insurance exclusion. Keep all 21 component versions tracked; validate CI and staging before promotion.
