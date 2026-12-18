@@ -1,3 +1,8 @@
+## [7.13.12] - 2026-12-18
+
+- Coordinate commercial eligibility hotfix; preserve operational availability rules and all other component versions.
+- Candidate: CI, authenticated staging and production checks pending.
+
 ## [7.13.11] - 2026-12-18
 
 - Coordinate the Operations case customer and creation-date filter release; production authorization and authenticated staging validation remain pending.

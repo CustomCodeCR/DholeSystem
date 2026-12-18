@@ -1,41 +1,41 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261218-CASE-CUSTOMER-CREATED-FILTERS-71311",
+  "releaseId": "DH-20261218-OWN-LCL-COMMERCIAL-ELIGIBILITY-71312",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.13.11",
+  "ecosystemVersion": "7.13.12",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/case-customer-created-filters-20261218",
-    "webCandidate": "fix/case-customer-created-filters-20261218"
+    "candidate": "fix/own-lcl-commercial-eligibility-20261218",
+    "webCandidate": "fix/own-lcl-commercial-eligibility-20261218"
   },
-  "candidateBranch": "fix/case-customer-created-filters-20261218",
+  "candidateBranch": "fix/own-lcl-commercial-eligibility-20261218",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.13.11",
-      "previousVersion": "7.13.10",
+      "version": "7.13.12",
+      "previousVersion": "7.13.11",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/case-customer-created-filters-20261218",
-      "developCandidateBranch": "fix/case-customer-created-filters-20261218",
+      "candidateBranch": "fix/own-lcl-commercial-eligibility-20261218",
+      "developCandidateBranch": "fix/own-lcl-commercial-eligibility-20261218",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.13.10",
+      "observedDevelopVersion": "7.13.11",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.13.9",
       "observedVersion": "7.13.10",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1561,
+      "developPullRequest": null,
       "developCandidateSha": null
     },
     {
@@ -89,25 +89,25 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.13.11",
-      "previousVersion": "7.13.10",
+      "version": "7.13.12",
+      "previousVersion": "7.13.11",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/case-customer-created-filters-20261218",
-      "developCandidateBranch": "fix/case-customer-created-filters-20261218",
+      "candidateBranch": "fix/own-lcl-commercial-eligibility-20261218",
+      "developCandidateBranch": "fix/own-lcl-commercial-eligibility-20261218",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.13.10",
+      "observedDevelopVersion": "7.13.11",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.13.9",
       "observedVersion": "7.13.10",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1798,
+      "developPullRequest": null,
       "developCandidateSha": null
     },
     {
@@ -185,17 +185,17 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "4.3.12",
+      "version": "4.3.13",
       "previousVersion": "4.3.12",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/own-lcl-commercial-eligibility-20261218",
+      "developCandidateBranch": "fix/own-lcl-commercial-eligibility-20261218",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "4.3.12",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -523,26 +523,23 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI, authenticated staging, production authorization"
+    "Mandatory CI and authenticated staging verification"
   ],
   "validationEvidence": {
     "status": "pending",
     "authenticatedStaging": "not-run",
-    "productionDataMutated": false,
-    "observedComponentVersions": "21 components verified on both branches; develop baseline 7.13.10 includes Pricing 4.3.12; master baseline 7.13.9 includes Pricing 4.3.11.",
-    "webTargetedTests": "37 targeted tests passed; full Operations, CRM and Pricing suites executed (62, 300, 554 tests passed respectively after scope-preserving label fix). TypeScript and Vite build passed before final label adjustment; final CI pending."
+    "webTargetedTests": "13 passed; both selector transforms passed",
+    "productionDataMutated": false
   },
   "releaseComponents": [
     "DholeWeb",
-    "DholeOperationsService",
-    "DholeCRMService",
+    "DholePricingService",
     "DholeSystem"
   ],
   "changes": [
-    "Repair the remote CRM account filter using the authorized operations picker, debounce and cancellation; add creation date presets, server sort and Costa Rican date display with shared DH components.",
-    "Filter authorized cases by inclusive Costa Rican creation dates before paging, add stable server-side creation sorting and an additive date index.",
-    "Provide lightweight authorized Operations case customer options with SQL accent-insensitive commercial/legal name and document matching, without per-account executive lookups.",
-    "Coordinate the Operations case customer and creation-date filter release; production authorization and authenticated staging validation remain pending."
+    "Route-compatible own LCL rates remain selectable with expired ETD/cutoff or insufficient capacity.",
+    "Preserve signed available capacity; no operational reservations or policy changes.",
+    "Guard stale preview and selection state."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -588,7 +585,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261218-CASE-CUSTOMER-CREATED-FILTERS-71311",
+  "businessReleaseId": "DH-20261218-OWN-LCL-COMMERCIAL-ELIGIBILITY-71312",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1013,7 +1010,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "7.13.11: Operations case customer search and creation-date filters",
+  "releaseSummary": "7.13.12: Own LCL commercial eligibility independent of dates and capacity",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1085,7 +1082,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "Production authorization pending for this release.",
+  "productionAuthorizationNote": "User requested promotion after validated staging; deployment flag remains false during candidate CI per release gate.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -1365,10 +1362,10 @@
     "pricingAutomaticIntegration": "pending",
     "legacyDynamicsBackfill": "pending"
   },
-  "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "None for this release",
-  "releaseMasterIntegrationRequested": false,
-  "releaseProductionDeploymentPolicy": "Do not merge to master / deploy production before release validation and user approval.",
+  "businessReleaseMasterPromotionRequested": true,
+  "productionAuthorizationScope": "DH-20261218-OWN-LCL-COMMERCIAL-ELIGIBILITY-71312",
+  "releaseMasterIntegrationRequested": true,
+  "releaseProductionDeploymentPolicy": "Promote only after CI and authenticated staging validation.",
   "inlandStep67Release": {
     "releaseId": "DH-20261120-PRICING-INLAND-STEP67-357",
     "from": {
@@ -2546,7 +2543,7 @@
       "Expose commercial metadata and capture pickup data with shared DH components"
     ]
   },
-  "productionPromotionRequested": false,
+  "productionPromotionRequested": true,
   "previousApprovedReferenceBaseline": {
     "releaseId": "DH-20261125-OWN-LCL-MAERSK-BALBOA",
     "ecosystemVersion": "1.126.1",
@@ -26642,7 +26639,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261218-DYNAMICS-POSTGRES-71310",
+  "previousReleaseId": "DH-20261218-CASE-CUSTOMER-CREATED-FILTERS-71311",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -68275,6 +68272,11 @@
     "webMetadataOnly": true
   },
   "caseCustomerCreationFilters71311": {
+    "status": "candidate",
+    "authenticatedStaging": false,
+    "productionVerified": false
+  },
+  "ownLclCommercialEligibility71312": {
     "status": "candidate",
     "authenticatedStaging": false,
     "productionVerified": false
