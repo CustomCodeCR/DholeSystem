@@ -8,7 +8,7 @@
     "develop": null,
     "master": null,
     "candidate": "hotfix/dynamics-postgres-retry-71310",
-    "webCandidate": null
+    "webCandidate": "hotfix/dynamics-postgres-retry-71310"
   },
   "candidateBranch": "hotfix/dynamics-postgres-retry-71310",
   "expectedRepositories": 21,
@@ -89,17 +89,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.13.9",
+      "version": "7.13.10",
       "previousVersion": "7.13.9",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "hotfix/dynamics-postgres-retry-71310",
+      "developCandidateBranch": "hotfix/dynamics-postgres-retry-71310",
+      "candidateSha": "3ce26ba8236eaab935c1350dd044c61c4d9d8cd1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "7.13.9",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,8 +107,8 @@
       "observedVersion": "7.13.9",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 1799,
+      "developCandidateSha": "3ce26ba8236eaab935c1350dd044c61c4d9d8cd1"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -191,7 +191,7 @@
       "versionVerified": false,
       "candidateBranch": "hotfix/dynamics-postgres-retry-71310",
       "developCandidateBranch": "hotfix/dynamics-postgres-retry-71310",
-      "candidateSha": "cfb04189cc9690b5ac1f4bccbfb2e47628b52c3f",
+      "candidateSha": "4901aa9cb74bf1543ecc3af27882d216e5de14a1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -204,7 +204,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 536,
-      "developCandidateSha": "cfb04189cc9690b5ac1f4bccbfb2e47628b52c3f"
+      "developCandidateSha": "4901aa9cb74bf1543ecc3af27882d216e5de14a1"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -521,7 +521,7 @@
   ],
   "policyCheck": "pending-ci",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": true,
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Required CI and authenticated staging verification pending.",
     "Live Dynamics reconciliation and external identifiers not yet verified."
@@ -534,12 +534,14 @@
   },
   "releaseComponents": [
     "DholePricingService",
+    "DholeWeb",
     "DholeSystem"
   ],
   "changes": [
     "Retry Dynamics manual enqueue and historical closure transactions using Npgsql execution strategy; authoritative binding lookup outside DB retries.",
     "Isolate expiry reminder service scopes, test PostgreSQL concurrency and rollback, gate credentials without logging secrets.",
-    "Reconcile failed jobs only after unique external evidence; production validation remains pending."
+    "Reconcile failed jobs only after unique external evidence; production validation remains pending.",
+    "Synchronize DholeWeb SemVer metadata only: required by universal version policy."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -1173,7 +1175,7 @@
     "stagingValidation": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionAuthorization": "Explicit authorization for this release, conditional on all required CI and staging gates",
+  "productionAuthorization": "User explicitly approved production conditional on CI and authenticated staging; deployment gate remains closed until validation.",
   "pricingRateRequestReturnPromotion": {
     "releaseId": "DH-20261119-PRICING-RETURN-PROMOTION-272",
     "description": "Pricing can return an incorrect seller request with a required reason, send system/email notification and allow seller correction and resubmission.",
@@ -68256,7 +68258,7 @@
   },
   "dynamicsPostgresRetry71310": {
     "status": "candidate",
-    "pricingCandidateSha": "cfb04189cc9690b5ac1f4bccbfb2e47628b52c3f",
+    "pricingCandidateSha": "4901aa9cb74bf1543ecc3af27882d216e5de14a1",
     "pricingPullRequest": 536,
     "authenticatedStaging": false,
     "productionVerified": false,
@@ -68264,6 +68266,7 @@
     "queuedReported": 171,
     "pendingReviewReported": 132,
     "verifiedExternalIds": [],
-    "recoveryPolicy": "No replay of uncertain writes; verify exact Dynamics ledger and external identifiers before recovery."
+    "recoveryPolicy": "No replay of uncertain writes; verify exact Dynamics ledger and external identifiers before recovery.",
+    "webMetadataOnly": true
   }
 }
