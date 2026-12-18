@@ -1,3 +1,8 @@
+## [7.13.7] - 2026-12-18
+
+- Coordinate operational team coverage correction and version metadata; CI and staging verification pending.
+- Candidate only: CI and staging verification pending.
+
 ## [7.13.6] - 2026-12-18
 
 - Coordinate Pricing persistent recovery of accepted QUOs without confirmed IDTRA, including safe reconstruction from committed acceptance audit evidence. Preserve operational reservations and intentional unlinks.
