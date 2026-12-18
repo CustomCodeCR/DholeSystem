@@ -1,7 +1,13 @@
-## [7.13.10] - 2026-12-18
+## [7.13.11] - 2026-12-18
 
 - Coordinate the Operations case customer and creation-date filter release; production authorization and authenticated staging validation remain pending.
 - Candidate: CI and staging pending; production not authorized.
+
+## [7.13.10] - 2026-12-18
+
+- Coordinate Dynamics enqueue PostgreSQL retry hotfix in Pricing 4.3.12; preserve all 21 component versions.
+- Synchronize only DholeWeb version metadata to satisfy the mandatory shared SemVer gate.
+- Candidate: mandatory CI, authenticated staging, unique external Dynamics reconciliation and production verification pending.
 
 ## [7.13.9] - 2026-12-18
 
