@@ -1,5 +1,10 @@
 ## [7.18.0] - 2026-12-18
 
+## [7.18.1] - 2026-12-18
+
+- Correct international Central American FTL/LTL regional operational ownership; preserve Panama and other routes.
+
+
 - Timeline operativa compartida, superficies Glass consistentes con checklist y preferencias de apariencia persistentes. DholeWeb 7.18.0 y Auth 3.55.1; Operations 1.18.0 sin cambios respecto a la cancelación.
 - Candidato, CI y staging pendientes.
 
