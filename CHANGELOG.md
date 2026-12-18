@@ -1,3 +1,8 @@
+## [7.13.8] - 2026-12-18
+
+- Coordinate CRM institutional executive acceptance projection and Operations quarantine recovery.
+- Candidate: CI and staging pending; production not authorized.
+
 ## [7.13.7] - 2026-12-18
 
 - Coordinate operational team coverage correction and version metadata; CI and staging verification pending.
