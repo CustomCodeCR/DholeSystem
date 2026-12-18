@@ -1,3 +1,8 @@
+## [7.13.12] - 2026-12-18
+
+- Coordinate commercial eligibility hotfix; preserve operational availability rules and all other component versions.
+- Candidate: CI, authenticated staging and production checks pending.
+
 ## [7.13.10] - 2026-12-18
 
 - Coordinate Dynamics enqueue PostgreSQL retry hotfix in Pricing 4.3.12; preserve all 21 component versions.
