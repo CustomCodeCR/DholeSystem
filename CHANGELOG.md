@@ -1,3 +1,8 @@
+## [7.15.0] - 2026-12-18
+
+- Coordinate special instruction management and always-visible IDTRA presentation; retain Auth and Gateway versions.
+- Candidate: mandatory CI and staging validation pending.
+
 ## [7.14.1] - 2026-12-18
 
 - Coordinate scoped global operational case access across Auth, Operations and Web. Gateway routing remains unchanged.
