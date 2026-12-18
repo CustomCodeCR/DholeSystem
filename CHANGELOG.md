@@ -1,3 +1,8 @@
+## [7.13.6] - 2026-12-18
+
+- Coordinate Pricing persistent recovery of accepted QUOs without confirmed IDTRA, including safe reconstruction from committed acceptance audit evidence. Preserve operational reservations and intentional unlinks.
+- Synchronize global Web/System SemVer and all 21 observed component versions. CI and authenticated staging pending; no production authorization.
+
 ## [7.13.5] - 2026-12-17
 
 - Coordinate completion of IDTRA general editing, team associations, itinerary and commercial route reviews with explicit release validation.
