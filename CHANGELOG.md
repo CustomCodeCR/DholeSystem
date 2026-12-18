@@ -1,3 +1,7 @@
+## [7.13.5] - 2026-12-17
+
+- Coordinate completion of IDTRA general editing, team associations, itinerary and commercial route reviews with explicit release validation.
+
 ## [7.13.4] - 2026-12-17
 
 - Coordinate the IDTRA country, route and operational editing hotfix across Operations and Web. Require CI and authenticated staging before production promotion.
