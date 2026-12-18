@@ -1,0 +1,48 @@
+name: Diagnose isolated staging Dynamics credential
+on:
+  push:
+    branches: [hotfix/dynamics-staging-key-diagnostic-20261218]
+    paths: [.github/workflows/dynamics-staging-key-diagnostic.yml]
+permissions:
+  contents: read
+jobs:
+  inspect-staging:
+    if: github.repository == 'CustomCodeCR/DholeSystem'
+    runs-on: dhole-staging
+    timeout-minutes: 4
+    steps:
+      - name: Check credential presence and isolation without exposing values
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re, subprocess, hmac
+          name = "DynamicsQuoteSync__ApiKey"
+          def values(path):
+              try:
+                  return [line.split("=",1)[1].strip().strip("'\x22") for line in pathlib.Path(path).read_text().splitlines() if line.startswith(name+"=")]
+              except OSError:
+                  return []
+          def valid(value):
+              return bool(re.fullmatch(r"dkw1_[A-Za-z0-9_-]{76}", value or ""))
+          def run(args):
+              return subprocess.run(args, capture_output=True, text=True)
+          staging = values("/opt/dhole/.env.staging")
+          production = values("/opt/dhole/.env")
+          sk = staging[0] if len(staging)==1 else ""
+          pk = production[0] if len(production)==1 else ""
+          print("staging_source_entry_count="+str(len(staging)))
+          print("staging_source_key_valid_format="+str(valid(sk)))
+          print("production_comparison_available="+str(bool(pk)))
+          print("staging_source_matches_production="+str(bool(sk and pk and hmac.compare_digest(sk,pk))))
+          ids=run(["docker","ps","-q","--filter","label=com.docker.compose.project=dhole-staging","--filter","label=com.docker.compose.service=pricing-api"]).stdout.splitlines()
+          print("staging_pricing_container_count="+str(len(ids)))
+          if len(ids)==1:
+              p=run(["docker","exec",ids[0],"printenv",name])
+              rk=p.stdout.strip() if p.returncode==0 else ""
+              print("staging_runtime_key_valid_format="+str(valid(rk)))
+              print("staging_runtime_matches_source="+str(bool(rk and sk and hmac.compare_digest(rk,sk))))
+              print("staging_runtime_matches_production="+str(bool(rk and pk and hmac.compare_digest(rk,pk))))
+              del rk
+          print("staging_connector_container_count="+str(len(run(["docker","ps","-q","--filter","label=com.docker.compose.project=dhole-dynamics-staging","--filter","label=com.docker.compose.service=dynamics-api"]).stdout.splitlines())))
+          PY
