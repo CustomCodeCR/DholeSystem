@@ -3,7 +3,7 @@
   "releaseId": "DH-20261217-PRICING-EDIT-COST-VERIFICATION-7131",
   "ecosystem": "Dhole",
   "ecosystemVersion": "7.13.1",
-  "status": "draft-incomplete-not-for-integration",
+  "status": "candidate-ci-validated-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
@@ -19,14 +19,14 @@
       "version": "7.13.1",
       "previousVersion": "7.13.0",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "hotfix/pricing-edit-cost-verification-7131",
       "developCandidateBranch": "hotfix/pricing-edit-cost-verification-7131",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "candidate-ci-revalidation-pending",
       "observedDevelopVersion": "7.13.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -34,7 +34,7 @@
       "observedVersion": "7.13.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1542,
       "developCandidateSha": null
     },
     {
@@ -91,14 +91,14 @@
       "version": "7.13.1",
       "previousVersion": "7.13.0",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "hotfix/pricing-edit-cost-verification-7131",
       "developCandidateBranch": "hotfix/pricing-edit-cost-verification-7131",
       "candidateSha": "40b68493f00025e1574f310a16547b473a737285",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "ci-passed-staging-pending",
       "observedDevelopVersion": "7.13.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -106,7 +106,7 @@
       "observedVersion": "7.13.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1780,
       "developCandidateSha": "40b68493f00025e1574f310a16547b473a737285"
     },
     {
@@ -522,18 +522,24 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Full CI and mandatory branch protection verification pending",
-    "Authenticated staging on rate f55da133-ebcf-410e-8351-47b548b14ff3; save request, database persistence, realtime and commercial inconsistency audit pending",
-    "Production deployment unauthorized"
+    "Authenticated staging on rate f55da133-ebcf-410e-8351-47b548b14ff3; save request, database persistence, realtime and commercial inconsistency audit pending before production promotion",
+    "System candidate CI revalidation pending"
   ],
   "validationEvidence": {
-    "status": "pending",
+    "status": "web-ci-passed-system-revalidation-pending",
     "focusedNativeNodeTests": "10 passed",
     "deltaVmTestsWithNativeTypeStripping": "44 passed",
     "previousCandidateVersionGate": "passed",
     "previousCandidateFrontendBuild": "passed",
     "authenticatedStaging": "not-run",
-    "productionDataMutated": false
+    "productionDataMutated": false,
+    "webCiRunIds": [
+      50181624963,
+      50181625057,
+      50181625002,
+      50181624986,
+      50181625369
+    ]
   },
   "releaseComponents": [
     "DholeWeb",
