@@ -1,3 +1,11 @@
+## [7.13.5] - 2026-12-17
+
+- Coordinate completion of IDTRA general editing, team associations, itinerary and commercial route reviews with explicit release validation.
+
+## [7.13.4] - 2026-12-17
+
+- Coordinate the IDTRA country, route and operational editing hotfix across Operations and Web. Require CI and authenticated staging before production promotion.
+
 ## [7.13.3] - 2026-12-17
 
 - Coordinate IDTRA acceptance recovery and provision the separate CRM projection credential in each environment without logging or rotating existing keys. Track all 21 observed component versions and gate production promotion on CI and authenticated staging.
