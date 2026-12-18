@@ -24,12 +24,27 @@ jobs:
               if len(ids)!=1: raise SystemExit("Production container unavailable: "+service)
               return ids[0]
           pricing=container("pricing-api")
-          postgres=container("postgres")
           cs=run(["docker","exec",pricing,"printenv","ConnectionStrings__Postgres"]).stdout.strip()
           match=re.search(r"(?:^|;)\s*Database\s*=\s*([a-zA-Z0-9_]+)\s*(?:;|$)",cs,re.I)
           if not match or not match[1].startswith("dhole_") or "staging" in match[1].lower():
               raise SystemExit("Production Pricing database identity not established")
           db=match[1]
+          host_match=re.search(r"(?:^|;)\s*Host\s*=\s*([a-zA-Z0-9_.-]+)\s*(?:;|$)",cs,re.I)
+          if not host_match: raise SystemExit("Production DB host identity not established")
+          host=host_match[1]
+          pinfo=json.loads(run(["docker","inspect",pricing]).stdout)[0]
+          if "dhole" not in (pinfo["NetworkSettings"]["Networks"] or {}):
+              raise SystemExit("Production Pricing is not on expected network")
+          matches=[]
+          for cid in run(["docker","ps","-q","--filter","network=dhole"]).stdout.splitlines():
+              info=json.loads(run(["docker","inspect",cid]).stdout)[0]
+              net=(info["NetworkSettings"]["Networks"] or {}).get("dhole",{})
+              aliases=net.get("Aliases") or []
+              image=info["Config"].get("Image","").lower()
+              if (host in aliases or host==info["Name"].lstrip("/")) and ("postgres" in image or "postgis" in image):
+                  matches.append(cid)
+          if len(matches)!=1: raise SystemExit("Production PostgreSQL network identity not unique")
+          postgres=matches[0]
           del cs
           sql='''BEGIN READ ONLY;
           SELECT json_build_object(
