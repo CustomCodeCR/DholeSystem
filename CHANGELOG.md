@@ -1,3 +1,7 @@
+## [7.13.2] - 2026-12-17
+
+- Coordinate Web hotfix for reviewed service and declared cargo amendments, including optional insurance exclusion. Keep all 21 component versions tracked; validate CI and staging before promotion.
+
 ## [7.13.1] - 2026-12-17
 
 - Coordinate DholeWeb edit-cost hotfix on the newly integrated 7.13.0 ecosystem baseline; retain all 21 component versions.
