@@ -3,7 +3,7 @@
   "releaseId": "DH-20261217-IDTRA-INTEGRAL-EDIT-7134",
   "ecosystem": "Dhole",
   "ecosystemVersion": "7.13.4",
-  "status": "candidate-ci-staging-pending",
+  "status": "draft-incomplete-not-for-integration",
   "branches": {
     "develop": null,
     "master": null,
@@ -20,14 +20,14 @@
       "version": "7.13.4",
       "previousVersion": "7.13.3",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "hotfix/idtra-integral-edit-7134",
       "developCandidateBranch": "hotfix/idtra-integral-edit-7134",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "draft-incomplete-not-for-integration",
       "observedDevelopVersion": "7.13.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -35,7 +35,7 @@
       "observedVersion": "7.13.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1548,
       "developCandidateSha": null
     },
     {
@@ -92,14 +92,14 @@
       "version": "7.13.4",
       "previousVersion": "7.13.3",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "hotfix/idtra-integral-edit-7134",
       "developCandidateBranch": "hotfix/idtra-integral-edit-7134",
-      "candidateSha": null,
+      "candidateSha": "27d44908149352494e4ab2e18c8dc13d8f1d334d",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "draft-incomplete-not-for-integration",
       "observedDevelopVersion": "7.13.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,8 +107,8 @@
       "observedVersion": "7.13.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 1786,
+      "developCandidateSha": "27d44908149352494e4ab2e18c8dc13d8f1d334d"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -188,7 +188,7 @@
       "version": "4.3.10",
       "previousVersion": "4.3.10",
       "mergeState": "unchanged",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": null,
       "developCandidateBranch": null,
       "candidateSha": null,
@@ -380,7 +380,7 @@
       "version": "2.3.10",
       "previousVersion": "2.3.10",
       "mergeState": "unchanged",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": null,
       "developCandidateBranch": null,
       "candidateSha": null,
@@ -404,14 +404,14 @@
       "version": "1.15.2",
       "previousVersion": "1.15.1",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "hotfix/idtra-integral-edit-7134",
       "developCandidateBranch": "hotfix/idtra-integral-edit-7134",
-      "candidateSha": null,
+      "candidateSha": "33c6008c7ae00f78e7b9f8e2122b9fb945be530d",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "draft-incomplete-not-for-integration",
       "observedDevelopVersion": "1.15.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,8 +419,8 @@
       "observedVersion": "1.15.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 316,
+      "developCandidateSha": "33c6008c7ae00f78e7b9f8e2122b9fb945be530d"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -519,16 +519,23 @@
       "developCandidateSha": null
     }
   ],
-  "policyCheck": "pending",
+  "policyCheck": "local-version-gate-passed",
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Coordinated CI and authenticated staging edition still required."
+    "General post-Origin edit and multiple simultaneous operational teams per department require coordinated model and access changes.",
+    "Persisted itinerary leg replanning and general route-change commercial requotation are not implemented; physical/departure safeguards remain active.",
+    "Coordinated CI and authenticated staging verification for IDTRA13091 pending."
   ],
   "validationEvidence": {
-    "status": "pending",
+    "status": "partial",
     "authenticatedStaging": "not-run",
-    "productionDataMutated": false
+    "productionDataMutated": false,
+    "baselineComponentVersions": "21 component version.json files verified in both develop and master (42 refs); unchanged component versions retained.",
+    "systemLocalTests": "8 passed; version policy against both develop and master passed",
+    "systemInitialCandidateCI": "8 workflows passed",
+    "operationsLocalTests": "7 Python tests: 4 passed, 3 skipped; 5 MSTest cases added, .NET unavailable locally",
+    "webLocalTests": "71 focused tests passed; 816 prebuild tests passed; final CI pending"
   },
   "releaseComponents": [
     "DholeSystem",
@@ -68195,6 +68202,18 @@
     "diagnosticIdtra": "IDTRA13091",
     "authenticatedStaging": false,
     "productionPromotionRequestedByUser": true,
-    "rollback": "Revert coordinated release through PRs; retain existing operational audit history, documents and QUO relationships."
+    "rollback": "Revert coordinated release through PRs; retain existing operational audit history, documents and QUO relationships.",
+    "status": "incomplete",
+    "draftPullRequests": {
+      "DholeOperationsService": 316,
+      "DholeWeb": 1786,
+      "DholeSystem": 1548
+    },
+    "implementedScope": "Aperturas/Origen: validate new route country, reconcile pending stages and origin assignment, edit planned physical equipment, preserve history.",
+    "pendingScope": [
+      "General post-Origin edit and multiple simultaneous operational teams per department require coordinated model and access changes.",
+      "Persisted itinerary leg replanning and general route-change commercial requotation are not implemented; physical/departure safeguards remain active.",
+      "Coordinated CI and authenticated staging verification for IDTRA13091 pending."
+    ]
   }
 }
