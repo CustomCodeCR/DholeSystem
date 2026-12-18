@@ -26,6 +26,8 @@ jobs:
           python3 scripts/verify_dhole_version.py
       - name: Verify dedicated CRM acceptance credential provisioning
         run: python3 -m unittest discover -s scripts -p 'test_provision_operations_crm_acceptance_key.py'
+      - name: Verify IDTRA release smoke contract
+        run: python3 -m unittest discover -s scripts/staging -p test_verify_idtra_edit_runtime.py
       - name: Verify Operations routing and environment isolation
         run: python3 -m unittest discover -s scripts/realtime -p 'test_operations_gateway_overlay.py'
       - name: Validate Operations Origin QA evidence gate
