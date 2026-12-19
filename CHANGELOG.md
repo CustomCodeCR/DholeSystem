@@ -1,3 +1,7 @@
+## [7.19.2] - 2026-12-19
+
+- Coordinate confirmed-IDTRA notifications, preserve disabled SMTP in staging. CI and staging validation pending.
+
 ## [7.19.1] - 2026-12-19
 
 - Hotfix coordinado: migración del número de tracking conserva registros cancelados y restaura su protección; prueba de regresión PostgreSQL.
