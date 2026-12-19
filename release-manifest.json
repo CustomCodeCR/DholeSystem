@@ -521,7 +521,7 @@
   ],
   "policyCheck": "pending-ci",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": true,
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Validación de staging pendiente; promoción únicamente tras CI y staging correctos. Protecciones no verificables (403), integración manual autorizada."
   ],
@@ -69041,6 +69041,8 @@
     "productionRequested": true,
     "recovery": "Default apply, explicit false disables; scoped generic preview remains independently read-only.",
     "branchProtectionException": "User authorized manual integration, GitHub API 403",
-    "staging": "pending"
+    "staging": "pending",
+    "businessProductionAuthorized": true,
+    "authorizationNote": "User authorized business production promotion; universal realtime authorization remains false."
   }
 }
