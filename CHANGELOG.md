@@ -1,3 +1,7 @@
+## [7.21.5] - 2026-12-19
+
+- Corrección del registro y versionado documental, historial, eliminación lógica y requisitos sin aprobación. Release candidato; CI y staging pendientes.
+
 ## [7.21.4] - 2026-12-19
 
 - Corrige recuperación de equipo Regional en Destino previsto y asignaciones activas obsoletas. Operations 1.21.3, Web 7.21.4; Auth 3.56.0 sin cambios.
