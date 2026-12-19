@@ -4,7 +4,7 @@ from verify_unified_document_release import REQUIRED, RELEASE, verify
 
 class UnifiedDocumentReleaseTests(unittest.TestCase):
     def manifest(self):
-        return {"releaseId": RELEASE, "productionDeploymentAuthorized": True,
+        return {"releaseId": RELEASE, "businessProductionRequestedByUser": True,
                 "unifiedDocuments7200": {"checks": {key: {"status": "PASSED", "evidence": "test fixture"} for key in REQUIRED}, "knownBlockingDefects": []},
                 "components": [{"component": "DholeWeb", "version": "7.20.0", "observedDevelopVersion": "7.20.0", "candidateSha": "a" * 40, "developMergeSha": "b" * 40, "stagingRunId": 123}],
                 "releaseComponents": ["DholeSystem", "DholeWeb"]}

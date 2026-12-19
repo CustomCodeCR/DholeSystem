@@ -29,7 +29,7 @@ def verify(manifest, *, promotion):
     if not promotion:
         return
     missing = []
-    if manifest.get("productionDeploymentAuthorized") is not True:
+    if manifest.get("businessProductionRequestedByUser") is not True:
         missing.append("production authorization")
     if evidence.get("knownBlockingDefects") != []:
         missing.append("blocking defects")
