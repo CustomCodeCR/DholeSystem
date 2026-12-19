@@ -1,3 +1,7 @@
+## [7.21.1] - 2026-12-19
+
+- Coordina la timeline operativa compartida de Origen, Tránsito y Destino; DholeWeb 7.21.1, Operations 1.21.0 sin cambios. CI y staging pendientes.
+
 ## [7.20.0] - 2026-12-19
 
 ## [7.21.0] - 2026-12-19
