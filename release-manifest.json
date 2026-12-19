@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261219-OPERATIONAL-TIMELINE-7211",
+  "releaseId": "DH-20261219-DOCUMENT-REGISTRY-7212",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.21.1",
+  "ecosystemVersion": "7.21.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operational-timeline-7211",
-    "webCandidate": "fix/operational-timeline-7211"
+    "candidate": "fix/document-registry-7212",
+    "webCandidate": "fix/document-registry-7212"
   },
-  "candidateBranch": "fix/operational-timeline-7211",
+  "candidateBranch": "fix/document-registry-7212",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.21.1",
-      "previousVersion": "7.21.0",
+      "version": "7.21.2",
+      "previousVersion": "7.21.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operational-timeline-7211",
-      "developCandidateBranch": "fix/operational-timeline-7211",
+      "candidateBranch": "fix/document-registry-7212",
+      "developCandidateBranch": "fix/document-registry-7212",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.21.0",
+      "observedDevelopVersion": "7.21.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.21.0",
-      "observedVersion": "7.21.0",
+      "observedMasterVersion": "7.21.1",
+      "observedVersion": "7.21.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
@@ -89,26 +89,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.21.1",
-      "previousVersion": "7.21.0",
+      "version": "7.21.2",
+      "previousVersion": "7.21.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operational-timeline-7211",
-      "developCandidateBranch": "fix/operational-timeline-7211",
-      "candidateSha": "ef9079c2c8691bb1fb3504ba6eb2a0a95cf3065f",
+      "candidateBranch": "fix/document-registry-7212",
+      "developCandidateBranch": "fix/document-registry-7212",
+      "candidateSha": "725498a95b7d9ff15d9db83b214890ad0940104b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.21.0",
+      "observedDevelopVersion": "7.21.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.21.0",
-      "observedVersion": "7.21.0",
+      "observedMasterVersion": "7.21.1",
+      "observedVersion": "7.21.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1832,
-      "developCandidateSha": "ef9079c2c8691bb1fb3504ba6eb2a0a95cf3065f"
+      "developPullRequest": 1834,
+      "developCandidateSha": "725498a95b7d9ff15d9db83b214890ad0940104b"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -401,17 +401,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.21.0",
+      "version": "1.21.1",
       "previousVersion": "1.21.0",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/document-registry-7212",
+      "developCandidateBranch": "fix/document-registry-7212",
+      "candidateSha": "710b3d964d608cd08730ad64ab9e84dce930372c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "1.21.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,8 +419,8 @@
       "observedVersion": "1.21.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 351,
+      "developCandidateSha": "710b3d964d608cd08730ad64ab9e84dce930372c"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,22 +523,23 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Full CI, mandatory branch protection (GitHub API 403) and staging authentication/visual verification pending."
+    "Full CI, staging and branch protection verification pending."
   ],
   "validationEvidence": {
     "local": {
-      "regressionTestsPassed": 61,
-      "sfcCompilation": "passed"
+      "focusedWebTestsPassed": 21
     },
     "authenticatedStaging": "not-run"
   },
   "releaseComponents": [
     "DholeWeb",
-    "DholeSystem"
+    "DholeSystem",
+    "DholeOperationsService"
   ],
   "changes": [
-    "Shared operational timeline headings and GLASS cards for Origin, Transit and Destination; scoped destination checklist and phase navigation.",
-    "No Operations API, permissions, storage, migrations or realtime changes."
+    "Compact shared document registry with server current revision, version history, search, pagination, icon actions and audited deletions.",
+    "Replace internal document approval with receipt evidence in documentary checklist and related gates; retain historic records and external approvals.",
+    "Storage service 3.1.0 unchanged."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -584,7 +585,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261219-OPERATIONAL-TIMELINE-7211",
+  "businessReleaseId": "DH-20261219-DOCUMENT-REGISTRY-7212",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1009,7 +1010,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Unificación documental transversal por IDTRA",
+  "releaseSummary": "Registro documental transversal sin aprobación interna",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1282,9 +1283,7 @@
     "productionDeploymentAuthorized": false
   },
   "releaseNotes": [
-    "Show special instructions directly below the IDTRA heading across operational stages, with existing DH components, creation, editing, deletion, authors and timestamps.",
-    "Add versioned instruction editing and audited soft deletion, case-wide operational visibility, permission checks and existing collaboration Outbox events.",
-    "Coordinate special instruction management and always-visible IDTRA presentation; retain Auth and Gateway versions."
+    "Registro documental compartido y compacto; evidencia de recepción en checklist."
   ],
   "expiredRateAuthorizationRelease": {
     "releaseId": "DH-20261120-EXPIRED-RATE-APPROVAL-301",
@@ -1364,7 +1363,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "DH-20261218-OPERATIONS-GLASS-TIMELINE-7180",
+  "productionAuthorizationScope": null,
   "releaseMasterIntegrationRequested": false,
   "releaseProductionDeploymentPolicy": "Promote only after CI and authenticated staging validation.",
   "inlandStep67Release": {
@@ -1403,12 +1402,16 @@
   },
   "versionChanges": {
     "DholeWeb": {
-      "from": "7.21.0",
-      "to": "7.21.1"
+      "from": "7.21.1",
+      "to": "7.21.2"
     },
     "DholeSystem": {
-      "from": "7.21.0",
-      "to": "7.21.1"
+      "from": "7.21.1",
+      "to": "7.21.2"
+    },
+    "DholeOperationsService": {
+      "from": "1.21.0",
+      "to": "1.21.1"
     }
   },
   "pricingP7EditRelease": {
@@ -2536,7 +2539,7 @@
       "Expose commercial metadata and capture pickup data with shared DH components"
     ]
   },
-  "productionPromotionRequested": true,
+  "productionPromotionRequested": false,
   "previousApprovedReferenceBaseline": {
     "releaseId": "DH-20261125-OWN-LCL-MAERSK-BALBOA",
     "ecosystemVersion": "1.126.1",
@@ -69007,7 +69010,7 @@
     "generationPolicy": "Prepare all catalog system-generation types; keep official issuance unavailable when approved templates are absent. User explicitly deferred missing templates until supplied.",
     "branchProtectionAdministration": "GitHub API 403; user expressly authorized develop/master integration with existing protections on 2026-12-19. Manual CI and staging gates remain mandatory."
   },
-  "businessProductionRequestedByUser": true,
+  "businessProductionRequestedByUser": false,
   "destinationPlanning7210": {
     "referenceCaseId": "5b84aa23-ff35-43b5-9f86-de1a264302a7",
     "status": "candidate",
@@ -69025,5 +69028,14 @@
     "visualStaging": "not-run",
     "productionRequested": true,
     "branchProtectionException": "User authorized manual integration on 2026-12-19; GitHub App cannot administer protections. CI still required."
+  },
+  "documentRegistry7212": {
+    "status": "candidate",
+    "webCommit": "725498a95b7d9ff15d9db83b214890ad0940104b",
+    "operationsCommit": "710b3d964d608cd08730ad64ab9e84dce930372c",
+    "webPR": 1834,
+    "operationsPR": 351,
+    "storageVersion": "3.1.0",
+    "documentApprovalRemovalAuthorized": true
   }
 }
