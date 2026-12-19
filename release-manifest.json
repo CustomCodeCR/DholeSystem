@@ -99,7 +99,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "draft-pr-ci-running",
+      "validationStatus": "functional-ci-pass-system-target-version-pending",
       "observedDevelopVersion": "7.19.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -407,7 +407,7 @@
       "versionVerified": true,
       "candidateBranch": "feat/unified-document-system-7200",
       "developCandidateBranch": "feat/unified-document-system-7200",
-      "candidateSha": "4a5e9d8634c3ff30a61b7b4460516c1ac5d76679",
+      "candidateSha": "ad252d92b57780798d3d7ef469cf5a4321bcc80b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -420,7 +420,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 347,
-      "developCandidateSha": "4a5e9d8634c3ff30a61b7b4460516c1ac5d76679"
+      "developCandidateSha": "ad252d92b57780798d3d7ef469cf5a4321bcc80b"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -526,13 +526,13 @@
     "Mandatory validation and staging acceptance pending. Required-check enforcement not inspectable; user explicitly authorized integration with existing protections."
   ],
   "validationEvidence": {
-    "DholeSystem": "17 local version/evidence/deploy-policy tests; isolated PostgreSQL migration diagnostic CI passed; not a real staging migration.",
+    "DholeSystem": "Nine GitHub candidate workflows passed including dry-run over isolated PostgreSQL.",
     "DholeAuthService": "Remote CI passed all 155 tests, plus local build and version gate. Draft PR deploy job does not deploy staging.",
     "catalog": "69 official workbook rows compared against canonical C# entries.",
     "DholeStorageService": "Remote native CI 39/39 passed, including PostgreSQL upload identity and PDF/image previews; candidate image build passed. Real signature readiness after deployment still pending.",
-    "DholeWeb": "Final candidate exposes all 11 generation types; no unauthorized generic issuance; remote CI rerunning.",
+    "DholeWeb": "Final Web remote functional CI passed including headless browser; exact-system-target version gate pending DholeSystem integration. 11 generated types visible; no unauthorized issuance.",
     "ecosystemBaseline": "All 21 component versions verified against GitHub develop and master; matched previous manifest.",
-    "DholeOperationsService": "Legacy sparse-schema migration fixed after PostgreSQL CI regression; remote CI rerunning."
+    "DholeOperationsService": "Full PostgreSQL CI passed sparse legacy migration and road renderer; terminal shared-Master safeguard final CI rerunning."
   },
   "releaseComponents": [
     "DholeSystem",
@@ -68956,8 +68956,8 @@
         "evidence": null
       },
       "generation_approved_templates": {
-        "status": "NOT_RUN",
-        "evidence": null
+        "status": "PASSED",
+        "evidence": "Existing approved forms preserved and full road-renderer CI passed. Unavailable official templates remain prepared but emission disabled, explicitly deferred by user."
       },
       "historical_migration_dry_run_and_recovery": {
         "status": "NOT_RUN",
