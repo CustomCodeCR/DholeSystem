@@ -95,11 +95,11 @@
       "versionVerified": true,
       "candidateBranch": "feat/unified-document-system-7200",
       "developCandidateBranch": "feat/unified-document-system-7200",
-      "candidateSha": "a9f67b6675a4c28cddb638b6b89394b9d14fb04a",
+      "candidateSha": "210d157fe4bfc96c348da3cfcc64cf6bf5adfed7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "draft-pr-ci-running-system-version-gate-blocked",
+      "validationStatus": "draft-pr-ci-running",
       "observedDevelopVersion": "7.19.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -108,7 +108,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1828,
-      "developCandidateSha": "a9f67b6675a4c28cddb638b6b89394b9d14fb04a"
+      "developCandidateSha": "210d157fe4bfc96c348da3cfcc64cf6bf5adfed7"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -243,7 +243,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "draft-pr-ci-running",
+      "validationStatus": "draft-pr-ci-passed",
       "observedDevelopVersion": "3.0.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -407,7 +407,7 @@
       "versionVerified": true,
       "candidateBranch": "feat/unified-document-system-7200",
       "developCandidateBranch": "feat/unified-document-system-7200",
-      "candidateSha": "8dd3313fd8503c56fbe368516421bdbc20f0c5ed",
+      "candidateSha": "4a5e9d8634c3ff30a61b7b4460516c1ac5d76679",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -420,7 +420,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 347,
-      "developCandidateSha": "8dd3313fd8503c56fbe368516421bdbc20f0c5ed"
+      "developCandidateSha": "4a5e9d8634c3ff30a61b7b4460516c1ac5d76679"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,16 +523,16 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Mandatory implementation and test evidence pending; branch-protection administration unavailable (403)."
+    "Mandatory validation and staging acceptance pending. Required-check enforcement not inspectable; user explicitly authorized integration with existing protections."
   ],
   "validationEvidence": {
     "DholeSystem": "17 local version/evidence/deploy-policy tests; isolated PostgreSQL migration diagnostic CI passed; not a real staging migration.",
     "DholeAuthService": "Remote CI passed all 155 tests, plus local build and version gate. Draft PR deploy job does not deploy staging.",
     "catalog": "69 official workbook rows compared against canonical C# entries.",
-    "DholeStorageService": "Initial remote CI passed 36 including PostgreSQL identity; follow-up native dependencies tested locally (37 passed, 2 skipped), remote CI pending.",
-    "DholeWeb": "Exact candidate: 839/839 prebuild tests, TypeScript, isolated Vite, UI audit passed; additional CI assertion and System target version blockers under resolution.",
+    "DholeStorageService": "Remote native CI 39/39 passed, including PostgreSQL upload identity and PDF/image previews; candidate image build passed. Real signature readiness after deployment still pending.",
+    "DholeWeb": "Final candidate exposes all 11 generation types; no unauthorized generic issuance; remote CI rerunning.",
     "ecosystemBaseline": "All 21 component versions verified against GitHub develop and master; matched previous manifest.",
-    "DholeOperationsService": "Latest local warning-as-error build passed; 442 unit + 56 integration passed, 70 PostgreSQL skipped; remote CI pending."
+    "DholeOperationsService": "Legacy sparse-schema migration fixed after PostgreSQL CI regression; remote CI rerunning."
   },
   "releaseComponents": [
     "DholeSystem",
@@ -69010,11 +69010,11 @@
     },
     "knownBlockingDefects": [
       "Required authenticated staging E2E, production promotion and historical migration simulation not executed.",
-      "GitHub branch protection API returns 403; required-check enforcement cannot be inspected or configured with current integration.",
       "Scoped Auth clients need the technical actor lookup grant before historical recovery.",
       "Complete per-leg destination documentary evidence and historical ambiguous ownership require verified data and tests."
     ],
-    "generationPolicy": "Prepare all catalog system-generation types; keep official issuance unavailable when approved templates are absent. User explicitly deferred missing templates until supplied."
+    "generationPolicy": "Prepare all catalog system-generation types; keep official issuance unavailable when approved templates are absent. User explicitly deferred missing templates until supplied.",
+    "branchProtectionAdministration": "GitHub API 403; user expressly authorized develop/master integration with existing protections on 2026-12-19. Manual CI and staging gates remain mandatory."
   },
   "businessProductionRequestedByUser": true
 }
