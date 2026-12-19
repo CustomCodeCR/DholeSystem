@@ -1,3 +1,7 @@
+## [7.19.3] - 2026-12-19
+
+- Origen único para todos los equipos; Cutoffs por modalidad, herencia de itinerarios y registro manual con zona horaria. Candidato, CI y staging pendientes.
+
 ## [7.19.2] - 2026-12-19
 
 - Coordinate confirmed-IDTRA notifications, preserve disabled SMTP in staging. CI and staging validation pending.
