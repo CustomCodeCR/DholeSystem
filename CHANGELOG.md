@@ -1,3 +1,7 @@
+## [7.20.0] - 2026-12-19
+
+- Candidato coordinado de unificación documental transversal, controles de seguridad y versionamiento; promoción bloqueada hasta completar las verificaciones obligatorias.
+
 ## [7.19.3] - 2026-12-19
 
 - Origen único para todos los equipos; Cutoffs por modalidad, herencia de itinerarios y registro manual con zona horaria. Candidato, CI y staging pendientes.

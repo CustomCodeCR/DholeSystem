@@ -1,0 +1,43 @@
+name: Unified document migration dry-run check
+on:
+  pull_request:
+    branches: [develop, master]
+    paths:
+      - 'scripts/staging/unified_document_migration_dry_run.sql'
+      - 'scripts/staging/tests/unified_document_dry_run_fixture.sql'
+      - '.github/workflows/unified-document-migration-check.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-postgres-dry-run:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: fixture
+          POSTGRES_PASSWORD: fixture
+          POSTGRES_DB: fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: fixture
+      PGPASSWORD: fixture
+      PGDATABASE: fixture
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only diagnostic over an isolated historical fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          psql -X -f scripts/staging/tests/unified_document_dry_run_fixture.sql
+          psql -X -c 'CREATE ROLE fixture_reader LOGIN; GRANT CONNECT ON DATABASE fixture TO fixture_reader; GRANT USAGE ON SCHEMA operations TO fixture_reader; GRANT SELECT ON ALL TABLES IN SCHEMA operations TO fixture_reader;'
+          before="$(pg_dump --data-only --no-owner --no-privileges --inserts | grep '^INSERT INTO')"
+          actual="$(psql -X -qAt -F '|' -v regression_case_id=20000000-0000-0000-0000-000000000001 -v booking_reference_name=booking.pdf -v loading_reference_name=loading.pdf -c 'SET ROLE fixture_reader' -f scripts/staging/unified_document_migration_dry_run.sql)"
+          expected=$'3|1|1|1\n3|1|1|1\n1|2\n1|2\n2|1|1'
+          test "$actual" = "$expected" || { printf 'Unexpected aggregate result:\n%s\n' "$actual"; exit 1; }
+          after="$(pg_dump --data-only --no-owner --no-privileges --inserts | grep '^INSERT INTO')"
+          test "$before" = "$after"
