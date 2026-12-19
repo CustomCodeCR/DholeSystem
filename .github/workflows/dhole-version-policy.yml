@@ -24,6 +24,16 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts -p 'test_verify_dhole_version.py'
           python3 scripts/verify_dhole_version.py
+      - name: Unified document release evidence gate
+        env:
+          TARGET_BRANCH: ${{ github.base_ref || github.ref_name }}
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_verify_unified_document_release.py'
+          if [[ "$TARGET_BRANCH" == master ]]; then
+            python3 scripts/verify_unified_document_release.py --promotion
+          else
+            python3 scripts/verify_unified_document_release.py
+          fi
       - name: Verify dedicated CRM acceptance credential provisioning
         run: python3 -m unittest discover -s scripts -p 'test_provision_operations_crm_acceptance_key.py'
       - name: Verify IDTRA release smoke contract
