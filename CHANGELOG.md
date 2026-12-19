@@ -1,5 +1,8 @@
 ## [7.20.0] - 2026-12-19
 
+## [7.21.0] - 2026-12-19
+- Planificación y checklist de Destino desde la apertura; consulta futura de solo lectura, recuperación idempotente y reutilización de la timeline operativa.
+
 - Candidato coordinado de unificación documental transversal, controles de seguridad y versionamiento; promoción bloqueada hasta completar las verificaciones obligatorias.
 
 ## [7.19.3] - 2026-12-19
