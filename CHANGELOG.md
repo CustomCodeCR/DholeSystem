@@ -1,3 +1,7 @@
+## [7.21.4] - 2026-12-19
+
+- Corrección del registro y versionado documental, historial, eliminación lógica y requisitos sin aprobación. Release candidato; CI y staging pendientes.
+
 ## [7.21.3] - 2026-12-19
 
 - Registro documental transversal sin aprobación interna. DholeWeb 7.21.3 y Operations 1.21.2; Storage 3.1.0 sin cambios. Conserva release de Destino 7.21.2. CI y staging pendientes.
