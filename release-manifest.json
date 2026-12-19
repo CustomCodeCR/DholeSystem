@@ -81,7 +81,7 @@
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.55.2",
       "observedVersion": "3.55.2",
-      "masterCandidateSha": "e251f75ba64ed6953cee4f46b5445c04543ba482",
+      "masterCandidateSha": "48a6552822cb8eb00820438bf62acfe1522347d7",
       "masterPullRequest": 169,
       "developPullRequest": 168,
       "developCandidateSha": "39ab67be6a0cedcb67f088b65b81b19c02bdc071"
@@ -69038,7 +69038,8 @@
         "versioned_and_unlimited"
       ],
       "scope": "User explicitly authorized production after receiving the staging report with pending authenticated QA, historical/per-leg coverage and documented branch protection limitations. Actual test status is retained; no automated test failure is waived."
-    }
+    },
+    "authProductionWorkflow": "Single-use approved master push deployment, bound to exact prior master SHA and the approved release merge-message marker; no application code changes compared with staging. Existing workflow_dispatch remains required for subsequent releases."
   },
   "businessProductionRequestedByUser": true
 }
