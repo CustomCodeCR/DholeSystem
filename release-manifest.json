@@ -3,7 +3,7 @@
   "releaseId": "DH-20261219-REGIONAL-OWNERSHIP-7214",
   "ecosystem": "Dhole",
   "ecosystemVersion": "7.21.4",
-  "status": "candidate-ci-staging-pending",
+  "status": "develop-integrated-staging-passed",
   "branches": {
     "develop": null,
     "master": null,
@@ -28,7 +28,7 @@
       "developMergeSha": "ffbaf76a8537be52a97c07d6202b74e024a085b5",
       "masterCandidateBranch": "release/regional-ownership-7214-master",
       "masterMergeSha": null,
-      "validationStatus": "staging-pending",
+      "validationStatus": "develop-ci-passed",
       "observedDevelopVersion": "7.21.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -100,9 +100,9 @@
       "developMergeSha": "e245f515decb611c2a08050720f42b2e55f7dcf9",
       "masterCandidateBranch": "release/regional-ownership-7214-master",
       "masterMergeSha": null,
-      "validationStatus": "staging-pending",
+      "validationStatus": "staging-deploy-passed",
       "observedDevelopVersion": "7.21.4",
-      "stagingRunId": null,
+      "stagingRunId": 50541162904,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.21.3",
       "observedVersion": "7.21.3",
@@ -412,9 +412,9 @@
       "developMergeSha": "247a3f1351342c8ca1b63042865579f677d91091",
       "masterCandidateBranch": "release/regional-ownership-7214-master",
       "masterMergeSha": null,
-      "validationStatus": "staging-pending",
+      "validationStatus": "staging-deploy-passed",
       "observedDevelopVersion": "1.21.3",
-      "stagingRunId": null,
+      "stagingRunId": 50541158750,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.21.2",
       "observedVersion": "1.21.2",
@@ -520,15 +520,32 @@
       "developCandidateSha": null
     }
   ],
-  "policyCheck": "pending-ci",
+  "policyCheck": "develop-ci-passed",
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Mandatory full CI and staging functional validation pending."
+    "Authenticated historical IDTRA verification unavailable; exact number of repaired cases not confirmed.",
+    "Web master version gate requires System master version."
   ],
   "validationEvidence": {
-    "local": "not-run (no .NET SDK)",
-    "authenticatedStaging": "not-run"
+    "operations": {
+      "ci": 50540846934,
+      "unitPassed": 448,
+      "integrationPassed": 137,
+      "warnings": 0,
+      "errors": 0
+    },
+    "web": {
+      "ci": 50540848204,
+      "publicStagingVersion": "7.21.4",
+      "publicCommit": "e245f515decb"
+    },
+    "system": {
+      "ci": 50540939569,
+      "realtime": 50540939561
+    },
+    "authenticatedStaging": "not-run",
+    "historicalCasesCount": null
   },
   "releaseComponents": [
     "DholeSystem",
@@ -541,7 +558,10 @@
     "DholeWeb version alignment only."
   ],
   "stagingValidation": {
-    "status": "pending"
+    "status": "passed-deploy-health",
+    "operationsRunId": 50541158750,
+    "webRunId": 50541162904,
+    "authenticatedCaseData": "not-run"
   },
   "f6F7F8": {
     "status": "partial"
@@ -69056,7 +69076,7 @@
     "authorizationNote": "User authorized production deployment of business release. Universal realtime production approval remains false as required by independent gate."
   },
   "regionalOwnership7214": {
-    "status": "candidate",
+    "status": "staging-deployed",
     "operationsCommit": "3fd5d767b9ae85517e5b85aa113ae897ca4547ba",
     "webCommit": "a1de647e7b2a048c3187deb8e777f664b0d3538d",
     "regression": "PostgreSQL data-driven regional planned destination tests",
@@ -69066,6 +69086,7 @@
     "stagingRuns": {
       "operations": 50541158750,
       "web": 50541162904
-    }
+    },
+    "stagingVerification": "Operations readiness, worker, schema; Web public version and bundle verified. No authenticated IDTRA data accessed."
   }
 }
