@@ -1,3 +1,7 @@
+## [7.21.2] - 2026-12-19
+
+- Coordinación de la reparación real de Destino: Web 7.21.2 y Operations 1.21.1. CI y staging pendientes.
+
 ## [7.21.1] - 2026-12-19
 
 - Coordina la timeline operativa compartida de Origen, Tránsito y Destino; DholeWeb 7.21.1, Operations 1.21.0 sin cambios. CI y staging pendientes.
