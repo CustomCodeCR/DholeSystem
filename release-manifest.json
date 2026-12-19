@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261219-IDTRA-TRACKING-7190",
+  "releaseId": "DH-20261219-TRACKING-CANCELLED-MIGRATION-7191",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.19.0",
+  "ecosystemVersion": "7.19.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "feature/idtra-tracking-number",
-    "webCandidate": "feature/idtra-tracking-number"
+    "candidate": "hotfix/tracking-cancelled-migration-7191",
+    "webCandidate": "hotfix/tracking-cancelled-migration-7191"
   },
-  "candidateBranch": "feature/idtra-tracking-number",
+  "candidateBranch": "hotfix/tracking-cancelled-migration-7191",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.19.0",
-      "previousVersion": "7.18.1",
+      "version": "7.19.1",
+      "previousVersion": "7.19.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/idtra-tracking-number",
-      "developCandidateBranch": "feature/idtra-tracking-number",
+      "candidateBranch": "hotfix/tracking-cancelled-migration-7191",
+      "developCandidateBranch": "hotfix/tracking-cancelled-migration-7191",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.18.1",
+      "observedDevelopVersion": "7.19.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.15.0",
-      "observedVersion": "7.18.1",
+      "observedMasterVersion": "7.19.0",
+      "observedVersion": "7.19.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
@@ -79,7 +79,7 @@
       "observedDevelopVersion": "3.55.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "3.54.6",
+      "observedMasterVersion": "3.55.2",
       "observedVersion": "3.55.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -89,22 +89,22 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.19.0",
-      "previousVersion": "7.18.1",
+      "version": "7.19.1",
+      "previousVersion": "7.19.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/idtra-tracking-number",
-      "developCandidateBranch": "feature/idtra-tracking-number",
+      "candidateBranch": "hotfix/tracking-cancelled-migration-7191",
+      "developCandidateBranch": "hotfix/tracking-cancelled-migration-7191",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.18.1",
+      "observedDevelopVersion": "7.19.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.15.0",
-      "observedVersion": "7.18.1",
+      "observedMasterVersion": "7.19.0",
+      "observedVersion": "7.19.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
@@ -401,22 +401,22 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.19.0",
-      "previousVersion": "1.18.1",
+      "version": "1.19.1",
+      "previousVersion": "1.19.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/idtra-tracking-number",
-      "developCandidateBranch": "feature/idtra-tracking-number",
+      "candidateBranch": "hotfix/tracking-cancelled-migration-7191",
+      "developCandidateBranch": "hotfix/tracking-cancelled-migration-7191",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "1.18.1",
+      "observedDevelopVersion": "1.19.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.16.0",
-      "observedVersion": "1.18.1",
+      "observedMasterVersion": "1.19.0",
+      "observedVersion": "1.19.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
@@ -530,10 +530,9 @@
     "backend": "pending CI"
   },
   "releaseComponents": [
-    "DholeSystem",
     "DholeWeb",
-    "DholeOperationsService",
-    "DholeAuthService"
+    "DholeSystem",
+    "DholeOperationsService"
   ],
   "changes": [
     "One Regional pool for operational stages and audited reconciliation"
@@ -68889,17 +68888,12 @@
     "rollback": "Roll back applications together; preserve tracking columns and historical values.",
     "compatibility": "Existing opening-data tracking projection remains synchronized for legacy APIs and checklist evidence."
   },
-  "releaseComponentsByBase": {
-    "a928495b317c5ff39f77aa990650501918981a5e": [
-      "DholeSystem",
-      "DholeWeb",
-      "DholeOperationsService"
-    ],
-    "a63a79fee7c60e93f28b6d40347fd6aa6b411261": [
-      "DholeSystem",
-      "DholeAuthService",
-      "DholeWeb",
-      "DholeOperationsService"
-    ]
+  "releaseComponentsByBase": {},
+  "trackingCancelledMigration7191": {
+    "releaseId": "DH-20261219-TRACKING-CANCELLED-MIGRATION-7191",
+    "status": "candidate",
+    "reason": "Production 7.19.0 migration hit P0001 OPERATIONS_CASE_CANCELLED; application rollback requested.",
+    "fix": "Transactional ACCESS EXCLUSIVE lock, suspend only named cancellation trigger during historical tracking backfill, re-enable before commit. Existing successful migration unchanged in deployed databases.",
+    "validation": "PostgreSQL regression with historical cancelled case must pass CI."
   }
 }
