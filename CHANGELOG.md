@@ -1,3 +1,7 @@
+## [7.21.4] - 2026-12-19
+
+- Corrige recuperación de equipo Regional en Destino previsto y asignaciones activas obsoletas. Operations 1.21.3, Web 7.21.4; Auth 3.56.0 sin cambios.
+
 ## [7.21.3] - 2026-12-19
 
 - Registro documental transversal sin aprobación interna. DholeWeb 7.21.3 y Operations 1.21.2; Storage 3.1.0 sin cambios. Conserva release de Destino 7.21.2. CI y staging pendientes.
