@@ -3,7 +3,7 @@
   "releaseId": "DH-20261219-DOCUMENT-REGISTRY-7213",
   "ecosystem": "Dhole",
   "ecosystemVersion": "7.21.3",
-  "status": "staging-validated-production-authorized",
+  "status": "develop-integrated-staging-validated",
   "branches": {
     "develop": "a3ab1131be18f52693aa8834576a624362201ac1",
     "master": null,
@@ -521,8 +521,8 @@
     }
   ],
   "policyCheck": "pending-ci",
-  "mergeState": "develop-integrated",
-  "productionDeploymentAuthorized": true,
+  "mergeState": "intermediate-master-backport",
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Authenticated visual validation pending; GitHub protection endpoint 403 (manual checks authorized)."
   ],
@@ -69058,6 +69058,8 @@
     "storageVersion": "3.1.0",
     "documentApprovalRemovalAuthorized": true,
     "branchProtectionException": "User authorized develop/master promotion with manual controls; CI and staging required.",
-    "supersedesUnmergedCandidate": "7.21.2"
+    "supersedesUnmergedCandidate": "7.21.2",
+    "businessProductionAuthorization": true,
+    "authorizationNote": "User authorized production deployment of business release. Universal realtime production approval remains false as required by independent gate."
   }
 }
