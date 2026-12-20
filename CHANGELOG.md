@@ -1,5 +1,7 @@
 ## [7.22.0] - 2026-12-20
 
+- Fase 4: contratos/snapshots documentales de Operations y Web, Storage 3.2.0 e identidad física inmutable; registro Gateway sincronizado. Emisión definitiva y validación integral pendientes.
+
 - Fase 3: Operations/Pricing comparan carga real con QUO inmutable, Web reconcilia cambios realtime y Gateway verifica contrato; Pricing 4.4.0, Gateway 2.14.54. Validación integral backend y staging pendientes.
 
 - Candidato fases 1 y 2: modelo de mercancías y sección compartida de carga de DholeWeb, confirmación persistida de Operations. Compilación Web y 848 pruebas aprobadas; CI/backend integral/staging pendientes.
