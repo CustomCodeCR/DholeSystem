@@ -71,7 +71,7 @@ async function joinCase(id,token) {
     })
   })
 }
-export async function verifyCargo(token,idtra,request=json,join=joinCase) {
+export async function verifyCargo(token,idtra,request=json,join=joinCase,stagePermissions=false) {
   scope(Boolean(token) && /^IDTRA\d+$/.test(idtra||''),'Staging QA token and test IDTRA required')
   const path=api+'/api/operations/cases'
   const listed=await request(path+'?'+new URLSearchParams({q:idtra,page:'1',pageSize:'25'}),token)
@@ -81,6 +81,14 @@ export async function verifyCargo(token,idtra,request=json,join=joinCase) {
   const cargo=await request(path+'/'+id+'/cargo-detail/',token)
   scope(cargo.status===200 && ['DETAIL','LEGACY'].includes(cargo.data?.totalsSource) &&
     Array.isArray(cargo.data?.lines) && Array.isArray(cargo.data?.equipment) && Number.isInteger(cargo.data?.version),'Cargo contract not available')
+  if(stagePermissions) {
+    for(const stage of ['RESUMEN','TRANSITO','DESTINO','PANAMA','COSTA_RICA','REGIONAL']) {
+      const projected=await request(path+'/'+id+'/cargo-detail/?stage='+stage,token)
+      scope(projected.status===200 && projected.data?.canEdit===false && projected.data?.canConfirm===false &&
+        projected.data.version===cargo.data.version &&
+        JSON.stringify(projected.data.lines)===JSON.stringify(cargo.data.lines),'Cargo stage read-only/shared contract failed: '+stage)
+    }
+  }
   const denied=await request(path+'/'+id+'/cargo-detail/')
   scope([401,403].includes(denied.status),'Anonymous cargo read is not denied')
   const replay=await request(api+'/api/operations/realtime/events?take=10',token)
@@ -90,7 +98,7 @@ export async function verifyCargo(token,idtra,request=json,join=joinCase) {
 }
 async function main() {
   const manifest=JSON.parse(await readFile(new URL('../../release-manifest.json',import.meta.url),'utf8'))
-  if(!['DH-20261220-CARGO-DETAIL-7220','DH-20261220-CARGO-DETAIL-7221','DH-20261220-CARGO-UX-7222'].includes(manifest.releaseId)) return
+  if(!['DH-20261220-CARGO-DETAIL-7220','DH-20261220-CARGO-DETAIL-7221','DH-20261220-CARGO-UX-7222','DH-20261220-OPERATIONAL-EDIT-7223'].includes(manifest.releaseId)) return
   const versions=Object.fromEntries(manifest.components.map(c=>[c.component,c.version]))
   let last
   for(let attempt=0;attempt<30;attempt++) {
@@ -100,7 +108,7 @@ async function main() {
   if(last) throw last
   await verifyDeploymentEvidence(manifest.components)
   console.log('PASS: public staging versions, health and exact commit deployment evidence for legacy health endpoints')
-  await verifyCargo(process.env.DHOLE_IDTRA_QA_TOKEN,process.env.DHOLE_CARGO_QA_IDTRA)
+  await verifyCargo(process.env.DHOLE_IDTRA_QA_TOKEN,process.env.DHOLE_CARGO_QA_IDTRA,json,joinCase,manifest.releaseId==='DH-20261220-OPERATIONAL-EDIT-7223')
   console.log('PASS: authorized cargo read, denied anonymous read, replay and two WSS subscriptions; no case data modified')
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)
