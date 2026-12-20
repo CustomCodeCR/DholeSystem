@@ -1,34 +1,34 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261220-CARGO-DETAIL-7221",
+  "releaseId": "DH-20261220-CARGO-UX-7222",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.22.1",
+  "ecosystemVersion": "7.22.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "feat/cargo-detail-7221-staging-gate",
-    "webCandidate": "feat/cargo-detail-7221-staging-gate"
+    "candidate": "fix/cargo-ux-7222",
+    "webCandidate": "fix/cargo-ux-7222"
   },
-  "candidateBranch": "feat/cargo-detail-7221-staging-gate",
+  "candidateBranch": "fix/cargo-ux-7222",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.22.1",
+      "version": "7.22.2",
       "previousVersion": "7.21.5",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "feat/cargo-detail-7221-staging-gate",
-      "developCandidateBranch": "feat/cargo-detail-7221-staging-gate",
+      "candidateBranch": "fix/cargo-ux-7222",
+      "developCandidateBranch": "fix/cargo-ux-7222",
       "candidateSha": null,
-      "developMergeSha": "c19ff4638682a68f190d6397e9ec48a1e56b9d19",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "patch-ci-pending",
-      "observedDevelopVersion": "7.21.5",
+      "observedDevelopVersion": "7.22.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.21.5",
@@ -89,18 +89,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.22.1",
+      "version": "7.22.2",
       "previousVersion": "7.21.5",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "feat/cargo-detail-7221-staging-gate",
-      "developCandidateBranch": "feat/cargo-detail-7221-staging-gate",
-      "candidateSha": "0ba70283810ecf043f97742b37bf445785e5474a",
-      "developMergeSha": "961cf46939dcf1940fef7efb79374358c5418e5b",
+      "candidateBranch": "fix/cargo-ux-7222",
+      "developCandidateBranch": "fix/cargo-ux-7222",
+      "candidateSha": null,
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "patch-ci-pending",
-      "observedDevelopVersion": "7.22.0",
+      "observedDevelopVersion": "7.22.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.21.5",
@@ -108,7 +108,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1844,
-      "developCandidateSha": "0ba70283810ecf043f97742b37bf445785e5474a"
+      "developCandidateSha": null
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -833,7 +833,8 @@
     "Fase 4: contratos documentales agrupados por caso, equipo, país, consolidado, bulto y mercancía; snapshots de preparación append-only con control de versiones, historiales, hash y autorización; identificación de cambios; identidad de versión física de Storage; consulta compartida DH; emisión oficial bloqueada sin renderizador y plantilla aprobados.",
     "Fase 5: validación remota de 21 versiones y ocho PR; corrección de gate Web/System, matriz Auth, compatibilidad de peso histórico y escenarios HTTP con PostgreSQL. Sin merges ni despliegue ante validaciones funcionales pendientes.",
     "Validación final Web: 2042 ejecuciones Node aprobadas y 10 escenarios Chrome del componente DH real; se corrigió el efecto Glass después de minificación.",
-    "Apertura manual: captura local/remota antes de IDTRA, mapeo transaccional de equipo y línea; revisión Pricing con evidencia AIR, peso cobrable y pesos individuales; gate staging autenticado."
+    "Apertura manual: captura local/remota antes de IDTRA, mapeo transaccional de equipo y línea; revisión Pricing con evidencia AIR, peso cobrable y pesos individuales; gate staging autenticado.",
+    "UX de carga compacta y editable según autorización del servidor; gestión de mercancías, edición operativa y datos complementarios en modales DH; sin migraciones nuevas."
   ],
   "stagingValidation": {
     "status": "awaiting-patch-coordinated-deployment",
@@ -880,7 +881,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261220-CARGO-DETAIL-7221",
+  "businessReleaseId": "DH-20261220-CARGO-UX-7222",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -69207,6 +69208,10 @@
   },
   "releaseComponentsByBase": {
     "c19ff4638682a68f190d6397e9ec48a1e56b9d19": [
+      "DholeSystem",
+      "DholeWeb"
+    ],
+    "e65a027fd81fe6b998076d3076e11f29ee6325f0": [
       "DholeSystem",
       "DholeWeb"
     ]
