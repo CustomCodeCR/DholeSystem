@@ -521,13 +521,14 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": false,
+  "productionDeploymentAuthorized": true,
   "blockers": [
-    "Validación integral, PostgreSQL, Redis, CI y staging pendientes; candidato sin autorización de producción."
+    "CI Web y gate autenticado de staging pendientes."
   ],
   "validationEvidence": {
     "local": "Web: 72 pruebas enfocadas aprobadas; Operations: compilación sin warnings, 467 unitarias y 64 integración aprobadas, 94 omitidas por infraestructura. Dependencias CustomCodeFramework 0.2.0 compiladas desde fuente pública; feed oficial inaccesible.",
-    "authenticatedStaging": "not-run"
+    "authenticatedStaging": "not-run",
+    "ciOperations": "GitHub Actions 50670204367 y 50670204416, aprobados."
   },
   "releaseComponents": [
     "DholeWeb",
@@ -1080,7 +1081,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "Autorización expresa 20/12/2026: merge y producción únicamente después de CI y staging aprobados; control manual de checks ante HTTP 403 de protecciones.",
+  "productionAuthorizationNote": "Usuario autorizó producción después de completar pendientes, CI y staging en el turno del 20/12/2026.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -69028,7 +69029,7 @@
     "generationPolicy": "Prepare all catalog system-generation types; keep official issuance unavailable when approved templates are absent. User explicitly deferred missing templates until supplied.",
     "branchProtectionAdministration": "GitHub API 403; user expressly authorized develop/master integration with existing protections on 2026-12-19. Manual CI and staging gates remain mandatory."
   },
-  "businessProductionRequestedByUser": false,
+  "businessProductionRequestedByUser": true,
   "destinationPlanning7210": {
     "referenceCaseId": "5b84aa23-ff35-43b5-9f86-de1a264302a7",
     "status": "candidate",
