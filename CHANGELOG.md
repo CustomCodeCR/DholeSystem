@@ -1,3 +1,23 @@
+## [7.22.2] - 2026-12-20
+
+- Rediseño compacto de carga y edición operativa mediante modales DH; gate de staging evita caché de versión.
+
+## [7.22.1] - 2026-12-20
+
+- Corrige el gate coordinado de staging: salud pública y evidencia de despliegue del SHA exacto para servicios sin versión en el health; mantiene la verificación autenticada obligatoria.
+
+## [7.22.0] - 2026-12-20
+
+- Preparación final: captura de mercancías antes de IDTRA, vinculación atómica y reconciliación de evidencia comercial aérea y por equipo. Gate de staging de versiones, REST autorizado, replay y SignalR.
+
+- Fase 5: verificación de las versiones de 21 repositorios, ocho PR de candidato y evidencias CI reales; preservación de peso histórico, pruebas de API PostgreSQL y ajustes de permisos/gate. Operations: 462 unitarias y 150 integración, incluyendo Redis Streams real y concurrencia HTTP/SQL. Web: ajuste del filtro Glass en CSS minificado y 10 escenarios Chrome aprobados del componente real, junto a 2042 ejecuciones de pruebas Node. Sin integración ni despliegue mientras existan bloqueos.
+
+- Fase 4: contratos/snapshots documentales de Operations y Web, Storage 3.2.0 e identidad física inmutable; registro Gateway sincronizado. Emisión definitiva y validación integral pendientes.
+
+- Fase 3: Operations/Pricing comparan carga real con QUO inmutable, Web reconcilia cambios realtime y Gateway verifica contrato; Pricing 4.4.0, Gateway 2.14.54. Validación integral backend y staging pendientes.
+
+- Candidato fases 1 y 2: modelo de mercancías y sección compartida de carga de DholeWeb, confirmación persistida de Operations. Compilación Web y 848 pruebas aprobadas; CI/backend integral/staging pendientes.
+
 ## [7.21.5] - 2026-12-19
 
 - Corrección del registro y versionado documental, historial, eliminación lógica y requisitos sin aprobación. Release candidato; CI y staging pendientes.

@@ -1,0 +1,35 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {verifyCargo,verifyVersions,verifyDeploymentEvidence} from './verify_cargo_release.mjs'
+const uuid='eefa427d-d2f1-49c8-898a-02e9d3cd3791'
+test('read-only cargo gate requires actual token, exact case, denial, replay and both hub joins',async()=>{
+  let joins=0
+  const request=async (url,token)=>{
+    if(url.includes('?q=')) return {status:200,data:{items:[{idtra:'IDTRA123',id:uuid}]}}
+    if(url.endsWith('cargo-detail/')) return token?{status:200,data:{totalsSource:'LEGACY',version:1,lines:[],equipment:[]}}:{status:401}
+    return {status:200,data:[]}
+  }
+  await verifyCargo('qa','IDTRA123',request,async(id)=>{assert.equal(id,uuid);joins++})
+  assert.equal(joins,2)
+  await assert.rejects(()=>verifyCargo(undefined,'IDTRA123',request),/token/)
+  await assert.rejects(()=>verifyCargo('qa','IDTRA999',request),/case/)
+  await assert.rejects(()=>verifyCargo('qa','IDTRA123',async(url,token)=>url.endsWith('cargo-detail/')&&!token?{status:200}:request(url,token)),/denied/)
+})
+test('coordinated release checks each actual service version rather than just health',async()=>{
+  const versions=Object.fromEntries(['DholeWeb','DholeApiGateway','DholeAuthService','DholeConfigService','DholeOperationsService','DholePricingService','DholeStorageService'].map(n=>[n,'1.2.3']))
+  const request=async url=>({status:200,data:{version:'1.2.3',channel:'staging',status:'Healthy'}})
+  await verifyVersions(versions,request)
+  await assert.rejects(()=>verifyVersions(versions,async url=>url.endsWith('/pricing')?{status:200,data:{version:'1.2.2',status:'Healthy'}}:request(url)),/pricing/)
+})
+
+test('legacy health without version is accepted only for named legacy services and exact deployed commit evidence is required',async()=>{
+  const names=['DholeAuthService','DholeConfigService','DholePricingService','DholeStorageService']
+  const components=names.map((component,i)=>({component,repository:'CustomCodeCR/'+component,developMergeSha:'a'.repeat(40),stagingRunId:i+1}))
+  const request=async()=>({status:200,data:{head_sha:'a'.repeat(40),head_branch:'develop',event:'push',status:'completed',conclusion:'success',name:'Deploy Dhole Service - Staging'}})
+  await verifyDeploymentEvidence(components,request)
+  await assert.rejects(()=>verifyDeploymentEvidence(components,async()=>({status:200,data:{head_sha:'b'.repeat(40)}})),/evidence/)
+  const versions=Object.fromEntries([...names,'DholeWeb','DholeApiGateway','DholeOperationsService'].map(n=>[n,'1.2.3']))
+  const health=async url=>({status:200,data:{version:'1.2.3',channel:'staging',status:'Healthy'}})
+  await verifyVersions(versions,async url=>url.endsWith('/pricing')?{status:200,data:{service:'DholePricingService',status:'Healthy'}}:health(url))
+  await assert.rejects(()=>verifyVersions(versions,async url=>url.endsWith('/operations')?{status:200,data:{status:'Healthy'}}:health(url)),/operations/)
+})
