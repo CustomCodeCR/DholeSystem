@@ -3,7 +3,7 @@
   "releaseId": "DH-20261220-OPERATIONAL-EDIT-7223",
   "ecosystem": "Dhole",
   "ecosystemVersion": "7.22.3",
-  "status": "staging-public-verified-production-authorized",
+  "status": "candidate-staging-public-verified-business-production-authorized",
   "branches": {
     "develop": "202a8f0320bc0272e533bc1776aa9eba5785ce55",
     "master": null,
@@ -520,8 +520,8 @@
     }
   ],
   "policyCheck": "ci-passed",
-  "mergeState": "develop-integrated-master-pending",
-  "productionDeploymentAuthorized": true,
+  "mergeState": "intermediate-master-backport",
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Gate autenticado del expediente y WSS en staging pendiente; promoción expresamente autorizada."
   ],
@@ -1090,7 +1090,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "20/12/2026: usuario autorizó promover directamente a master y develop aun con gate autenticado pendiente. CI, pruebas y staging público verificados.",
+  "productionAuthorizationNote": "20/12/2026: usuario autorizó promover release empresarial a master y develop aun con gate autenticado pendiente. CI, pruebas y staging público verificados. El campo productionDeploymentAuthorized del gate de realtime universal permanece false: no se autoriza activar flags realtime globales.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -69096,5 +69096,6 @@
     "productionAuthorizedByUser": true,
     "authenticatedReferenceCase": "deferred by user",
     "productionAuthorization": "Sí, promover a master ahora"
-  }
+  },
+  "businessProductionAuthorizedByUser": true
 }
