@@ -525,16 +525,18 @@
   "blockers": [
     "Diagnóstico y CI pendientes."
   ],
-  "validationEvidence": {},
+  "validationEvidence": {
+    "stagingDiagnosticRun": 50679160021,
+    "rootCause": "System.InvalidOperationException en System.Text.Json.JsonDocument.TryGetNamedPropertyValue, VerifyLinesAsync; consulta Hacienda por código retorna array, búsqueda por texto retorna objeto cabys."
+  },
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
     "DholeOperationsService"
   ],
   "changes": [
-    "Restaurar ruta y estado de Origen; equipos físicos y mercancías en un borrador único, líneas editables en el modal DH, totales y búsqueda CABYS; limitar reintentos de tickets realtime rechazados.",
-    "Persistir conjuntamente equipos físicos, mercancías y estado de Origen; conservar identidad y metadatos históricos, validar totales y reconciliar checklist con carga confirmada.",
-    "Candidato de corrección de regresiones operativas 7.22.4; sincronización de versiones y controles coordinados de integración."
+    "Eliminar peso neto de la edición de mercancías; mantener datos históricos y compatibilidad REST/documental.",
+    "Corregir el parseo CABYS de Hacienda por código (array) identificado en logs reales de staging; mantener verificación de código y descripción."
   ],
   "stagingValidation": {
     "status": "not-run"
