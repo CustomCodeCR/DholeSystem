@@ -8,7 +8,7 @@
     "develop": null,
     "master": null,
     "candidate": "feat/cargo-detail-7220",
-    "webCandidate": null
+    "webCandidate": "feat/cargo-detail-7220"
   },
   "candidateBranch": "feat/cargo-detail-7220",
   "expectedRepositories": 21,
@@ -71,11 +71,11 @@
       "versionVerified": false,
       "candidateBranch": "feat/cargo-detail-7220",
       "developCandidateBranch": "feat/cargo-detail-7220",
-      "candidateSha": null,
+      "candidateSha": "0cc829f3aba47cb7643c17142823cda68d56cefa",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
+      "validationStatus": "candidate-ci-pending-nuget-blocked",
       "observedDevelopVersion": "3.56.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -84,22 +84,22 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": null
+      "developCandidateSha": "0cc829f3aba47cb7643c17142823cda68d56cefa"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
       "version": "7.22.0",
       "previousVersion": "7.21.5",
-      "mergeState": "planned-phase-2",
-      "versionVerified": false,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": true,
+      "candidateBranch": "feat/cargo-detail-7220",
+      "developCandidateBranch": "feat/cargo-detail-7220",
+      "candidateSha": "33d40587f6ac8d6b490ebc64fe0b2c58734ebc5c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending-phase-2",
+      "validationStatus": "local-build-848-tests-passed-ci-staging-pending",
       "observedDevelopVersion": "7.21.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -108,7 +108,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": null
+      "developCandidateSha": "33d40587f6ac8d6b490ebc64fe0b2c58734ebc5c"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -119,11 +119,11 @@
       "versionVerified": false,
       "candidateBranch": "feat/cargo-detail-7220",
       "developCandidateBranch": "feat/cargo-detail-7220",
-      "candidateSha": null,
+      "candidateSha": "27bc421138a30143e142b15dd60fdcac87d4d411",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
+      "validationStatus": "candidate-ci-pending-nuget-blocked",
       "observedDevelopVersion": "2.1.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -132,7 +132,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": null
+      "developCandidateSha": "27bc421138a30143e142b15dd60fdcac87d4d411"
     },
     {
       "repository": "CustomCodeCR/DholeAuditLogsService",
@@ -404,14 +404,14 @@
       "version": "1.22.0",
       "previousVersion": "1.21.4",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feat/cargo-detail-7220",
       "developCandidateBranch": "feat/cargo-detail-7220",
-      "candidateSha": null,
+      "candidateSha": "2ca1dca7763ca8d35060447e54d577e872ab82a4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
+      "validationStatus": "domain-build-and-scenarios-passed-nuget-blocked",
       "observedDevelopVersion": "1.21.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -420,7 +420,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": null
+      "developCandidateSha": "2ca1dca7763ca8d35060447e54d577e872ab82a4"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,11 +523,12 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "NuGet GitHub Packages 401: CI integral y staging pendientes.",
-    "DholeWeb 7.22.0 planificado para fase 2, no implementado ni verificado."
+    "NuGet GitHub Packages 401: compilación/API e integración backend completas pendientes.",
+    "CI coordinado, validación visual real, integración autenticada y staging pendientes.",
+    "Detalle en Aperturas disponible tras existir IDTRA; no captura previa a la creación manual."
   ],
   "validationEvidence": {
-    "local": "Operations Domain build succeeded; full services blocked by HTTP 401 on GitHub Packages",
+    "local": "DholeWeb: build, TypeScript, 848 tests, UI audit, targeted Prettier and version validation passed; Operations Domain build and modality/confirmation scenarios passed; full backend blocked by HTTP 401 on GitHub Packages.",
     "authenticatedStaging": "not-run"
   },
   "releaseComponents": [
@@ -539,7 +540,7 @@
   ],
   "changes": [
     "Modelo y cálculos de detalle de mercancías; catálogo de tipos de bulto; reutilización CABYS en Pricing.",
-    "DholeWeb queda planificado para fase 2, sin cambios todavía."
+    "Fase 2: sección compartida de carga, cálculos durante edición, CRUD/traslado y confirmación persistida, con permisos de Operations; reutiliza catálogos de fase 1."
   ],
   "stagingValidation": {
     "status": "pending"
