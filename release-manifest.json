@@ -521,14 +521,14 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": true,
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "CI Web y gate autenticado de staging pendientes."
   ],
   "validationEvidence": {
     "local": "Web: 72 pruebas enfocadas aprobadas; Operations: compilación sin warnings, 467 unitarias y 64 integración aprobadas, 94 omitidas por infraestructura. Dependencias CustomCodeFramework 0.2.0 compiladas desde fuente pública; feed oficial inaccesible.",
     "authenticatedStaging": "not-run",
-    "ciOperations": "GitHub Actions 50670204367 y 50670204416, aprobados."
+    "ciOperations": "GitHub Actions 50670204367/50670204416: aprobados; 467 unitarias y 158 integración, cero omitidas; PostgreSQL y Redis reales."
   },
   "releaseComponents": [
     "DholeWeb",
@@ -1081,7 +1081,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "Usuario autorizó producción después de completar pendientes, CI y staging en el turno del 20/12/2026.",
+  "productionAuthorizationNote": "Autorización expresa del usuario para producción tras finalizar pendientes, CI y staging. Este campo de autorización efectiva permanece false mientras el release sea candidato.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
