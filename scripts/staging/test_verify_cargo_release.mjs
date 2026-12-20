@@ -33,3 +33,17 @@ test('legacy health without version is accepted only for named legacy services a
   await verifyVersions(versions,async url=>url.endsWith('/pricing')?{status:200,data:{service:'DholePricingService',status:'Healthy'}}:health(url))
   await assert.rejects(()=>verifyVersions(versions,async url=>url.endsWith('/operations')?{status:200,data:{status:'Healthy'}}:health(url)),/operations/)
 })
+
+test('7223 requires the same cargo records and read-only permissions in non-editing stages',async()=>{
+  const read={totalsSource:'DETAIL',version:2,lines:[{line:{id:uuid}}],equipment:[],canEdit:false,canConfirm:false}
+  let stages=0
+  const request=async(url,token)=>{
+    if(url.includes('?q=')) return {status:200,data:{items:[{idtra:'IDTRA123',id:uuid}]}}
+    if(url.includes('?stage=')) {stages++;return {status:200,data:read}}
+    if(url.endsWith('cargo-detail/')) return token?{status:200,data:read}:{status:401}
+    return {status:200,data:[]}
+  }
+  await verifyCargo('qa','IDTRA123',request,async()=>{},true)
+  assert.equal(stages,6)
+  await assert.rejects(()=>verifyCargo('qa','IDTRA123',async(url,token)=>url.endsWith('?stage=TRANSITO')?{status:200,data:{...read,canEdit:true}}:request(url,token),async()=>{},true),/TRANSITO/)
+})
