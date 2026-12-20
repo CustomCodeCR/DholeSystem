@@ -1,3 +1,7 @@
+## [7.22.5] - 2026-12-20
+
+- Corregir guardado de carga y planificación, eliminar captura de peso neto y mantener compatibilidad documental histórica.
+
 ## [7.22.4] - 2026-12-20
 
 - Candidato de corrección de regresiones operativas 7.22.4; sincronización de versiones y controles coordinados de integración.
