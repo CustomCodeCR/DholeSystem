@@ -1,3 +1,7 @@
+## [7.22.3] - 2026-12-20
+
+- Candidato de corrección: edición operativa inline y registros secundarios en borrador compartido; persistencia de mercancías coordinada y permisos por etapa. Validación integral pendiente.
+
 ## [7.22.2] - 2026-12-20
 
 - Rediseño compacto de carga y edición operativa mediante modales DH; gate de staging evita caché de versión.
