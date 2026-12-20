@@ -1,3 +1,7 @@
+## [7.22.4] - 2026-12-20
+
+- Candidato de corrección de regresiones operativas 7.22.4; sincronización de versiones y controles coordinados de integración.
+
 ## [7.22.3] - 2026-12-20
 
 - Candidato de corrección: edición operativa inline y registros secundarios en borrador compartido; persistencia de mercancías coordinada y permisos por etapa. Validación integral pendiente.
