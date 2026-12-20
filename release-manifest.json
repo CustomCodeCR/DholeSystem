@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261219-DOCUMENT-VERSIONING-7215",
+  "releaseId": "DH-20261220-CARGO-DETAIL-7220",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.21.5",
+  "ecosystemVersion": "7.22.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/document-versioning-7215",
-    "webCandidate": "fix/document-versioning-7215"
+    "candidate": "feat/cargo-detail-7220",
+    "webCandidate": null
   },
-  "candidateBranch": "fix/document-versioning-7215",
+  "candidateBranch": "feat/cargo-detail-7220",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.21.5",
-      "previousVersion": "7.21.4",
+      "version": "7.22.0",
+      "previousVersion": "7.21.5",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/document-versioning-7215",
-      "developCandidateBranch": "fix/document-versioning-7215",
+      "candidateBranch": "feat/cargo-detail-7220",
+      "developCandidateBranch": "feat/cargo-detail-7220",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -65,17 +65,17 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.56.0",
+      "version": "3.57.0",
       "previousVersion": "3.56.0",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "feat/cargo-detail-7220",
+      "developCandidateBranch": "feat/cargo-detail-7220",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "3.56.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -89,17 +89,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.21.5",
-      "previousVersion": "7.21.4",
-      "mergeState": "intermediate-only",
+      "version": "7.22.0",
+      "previousVersion": "7.21.5",
+      "mergeState": "planned-phase-2",
       "versionVerified": false,
-      "candidateBranch": "fix/document-versioning-7215",
-      "developCandidateBranch": "fix/document-versioning-7215",
+      "candidateBranch": null,
+      "developCandidateBranch": null,
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
+      "validationStatus": "pending-phase-2",
       "observedDevelopVersion": "7.21.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -113,17 +113,17 @@
     {
       "repository": "CustomCodeCR/DholeConfigService",
       "component": "DholeConfigService",
-      "version": "2.1.6",
+      "version": "2.2.0",
       "previousVersion": "2.1.6",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "feat/cargo-detail-7220",
+      "developCandidateBranch": "feat/cargo-detail-7220",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "2.1.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -401,12 +401,12 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.21.4",
-      "previousVersion": "1.21.3",
+      "version": "1.22.0",
+      "previousVersion": "1.21.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/document-versioning-7215",
-      "developCandidateBranch": "fix/document-versioning-7215",
+      "candidateBranch": "feat/cargo-detail-7220",
+      "developCandidateBranch": "feat/cargo-detail-7220",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -523,21 +523,23 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Mandatory full CI and staging functional validation pending."
+    "NuGet GitHub Packages 401: CI integral y staging pendientes.",
+    "DholeWeb 7.22.0 planificado para fase 2, no implementado ni verificado."
   ],
   "validationEvidence": {
-    "local": "not-run (no .NET SDK)",
+    "local": "Operations Domain build succeeded; full services blocked by HTTP 401 on GitHub Packages",
     "authenticatedStaging": "not-run"
   },
   "releaseComponents": [
-    "DholeWeb",
+    "DholeSystem",
     "DholeOperationsService",
-    "DholeSystem"
+    "DholeConfigService",
+    "DholeAuthService",
+    "DholeWeb"
   ],
   "changes": [
-    "Reconcile incorrectly assigned waiting destinations and active Regional owner membership; keep stage progress and checklist.",
-    "Preserve Panama, nonregional routes and existing Auth scopes.",
-    "DholeWeb version alignment only."
+    "Modelo y cálculos de detalle de mercancías; catálogo de tipos de bulto; reutilización CABYS en Pricing.",
+    "DholeWeb queda planificado para fase 2, sin cambios todavía."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -583,7 +585,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261219-DOCUMENT-VERSIONING-7215",
+  "businessReleaseId": "DH-20261220-CARGO-DETAIL-7220",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1008,7 +1010,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Registro documental transversal sin aprobación interna",
+  "releaseSummary": "Detalle de mercancías — fase 1/5",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1399,17 +1401,25 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
-    "DholeWeb": {
-      "from": "7.21.2",
-      "to": "7.21.3"
-    },
     "DholeSystem": {
-      "from": "7.21.2",
-      "to": "7.21.3"
+      "from": "7.21.5",
+      "to": "7.22.0"
+    },
+    "DholeAuthService": {
+      "from": "3.56.0",
+      "to": "3.57.0"
+    },
+    "DholeWeb": {
+      "from": "7.21.5",
+      "to": "7.22.0"
+    },
+    "DholeConfigService": {
+      "from": "2.1.6",
+      "to": "2.2.0"
     },
     "DholeOperationsService": {
-      "from": "1.21.1",
-      "to": "1.21.2"
+      "from": "1.21.4",
+      "to": "1.22.0"
     }
   },
   "pricingP7EditRelease": {

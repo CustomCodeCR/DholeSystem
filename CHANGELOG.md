@@ -1,3 +1,7 @@
+## [7.22.0] - 2026-12-20
+
+- Candidato fase 1 de mercancías; integración y pruebas completas pendientes.
+
 ## [7.21.5] - 2026-12-19
 
 - Corrección del registro y versionado documental, historial, eliminación lógica y requisitos sin aprobación. Release candidato; CI y staging pendientes.
