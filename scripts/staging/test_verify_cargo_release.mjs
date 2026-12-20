@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {verifyCargo,verifyVersions} from './verify_cargo_release.mjs'
+import {verifyCargo,verifyVersions,verifyDeploymentEvidence} from './verify_cargo_release.mjs'
 const uuid='eefa427d-d2f1-49c8-898a-02e9d3cd3791'
 test('read-only cargo gate requires actual token, exact case, denial, replay and both hub joins',async()=>{
   let joins=0
@@ -20,4 +20,16 @@ test('coordinated release checks each actual service version rather than just he
   const request=async url=>({status:200,data:{version:'1.2.3',channel:'staging',status:'Healthy'}})
   await verifyVersions(versions,request)
   await assert.rejects(()=>verifyVersions(versions,async url=>url.endsWith('/pricing')?{status:200,data:{version:'1.2.2',status:'Healthy'}}:request(url)),/pricing/)
+})
+
+test('legacy health without version is accepted only for named legacy services and exact deployed commit evidence is required',async()=>{
+  const names=['DholeAuthService','DholeConfigService','DholePricingService','DholeStorageService']
+  const components=names.map((component,i)=>({component,repository:'CustomCodeCR/'+component,developMergeSha:'a'.repeat(40),stagingRunId:i+1}))
+  const request=async()=>({status:200,data:{head_sha:'a'.repeat(40),head_branch:'develop',event:'push',status:'completed',conclusion:'success',name:'Deploy Dhole Service - Staging'}})
+  await verifyDeploymentEvidence(components,request)
+  await assert.rejects(()=>verifyDeploymentEvidence(components,async()=>({status:200,data:{head_sha:'b'.repeat(40)}})),/evidence/)
+  const versions=Object.fromEntries([...names,'DholeWeb','DholeApiGateway','DholeOperationsService'].map(n=>[n,'1.2.3']))
+  const health=async url=>({status:200,data:{version:'1.2.3',channel:'staging',status:'Healthy'}})
+  await verifyVersions(versions,async url=>url.endsWith('/pricing')?{status:200,data:{service:'DholePricingService',status:'Healthy'}}:health(url))
+  await assert.rejects(()=>verifyVersions(versions,async url=>url.endsWith('/operations')?{status:200,data:{status:'Healthy'}}:health(url)),/operations/)
 })
