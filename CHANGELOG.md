@@ -1,5 +1,9 @@
 ## [7.22.1] - 2026-12-20
 
+## 7.22.2 — 2026-12-20
+- Rediseño compacto de carga y edición operativa mediante modales DH; gate de staging evita caché de versión.
+
+
 - Corrige el gate coordinado de staging: salud pública y evidencia de despliegue del SHA exacto para servicios sin versión en el health; mantiene la verificación autenticada obligatoria.
 
 ## [7.22.0] - 2026-12-20
