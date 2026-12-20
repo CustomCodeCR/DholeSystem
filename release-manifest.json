@@ -407,7 +407,7 @@
       "versionVerified": true,
       "candidateBranch": "feat/cargo-detail-7220",
       "developCandidateBranch": "feat/cargo-detail-7220",
-      "candidateSha": "707077b28e3fba07f624004c30d0f0cae58e01fa",
+      "candidateSha": "cc238aa8742b065b57f2b23f278cec9d283db70e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -420,7 +420,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 361,
-      "developCandidateSha": "707077b28e3fba07f624004c30d0f0cae58e01fa"
+      "developCandidateSha": "cc238aa8742b065b57f2b23f278cec9d283db70e"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -521,7 +521,7 @@
   ],
   "policyCheck": "version-gates-passed",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": true,
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Revalidación de CI de la rama Operations y del gate de staging pendiente en el candidato actual.",
     "Staging autenticado obligatorio: DHOLE_IDTRA_QA_TOKEN y DHOLE_CARGO_QA_IDTRA; no se ha confirmado su disponibilidad.",
@@ -537,17 +537,17 @@
       "candidatePullRequests": [
         {
           "r": "DholeOperationsService",
-          "sha": "707077b28e3fba07f624004c30d0f0cae58e01fa",
+          "sha": "cc238aa8742b065b57f2b23f278cec9d283db70e",
           "pr": 361,
           "runs": [
             {
-              "id": 50661638568,
+              "id": 50661890527,
               "name": "Dhole Operations Build and Test",
               "status": "in_progress",
               "conclusion": null
             },
             {
-              "id": 50661638630,
+              "id": 50661890544,
               "name": "Dhole Universal Version Policy",
               "status": "completed",
               "conclusion": "success"
@@ -802,14 +802,14 @@
         "Pricing": 842,
         "Storage": 40,
         "Gateway": 47,
-        "OperationsUnit": 462,
+        "OperationsUnit": 467,
         "WebLocalRegression": 851,
         "OperationsIntegration": 150,
         "WebPreviousCIExecutions": 2041,
-        "WebCIExecutions": 2042,
+        "WebCIExecutions": 2044,
         "CargoRealChromeCases": 10
       },
-      "operationsNote": "CI inicial de apertura manual aprobado; reejecución final incluye reconciliación Pricing y prueba de SignalR autenticado con Redis y PostgreSQL.",
+      "operationsNote": "Último CI de Operations compiló y aprobó 467 unitarias y 157 de 158 integración; fallo en identidad del cliente no autorizado de la prueba SignalR corregido, CI final pendiente.",
       "visual": "Passed: Chrome production minified, 5 modalidades x 390 oscuro / 1280 claro, componentes DH reales y edición/render con backend simulado; prueba autenticada de staging no realizada.",
       "staging": "not-deployed",
       "production": "authorized-after-ci-and-staging",
