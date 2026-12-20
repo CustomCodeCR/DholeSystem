@@ -99,7 +99,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pr-ci-recheck-pending",
+      "validationStatus": "pr-ci-passed",
       "observedDevelopVersion": "7.21.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -519,7 +519,7 @@
       "developCandidateSha": null
     }
   ],
-  "policyCheck": "pr-version-gates-pass-final-web-ci-pending",
+  "policyCheck": "version-gates-passed",
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
@@ -527,7 +527,6 @@
     "GitHub rechaza la lectura de protecciones develop (HTTP 403); controles obligatorios de merge no verificables.",
     "Aperturas manuales: captura de detalle disponible una vez creado el IDTRA; no previa a su creación.",
     "Pricing: preparación de revisión comercial para campos nuevos no soportados por asistente; falta extremo a extremo SignalR entre cliente autenticado, Gateway y servicios (Redis y workers reales aprobados).",
-    "CI de Chrome para cargo real en ambos temas y viewport está en reejecución; Chromium local no ejecutable.",
     "Emisión definitiva: plantillas oficiales y enlace de snapshots a renderizadores existentes requieren diseños aprobados (fuera de preparación fase 4)."
   ],
   "validationEvidence": {
@@ -626,32 +625,32 @@
             {
               "id": 50659612627,
               "name": "Validate AI operations UI",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 50659612687,
-              "name": "Verify Dhole Web Versioning",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 50659612544,
-              "name": "Validate Maersk Operations",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 50659612695,
-              "name": "Dhole Web CI",
-              "status": "in_progress",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             },
             {
               "id": 50659612568,
               "name": "Dhole Universal Version Policy",
-              "status": "in_progress",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 50659612687,
+              "name": "Verify Dhole Web Versioning",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 50659612544,
+              "name": "Validate Maersk Operations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 50659612695,
+              "name": "Dhole Web CI",
+              "status": "completed",
+              "conclusion": "success"
             }
           ]
         },
@@ -744,54 +743,54 @@
         },
         {
           "r": "DholeSystem",
-          "sha": "73b6148a691bf4c4c2ac93ddae4ca4a7eabfa25b",
+          "sha": "4b00f444fc558ec711821d3f1046e558b8398c86",
           "pr": 1608,
           "runs": [
             {
-              "id": 50658540231,
+              "id": 50659715623,
               "name": "Seller acceptance candidate contract",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 50658540184,
+              "id": 50659715603,
+              "name": "Realtime release manifest and staging configuration gate",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 50659715778,
               "name": "Operations origin QA evidence",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 50658540152,
+              "id": 50659715993,
               "name": "Deployment SLO policy tests",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 50658540248,
-              "name": "Validate Dynamics in existing Dhole PostgreSQL",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 50658540179,
-              "name": "Dhole Universal Version Policy",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 50658540203,
+              "id": 50659715598,
               "name": "Unified monitoring candidate",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 50658540229,
+              "id": 50659715572,
               "name": "Deploy independent Dhole observer",
               "status": "completed",
               "conclusion": "success"
             },
             {
-              "id": 50658540247,
-              "name": "Realtime release manifest and staging configuration gate",
+              "id": 50659715581,
+              "name": "Validate Dynamics in existing Dhole PostgreSQL",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 50659715585,
+              "name": "Dhole Universal Version Policy",
               "status": "completed",
               "conclusion": "success"
             }
@@ -807,10 +806,12 @@
         "OperationsUnit": 462,
         "WebLocalRegression": 851,
         "OperationsIntegration": 150,
-        "WebPreviousCIExecutions": 2041
+        "WebPreviousCIExecutions": 2041,
+        "WebCIExecutions": 2042,
+        "CargoRealChromeCases": 10
       },
       "operationsNote": "CI final 50658963662: 462 unitarias y 150 integración, PostgreSQL y Redis 7 reales, cinco modalidades sobre HTTP, recuperación de consumidor, Outbox/Inbox y duplicados, migraciones y renderizado de formatos existentes.",
-      "visual": "Browser real iniciado; se detectó y corrigió la minificación del backdrop-filter. Reejecución final pendiente; no sustituye verificación autenticada.",
+      "visual": "Passed: Chrome production minified, 5 modalidades x 390 oscuro / 1280 claro, componentes DH reales y edición/render con backend simulado; prueba autenticada de staging no realizada.",
       "staging": "not-deployed",
       "production": "not-authorized",
       "branchProtection": "403"
@@ -831,7 +832,8 @@
     "Fase 2: sección compartida de carga, cálculos durante edición, CRUD/traslado y confirmación persistida, con permisos de Operations; reutiliza catálogos de fase 1.",
     "Fase 3: comparación comercial QUO/IDTRA por modalidad con datos de carga reales y revisión aceptada inmutable; evidencia de modificación explícita; invalidación realtime, reconciliación REST y protección de edición local; contrato Gateway.",
     "Fase 4: contratos documentales agrupados por caso, equipo, país, consolidado, bulto y mercancía; snapshots de preparación append-only con control de versiones, historiales, hash y autorización; identificación de cambios; identidad de versión física de Storage; consulta compartida DH; emisión oficial bloqueada sin renderizador y plantilla aprobados.",
-    "Fase 5: validación remota de 21 versiones y ocho PR; corrección de gate Web/System, matriz Auth, compatibilidad de peso histórico y escenarios HTTP con PostgreSQL. Sin merges ni despliegue ante validaciones funcionales pendientes."
+    "Fase 5: validación remota de 21 versiones y ocho PR; corrección de gate Web/System, matriz Auth, compatibilidad de peso histórico y escenarios HTTP con PostgreSQL. Sin merges ni despliegue ante validaciones funcionales pendientes.",
+    "Validación final Web: 2042 ejecuciones Node aprobadas y 10 escenarios Chrome del componente DH real; se corrigió el efecto Glass después de minificación."
   ],
   "stagingValidation": {
     "status": "pending"

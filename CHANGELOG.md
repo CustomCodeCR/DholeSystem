@@ -1,6 +1,6 @@
 ## [7.22.0] - 2026-12-20
 
-- Fase 5: verificación de las versiones de 21 repositorios, ocho PR de candidato y evidencias CI reales; preservación de peso histórico, pruebas de API PostgreSQL y ajustes de permisos/gate. Operations: 462 unitarias y 150 integración, incluyendo Redis Streams real y concurrencia HTTP/SQL. Web: ajuste del filtro Glass en CSS minificado y comprobación Chrome del componente real. Sin integración ni despliegue mientras existan bloqueos.
+- Fase 5: verificación de las versiones de 21 repositorios, ocho PR de candidato y evidencias CI reales; preservación de peso histórico, pruebas de API PostgreSQL y ajustes de permisos/gate. Operations: 462 unitarias y 150 integración, incluyendo Redis Streams real y concurrencia HTTP/SQL. Web: ajuste del filtro Glass en CSS minificado y 10 escenarios Chrome aprobados del componente real, junto a 2042 ejecuciones de pruebas Node. Sin integración ni despliegue mientras existan bloqueos.
 
 - Fase 4: contratos/snapshots documentales de Operations y Web, Storage 3.2.0 e identidad física inmutable; registro Gateway sincronizado. Emisión definitiva y validación integral pendientes.
 
