@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261220-OPERATIONAL-REGRESSIONS-7224",
+  "releaseId": "DH-20261220-CARGO-PLANNING-7225",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.22.4",
+  "ecosystemVersion": "7.22.5",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operational-regressions-7224",
-    "webCandidate": "fix/operational-regressions-7224"
+    "candidate": "fix/cargo-planning-7225",
+    "webCandidate": "fix/cargo-planning-7225"
   },
-  "candidateBranch": "fix/operational-regressions-7224",
+  "candidateBranch": "fix/cargo-planning-7225",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.22.4",
-      "previousVersion": "7.22.3",
+      "version": "7.22.5",
+      "previousVersion": "7.22.4",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operational-regressions-7224",
-      "developCandidateBranch": "fix/operational-regressions-7224",
+      "candidateBranch": "fix/cargo-planning-7225",
+      "developCandidateBranch": "fix/cargo-planning-7225",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "7.22.3",
+      "observedDevelopVersion": "7.22.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.22.3",
+      "observedMasterVersion": "7.22.4",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -89,21 +89,21 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.22.4",
-      "previousVersion": "7.22.3",
+      "version": "7.22.5",
+      "previousVersion": "7.22.4",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operational-regressions-7224",
-      "developCandidateBranch": "fix/operational-regressions-7224",
+      "candidateBranch": "fix/cargo-planning-7225",
+      "developCandidateBranch": "fix/cargo-planning-7225",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "7.22.3",
+      "observedDevelopVersion": "7.22.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.22.3",
+      "observedMasterVersion": "7.22.4",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -401,21 +401,21 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.22.2",
-      "previousVersion": "1.22.1",
+      "version": "1.22.3",
+      "previousVersion": "1.22.2",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/operational-regressions-7224",
-      "developCandidateBranch": "fix/operational-regressions-7224",
+      "candidateBranch": "fix/cargo-planning-7225",
+      "developCandidateBranch": "fix/cargo-planning-7225",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "1.22.1",
+      "observedDevelopVersion": "1.22.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.22.1",
+      "observedMasterVersion": "1.22.2",
       "observedVersion": "1.22.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -523,16 +523,13 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI, PostgreSQL y validación autenticada de staging pendientes."
+    "Diagnóstico y CI pendientes."
   ],
-  "validationEvidence": {
-    "local": "Operations: 470 unitarias, 64 integración aprobadas, 95 omitidas por falta de infraestructura. Web: 850 ejecuciones prebuild, 32 realtime, type-check y build correctos.",
-    "authenticatedStaging": "not-run"
-  },
+  "validationEvidence": {},
   "releaseComponents": [
+    "DholeSystem",
     "DholeWeb",
-    "DholeOperationsService",
-    "DholeSystem"
+    "DholeOperationsService"
   ],
   "changes": [
     "Restaurar ruta y estado de Origen; equipos físicos y mercancías en un borrador único, líneas editables en el modal DH, totales y búsqueda CABYS; limitar reintentos de tickets realtime rechazados.",
@@ -583,7 +580,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261220-OPERATIONAL-REGRESSIONS-7224",
+  "businessReleaseId": "DH-20261220-CARGO-PLANNING-7225",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1399,17 +1396,17 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
+    "DholeSystem": {
+      "from": "7.22.4",
+      "to": "7.22.5"
+    },
     "DholeWeb": {
-      "from": "7.22.3",
-      "to": "7.22.4"
+      "from": "7.22.4",
+      "to": "7.22.5"
     },
     "DholeOperationsService": {
-      "from": "1.22.1",
-      "to": "1.22.2"
-    },
-    "DholeSystem": {
-      "from": "7.22.3",
-      "to": "7.22.4"
+      "from": "1.22.2",
+      "to": "1.22.3"
     }
   },
   "pricingP7EditRelease": {
