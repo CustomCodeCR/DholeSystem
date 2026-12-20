@@ -1,0 +1,34 @@
+name: Cargo release coordinated staging gate
+on:
+  pull_request:
+    branches: [develop, master]
+  push:
+    branches: [develop]
+    paths: [release-manifest.json, scripts/staging/verify_cargo_release.mjs, .github/workflows/cargo-release-staging.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test scripts/staging/test_verify_cargo_release.mjs
+  staging:
+    if: github.ref == 'refs/heads/develop' && github.event_name != 'pull_request'
+    needs: contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify exact release and authenticated cargo contract through Gateway
+        env:
+          DHOLE_IDTRA_QA_TOKEN: ${{ secrets.DHOLE_IDTRA_QA_TOKEN }}
+          DHOLE_CARGO_QA_IDTRA: ${{ vars.DHOLE_CARGO_QA_IDTRA }}
+        run: node scripts/staging/verify_cargo_release.mjs

@@ -38,7 +38,15 @@ jobs:
           assert manifest['frameworkRepositoryExcluded']=='CustomCodeCR/CustomCodeFramework'
           assert manifest['productionDeploymentAuthorized'] is False
           assert manifest['status'].startswith(('candidate-', 'develop-integrated-', 'f9-')), 'Release is not ready for integration; resolve recorded blockers'
-          assert manifest['mergeState'] in ('intermediate-only','intermediate-master-backport','develop-16-merged-staging-f9-hotfix-pending')
+          states=('intermediate-only','intermediate-master-backport','develop-16-merged-staging-f9-hotfix-pending')
+          if manifest['releaseId']=='DH-20261220-CARGO-DETAIL-7220':
+              states+=('develop-components-integrated-staging-pending',)
+              if manifest['mergeState']=='develop-components-integrated-staging-pending':
+                  release_components=set(manifest['releaseComponents'])-{'DholeSystem'}
+                  assert len(release_components)==7
+                  assert all(c.get('developMergeSha') and c.get('mergeState')=='develop-integrated'
+                             for c in manifest['components'] if c['component'] in release_components)
+          assert manifest['mergeState'] in states
           assert next(x for x in manifest['components'] if x['component']=='DholeSystem')['version']==version['version']
           for component in manifest['components']:
               assert (component['repository'].startswith('CustomCodeCR/Dhole') or
