@@ -1,3 +1,7 @@
+## [7.22.3] - 2026-12-20
+
+- Coordina el ajuste de UX de carga y guardado por etapa.
+
 ## [7.22.2] - 2026-12-20
 
 - Rediseño compacto de carga y edición operativa mediante modales DH; gate de staging evita caché de versión.

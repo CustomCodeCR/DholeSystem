@@ -90,7 +90,7 @@ export async function verifyCargo(token,idtra,request=json,join=joinCase) {
 }
 async function main() {
   const manifest=JSON.parse(await readFile(new URL('../../release-manifest.json',import.meta.url),'utf8'))
-  if(!['DH-20261220-CARGO-DETAIL-7220','DH-20261220-CARGO-DETAIL-7221','DH-20261220-CARGO-UX-7222'].includes(manifest.releaseId)) return
+  if(!['DH-20261220-CARGO-DETAIL-7220','DH-20261220-CARGO-DETAIL-7221','DH-20261220-CARGO-UX-7222','DH-20261220-CARGO-STAGE-FLOW-7223'].includes(manifest.releaseId)) return
   const versions=Object.fromEntries(manifest.components.map(c=>[c.component,c.version]))
   let last
   for(let attempt=0;attempt<30;attempt++) {
