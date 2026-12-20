@@ -1,5 +1,7 @@
 ## [7.22.0] - 2026-12-20
 
+- Fase 5: verificación de las versiones de 21 repositorios, ocho PR de candidato y evidencias CI reales; preservación de peso histórico, pruebas de API PostgreSQL y ajustes de permisos/gate. Sin integración ni despliegue mientras existan bloqueos.
+
 - Fase 4: contratos/snapshots documentales de Operations y Web, Storage 3.2.0 e identidad física inmutable; registro Gateway sincronizado. Emisión definitiva y validación integral pendientes.
 
 - Fase 3: Operations/Pricing comparan carga real con QUO inmutable, Web reconcilia cambios realtime y Gateway verifica contrato; Pricing 4.4.0, Gateway 2.14.54. Validación integral backend y staging pendientes.
