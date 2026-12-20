@@ -1,3 +1,7 @@
+## [7.22.1] - 2026-12-20
+
+- Corrige el gate coordinado de staging: salud pública y evidencia de despliegue del SHA exacto para servicios sin versión en el health; mantiene la verificación autenticada obligatoria.
+
 ## [7.22.0] - 2026-12-20
 
 - Preparación final: captura de mercancías antes de IDTRA, vinculación atómica y reconciliación de evidencia comercial aérea y por equipo. Gate de staging de versiones, REST autorizado, replay y SignalR.

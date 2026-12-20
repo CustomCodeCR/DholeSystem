@@ -12,12 +12,30 @@ async function json(url, token, method='GET') {
     headers:{'Cache-Control':'no-store',...(token?{Authorization:'Bearer '+token}:{})}})
   return {status:r.status,data:r.ok?await r.json():null}
 }
+// These legacy health endpoints do not expose their assembly version. Require
+// the exact successful staging run for their integrated commit instead.
+const legacyHealth = new Set(['auth','config','pricing','storage'])
+export async function verifyDeploymentEvidence(components, request=json) {
+  for(const service of legacyHealth) {
+    const name=services[service], component=components.find(c=>c.component===name)
+    scope(component?.repository==='CustomCodeCR/'+name && /^[a-f0-9]{40}$/.test(component.developMergeSha||'') &&
+      Number.isSafeInteger(component.stagingRunId),'Missing exact deployment evidence for '+service)
+    const run=await request('https://api.github.com/repos/CustomCodeCR/'+name+'/actions/runs/'+component.stagingRunId)
+    const data=run.data
+    scope(run.status===200 && data?.head_sha===component.developMergeSha &&
+      data?.head_branch==='develop' && data?.event==='push' && data?.status==='completed' &&
+      data?.conclusion==='success' && /^Deploy Dhole .* - Staging$/.test(data?.name||''),'Deployment evidence not ready for '+service)
+  }
+}
 export async function verifyVersions(versions,request=json) {
   const front=await request(web+'/version.json')
   scope(front.status===200 && front.data?.version===versions.DholeWeb && front.data?.channel==='staging','Web version/channel not ready')
   for(const [service,component] of Object.entries(services)) {
     const result=await request(api+'/api/health/'+service)
-    scope(result.status===200 && result.data?.version===versions[component] &&
+    const reported=result.data?.version
+    const validVersion=reported===versions[component] ||
+      (reported==null && legacyHealth.has(service) && result.data?.service===component)
+    scope(result.status===200 && validVersion &&
       ['Ready','Healthy','UP','healthy','ready'].includes(result.data?.status),service+' version/readiness not ready')
   }
 }
@@ -72,7 +90,7 @@ export async function verifyCargo(token,idtra,request=json,join=joinCase) {
 }
 async function main() {
   const manifest=JSON.parse(await readFile(new URL('../../release-manifest.json',import.meta.url),'utf8'))
-  if(manifest.releaseId!=='DH-20261220-CARGO-DETAIL-7220') return
+  if(!['DH-20261220-CARGO-DETAIL-7220','DH-20261220-CARGO-DETAIL-7221'].includes(manifest.releaseId)) return
   const versions=Object.fromEntries(manifest.components.map(c=>[c.component,c.version]))
   let last
   for(let attempt=0;attempt<30;attempt++) {
@@ -80,7 +98,8 @@ async function main() {
     catch(error) { last=error; console.log('Waiting for coordinated staging versions: '+error.message); await new Promise(r=>setTimeout(r,30000)) }
   }
   if(last) throw last
-  console.log('PASS: public staging versions and health')
+  await verifyDeploymentEvidence(manifest.components)
+  console.log('PASS: public staging versions, health and exact commit deployment evidence for legacy health endpoints')
   await verifyCargo(process.env.DHOLE_IDTRA_QA_TOKEN,process.env.DHOLE_CARGO_QA_IDTRA)
   console.log('PASS: authorized cargo read, denied anonymous read, replay and two WSS subscriptions; no case data modified')
 }
