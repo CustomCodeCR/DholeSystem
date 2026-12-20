@@ -8,7 +8,7 @@ const services = { gateway:'DholeApiGateway',auth:'DholeAuthService',config:'Dho
   operations:'DholeOperationsService',pricing:'DholePricingService',storage:'DholeStorageService' }
 const scope = (test,label) => { if(!test) throw Error(label) }
 async function json(url, token, method='GET') {
-  const r=await fetch(url,{method,redirect:'error',signal:AbortSignal.timeout(15000),
+  const r=await fetch(url,{method,redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000),
     headers:{'Cache-Control':'no-store',...(token?{Authorization:'Bearer '+token}:{})}})
   return {status:r.status,data:r.ok?await r.json():null}
 }
@@ -28,8 +28,8 @@ export async function verifyDeploymentEvidence(components, request=json) {
   }
 }
 export async function verifyVersions(versions,request=json) {
-  const front=await request(web+'/version.json')
-  scope(front.status===200 && front.data?.version===versions.DholeWeb && front.data?.channel==='staging','Web version/channel not ready')
+  const front=await request(web+'/version.json?release='+encodeURIComponent(versions.DholeWeb)+'&check='+Date.now())
+  scope(front.status===200 && front.data?.version===versions.DholeWeb && front.data?.channel==='staging','Web version/channel not ready (HTTP '+front.status+', version '+(front.data?.version||'unknown')+', channel '+(front.data?.channel||'unknown')+')')
   for(const [service,component] of Object.entries(services)) {
     const result=await request(api+'/api/health/'+service)
     const reported=result.data?.version
@@ -90,7 +90,7 @@ export async function verifyCargo(token,idtra,request=json,join=joinCase) {
 }
 async function main() {
   const manifest=JSON.parse(await readFile(new URL('../../release-manifest.json',import.meta.url),'utf8'))
-  if(!['DH-20261220-CARGO-DETAIL-7220','DH-20261220-CARGO-DETAIL-7221'].includes(manifest.releaseId)) return
+  if(!['DH-20261220-CARGO-DETAIL-7220','DH-20261220-CARGO-DETAIL-7221','DH-20261220-CARGO-UX-7222'].includes(manifest.releaseId)) return
   const versions=Object.fromEntries(manifest.components.map(c=>[c.component,c.version]))
   let last
   for(let attempt=0;attempt<30;attempt++) {
