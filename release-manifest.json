@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261220-CARGO-PLANNING-7225",
+  "releaseId": "DH-20261221-PRICING-HISTORICAL-COSTS-7226",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.22.5",
+  "ecosystemVersion": "7.22.6",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/cargo-planning-7225",
-    "webCandidate": "fix/cargo-planning-7225"
+    "candidate": "fix/pricing-historical-costs",
+    "webCandidate": "fix/pricing-historical-costs"
   },
-  "candidateBranch": "fix/cargo-planning-7225",
+  "candidateBranch": "fix/pricing-historical-costs",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.22.5",
-      "previousVersion": "7.22.4",
+      "version": "7.22.6",
+      "previousVersion": "7.22.5",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/cargo-planning-7225",
-      "developCandidateBranch": "fix/cargo-planning-7225",
+      "candidateBranch": "fix/pricing-historical-costs",
+      "developCandidateBranch": "fix/pricing-historical-costs",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "7.22.4",
+      "observedDevelopVersion": "7.22.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.22.4",
+      "observedMasterVersion": "7.22.5",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -89,21 +89,21 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.22.5",
-      "previousVersion": "7.22.4",
+      "version": "7.22.6",
+      "previousVersion": "7.22.5",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/cargo-planning-7225",
-      "developCandidateBranch": "fix/cargo-planning-7225",
+      "candidateBranch": "fix/pricing-historical-costs",
+      "developCandidateBranch": "fix/pricing-historical-costs",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "7.22.4",
+      "observedDevelopVersion": "7.22.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.22.4",
+      "observedMasterVersion": "7.22.5",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -185,26 +185,26 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "4.4.0",
+      "version": "4.4.1",
       "previousVersion": "4.4.0",
-      "mergeState": "unchanged",
+      "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "feat/cargo-detail-7220",
-      "developCandidateBranch": "feat/cargo-detail-7220",
-      "candidateSha": "bf8c7d0ba84f980824b0e6983db855586c0ae393",
-      "developMergeSha": "cfd99504f33ffd2de2bc04ce8f05e598e94ce6ca",
+      "candidateBranch": "fix/pricing-historical-costs",
+      "developCandidateBranch": "fix/pricing-historical-costs",
+      "candidateSha": null,
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "pending",
       "observedDevelopVersion": "4.4.0",
-      "stagingRunId": 50662297913,
+      "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "4.4.0",
       "observedVersion": "4.3.14",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 543,
-      "developCandidateSha": "bf8c7d0ba84f980824b0e6983db855586c0ae393"
+      "developPullRequest": null,
+      "developCandidateSha": null
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -403,7 +403,7 @@
       "component": "DholeOperationsService",
       "version": "1.22.3",
       "previousVersion": "1.22.2",
-      "mergeState": "intermediate-only",
+      "mergeState": "unchanged",
       "versionVerified": true,
       "candidateBranch": "fix/cargo-planning-7225",
       "developCandidateBranch": "fix/cargo-planning-7225",
@@ -523,20 +523,22 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Diagnóstico y CI pendientes."
+    "NuGet privado HTTP 401 en entorno local; CI obligatorio pendiente.",
+    "Sin conexión directa a PostgreSQL/Redis de producción; reproducción autenticada del caso pendiente."
   ],
   "validationEvidence": {
-    "stagingDiagnosticRun": 50679160021,
-    "rootCause": "System.InvalidOperationException en System.Text.Json.JsonDocument.TryGetNamedPropertyValue, VerifyLinesAsync; consulta Hacienda por código retorna array, búsqueda por texto retorna objeto cabys."
+    "frontendTests": 23,
+    "backend": "restore-blocked-401",
+    "referenceCase": "QUO-00000-000353"
   },
   "releaseComponents": [
-    "DholeSystem",
+    "DholePricingService",
     "DholeWeb",
-    "DholeOperationsService"
+    "DholeSystem"
   ],
   "changes": [
-    "Eliminar peso neto de la edición de mercancías; mantener datos históricos y compatibilidad REST/documental.",
-    "Corregir el parseo CABYS de Hacienda por código (array) identificado en logs reales de staging; mantener verificación de código y descripción."
+    "Preservar líneas históricas por RateDetail.Id y CostId.",
+    "Validación contextual de nuevas selecciones y diagnóstico por fila."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -582,7 +584,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261220-CARGO-PLANNING-7225",
+  "businessReleaseId": "DH-20261221-PRICING-HISTORICAL-COSTS-7226",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1007,7 +1009,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Corrección de edición operativa: candidato, no integrado ni desplegado.",
+  "releaseSummary": "Candidato de corrección de costos históricos. Sin integración ni despliegue.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -69070,5 +69072,40 @@
     "referenceCase": "4e3f4ba9-84b8-45e2-957f-4f95723313cb",
     "status": "candidate",
     "rollback": "Revert coordinated release commits; no database migration."
+  },
+  "pricingHistoricalCosts7226": {
+    "releaseId": "DH-20261221-PRICING-HISTORICAL-COSTS-7226",
+    "version": "7.22.6",
+    "previousVersion": "7.22.5",
+    "status": "candidate-ci-staging-pending",
+    "components": {
+      "DholePricingService": {
+        "previousVersion": "4.4.0",
+        "version": "4.4.1"
+      },
+      "DholeWeb": {
+        "previousVersion": "7.22.5",
+        "version": "7.22.6"
+      },
+      "DholeSystem": {
+        "previousVersion": "7.22.5",
+        "version": "7.22.6"
+      }
+    },
+    "productionDeploymentAuthorized": false,
+    "scope": [
+      "Pricing",
+      "Web",
+      "System"
+    ],
+    "blockers": [
+      "NuGet privado HTTP 401 en entorno local; CI obligatorio pendiente.",
+      "Sin conexión directa a PostgreSQL/Redis de producción; reproducción autenticada del caso pendiente."
+    ],
+    "validationEvidence": {
+      "frontendTests": 23,
+      "backend": "restore-blocked-401",
+      "referenceCase": "QUO-00000-000353"
+    }
   }
 }

@@ -1,3 +1,7 @@
+## [7.22.6] - 2026-12-21
+
+- Candidato coordinado de corrección de costos históricos de Pricing; CI, verificación PostgreSQL y staging pendientes.
+
 ## [7.22.5] - 2026-12-20
 
 - Corregir guardado de carga y planificación, eliminar captura de peso neto y mantener compatibilidad documental histórica.
