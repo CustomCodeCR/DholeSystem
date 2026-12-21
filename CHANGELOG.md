@@ -1,3 +1,7 @@
+## [7.24.1] - 2026-12-21 (candidato)
+
+- Guardado progresivo de Operaciones: Aperturas, Origen, Tránsito, Destino común y perfiles de tramos; preservación de Documentación y permisos; CI y staging pendientes.
+
 ## [7.24.0] - 2026-12-21
 
 - Release MINOR de unificación global de tablas DH: 51 ubicaciones restantes migradas (37 registros agrupados, 14 matrices especializadas), manteniendo compatibilidad. CI y staging pendientes; producción autorizada tras validación no autenticada.
