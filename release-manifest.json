@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261221-INSURANCE-CURRENCY-7232",
+  "releaseId": "DH-20261221-PRICING-COMMERCIAL-ORDER-7233",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.23.2",
+  "ecosystemVersion": "7.23.3",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/cargo-insurance-currency-7232",
-    "webCandidate": "fix/cargo-insurance-currency-7232"
+    "candidate": "fix/pricing-commercial-order-7233",
+    "webCandidate": "fix/pricing-commercial-order-7233"
   },
-  "candidateBranch": "fix/cargo-insurance-currency-7232",
+  "candidateBranch": "fix/pricing-commercial-order-7233",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.23.2",
-      "previousVersion": "7.23.1",
+      "version": "7.23.3",
+      "previousVersion": "7.23.2",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/cargo-insurance-currency-7232",
-      "developCandidateBranch": "fix/cargo-insurance-currency-7232",
+      "candidateBranch": "fix/pricing-commercial-order-7233",
+      "developCandidateBranch": "fix/pricing-commercial-order-7233",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.23.1",
+      "observedDevelopVersion": "7.23.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.23.1",
+      "observedMasterVersion": "7.23.2",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -89,26 +89,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.23.2",
-      "previousVersion": "7.23.1",
+      "version": "7.23.3",
+      "previousVersion": "7.23.2",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/cargo-insurance-currency-7232",
-      "developCandidateBranch": "fix/cargo-insurance-currency-7232",
-      "candidateSha": "9730118bb9a4b4c049f6e89c7cefa79e698af9af",
+      "candidateBranch": "fix/pricing-commercial-order-7233",
+      "developCandidateBranch": "fix/pricing-commercial-order-7233",
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.23.1",
+      "observedDevelopVersion": "7.23.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.23.1",
+      "observedMasterVersion": "7.23.2",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1861,
-      "developCandidateSha": "9730118bb9a4b4c049f6e89c7cefa79e698af9af"
+      "developPullRequest": null,
+      "developCandidateSha": null
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -185,26 +185,26 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "4.4.3",
-      "previousVersion": "4.4.2",
+      "version": "4.4.4",
+      "previousVersion": "4.4.3",
       "mergeState": "intermediate-only",
       "versionVerified": true,
-      "candidateBranch": "fix/cargo-insurance-currency-7232",
-      "developCandidateBranch": "fix/cargo-insurance-currency-7232",
-      "candidateSha": "8f83d9e5ccd4dee6fd91601f2f74b908969cdd23",
+      "candidateBranch": "fix/pricing-commercial-order-7233",
+      "developCandidateBranch": "fix/pricing-commercial-order-7233",
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "4.4.2",
+      "observedDevelopVersion": "4.4.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "4.4.2",
+      "observedMasterVersion": "4.4.3",
       "observedVersion": "4.3.14",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 549,
-      "developCandidateSha": "8f83d9e5ccd4dee6fd91601f2f74b908969cdd23"
+      "developPullRequest": null,
+      "developCandidateSha": null
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -526,17 +526,18 @@
     "CI, staging y autorización de producción pendientes."
   ],
   "validationEvidence": {
-    "referenceCase": "USD 72258.27 -> 144.52 / 469.68 / 325.16",
+    "versionAudit": "21 repositorios; develop y master coinciden con las versiones previas declaradas",
+    "frontendTargetedTests": 14,
     "fullCi": "pending",
-    "authenticatedQuoteSaveReopen": "pending"
+    "authenticatedStaging": "pending"
   },
   "releaseComponents": [
-    "DholePricingService",
     "DholeWeb",
+    "DholePricingService",
     "DholeSystem"
   ],
   "changes": [
-    "Validación de moneda USD del seguro mediante ID canónico de Config, sin segunda búsqueda por código administrativo."
+    "Orden comercial previo a paginación independiente de IDTRA; fechas comerciales separadas y tabla DH compacta."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -585,7 +586,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261221-INSURANCE-CURRENCY-7232",
+  "businessReleaseId": "DH-20261221-PRICING-COMMERCIAL-ORDER-7233",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1401,17 +1402,17 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
-    "DholeSystem": {
-      "from": "7.23.1",
-      "to": "7.23.2"
+    "DholeWeb": {
+      "from": "7.23.2",
+      "to": "7.23.3"
     },
     "DholePricingService": {
-      "from": "4.4.2",
-      "to": "4.4.3"
+      "from": "4.4.3",
+      "to": "4.4.4"
     },
-    "DholeWeb": {
-      "from": "7.23.1",
-      "to": "7.23.2"
+    "DholeSystem": {
+      "from": "7.23.2",
+      "to": "7.23.3"
     }
   },
   "pricingP7EditRelease": {
@@ -69145,5 +69146,12 @@
     ],
     "productionDeploymentAuthorized": false,
     "authenticatedStaging": false
+  },
+  "pricingCommercialOrder7233": {
+    "releaseId": "DH-20261221-PRICING-COMMERCIAL-ORDER-7233",
+    "schemaMigration": "20261221180000_AddCommercialRateOrderingDates",
+    "historicalDateFallback": "CreatedAtUtc only; no invented transition dates",
+    "productionDeploymentAuthorized": false,
+    "rollback": "Revert application and manifest to validated prior release; retain nullable additive columns until controlled database rollback."
   }
 }
