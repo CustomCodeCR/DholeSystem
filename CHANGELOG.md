@@ -1,6 +1,6 @@
 ## [7.24.1] - 2026-12-21 (candidato)
 
-- Candidato parcial de guardado progresivo de Operaciones; verificación integral, CI y staging pendientes.
+- Guardado progresivo de Operaciones: Aperturas, Origen, Tránsito, Destino común y perfiles de tramos; preservación de Documentación y permisos; CI y staging pendientes.
 
 ## [7.24.0] - 2026-12-21
 
