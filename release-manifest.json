@@ -521,7 +521,7 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": true,
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "CI del candidato y validación de staging pendientes."
   ],
@@ -1032,7 +1032,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": true,
+  "productionDeploymentAuthorization": false,
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -1091,7 +1091,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "2026-12-21: usuario autoriza producción tras CI y staging saludables, sin prueba autenticada.",
+  "productionAuthorizationNote": "2026-12-21: usuario otorga autorización condicional a CI y staging saludables, exime prueba autenticada. El gate de candidato conserva false hasta verificar staging.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -1182,7 +1182,7 @@
     "stagingValidation": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionAuthorization": true,
+  "productionAuthorization": false,
   "pricingRateRequestReturnPromotion": {
     "releaseId": "DH-20261119-PRICING-RETURN-PROMOTION-272",
     "description": "Pricing can return an incorrect seller request with a required reason, send system/email notification and allow seller correction and resubmission.",
@@ -69166,6 +69166,7 @@
     "migratedRecordTables": 37,
     "specializedMatrixAndPrintTables": 14,
     "releaseBlocked": true,
-    "authenticatedStagingWaivedByUser": true
+    "authenticatedStagingWaivedByUser": true,
+    "productionAuthorizationConditional": true
   }
 }
