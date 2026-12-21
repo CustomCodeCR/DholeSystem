@@ -1,3 +1,7 @@
+## [7.23.0] - 2026-12-21
+
+- Candidato MINOR coordinado de modificación cliente/división, CRM activo, permisos, auditoría y discrepancias existentes. CI y staging pendientes; producción no autorizada.
+
 ## [7.22.6] - 2026-12-21
 
 - Candidato coordinado de corrección de costos históricos de Pricing; CI anterior aprobado; candidato ampliado con estados reales del catálogo y reglas contextuales. Promoción autorizada tras CI y staging, sin verificación autenticada de la QUO en producción.
