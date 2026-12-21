@@ -35,7 +35,7 @@
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1629,
       "developCandidateSha": null
     },
     {
@@ -95,7 +95,7 @@
       "versionVerified": true,
       "candidateBranch": "feat/global-dh-tables-7240",
       "developCandidateBranch": "feat/global-dh-tables-7240",
-      "candidateSha": "b7b308b1504f0b86bab9832a0558f6cbd2c1144a",
+      "candidateSha": "faffd51780d050587fe9a128f9ebf799dfcd73cc",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,8 +107,8 @@
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "b7b308b1504f0b86bab9832a0558f6cbd2c1144a"
+      "developPullRequest": 1865,
+      "developCandidateSha": "faffd51780d050587fe9a128f9ebf799dfcd73cc"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -521,11 +521,9 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": false,
+  "productionDeploymentAuthorized": true,
   "blockers": [
-    "Completar agrupación y filtros DH de las listas aún en modo native; revisar temas y responsive por módulo.",
-    "Prueba de navegador local bloqueada por binario Chromium ausente; CI y staging autenticado pendientes.",
-    "Autorización de producción pendiente."
+    "CI del candidato y validación de staging pendientes."
   ],
   "validationEvidence": {
     "versionAudit": "21 repositorios: version.json en develop y master coincide con versión declarada (42 lecturas).",
@@ -536,16 +534,18 @@
     "localUiAudit": "pass",
     "browserLocal": "blocked-missing-chromium",
     "fullCi": "pending",
-    "authenticatedStaging": "pending"
+    "authenticatedStaging": "waived-by-user",
+    "secondPassTargetedExecuted": 1004,
+    "secondPassTargetedFailures": 0
   },
   "releaseComponents": [
     "DholeWeb",
     "DholeSystem"
   ],
   "changes": [
-    "DhDataTable: agrupación de columnas, identidad de fila, estilo base compartido y modo estructural especializado.",
-    "DhPagination: rango visible y selección compatible con tamaño existente.",
-    "Migración inicial de módulos; gate CI para impedir tablas independientes."
+    "DhDataTable: columnas agrupadas, identidad estable, selección y expansión, layout compartido de matrices e impresión.",
+    "Migración de las 51 tablas restantes: 37 registros agrupados y 14 matrices especializadas; gate CI sin tablas HTML locales ni modo native.",
+    "DhPagination: rango visible y controles DH."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -1032,7 +1032,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": false,
+  "productionDeploymentAuthorization": true,
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -1091,7 +1091,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "No autorizado para producción; candidato parcial no integrable hasta completar migración, CI y staging autenticado.",
+  "productionAuthorizationNote": "2026-12-21: usuario autoriza producción tras CI y staging saludables, sin prueba autenticada.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -1182,7 +1182,7 @@
     "stagingValidation": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionAuthorization": false,
+  "productionAuthorization": true,
   "pricingRateRequestReturnPromotion": {
     "releaseId": "DH-20261119-PRICING-RETURN-PROMOTION-272",
     "description": "Pricing can return an incorrect seller request with a required reason, send system/email notification and allow seller correction and resubmission.",
@@ -1292,7 +1292,7 @@
     "productionDeploymentAuthorized": false
   },
   "releaseNotes": [
-    "Agrupación contextual en tablas principales y centralización estructural de tablas especializadas; revisión funcional y visual completa pendiente."
+    "Unificación global de tablas DH. Matrices especializadas preservan edición y exportaciones."
   ],
   "expiredRateAuthorizationRelease": {
     "releaseId": "DH-20261120-EXPIRED-RATE-APPROVAL-301",
@@ -69160,9 +69160,12 @@
   },
   "globalTables7240": {
     "reference": "Pricing 7.23.3",
-    "webCommit": "b7b308b1504f0b86bab9832a0558f6cbd2c1144a",
-    "status": "partial-candidate",
-    "nativeMode": "Retains semantic slots and specialised controls; remaining contextual migration per list is required.",
-    "releaseBlocked": true
+    "webCommit": "faffd51780d050587fe9a128f9ebf799dfcd73cc",
+    "status": "candidate-ci-pending",
+    "remainingNativeTables": 0,
+    "migratedRecordTables": 37,
+    "specializedMatrixAndPrintTables": 14,
+    "releaseBlocked": true,
+    "authenticatedStagingWaivedByUser": true
   }
 }

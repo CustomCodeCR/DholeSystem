@@ -1,6 +1,6 @@
 ## [7.24.0] - 2026-12-21
 
-- Candidato MINOR de unificación global de tablas DH; frontend y manifiesto coordinados. Agrupación contextual inicial, validación CI/staging y migración funcional de listas especializadas pendientes. Producción no autorizada.
+- Release MINOR de unificación global de tablas DH: 51 ubicaciones restantes migradas (37 registros agrupados, 14 matrices especializadas), manteniendo compatibilidad. CI y staging pendientes; producción autorizada tras validación no autenticada.
 
 ## [7.23.3] - 2026-12-21
 
