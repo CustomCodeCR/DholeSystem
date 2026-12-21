@@ -1,3 +1,7 @@
+## [7.23.1] - 2026-12-21
+
+- Seguro de carga: valor declarado, porcentajes y mínimos configurables; descripción automática idempotente y cálculo decimal del backend. CI y staging pendientes.
+
 ## [7.23.0] - 2026-12-21
 
 - Candidato MINOR coordinado de modificación cliente/división, CRM activo, permisos, auditoría y discrepancias existentes. CI y staging pendientes; producción no autorizada.
