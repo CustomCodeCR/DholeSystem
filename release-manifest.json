@@ -65,17 +65,17 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.58.0",
+      "version": "3.58.1",
       "previousVersion": "3.58.0",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/operations-itinerary-permissions-7242",
+      "developCandidateBranch": "fix/operations-itinerary-permissions-7242",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "3.58.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -536,6 +536,7 @@
   },
   "releaseComponents": [
     "DholeWeb",
+    "DholeAuthService",
     "DholeOperationsService",
     "DholeSystem"
   ],
@@ -1426,6 +1427,10 @@
     "DholeSystem": {
       "from": "7.24.1",
       "to": "7.24.2"
+    },
+    "DholeAuthService": {
+      "from": "3.58.0",
+      "to": "3.58.1"
     }
   },
   "pricingP7EditRelease": {
@@ -69195,7 +69200,9 @@
     "scope": [
       "granular schedule capabilities",
       "route-owned writes",
-      "UI action gates"
+      "UI action gates",
+      "reject delegated stale permission snapshot in Auth",
+      "exit non-renewable impersonation on permission invalidation"
     ],
     "authenticatedValidationWaived": false,
     "branchProtectionManualVerificationAuthorized": false,
