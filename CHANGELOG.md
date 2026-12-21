@@ -1,3 +1,7 @@
+## [7.24.0] - 2026-12-21
+
+- Candidato MINOR de unificación global de tablas DH; frontend y manifiesto coordinados. Agrupación contextual inicial, validación CI/staging y migración funcional de listas especializadas pendientes. Producción no autorizada.
+
 ## [7.23.3] - 2026-12-21
 
 - Candidato coordinado 7.23.3: ordenamiento comercial de Pricing y tabla DH compacta. CI, staging y producción pendientes.
