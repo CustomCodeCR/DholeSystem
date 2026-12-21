@@ -1,3 +1,7 @@
+## [7.24.0] - 2026-12-21
+
+- Release MINOR de unificación global de tablas DH: 51 ubicaciones restantes migradas (37 registros agrupados, 14 matrices especializadas), manteniendo compatibilidad. CI y staging pendientes; producción autorizada tras validación no autenticada.
+
 ## [7.23.3] - 2026-12-21
 
 - Candidato coordinado 7.23.3: ordenamiento comercial de Pricing y tabla DH compacta. CI, staging y producción pendientes.
