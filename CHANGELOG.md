@@ -1,6 +1,6 @@
 ## [7.22.6] - 2026-12-21
 
-- Candidato coordinado de corrección de costos históricos de Pricing; CI, verificación PostgreSQL y staging pendientes.
+- Candidato coordinado de corrección de costos históricos de Pricing; CI anterior aprobado; candidato ampliado con estados reales del catálogo y reglas contextuales. Promoción autorizada tras CI y staging, sin verificación autenticada de la QUO en producción.
 
 ## [7.22.5] - 2026-12-20
 

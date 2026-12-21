@@ -27,7 +27,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "initial-ci-passed-latest-pending",
+      "validationStatus": "previous-ci-passed-final-policy-pending",
       "observedDevelopVersion": "7.22.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -95,11 +95,11 @@
       "versionVerified": true,
       "candidateBranch": "fix/pricing-historical-costs",
       "developCandidateBranch": "fix/pricing-historical-costs",
-      "candidateSha": "6a735707592c1ec277384ff2f5d92b753ceb5704",
+      "candidateSha": "eabbbcd0c4d9f1723af37d288c0311810a25947f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "local-build-passed-ci-staging-pending",
+      "validationStatus": "previous-ci-passed-additional-ci-pending",
       "observedDevelopVersion": "7.22.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -108,7 +108,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1855,
-      "developCandidateSha": "6a735707592c1ec277384ff2f5d92b753ceb5704"
+      "developCandidateSha": "eabbbcd0c4d9f1723af37d288c0311810a25947f"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -191,11 +191,11 @@
       "versionVerified": true,
       "candidateBranch": "fix/pricing-historical-costs",
       "developCandidateBranch": "fix/pricing-historical-costs",
-      "candidateSha": "8dee08e31a2b8f44b3ae8465859470a10e413813",
+      "candidateSha": "a8be0c9163945323c90d4ef242cdeb3051958e57",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-passed-staging-pending",
+      "validationStatus": "previous-ci-passed-additional-ci-pending",
       "observedDevelopVersion": "4.4.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -204,7 +204,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 545,
-      "developCandidateSha": "8dee08e31a2b8f44b3ae8465859470a10e413813"
+      "developCandidateSha": "a8be0c9163945323c90d4ef242cdeb3051958e57"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -521,31 +521,34 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": false,
+  "productionDeploymentAuthorized": true,
   "blockers": [
-    "Sin conexión directa autorizada a PostgreSQL/Redis de producción; reproducción de QUO-00000-000353 pendiente.",
-    "Validación de staging, controles de errores/aplicabilidad de todas las modalidades y promoción pendientes."
+    "Sin conexión directa a PostgreSQL/Redis de producción; estado de los CostId específicos no comprobado.",
+    "CI y despliegue staging de los commits adicionales pendientes."
   ],
   "validationEvidence": {
     "frontendTests": 60,
     "frontendTypeScript": "passed first candidate",
-    "frontendViteProductionBuild": "passed latest local candidate",
+    "frontendViteProductionBuild": "passed additional candidate",
     "backendCi": {
-      "status": "success",
+      "status": "previous candidate passed; additional CI pending",
       "runs": [
-        50819350117,
-        50819350258,
-        50819350131,
-        50819350231,
-        50819350175
+        50821982673,
+        50821983052,
+        50821982543,
+        50821982557,
+        50821982572,
+        50821982792
       ]
     },
-    "systemInitialCandidateCi": "success",
+    "systemInitialCandidateCi": "passed latest previous candidate",
     "referenceCase": "QUO-00000-000353",
     "localNuGet": "HTTP 401; GitHub Actions .NET restore/build/test passed",
     "frontendSsr": "passed",
     "frontendRegressionTests": 16,
-    "frontendCi": "first candidate failed evidence-guard source regression; corrected; latest CI pending"
+    "frontendCi": "previous candidate passed; additional CI pending",
+    "frontendHistoricalAndRuleTests": 26,
+    "frontendConcurrentLookupTests": 3
   },
   "releaseComponents": [
     "DholePricingService",
@@ -1097,7 +1100,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "Autorización expresa del usuario para producción tras finalizar pendientes, CI y staging. Este campo de autorización efectiva permanece false mientras el release sea candidato.",
+  "productionAuthorizationNote": "Autorización expresa para promoción tras CI y staging; se exceptúa la verificación autenticada de la QUO en producción.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -1188,7 +1191,7 @@
     "stagingValidation": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionAuthorization": false,
+  "productionAuthorization": true,
   "pricingRateRequestReturnPromotion": {
     "releaseId": "DH-20261119-PRICING-RETURN-PROMOTION-272",
     "description": "Pricing can return an incorrect seller request with a required reason, send system/email notification and allow seller correction and resubmission.",
@@ -69108,36 +69111,44 @@
         "version": "7.22.6"
       }
     },
-    "productionDeploymentAuthorized": false,
+    "productionDeploymentAuthorized": true,
     "scope": [
       "Pricing",
       "Web",
       "System"
     ],
     "blockers": [
-      "Sin conexión directa autorizada a PostgreSQL/Redis de producción; reproducción de QUO-00000-000353 pendiente.",
-      "Validación de staging, controles de errores/aplicabilidad de todas las modalidades y promoción pendientes."
+      "Sin conexión directa a PostgreSQL/Redis de producción; estado de los CostId específicos no comprobado.",
+      "CI y despliegue staging de los commits adicionales pendientes."
     ],
     "validationEvidence": {
       "frontendTests": 60,
       "frontendTypeScript": "passed first candidate",
-      "frontendViteProductionBuild": "passed latest local candidate",
+      "frontendViteProductionBuild": "passed additional candidate",
       "backendCi": {
-        "status": "success",
+        "status": "previous candidate passed; additional CI pending",
         "runs": [
-          50819350117,
-          50819350258,
-          50819350131,
-          50819350231,
-          50819350175
+          50821982673,
+          50821983052,
+          50821982543,
+          50821982557,
+          50821982572,
+          50821982792
         ]
       },
-      "systemInitialCandidateCi": "success",
+      "systemInitialCandidateCi": "passed latest previous candidate",
       "referenceCase": "QUO-00000-000353",
       "localNuGet": "HTTP 401; GitHub Actions .NET restore/build/test passed",
       "frontendSsr": "passed",
       "frontendRegressionTests": 16,
-      "frontendCi": "first candidate failed evidence-guard source regression; corrected; latest CI pending"
-    }
+      "frontendCi": "previous candidate passed; additional CI pending",
+      "frontendHistoricalAndRuleTests": 26,
+      "frontendConcurrentLookupTests": 3
+    },
+    "candidateCommits": {
+      "DholePricingService": "a8be0c9163945323c90d4ef242cdeb3051958e57",
+      "DholeWeb": "eabbbcd0c4d9f1723af37d288c0311810a25947f"
+    },
+    "authenticatedProductionReferenceCase": "explicitly waived by user"
   }
 }
