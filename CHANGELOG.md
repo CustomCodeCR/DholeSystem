@@ -1,3 +1,7 @@
+## [7.23.3] - 2026-12-21
+
+- Candidato coordinado 7.23.3: ordenamiento comercial de Pricing y tabla DH compacta. CI, staging y producción pendientes.
+
 ## [7.23.2] - 2026-12-21
 
 - Pricing 4.4.3: corregir validación de moneda del seguro automático contra identidad canónica del catálogo. CI y staging pendientes.
