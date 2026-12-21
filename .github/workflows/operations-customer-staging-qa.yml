@@ -29,13 +29,16 @@ jobs:
             const data = await r.json().catch(()=>null)
             return {status:r.status,data}
           }
+          console.log('QA configuration: token='+Boolean(process.env.QA_TOKEN)+' case='+Boolean(process.env.QA_IDTRA)+' limited-role='+Boolean(process.env.LIMITED_TOKEN))
+          assert(process.env.QA_TOKEN && process.env.QA_IDTRA,'Missing configured QA token or QA IDTRA; authenticated gate is blocked')
           let ready=false
-          for(let i=0;i<40;i++){
+          for(let i=0;i<4;i++){
             try{
               const [w,o,c,a]=await Promise.all([req(web+'/version.json?qa='+Date.now()),req('/api/health/operations'),req('/api/health/crm'),req('/api/health/auth')])
               ready=w.status===200&&w.data?.version==='7.23.0'&&w.data?.channel==='staging'&&w.data?.commit==='ffb942b9a174'&&o.status===200&&o.data?.version==='1.23.0'&&c.status===200&&a.status===200
               if(ready)break
-            }catch{}
+              console.log('Readiness status: web='+w.status+' operations='+o.status+' crm='+c.status+' auth='+a.status)
+            }catch(error){console.log('Readiness request failed: '+error.name)}
             await new Promise(r=>setTimeout(r,15000))
           }
           assert(ready,'Exact staging versions not ready')
