@@ -1,41 +1,41 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261221-GLOBAL-TABLES-7240",
+  "releaseId": "DH-20261221-OPS-PROGRESSIVE-SAVE-7241",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.24.0",
+  "ecosystemVersion": "7.24.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "feat/global-dh-tables-7240",
-    "webCandidate": "feat/global-dh-tables-7240"
+    "candidate": "fix/operations-progressive-save-7241",
+    "webCandidate": "fix/operations-progressive-save-7241"
   },
-  "candidateBranch": "feat/global-dh-tables-7240",
+  "candidateBranch": "fix/operations-progressive-save-7241",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.24.0",
-      "previousVersion": "7.23.3",
+      "version": "7.24.1",
+      "previousVersion": "7.24.0",
       "mergeState": "intermediate-only",
-      "versionVerified": true,
-      "candidateBranch": "feat/global-dh-tables-7240",
-      "developCandidateBranch": "feat/global-dh-tables-7240",
+      "versionVerified": false,
+      "candidateBranch": "fix/operations-progressive-save-7241",
+      "developCandidateBranch": "fix/operations-progressive-save-7241",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.23.3",
+      "observedDevelopVersion": "7.24.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.23.3",
+      "observedMasterVersion": "7.24.0",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1629,
+      "developPullRequest": 1631,
       "developCandidateSha": null
     },
     {
@@ -89,26 +89,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.24.0",
-      "previousVersion": "7.23.3",
+      "version": "7.24.1",
+      "previousVersion": "7.24.0",
       "mergeState": "intermediate-only",
-      "versionVerified": true,
-      "candidateBranch": "feat/global-dh-tables-7240",
-      "developCandidateBranch": "feat/global-dh-tables-7240",
-      "candidateSha": "c7c045794dd370c24d248050f12f5b72e8070638",
+      "versionVerified": false,
+      "candidateBranch": "fix/operations-progressive-save-7241",
+      "developCandidateBranch": "fix/operations-progressive-save-7241",
+      "candidateSha": "2daeda83f8d5cfeb4920561bc69d8a210d9d4df9",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.23.3",
+      "observedDevelopVersion": "7.24.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.23.3",
+      "observedMasterVersion": "7.24.0",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1865,
-      "developCandidateSha": "c7c045794dd370c24d248050f12f5b72e8070638"
+      "developPullRequest": 1867,
+      "developCandidateSha": "2daeda83f8d5cfeb4920561bc69d8a210d9d4df9"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -401,17 +401,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.23.0",
+      "version": "1.23.1",
       "previousVersion": "1.23.0",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/operations-progressive-save-7241",
+      "developCandidateBranch": "fix/operations-progressive-save-7241",
+      "candidateSha": "e77f20dd2227cd9565aa7f90b07c32a8c08dd866",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "1.23.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,8 +419,8 @@
       "observedVersion": "1.22.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 372,
+      "developCandidateSha": "e77f20dd2227cd9565aa7f90b07c32a8c08dd866"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,30 +523,29 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI del candidato y validación de staging pendientes."
+    "CI y staging pendientes en las revisiones finales; validación autenticada eximida expresamente por el usuario.",
+    "Protecciones: GitHub API 403; autorización expresa de comprobación manual sin modificarlas."
   ],
   "validationEvidence": {
-    "versionAudit": "21 repositorios: version.json en develop y master coincide con versión declarada (42 lecturas).",
-    "frontendTargetedTests": 1781,
+    "frontendTargetedTests": 75,
     "frontendTargetedFailures": 0,
-    "localTypecheck": "pass",
-    "localBuild": "pass",
-    "localUiAudit": "pass",
-    "browserLocal": "blocked-missing-chromium",
     "fullCi": "pending",
+    "backendLocal": "not-run-dotnet-unavailable",
     "authenticatedStaging": "waived-by-user",
-    "secondPassTargetedExecuted": 1004,
-    "secondPassTargetedFailures": 0,
-    "localPrebuild": "pass"
+    "fullWebBuild": "pending"
   },
   "releaseComponents": [
     "DholeWeb",
+    "DholeOperationsService",
     "DholeSystem"
   ],
   "changes": [
-    "DhDataTable: columnas agrupadas, identidad estable, selección y expansión, layout compartido de matrices e impresión.",
-    "Migración de las 51 tablas restantes: 37 registros agrupados y 14 matrices especializadas; gate CI sin tablas HTML locales ni modo native.",
-    "DhPagination: rango visible y controles DH."
+    "Origin: EXW pickup validation scoped to deliberately changed pickup/Incoterm.",
+    "Origin: scope measurement dependencies and road-carrier validation to affected values.",
+    "Destination: separate saving progress and validating operations.",
+    "Aperturas: conservar campos omitidos y separar aprobación de guardado; mantener mínimos de creación.",
+    "Seguimiento de Tránsito: permitir avances rutinarios sin exigir evidencia de otros eventos.",
+    "Destino: aplicar parches de campos y unidades, preservar datos no modificados, separar validación y auditoría de antes/después."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -595,7 +594,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261221-GLOBAL-TABLES-7240",
+  "businessReleaseId": "DH-20261221-OPS-PROGRESSIVE-SAVE-7241",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1020,7 +1019,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "MINOR: unificación del componente DhDataTable y paginación DH.",
+  "releaseSummary": "PATCH: guardado progresivo por etapa, independiente de validación, aprobación y transferencia.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1092,7 +1091,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "2026-12-21: usuario otorga autorización condicional a CI y staging saludables, exime prueba autenticada. El gate de candidato conserva false hasta verificar staging.",
+  "productionAuthorizationNote": "Usuario autoriza producción después de CI y staging correctos, sin prueba autenticada. Autorización de comprobación manual de checks, sin desactivar protecciones.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -1293,7 +1292,12 @@
     "productionDeploymentAuthorized": false
   },
   "releaseNotes": [
-    "Unificación global de tablas DH. Matrices especializadas preservan edición y exportaciones."
+    "Origin: EXW pickup validation scoped to deliberately changed pickup/Incoterm.",
+    "Origin: scope measurement dependencies and road-carrier validation to affected values.",
+    "Destination: separate saving progress and validating operations.",
+    "Aperturas: conservar campos omitidos y separar aprobación de guardado; mantener mínimos de creación.",
+    "Seguimiento de Tránsito: permitir avances rutinarios sin exigir evidencia de otros eventos.",
+    "Destino: aplicar parches de campos y unidades, preservar datos no modificados, separar validación y auditoría de antes/después."
   ],
   "expiredRateAuthorizationRelease": {
     "releaseId": "DH-20261120-EXPIRED-RATE-APPROVAL-301",
@@ -37257,7 +37261,7 @@
     },
     "validationObservation": "Previous Web, Operations and System CI passed. Manual LTL reference replaces Pricing LCL-only catalog by user instruction; new heads require CI."
   },
-  "rollbackPlan": "Revertir PR coordinados Web y System; no hay migraciones de datos.",
+  "rollbackPlan": "Revertir cambios coordinados de Web, OperationsService y System; no se modifican esquemas.",
   "previousDocumentationBentoBaseline": {
     "releaseId": "DH-20261208-ORIGIN-AIR-BENTO-3240",
     "ecosystemVersion": "3.24.0",
@@ -69169,5 +69173,17 @@
     "releaseBlocked": true,
     "authenticatedStagingWaivedByUser": true,
     "productionAuthorizationConditional": true
+  },
+  "operationsProgressiveSave7241": {
+    "referenceCaseId": "da5b4f99-febd-47e5-9b3d-3ff46b7b3199",
+    "scope": "progressive-save-across-operational-stages",
+    "status": "candidate-ci-staging-pending",
+    "authenticatedValidationWaived": true,
+    "branchProtectionManualVerificationAuthorized": true,
+    "pending": [
+      "full CI",
+      "staging deployment and health",
+      "production deployment"
+    ]
   }
 }
