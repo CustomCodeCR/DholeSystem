@@ -1,0 +1,71 @@
+name: Operations customer 7.23.0 staging QA
+on:
+  push:
+    branches: ['qa/operations-customer-7230']
+permissions:
+  contents: read
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact staging readiness and authenticated non-mutating customer contract
+        env:
+          QA_TOKEN: ${{ secrets.DHOLE_IDTRA_QA_TOKEN }}
+          QA_IDTRA: ${{ vars.DHOLE_CUSTOMER_QA_IDTRA || vars.DHOLE_CARGO_QA_IDTRA }}
+          LIMITED_TOKEN: ${{ secrets.DHOLE_CUSTOMER_QA_LIMITED_TOKEN }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          const api = 'https://dhole-api.customcodecr.com'
+          const web = 'https://dhole.customcodecr.com'
+          async function req(path, token, method='GET', body=undefined) {
+            const r = await fetch(path.startsWith('https:') ? path : api+path, {method, redirect:'error',cache:'no-store',
+              signal:AbortSignal.timeout(20000),headers:{...(token?{Authorization:'Bearer '+token}:{}),...(body?{'Content-Type':'application/json'}:{})},
+              ...(body?{body:JSON.stringify(body)}:{})})
+            const data = await r.json().catch(()=>null)
+            return {status:r.status,data}
+          }
+          let ready=false
+          for(let i=0;i<40;i++){
+            try{
+              const [w,o,c,a]=await Promise.all([req(web+'/version.json?qa='+Date.now()),req('/api/health/operations'),req('/api/health/crm'),req('/api/health/auth')])
+              ready=w.status===200&&w.data?.version==='7.23.0'&&w.data?.channel==='staging'&&w.data?.commit==='ffb942b9a174'&&o.status===200&&o.data?.version==='1.23.0'&&c.status===200&&a.status===200
+              if(ready)break
+            }catch{}
+            await new Promise(r=>setTimeout(r,15000))
+          }
+          assert(ready,'Exact staging versions not ready')
+          console.log('PASS public version and services')
+          const unknown='00000000-0000-4000-8000-000000000001'
+          const anonymous=await req('/api/operations/cases/'+unknown+'/customer',undefined,'PATCH',{accountId:unknown,divisionId:null,reason:'QA authorization probe',expectedVersion:0})
+          assert([401,403].includes(anonymous.status),'Anonymous mutation not denied')
+          const anonymousCrm=await req('/api/crm/operations/customer-options')
+          assert([401,403].includes(anonymousCrm.status),'Anonymous CRM options not denied')
+          console.log('PASS anonymous mutation and CRM options denied')
+          const token=process.env.QA_TOKEN,idtra=process.env.QA_IDTRA
+          assert(token && idtra,'Missing configured QA token or QA IDTRA; authenticated gate is blocked')
+          const list=await req('/api/operations/cases?'+new URLSearchParams({q:idtra,page:'1',pageSize:'25'}),token)
+          const matches=list.data?.items?.filter(x=>x.idtra===idtra)||[]
+          assert(list.status===200 && matches.length===1,'Configured QA case not visible')
+          const path='/api/operations/cases/'+matches[0].id
+          const before=await req(path,token)
+          assert(before.status===200 && Number.isInteger(before.data?.version),'Authenticated case read failed')
+          const current=before.data
+          const opening=JSON.parse(current.openingDataJson||'{}')
+          const opts=await req('/api/crm/operations/customer-options?'+new URLSearchParams({q:current.accountId,pageSize:'10'}),token)
+          assert(opts.status===200 && Array.isArray(opts.data?.items),'Authenticated CRM options failed')
+          const wrong=await req(path+'/customer',token,'PATCH',{accountId:current.accountId,divisionId:opening.crmDivisionId||null,reason:'QA stale version probe',expectedVersion:0})
+          assert(wrong.status===409,'Stale version was not rejected')
+          const after=await req(path,token)
+          assert(after.status===200&&after.data.version===current.version&&after.data.accountId===current.accountId,'Non-mutating probe unexpectedly modified the case')
+          console.log('PASS authenticated selection, concurrency rejection, and unchanged case')
+          const limited=process.env.LIMITED_TOKEN
+          assert(limited,'Missing limited-role QA token; permission/realtime multi-session tests are blocked')
+          const denied=await req(path+'/customer',limited,'PATCH',{accountId:current.accountId,divisionId:opening.crmDivisionId||null,reason:'QA limited role probe',expectedVersion:0})
+          assert([401,403].includes(denied.status),'Limited-role mutation not denied')
+          console.log('PASS limited-role denied; no actual case data modified')
+          NODE
