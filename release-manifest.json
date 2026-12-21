@@ -95,7 +95,7 @@
       "versionVerified": true,
       "candidateBranch": "fix/pricing-historical-costs",
       "developCandidateBranch": "fix/pricing-historical-costs",
-      "candidateSha": "eabbbcd0c4d9f1723af37d288c0311810a25947f",
+      "candidateSha": "21d40a3ed1a492391dccbe1a02c135d3cd618de1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -108,7 +108,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1855,
-      "developCandidateSha": "eabbbcd0c4d9f1723af37d288c0311810a25947f"
+      "developCandidateSha": "21d40a3ed1a492391dccbe1a02c135d3cd618de1"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -521,14 +521,14 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": true,
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Sin conexión directa a PostgreSQL/Redis de producción; estado de los CostId específicos no comprobado.",
     "CI y despliegue staging de los commits adicionales pendientes."
   ],
   "validationEvidence": {
     "frontendTests": 60,
-    "frontendTypeScript": "passed first candidate",
+    "frontendTypeScript": "passed additional candidate",
     "frontendViteProductionBuild": "passed additional candidate",
     "backendCi": {
       "status": "previous candidate passed; additional CI pending",
@@ -548,7 +548,9 @@
     "frontendRegressionTests": 16,
     "frontendCi": "previous candidate passed; additional CI pending",
     "frontendHistoricalAndRuleTests": 26,
-    "frontendConcurrentLookupTests": 3
+    "frontendConcurrentLookupTests": 3,
+    "frontendPricingRegressionTests": 555,
+    "frontendPrebuildTests": 851
   },
   "releaseComponents": [
     "DholePricingService",
@@ -1100,7 +1102,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "Autorización expresa para promoción tras CI y staging; se exceptúa la verificación autenticada de la QUO en producción.",
+  "productionAuthorizationNote": "Autorización expresa del usuario para este release tras CI y staging; se exceptúa la verificación autenticada de la QUO en producción. La bandera global de realtime permanece false conforme a su control independiente.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -69123,7 +69125,7 @@
     ],
     "validationEvidence": {
       "frontendTests": 60,
-      "frontendTypeScript": "passed first candidate",
+      "frontendTypeScript": "passed additional candidate",
       "frontendViteProductionBuild": "passed additional candidate",
       "backendCi": {
         "status": "previous candidate passed; additional CI pending",
@@ -69143,11 +69145,13 @@
       "frontendRegressionTests": 16,
       "frontendCi": "previous candidate passed; additional CI pending",
       "frontendHistoricalAndRuleTests": 26,
-      "frontendConcurrentLookupTests": 3
+      "frontendConcurrentLookupTests": 3,
+      "frontendPricingRegressionTests": 555,
+      "frontendPrebuildTests": 851
     },
     "candidateCommits": {
       "DholePricingService": "a8be0c9163945323c90d4ef242cdeb3051958e57",
-      "DholeWeb": "eabbbcd0c4d9f1723af37d288c0311810a25947f"
+      "DholeWeb": "21d40a3ed1a492391dccbe1a02c135d3cd618de1"
     },
     "authenticatedProductionReferenceCase": "explicitly waived by user"
   }
