@@ -27,7 +27,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "initial-ci-passed-latest-pending",
       "observedDevelopVersion": "7.22.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -35,7 +35,7 @@
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1619,
       "developCandidateSha": null
     },
     {
@@ -95,11 +95,11 @@
       "versionVerified": true,
       "candidateBranch": "fix/pricing-historical-costs",
       "developCandidateBranch": "fix/pricing-historical-costs",
-      "candidateSha": null,
+      "candidateSha": "d2b53c6cccbf317cd9695d3b451440d93a0e5d82",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "local-build-passed-ci-staging-pending",
       "observedDevelopVersion": "7.22.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,8 +107,8 @@
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 1855,
+      "developCandidateSha": "d2b53c6cccbf317cd9695d3b451440d93a0e5d82"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -191,11 +191,11 @@
       "versionVerified": true,
       "candidateBranch": "fix/pricing-historical-costs",
       "developCandidateBranch": "fix/pricing-historical-costs",
-      "candidateSha": null,
+      "candidateSha": "8dee08e31a2b8f44b3ae8465859470a10e413813",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "ci-passed-staging-pending",
       "observedDevelopVersion": "4.4.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -203,8 +203,8 @@
       "observedVersion": "4.3.14",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 545,
+      "developCandidateSha": "8dee08e31a2b8f44b3ae8465859470a10e413813"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -523,13 +523,27 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "NuGet privado HTTP 401 en entorno local; CI obligatorio pendiente.",
-    "Sin conexión directa a PostgreSQL/Redis de producción; reproducción autenticada del caso pendiente."
+    "Sin conexión directa autorizada a PostgreSQL/Redis de producción; reproducción de QUO-00000-000353 pendiente.",
+    "Validación de staging, controles de errores/aplicabilidad de todas las modalidades y promoción pendientes."
   ],
   "validationEvidence": {
-    "frontendTests": 23,
-    "backend": "restore-blocked-401",
-    "referenceCase": "QUO-00000-000353"
+    "frontendTests": 60,
+    "frontendTypeScript": "passed first candidate",
+    "frontendViteProductionBuild": "passed latest local candidate",
+    "backendCi": {
+      "status": "success",
+      "runs": [
+        50819350117,
+        50819350258,
+        50819350131,
+        50819350231,
+        50819350175
+      ]
+    },
+    "systemInitialCandidateCi": "success",
+    "referenceCase": "QUO-00000-000353",
+    "localNuGet": "HTTP 401; GitHub Actions .NET restore/build/test passed",
+    "frontendSsr": "passed"
   },
   "releaseComponents": [
     "DholePricingService",
@@ -69099,13 +69113,27 @@
       "System"
     ],
     "blockers": [
-      "NuGet privado HTTP 401 en entorno local; CI obligatorio pendiente.",
-      "Sin conexión directa a PostgreSQL/Redis de producción; reproducción autenticada del caso pendiente."
+      "Sin conexión directa autorizada a PostgreSQL/Redis de producción; reproducción de QUO-00000-000353 pendiente.",
+      "Validación de staging, controles de errores/aplicabilidad de todas las modalidades y promoción pendientes."
     ],
     "validationEvidence": {
-      "frontendTests": 23,
-      "backend": "restore-blocked-401",
-      "referenceCase": "QUO-00000-000353"
+      "frontendTests": 60,
+      "frontendTypeScript": "passed first candidate",
+      "frontendViteProductionBuild": "passed latest local candidate",
+      "backendCi": {
+        "status": "success",
+        "runs": [
+          50819350117,
+          50819350258,
+          50819350131,
+          50819350231,
+          50819350175
+        ]
+      },
+      "systemInitialCandidateCi": "success",
+      "referenceCase": "QUO-00000-000353",
+      "localNuGet": "HTTP 401; GitHub Actions .NET restore/build/test passed",
+      "frontendSsr": "passed"
     }
   }
 }
