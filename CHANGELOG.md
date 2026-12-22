@@ -1,3 +1,8 @@
+## [7.25.0] - 2026-12-22 (candidato, no promover)
+
+- Candidato de gestión documental 7.25.0: permisos de eliminación, imágenes, referencia de factura y Storage 3.2.1. No promover hasta completar CI, seguridad, procedencia histórica y staging.
+- Validación integral y CI pendientes; autorización para producción después de CI y staging, sin prueba autenticada.
+
 ## [7.24.6] - 2026-12-21 (candidato)
 
 - Coordinar edición de itinerarios propios de la empresa y del calendario global compartido de Pricing, explícitamente autorizado, sin exigir rol, equipo, IDTRA o etapa. Auth 3.58.3 documenta el alcance sin modificar asignaciones; Pricing conserva contrato interno exclusivamente de fechas.
