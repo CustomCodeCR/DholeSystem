@@ -1,3 +1,8 @@
+## [7.25.6] - 2026-12-22 (candidato)
+
+- Apertura automática aérea: clasificación AIR, países de ruta por catálogo, pool USA y checklist; diagnóstico histórico de solo lectura, sin Dynamics.
+- PR Operations #393 y Web #1892. CI y staging pendientes. No autorizado master ni producción.
+
 ## [7.25.5] - 2026-12-22 (hotfix de alcance reducido)
 
 - Hotfix QUO/IDTRA de alcance reducido autorizado, preservando la navegación de trámites 7.25.4.
