@@ -254,6 +254,10 @@ except (ValueError,TypeError):
 prepare_runtime_env "$PROD_ENV" "dhole"
 prepare_runtime_env "$STAGING_ENV" "dhole-staging"
 
+# The itinerary key is retained in the canonical sources and exported only
+# by the Pricing/Operations deployment step. Never pass it through shared
+# service env_file copies (including optional merged overrides).
+sed -i -E '/^[[:blank:]]*(export[[:blank:]]+)?DHOLE_OPERATIONS_PRICING_SCHEDULE_KEY[[:blank:]]*=/d' "$PROD_ENV" "$STAGING_ENV"
 chmod 600 "$PROD_ENV" "$STAGING_ENV"
 
 printf 'Loaded production env from %s and staging env from %s.\n' "$PROD_SOURCE" "$STAGING_SOURCE"
