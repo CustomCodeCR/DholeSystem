@@ -1,3 +1,7 @@
+## [7.25.3] - 2026-12-22 (candidato)
+
+- Consulta global de trámites de la empresa por scope explícito sin membresía operativa. CI, staging y autorización de producción pendientes.
+
 ## [7.25.2] - 2026-12-22 (candidato)
 
 - Permiso específico para confirmar salida y zarpe, validación por responsabilidad operativa y empresa; bloqueo de QUO temporalmente configurable con recuperación idempotente. CI y staging pendientes.
