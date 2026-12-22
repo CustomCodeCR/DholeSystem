@@ -1,3 +1,8 @@
+## [7.25.5] - 2026-12-22 (hotfix de alcance reducido)
+
+- Hotfix QUO/IDTRA de alcance reducido autorizado, preservando la navegación de trámites 7.25.4.
+- Pendiente la conciliación autenticada y confirmación integral de reservas preaceptación.
+
 ## [7.25.4] - 2026-12-22 (candidato)
 
 - Consulta global de resumen: read + read-all autorizan exclusivamente detalle, workspace y pestañas; mantiene ACL de empresa y scopes separados para costos, documentación, edición y acciones. CI, staging y validación autenticada pendientes.
