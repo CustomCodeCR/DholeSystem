@@ -7,7 +7,14 @@ on:
     # Manual workflow_dispatch remains available for an intentional redeploy.
     paths:
       - 'deploy/**'
+      - '.github/workflows/deploy-production.yml'
   workflow_dispatch:
+    inputs:
+      realtime_f10:
+        description: 'Promote the separate realtime F10 rollout (requires its approved evidence)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   actions: read
@@ -24,6 +31,7 @@ env:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/master'
     runs-on: dhole-production
 
     steps:
@@ -72,7 +80,9 @@ jobs:
       - name: Checkout infrastructure
         uses: actions/checkout@v4
 
-      - name: F10 universal realtime promotion gate (fail closed before any production mutation)
+      # F10 belongs only to the explicitly requested realtime rollout, not ordinary maintenance.
+      - name: F10 realtime rollout preflight (explicit promotion only)
+        if: github.event_name == 'workflow_dispatch' && inputs.realtime_f10 == true
         shell: bash
         run: |
           [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
