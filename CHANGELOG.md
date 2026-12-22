@@ -1,3 +1,8 @@
+## [7.25.0] - 2026-12-22 (candidato, no promover)
+
+- Gestión documental 7.25.0: permisos de eliminación, imágenes, referencia de factura y Storage 3.2.1. CI y staging saludables; registros históricos sin procedencia operativa verificable conservan su protección.
+- CI y staging aprobados; autorización expresa para producción sin aceptación autenticada. Despliegue productivo pendiente.
+
 ## [7.24.6] - 2026-12-21 (candidato)
 
 - Coordinar edición de itinerarios propios de la empresa y del calendario global compartido de Pricing, explícitamente autorizado, sin exigir rol, equipo, IDTRA o etapa. Auth 3.58.3 documenta el alcance sin modificar asignaciones; Pricing conserva contrato interno exclusivamente de fechas.
