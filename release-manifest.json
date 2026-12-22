@@ -8,7 +8,7 @@
     "develop": null,
     "master": null,
     "candidate": "fix/system-f10-scope-7245",
-    "webCandidate": null
+    "webCandidate": "fix/system-f10-scope-7245"
   },
   "candidateBranch": "fix/system-f10-scope-7245",
   "expectedRepositories": 21,
@@ -89,21 +89,21 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.24.4",
-      "previousVersion": "7.24.3",
+      "version": "7.24.5",
+      "previousVersion": "7.24.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/itinerary-existing-env-7244",
-      "developCandidateBranch": "fix/itinerary-existing-env-7244",
+      "candidateBranch": "fix/system-f10-scope-7245",
+      "developCandidateBranch": "fix/system-f10-scope-7245",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.24.3",
+      "observedDevelopVersion": "7.24.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.24.2",
+      "observedMasterVersion": "7.24.4",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -530,7 +530,8 @@
     "credentialProvisionTests": 9
   },
   "releaseComponents": [
-    "DholeSystem"
+    "DholeSystem",
+    "DholeWeb"
   ],
   "changes": [
     "Reutilizar .env y .env.staging canónicos. No directorios ni archivos de credenciales adicionales, ni cambios de propietario/modo.",
@@ -1406,6 +1407,10 @@
   },
   "versionChanges": {
     "DholeSystem": {
+      "from": "7.24.4",
+      "to": "7.24.5"
+    },
+    "DholeWeb": {
       "from": "7.24.4",
       "to": "7.24.5"
     }
@@ -69234,6 +69239,7 @@
     "productionAuthorizedAfterCIAndStaging": true,
     "normalDeployment": "Existing CI, staging, host lease, production master-only, dependency health, persistent MinIO volume and Compose validation preserved.",
     "realtimeRollout": "F10 preflight remains fail-closed only for explicit realtime_f10 dispatch. No approvals fabricated; no realtime feature flags or env files changed.",
-    "rollback": "Revert workflow commit; restore previous F10 gate and triggers."
+    "rollback": "Revert workflow commit; restore previous F10 gate and triggers.",
+    "versionSync": "DholeWeb metadata only; system policy requires equal SemVer"
   }
 }
