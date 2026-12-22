@@ -96,7 +96,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/web-overlay-update-7261",
       "developCandidateBranch": "fix/web-overlay-update-7261",
-      "candidateSha": null,
+      "candidateSha": "53cec15cf695f9cb7a1ab9d6c8ee8f442130a30b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -108,8 +108,8 @@
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 1896,
+      "developCandidateSha": "53cec15cf695f9cb7a1ab9d6c8ee8f442130a30b"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -456,7 +456,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/web-overlay-update-7261",
       "developCandidateBranch": "fix/web-overlay-update-7261",
-      "candidateSha": "0b1d899864f4b9baa6f4a85ad114d904d4070f18",
+      "candidateSha": "717eabfb07b20add6c8f74b7e351a25863066693",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -468,8 +468,8 @@
       "observedVersion": "1.1.4",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "0b1d899864f4b9baa6f4a85ad114d904d4070f18"
+      "developPullRequest": 57,
+      "developCandidateSha": "717eabfb07b20add6c8f74b7e351a25863066693"
     },
     {
       "repository": "CustomCodeCR/GalagoCourierService",
@@ -530,7 +530,9 @@
     "status": "candidate",
     "webLocal": "4 targeted Node tests passed",
     "browser": "Staging login v7.26.0 observed; authenticated reproduction pending",
-    "production": "not authorized"
+    "production": "not authorized",
+    "webBrowser": "Real DH component browser regression passed at 390px and 1280px in Web CI; full CI pending.",
+    "courier": "pnpm test and build passed in Courier CI; container validation pending."
   },
   "releaseComponents": [
     "DholeWeb",
@@ -69515,7 +69517,8 @@
     ],
     "productionAuthorized": false,
     "knownLimitations": [
-      "Exact Firefox flicker not reproduced; authenticated regression and real prior-build upgrade outstanding."
+      "Exact Firefox flicker and real previous-version update not reproduced; authenticated staging and browser matrix outstanding.",
+      "TI/X4/Cloud no separately deployed frontend in current central manifest; scope pending inventory confirmation."
     ],
     "rollback": "Revert candidate release jointly before production; do not clear client session or storage."
   }
