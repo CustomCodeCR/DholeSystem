@@ -1,35 +1,34 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261222-WEB-OVERLAY-UPDATE-7261",
+  "releaseId": "DH-20261222-OPERATIONS-DRAWER-REFRESH-7262",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.26.1",
+  "ecosystemVersion": "7.26.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/web-overlay-update-7261",
-    "webCandidate": "fix/web-overlay-update-7261",
-    "courierCandidate": "fix/web-overlay-update-7261"
+    "candidate": "fix/operations-drawer-background-refresh-7262",
+    "webCandidate": "fix/operations-drawer-background-refresh-7262"
   },
-  "candidateBranch": "fix/web-overlay-update-7261",
+  "candidateBranch": "fix/operations-drawer-background-refresh-7262",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.26.1",
-      "previousVersion": "7.26.0",
+      "version": "7.26.2",
+      "previousVersion": "7.26.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/web-overlay-update-7261",
-      "developCandidateBranch": "fix/web-overlay-update-7261",
+      "candidateBranch": "fix/operations-drawer-background-refresh-7262",
+      "developCandidateBranch": "fix/operations-drawer-background-refresh-7262",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.26.0",
+      "observedDevelopVersion": "7.26.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.26.0",
@@ -90,26 +89,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.26.1",
-      "previousVersion": "7.26.0",
+      "version": "7.26.2",
+      "previousVersion": "7.26.1",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/web-overlay-update-7261",
-      "developCandidateBranch": "fix/web-overlay-update-7261",
-      "candidateSha": "53cec15cf695f9cb7a1ab9d6c8ee8f442130a30b",
+      "candidateBranch": "fix/operations-drawer-background-refresh-7262",
+      "developCandidateBranch": "fix/operations-drawer-background-refresh-7262",
+      "candidateSha": "56a7df10b255d5d0c7514fac55d5ef0dc1ec38db",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.26.0",
+      "observedDevelopVersion": "7.26.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.26.0",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1896,
-      "developCandidateSha": "53cec15cf695f9cb7a1ab9d6c8ee8f442130a30b"
+      "developPullRequest": 1897,
+      "developCandidateSha": "56a7df10b255d5d0c7514fac55d5ef0dc1ec38db"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -451,18 +450,18 @@
       "repository": "CustomCodeCR/GalagoWeb",
       "component": "GalagoWeb",
       "version": "1.1.5",
-      "previousVersion": "1.1.4",
-      "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "previousVersion": "1.1.5",
+      "mergeState": "develop-merged",
+      "versionVerified": true,
       "candidateBranch": "fix/web-overlay-update-7261",
       "developCandidateBranch": "fix/web-overlay-update-7261",
       "candidateSha": "b618101a6b3c2f96aca4261d928210ab84584bce",
-      "developMergeSha": null,
+      "developMergeSha": "9ac4ca86e2dae74a889e0c680ed51e28d51a2c8d",
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "1.1.4",
-      "stagingRunId": null,
+      "validationStatus": "staging-success",
+      "observedDevelopVersion": "1.1.5",
+      "stagingRunId": 51141822620,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.1.4",
       "observedVersion": "1.1.4",
@@ -524,26 +523,23 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI completo, verificación manual de checks autorizada por usuario; staging y prueba visual autenticada pendientes; master y producción no autorizados."
+    "CI and staging pending; authenticated reproduction and user confirmation needed before production."
   ],
   "validationEvidence": {
     "status": "candidate",
-    "webLocal": "4 targeted Node tests passed",
-    "browser": "Staging login v7.26.0 observed; authenticated reproduction pending",
+    "webLocal": "3/3 targeted operations tests passed; two failures reproduced on 7.26.1",
+    "previousStaging": "7.26.1 deployed; user reports persistent background flicker on both environments",
     "production": "not authorized",
-    "webBrowser": "Real DH component browser regression passed at 390px and 1280px in Web CI; full CI pending.",
-    "courier": "pnpm test and build passed in Courier CI; container validation pending."
+    "browser": "authenticated visual confirmation pending"
   },
   "releaseComponents": [
-    "DholeWeb",
     "DholeSystem",
-    "GalagoWeb"
+    "DholeWeb"
   ],
   "changes": [
-    "Separate static backdrop from animated DH overlays",
-    "Use native modal top layer for update notice",
-    "Cache-busted user-confirmed navigation with post-load manifest target verification and retry",
-    "GalagoWeb parity: preserve its own drawer surface, realtime events and component version 1.1.5"
+    "Keep populated Operations cases rows mounted during case and dashboard realtime invalidations",
+    "Retain last authorized rows on temporary background failures, clear on access denial",
+    "Preserve manual loading, sorting, filtering, permissions and Glass"
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -592,7 +588,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261222-WEB-OVERLAY-UPDATE-7261",
+  "businessReleaseId": "DH-20261222-OPERATIONS-DRAWER-REFRESH-7262",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1017,7 +1013,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "PATCH 7.24.3: autorización operativa de itinerarios independiente de Pricing y contrato interno restringido.",
+  "releaseSummary": "PATCH 7.26.2: silent background reconciliation for Operations case list behind the drawer.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -3403,7 +3399,7 @@
     "productionAuthorized": false,
     "rollback": "Revert coordinated PRs; no migration."
   },
-  "notes": "21 component versions verified on develop and master. Preserve concurrent Dynamics 7.13.10 in develop; production authorization pending.",
+  "notes": "Previous 7.26.1 staged; master and production not authorized. This patch touches only DholeWeb and DholeSystem.",
   "operationsOpeningValidationRelease": {
     "releaseId": "DH-20261125-OPS-OPENING-VALIDATION",
     "ecosystemVersion": "1.128.0",
@@ -26655,7 +26651,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261222-DOCUMENT-INTAKE-COMMENTS-7260",
+  "previousReleaseId": "DH-20261222-WEB-OVERLAY-UPDATE-7261",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -69521,5 +69517,102 @@
       "TI/X4/Cloud no separately deployed frontend in current central manifest; scope pending inventory confirmation."
     ],
     "rollback": "Revert candidate release jointly before production; do not clear client session or storage."
+  },
+  "operationsDrawerRefresh7262": {
+    "previous": {
+      "releaseId": "DH-20261222-WEB-OVERLAY-UPDATE-7261",
+      "ecosystemVersion": "7.26.1",
+      "components": [
+        {
+          "component": "DholeSystem",
+          "version": "7.26.1"
+        },
+        {
+          "component": "DholeApiGateway",
+          "version": "2.14.55"
+        },
+        {
+          "component": "DholeAuthService",
+          "version": "3.59.2"
+        },
+        {
+          "component": "DholeWeb",
+          "version": "7.26.1"
+        },
+        {
+          "component": "DholeConfigService",
+          "version": "2.2.0"
+        },
+        {
+          "component": "DholeAuditLogsService",
+          "version": "2.1.4"
+        },
+        {
+          "component": "DholeDataExtractionService",
+          "version": "5.0.4"
+        },
+        {
+          "component": "DholePricingService",
+          "version": "4.4.8"
+        },
+        {
+          "component": "DholeAIService",
+          "version": "5.0.4"
+        },
+        {
+          "component": "DholeStorageService",
+          "version": "3.3.0"
+        },
+        {
+          "component": "DholeReportsService",
+          "version": "5.0.7"
+        },
+        {
+          "component": "DholeNotificationsService",
+          "version": "2.1.5"
+        },
+        {
+          "component": "DholeContentService",
+          "version": "4.0.4"
+        },
+        {
+          "component": "DholeAgentService",
+          "version": "2.4.5"
+        },
+        {
+          "component": "DholeDynamicsConnectorService",
+          "version": "5.0.8"
+        },
+        {
+          "component": "DholeCRMService",
+          "version": "2.4.0"
+        },
+        {
+          "component": "DholeOperationsService",
+          "version": "1.25.0"
+        },
+        {
+          "component": "DholeAnalyticsService",
+          "version": "1.1.3"
+        },
+        {
+          "component": "GalagoWeb",
+          "version": "1.1.5"
+        },
+        {
+          "component": "GalagoCourierService",
+          "version": "1.0.4"
+        },
+        {
+          "component": "DholeIntegrationsService",
+          "version": "1.0.5"
+        }
+      ]
+    },
+    "webCandidateSha": "56a7df10b255d5d0c7514fac55d5ef0dc1ec38db",
+    "userReported": "drawer background appears to reload repeatedly on staging and production",
+    "rootCause": "case join/recovery and dashboard realtime call foreground load, unmounting DhDataTable rows",
+    "test": "3/3 local; authenticated visual confirmation pending",
+    "productionAuthorized": false
   }
 }
