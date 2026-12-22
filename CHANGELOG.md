@@ -1,3 +1,8 @@
+## [7.24.6] - 2026-12-21 (candidato)
+
+- Coordinar edición de itinerarios propios de la empresa y del calendario global compartido de Pricing, explícitamente autorizado, sin exigir rol, equipo, IDTRA o etapa. Auth 3.58.3 documenta el alcance sin modificar asignaciones; Pricing conserva contrato interno exclusivamente de fechas.
+- CI, staging y comparación autenticada pendientes. Producción no autorizada.
+
 ## [7.24.5] - 2026-12-21 (candidato)
 
 - Desacoplar el preflight F10 del despliegue ordinario de infraestructura; reservarlo para el rollout realtime explícito, sin modificar su evidencia ni flags.
