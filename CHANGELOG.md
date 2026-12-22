@@ -1,3 +1,11 @@
+## [7.26.2] - 2026-12-22 (candidato)
+
+- Coordina PATCH de actualización silenciosa del listado de trámites durante reconciliación realtime. Pendientes CI, staging y prueba visual autenticada. No autorizado master ni producción.
+
+## [7.26.1] - 2026-12-22 (candidato)
+
+- Coordinación de PATCH de overlays DH y actualización de clientes. CI, staging y reproducción autenticada pendientes. Sin autorización de producción.
+
 ## [7.26.0] - 2026-12-22 (candidato)
 
 - Ampliación documental coordinada: contacto Shipper, formatos protegidos sin visor y comentarios por archivo y versión. CI y staging pendientes.
