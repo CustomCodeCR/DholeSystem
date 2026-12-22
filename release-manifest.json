@@ -8,7 +8,8 @@
     "develop": null,
     "master": null,
     "candidate": "fix/web-overlay-update-7261",
-    "webCandidate": "fix/web-overlay-update-7261"
+    "webCandidate": "fix/web-overlay-update-7261",
+    "courierCandidate": "fix/web-overlay-update-7261"
   },
   "candidateBranch": "fix/web-overlay-update-7261",
   "expectedRepositories": 21,
@@ -449,17 +450,17 @@
     {
       "repository": "CustomCodeCR/GalagoWeb",
       "component": "GalagoWeb",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "previousVersion": "1.1.4",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/web-overlay-update-7261",
+      "developCandidateBranch": "fix/web-overlay-update-7261",
+      "candidateSha": "0b1d899864f4b9baa6f4a85ad114d904d4070f18",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "1.1.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -468,7 +469,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": null
+      "developCandidateSha": "0b1d899864f4b9baa6f4a85ad114d904d4070f18"
     },
     {
       "repository": "CustomCodeCR/GalagoCourierService",
@@ -533,12 +534,14 @@
   },
   "releaseComponents": [
     "DholeWeb",
-    "DholeSystem"
+    "DholeSystem",
+    "GalagoWeb"
   ],
   "changes": [
     "Separate static backdrop from animated DH overlays",
     "Use native modal top layer for update notice",
-    "Cache-busted user-confirmed navigation with post-load manifest target verification and retry"
+    "Cache-busted user-confirmed navigation with post-load manifest target verification and retry",
+    "GalagoWeb parity: preserve its own drawer surface, realtime events and component version 1.1.5"
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -69507,7 +69510,8 @@
     },
     "scope": [
       "DholeWeb",
-      "DholeSystem"
+      "DholeSystem",
+      "GalagoWeb"
     ],
     "productionAuthorized": false,
     "knownLimitations": [
