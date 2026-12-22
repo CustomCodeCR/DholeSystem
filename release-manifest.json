@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261222-DOCUMENT-INTAKE-COMMENTS-7260",
+  "releaseId": "DH-20261222-WEB-OVERLAY-UPDATE-7261",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.26.0",
+  "ecosystemVersion": "7.26.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "feat/document-intake-comments-7260",
-    "webCandidate": "feat/document-intake-comments-7260"
+    "candidate": "fix/web-overlay-update-7261",
+    "webCandidate": "fix/web-overlay-update-7261"
   },
-  "candidateBranch": "feat/document-intake-comments-7260",
+  "candidateBranch": "fix/web-overlay-update-7261",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.26.0",
-      "previousVersion": "7.25.6",
+      "version": "7.26.1",
+      "previousVersion": "7.26.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feat/document-intake-comments-7260",
-      "developCandidateBranch": "feat/document-intake-comments-7260",
+      "candidateBranch": "fix/web-overlay-update-7261",
+      "developCandidateBranch": "fix/web-overlay-update-7261",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.25.6",
+      "observedDevelopVersion": "7.26.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.25.6",
+      "observedMasterVersion": "7.26.0",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -89,26 +89,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.26.0",
-      "previousVersion": "7.25.6",
+      "version": "7.26.1",
+      "previousVersion": "7.26.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feat/document-intake-comments-7260",
-      "developCandidateBranch": "feat/document-intake-comments-7260",
-      "candidateSha": "d5a3d30ef893d5bdf9968ddf2b6a32c11819a4fa",
+      "candidateBranch": "fix/web-overlay-update-7261",
+      "developCandidateBranch": "fix/web-overlay-update-7261",
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.25.6",
+      "observedDevelopVersion": "7.26.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.25.6",
+      "observedMasterVersion": "7.26.0",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1894,
-      "developCandidateSha": "d5a3d30ef893d5bdf9968ddf2b6a32c11819a4fa"
+      "developPullRequest": null,
+      "developCandidateSha": null
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -234,7 +234,7 @@
       "repository": "CustomCodeCR/DholeStorageService",
       "component": "DholeStorageService",
       "version": "3.3.0",
-      "previousVersion": "3.2.1",
+      "previousVersion": "3.3.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feat/document-intake-comments-7260",
@@ -402,7 +402,7 @@
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
       "version": "1.25.0",
-      "previousVersion": "1.24.5",
+      "previousVersion": "1.25.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feat/document-intake-comments-7260",
@@ -523,24 +523,22 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI completo, protección de ramas y staging pendientes; no autorizado master ni producción."
+    "CI completo, verificación manual de checks autorizada por usuario; staging y prueba visual autenticada pendientes; master y producción no autorizados."
   ],
   "validationEvidence": {
     "status": "candidate",
-    "webLocal": "21 targeted tests passed",
-    "backend": "not-run locally; CI required",
+    "webLocal": "4 targeted Node tests passed",
+    "browser": "Staging login v7.26.0 observed; authenticated reproduction pending",
     "production": "not authorized"
   },
   "releaseComponents": [
     "DholeWeb",
-    "DholeSystem",
-    "DholeOperationsService",
-    "DholeStorageService"
+    "DholeSystem"
   ],
   "changes": [
-    "Catalog: new versioned Shipper contact type, explicit versions, same authorization.",
-    "Storage: additional download-only formats, mandatory malware scan, no renderer; existing DOC/XLS validations maintained.",
-    "Web: individual/general comments, current comments visible and historical comment search."
+    "Separate static backdrop from animated DH overlays",
+    "Use native modal top layer for update notice",
+    "Cache-busted user-confirmed navigation with post-load manifest target verification and retry"
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -589,7 +587,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261222-DOCUMENT-INTAKE-COMMENTS-7260",
+  "businessReleaseId": "DH-20261222-WEB-OVERLAY-UPDATE-7261",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26652,7 +26650,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261222-QUO-IDTRA-CONSISTENCY-7255",
+  "previousReleaseId": "DH-20261222-DOCUMENT-INTAKE-COMMENTS-7260",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -69415,5 +69413,106 @@
     "rollback": "Redeploy previous validated artifacts, roll back Web first; retain immutable documents and comments; do not delete historical data.",
     "downloadOnly": "Explicit extended allowlist, unknown extensions remain blocked; original bytes preserved.",
     "migration": "No schema migration; existing comments and version identity reused."
+  },
+  "webOverlayUpdate7261": {
+    "previous": {
+      "releaseId": "DH-20261222-DOCUMENT-INTAKE-COMMENTS-7260",
+      "ecosystemVersion": "7.26.0",
+      "components": [
+        {
+          "component": "DholeSystem",
+          "version": "7.26.0"
+        },
+        {
+          "component": "DholeApiGateway",
+          "version": "2.14.55"
+        },
+        {
+          "component": "DholeAuthService",
+          "version": "3.59.2"
+        },
+        {
+          "component": "DholeWeb",
+          "version": "7.26.0"
+        },
+        {
+          "component": "DholeConfigService",
+          "version": "2.2.0"
+        },
+        {
+          "component": "DholeAuditLogsService",
+          "version": "2.1.4"
+        },
+        {
+          "component": "DholeDataExtractionService",
+          "version": "5.0.4"
+        },
+        {
+          "component": "DholePricingService",
+          "version": "4.4.8"
+        },
+        {
+          "component": "DholeAIService",
+          "version": "5.0.4"
+        },
+        {
+          "component": "DholeStorageService",
+          "version": "3.3.0"
+        },
+        {
+          "component": "DholeReportsService",
+          "version": "5.0.7"
+        },
+        {
+          "component": "DholeNotificationsService",
+          "version": "2.1.5"
+        },
+        {
+          "component": "DholeContentService",
+          "version": "4.0.4"
+        },
+        {
+          "component": "DholeAgentService",
+          "version": "2.4.5"
+        },
+        {
+          "component": "DholeDynamicsConnectorService",
+          "version": "5.0.8"
+        },
+        {
+          "component": "DholeCRMService",
+          "version": "2.4.0"
+        },
+        {
+          "component": "DholeOperationsService",
+          "version": "1.25.0"
+        },
+        {
+          "component": "DholeAnalyticsService",
+          "version": "1.1.3"
+        },
+        {
+          "component": "GalagoWeb",
+          "version": "1.1.4"
+        },
+        {
+          "component": "GalagoCourierService",
+          "version": "1.0.4"
+        },
+        {
+          "component": "DholeIntegrationsService",
+          "version": "1.0.5"
+        }
+      ]
+    },
+    "scope": [
+      "DholeWeb",
+      "DholeSystem"
+    ],
+    "productionAuthorized": false,
+    "knownLimitations": [
+      "Exact Firefox flicker not reproduced; authenticated regression and real prior-build upgrade outstanding."
+    ],
+    "rollback": "Revert candidate release jointly before production; do not clear client session or storage."
   }
 }
