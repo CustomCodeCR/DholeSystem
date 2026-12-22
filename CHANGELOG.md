@@ -1,3 +1,8 @@
+## [7.24.3] - 2026-12-21 (candidato)
+
+- Release coordinado 7.24.3, manifiesto y aprovisionamiento de credencial de itinerarios separada por ambiente, fuera de los archivos .env compartidos.
+- CI y staging pendientes; sin validación autenticada de producción por autorización expresa.
+
 ## [7.24.2] - 2026-12-21 (candidato)
 
 - Corrección de capacidades granulares de itinerarios por acción, empresa y equipo responsable de ruta; preserva DH, GCF, Pricing y Outbox. CI, staging y autorización efectiva pendientes.
