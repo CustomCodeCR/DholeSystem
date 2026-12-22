@@ -1,3 +1,8 @@
+## [7.24.4] - 2026-12-21 (candidato)
+
+- Corregir aprovisionamiento de itinerarios: reutilizar .env y .env.staging existentes, sin directorios ni archivos de credenciales adicionales; excluir la clave dedicada de las copias compartidas.
+- CI y staging pendientes.
+
 ## [7.24.3] - 2026-12-21 (candidato)
 
 - Release coordinado 7.24.3, manifiesto y aprovisionamiento de credencial de itinerarios separada por ambiente, fuera de los archivos .env compartidos.
