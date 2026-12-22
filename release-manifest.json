@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261221-ITINERARY-EXISTING-ENV-7244",
+  "releaseId": "DH-20261221-SYSTEM-F10-SCOPE-7245",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.24.4",
+  "ecosystemVersion": "7.24.5",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/itinerary-existing-env-7244",
-    "webCandidate": "fix/itinerary-existing-env-7244"
+    "candidate": "fix/system-f10-scope-7245",
+    "webCandidate": null
   },
-  "candidateBranch": "fix/itinerary-existing-env-7244",
+  "candidateBranch": "fix/system-f10-scope-7245",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.24.4",
-      "previousVersion": "7.24.3",
+      "version": "7.24.5",
+      "previousVersion": "7.24.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/itinerary-existing-env-7244",
-      "developCandidateBranch": "fix/itinerary-existing-env-7244",
+      "candidateBranch": "fix/system-f10-scope-7245",
+      "developCandidateBranch": "fix/system-f10-scope-7245",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.24.3",
+      "observedDevelopVersion": "7.24.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.24.2",
+      "observedMasterVersion": "7.24.4",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -523,20 +523,14 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and staging pending",
-    "Production promotion authorization after staging"
+    "CI and staging pending"
   ],
   "validationEvidence": {
     "status": "local-regression-passed",
     "credentialProvisionTests": 9
   },
   "releaseComponents": [
-    "DholeSystem",
-    "DholeApiGateway",
-    "DholeAuthService",
-    "DholeWeb",
-    "DholePricingService",
-    "DholeOperationsService"
+    "DholeSystem"
   ],
   "changes": [
     "Reutilizar .env y .env.staging canónicos. No directorios ni archivos de credenciales adicionales, ni cambios de propietario/modo.",
@@ -590,7 +584,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261221-ITINERARY-EXISTING-ENV-7244",
+  "businessReleaseId": "DH-20261221-SYSTEM-F10-SCOPE-7245",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1411,29 +1405,9 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
-    "DholeWeb": {
-      "from": "7.24.2",
-      "to": "7.24.3"
-    },
-    "DholeOperationsService": {
-      "from": "1.23.2",
-      "to": "1.23.3"
-    },
-    "DholePricingService": {
-      "from": "4.4.4",
-      "to": "4.4.5"
-    },
-    "DholeAuthService": {
-      "from": "3.58.1",
-      "to": "3.58.2"
-    },
     "DholeSystem": {
-      "from": "7.24.2",
-      "to": "7.24.3"
-    },
-    "DholeApiGateway": {
-      "from": "2.14.54",
-      "to": "2.14.55"
+      "from": "7.24.4",
+      "to": "7.24.5"
     }
   },
   "pricingP7EditRelease": {
@@ -69047,7 +69021,7 @@
     "generationPolicy": "Prepare all catalog system-generation types; keep official issuance unavailable when approved templates are absent. User explicitly deferred missing templates until supplied.",
     "branchProtectionAdministration": "GitHub API 403; user expressly authorized develop/master integration with existing protections on 2026-12-19. Manual CI and staging gates remain mandatory."
   },
-  "businessProductionRequestedByUser": false,
+  "businessProductionRequestedByUser": true,
   "destinationPlanning7210": {
     "referenceCaseId": "5b84aa23-ff35-43b5-9f86-de1a264302a7",
     "status": "candidate",
@@ -69254,5 +69228,12 @@
       "localProvisioning": 9
     },
     "productionAuthorized": false
+  },
+  "systemF10Scope7245": {
+    "scope": "DholeSystem deployment workflow only",
+    "productionAuthorizedAfterCIAndStaging": true,
+    "normalDeployment": "Existing CI, staging, host lease, production master-only, dependency health, persistent MinIO volume and Compose validation preserved.",
+    "realtimeRollout": "F10 preflight remains fail-closed only for explicit realtime_f10 dispatch. No approvals fabricated; no realtime feature flags or env files changed.",
+    "rollback": "Revert workflow commit; restore previous F10 gate and triggers."
   }
 }
