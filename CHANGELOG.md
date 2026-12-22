@@ -1,3 +1,7 @@
+## [7.26.0] - 2026-12-22 (candidato)
+
+- Ampliación documental coordinada: contacto Shipper, formatos protegidos sin visor y comentarios por archivo y versión. CI y staging pendientes.
+
 ## [7.25.6] - 2026-12-22 (candidato)
 
 - Apertura automática aérea: clasificación AIR, países de ruta por catálogo, pool USA y checklist; diagnóstico histórico de solo lectura, sin Dynamics.
