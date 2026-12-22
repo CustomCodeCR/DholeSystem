@@ -1,3 +1,7 @@
+## [7.25.1] - 2026-12-22
+
+- Hotfix P0 Inland: comparación independiente Merchant/Naviera en FCL. CI y staging aprobados; promoción a producción autorizada, validación autenticada pendiente.
+
 ## [7.25.0] - 2026-12-22 (candidato, no promover)
 
 - Gestión documental 7.25.0: permisos de eliminación, imágenes, referencia de factura y Storage 3.2.1. CI y staging saludables; registros históricos sin procedencia operativa verificable conservan su protección.
