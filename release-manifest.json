@@ -35,7 +35,7 @@
       "observedMasterVersion": "7.25.3",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "masterPullRequest": 1653,
       "developPullRequest": 1652,
       "developCandidateSha": null
     },
@@ -521,8 +521,8 @@
     }
   ],
   "policyCheck": "develop-passed-master-pending",
-  "mergeState": "develop-integrated-master-pending",
-  "productionDeploymentAuthorized": true,
+  "mergeState": "intermediate-master-backport",
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Master candidate CI and production rollout pending. Authenticated Marco acceptance remains pending (not a confirmed live-user fix)."
   ],
@@ -1036,7 +1036,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "User explicitly authorized master and production on 2026-12-22 after full CI and healthy staging; authenticated Marco acceptance remains pending.",
+  "productionDeploymentAuthorization": "Business PATCH explicitly authorized after green CI and staging. Realtime F6/F10 production approval stays false and is not part of this release.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -69398,6 +69398,7 @@
     "masterPullRequests": {
       "DholeOperationsService": 390,
       "DholeWeb": 1889
-    }
+    },
+    "realtimeProductionAuthorized": false
   }
 }
