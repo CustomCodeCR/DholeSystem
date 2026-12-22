@@ -65,17 +65,17 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.58.2",
+      "version": "3.58.3",
       "previousVersion": "3.58.2",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/itinerary-company-capabilities-7246",
+      "developCandidateBranch": "fix/itinerary-company-capabilities-7246",
+      "candidateSha": "b1686f642ab841f0dce6d064531a239c7a71ab4d",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "3.58.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -83,8 +83,8 @@
       "observedVersion": "3.56.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 179,
+      "developCandidateSha": "b1686f642ab841f0dce6d064531a239c7a71ab4d"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -95,7 +95,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/itinerary-company-capabilities-7246",
       "developCandidateBranch": "fix/itinerary-company-capabilities-7246",
-      "candidateSha": null,
+      "candidateSha": "38ec3e2b06ca0d85b506bf7b979fac33d351daa4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,8 +107,8 @@
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 1877,
+      "developCandidateSha": "38ec3e2b06ca0d85b506bf7b979fac33d351daa4"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -407,7 +407,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/itinerary-company-capabilities-7246",
       "developCandidateBranch": "fix/itinerary-company-capabilities-7246",
-      "candidateSha": null,
+      "candidateSha": "a5ecc28416fa55100ca4d4a1feaa58e76611ed31",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,8 +419,8 @@
       "observedVersion": "1.22.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 380,
+      "developCandidateSha": "a5ecc28416fa55100ca4d4a1feaa58e76611ed31"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -524,7 +524,8 @@
   "productionDeploymentAuthorized": false,
   "blockers": [
     "CI and staging pending",
-    "Authenticated comparison of Alejandro's calendars pending"
+    "Authenticated comparison of Alejandro's calendars pending",
+    "Branch protection verification returns 403; authenticated staging parity pending"
   ],
   "validationEvidence": {
     "status": "candidate-not-tested"
@@ -532,11 +533,13 @@
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
-    "DholeOperationsService"
+    "DholeOperationsService",
+    "DholeAuthService"
   ],
   "changes": [
-    "Decouple pricing calendar date edit from personal case visibility and stage, preserving company relationship and route team.",
-    "Dedicated itinerary scopes, no additional user grants; case read remains required for case-facing actions."
+    "Company-wide itinerary edit scope for Operations-owned schedules; global shared Pricing calendar dates independent of IDTRA, team or workflow status (explicitly authorized).",
+    "Preserve company isolation for company-owned schedules and case actions; Pricing machine contract remains date-only, no Pricing scope or administrative privilege granted.",
+    "Web calendar navigation requires its own view scope; Auth catalog description updated without modifying grants."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -69240,8 +69243,9 @@
     "status": "candidate-ci-staging-pending",
     "productionAuthorized": false,
     "authenticatedValidationWaived": false,
-    "rootCause": "PricingCompanyAllowsEditAsync calls FilterVisibleCases, coupling shared calendar access to personal assignment/stage. Actual comparison pending.",
-    "security": "Preserve company relationship, cross-company denial, authorized route/team, granular action, version and date-only Pricing contract.",
-    "rollback": "Revert coordinated application/metadata release after validating preceding artifacts; no data migrations."
+    "rootCause": "Route/team ownership and PricingCompanyAllowsEditAsync case association restricted edit; actual authenticated comparison pending.",
+    "security": "Global shared Pricing calendar date editing explicitly authorized; tenant isolation remains for company-owned schedules and cases. Separate create/link/view-cases grants, version and date-only contract retained.",
+    "rollback": "Revert coordinated application/metadata release after validating preceding artifacts; no data migrations.",
+    "globalSharedPricingCalendarAuthorized": true
   }
 }
