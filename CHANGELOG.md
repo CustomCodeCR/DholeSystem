@@ -1,3 +1,8 @@
+## [7.24.5] - 2026-12-21 (candidato)
+
+- Desacoplar el preflight F10 del despliegue ordinario de infraestructura; reservarlo para el rollout realtime explícito, sin modificar su evidencia ni flags.
+- Conservar controles de rama master, lease, dependencias, persistencia, monitoreo y salud; ejecutar staging y producción al actualizar el workflow.
+
 ## [7.24.4] - 2026-12-21 (candidato)
 
 - Corregir aprovisionamiento de itinerarios: reutilizar .env y .env.staging existentes, sin directorios ni archivos de credenciales adicionales; excluir la clave dedicada de las copias compartidas.
