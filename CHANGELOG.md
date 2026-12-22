@@ -1,3 +1,7 @@
+## [7.25.4] - 2026-12-22 (candidato parcial, no promover)
+
+- Candidato coordinado de consistencia QUO/IDTRA. Conciliación real, CI integral, staging y autorización pendientes; no promover.
+
 ## [7.25.3] - 2026-12-22 (candidato)
 
 - Consulta global de trámites de la empresa por scope explícito sin membresía operativa. CI, staging y autorización de producción pendientes.
