@@ -1,7 +1,7 @@
 ## [7.25.0] - 2026-12-22 (candidato, no promover)
 
-- Candidato parcial de gestión documental 7.25.0. No promover: pruebas de autorización, integración, seguridad y staging pendientes.
-- Validación integral y CI pendientes.
+- Candidato de gestión documental 7.25.0: permisos de eliminación, imágenes, referencia de factura y Storage 3.2.1. No promover hasta completar CI, seguridad, procedencia histórica y staging.
+- Validación integral y CI pendientes; autorización para producción después de CI y staging, sin prueba autenticada.
 
 ## [7.24.6] - 2026-12-21 (candidato)
 

@@ -35,7 +35,7 @@
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1643,
       "developCandidateSha": null
     },
     {
@@ -71,7 +71,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/document-management-7250",
       "developCandidateBranch": "feature/document-management-7250",
-      "candidateSha": null,
+      "candidateSha": "ca9af615b2811bcede80ec6e4a70a3c5aa4bed86",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -83,8 +83,8 @@
       "observedVersion": "3.56.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "b1686f642ab841f0dce6d064531a239c7a71ab4d"
+      "developPullRequest": 181,
+      "developCandidateSha": "ca9af615b2811bcede80ec6e4a70a3c5aa4bed86"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -95,7 +95,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/document-management-7250",
       "developCandidateBranch": "feature/document-management-7250",
-      "candidateSha": null,
+      "candidateSha": "91e25f25c4ba475eefc3ec2e749c1c3230ccb478",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,8 +107,8 @@
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "38ec3e2b06ca0d85b506bf7b979fac33d351daa4"
+      "developPullRequest": 1879,
+      "developCandidateSha": "91e25f25c4ba475eefc3ec2e749c1c3230ccb478"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -233,17 +233,17 @@
     {
       "repository": "CustomCodeCR/DholeStorageService",
       "component": "DholeStorageService",
-      "version": "3.2.0",
+      "version": "3.2.1",
       "previousVersion": "3.2.0",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "feature/document-management-7250",
+      "developCandidateBranch": "feature/document-management-7250",
+      "candidateSha": "b9bb52415289cf19674d18472494a504756f5d93",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "3.2.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -251,8 +251,8 @@
       "observedVersion": "3.1.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 47,
+      "developCandidateSha": "b9bb52415289cf19674d18472494a504756f5d93"
     },
     {
       "repository": "CustomCodeCR/DholeReportsService",
@@ -407,7 +407,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/document-management-7250",
       "developCandidateBranch": "feature/document-management-7250",
-      "candidateSha": null,
+      "candidateSha": "6e4f7287c2d92d998f6eaccb5506bcb2bcdd36c3",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,8 +419,8 @@
       "observedVersion": "1.22.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "ebe6423e999f660477d05dd4761ae26d7e18a855"
+      "developPullRequest": 382,
+      "developCandidateSha": "6e4f7287c2d92d998f6eaccb5506bcb2bcdd36c3"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -521,27 +521,31 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": false,
+  "productionDeploymentAuthorized": true,
   "blockers": [
-    "Candidato incompleto: CI, staging y validación autenticada pendientes",
-    "Pruebas locales .NET bloqueadas por GitHub Packages 401",
-    "Pendientes de procedencia histórica, validaciones de Storage, auditoría y reglas de edición individual de factura"
+    "Latest CI and staging pending.",
+    "Historical documents without proven security ownership remain protected; verify historical provenance and effective permission matrix.",
+    "Verify native image decoder across formats, correction integration and realtime end-to-end."
   ],
   "validationEvidence": {
-    "status": "partial-local-tests",
-    "webDocumentRegressionTests": 19,
-    "backend": "restore-401"
+    "status": "partial-candidate-validation",
+    "webDocumentRegressionTests": 76,
+    "webTypeCheck": "passed locally before final regression-only adjustment",
+    "domainBuild": "passed locally",
+    "backendFullLocalRestore": "GitHub Packages 401",
+    "latestCIPending": true
   },
   "releaseComponents": [
-    "DholeAuthService",
-    "DholeOperationsService",
     "DholeWeb",
+    "DholeOperationsService",
+    "DholeAuthService",
+    "DholeStorageService",
     "DholeSystem"
   ],
   "changes": [
-    "Company-wide itinerary edit scope for Operations-owned schedules; global shared Pricing calendar dates independent of IDTRA, team or workflow status (explicitly authorized).",
-    "Preserve company isolation for company-owned schedules and case actions; Pricing machine contract remains date-only, no Pricing scope or administrative privilege granted.",
-    "Web calendar navigation requires its own view scope; Auth catalog description updated without modifying grants."
+    "Document removal with effective permissions and logical retention; QUO attachments remain read-only.",
+    "Independent uploads and immutable version history for IMAGES and COMMERCIAL_INVOICE; bounded image decoding and original content retention.",
+    "Canonical invoice references retained on file deletion; explicit individual reference correction in Origin, with audit and realtime events."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -1028,7 +1032,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "Explicit user authorization recorded, activation of deployment remains gated until CI and staging pass.",
+  "productionDeploymentAuthorization": "User explicitly authorized production after green CI and healthy staging; authenticated acceptance waived only. No promotion of incomplete code.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -1426,6 +1430,10 @@
     "DholeSystem": {
       "from": "7.24.6",
       "to": "7.25.0"
+    },
+    "DholeStorageService": {
+      "from": "3.2.0",
+      "to": "3.2.1"
     }
   },
   "pricingP7EditRelease": {
@@ -69263,14 +69271,28 @@
     "globalSharedPricingCalendarAuthorized": true
   },
   "operationsDocumentManagement7250": {
-    "status": "partial-candidate-do-not-promote",
-    "invoiceReferenceRetention": "all references retained after deletion",
-    "productionAuthorized": false,
+    "status": "candidate-no-promotion-until-validated",
+    "invoiceReferenceRetention": "all references retained after file deletion",
+    "productionAuthorized": true,
+    "authenticatedStagingWaived": true,
+    "pullRequests": {
+      "DholeWeb": 1879,
+      "DholeOperationsService": 382,
+      "DholeAuthService": 181,
+      "DholeStorageService": 47,
+      "DholeSystem": 1643
+    },
+    "candidateShas": {
+      "DholeWeb": "91e25f25c4ba475eefc3ec2e749c1c3230ccb478",
+      "DholeOperationsService": "6e4f7287c2d92d998f6eaccb5506bcb2bcdd36c3",
+      "DholeAuthService": "ca9af615b2811bcede80ec6e4a70a3c5aa4bed86",
+      "DholeStorageService": "b9bb52415289cf19674d18472494a504756f5d93"
+    },
     "pending": [
-      "Full backend CI and PostgreSQL",
-      "Historical document provenance and permission coverage",
-      "Image decoding safety and progress",
-      "Individual reference corrections, audit and realtime QA"
+      "Latest CI and PostgreSQL",
+      "Historical provenance and permission matrix",
+      "Native decoder formats and realtime QA",
+      "Staging deployment and health"
     ]
   }
 }
