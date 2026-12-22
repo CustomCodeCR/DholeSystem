@@ -1,41 +1,41 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261222-DOCUMENT-MANAGEMENT-7250",
+  "releaseId": "DH-20261222-INLAND-COMPARISON-7251",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.25.0",
+  "ecosystemVersion": "7.25.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "feature/document-management-7250",
-    "webCandidate": "feature/document-management-7250"
+    "candidate": "fix/inland-comparison-7251",
+    "webCandidate": "fix/inland-comparison-7251"
   },
-  "candidateBranch": "feature/document-management-7250",
+  "candidateBranch": "fix/inland-comparison-7251",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.25.0",
-      "previousVersion": "7.24.6",
+      "version": "7.25.1",
+      "previousVersion": "7.25.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/document-management-7250",
-      "developCandidateBranch": "feature/document-management-7250",
+      "candidateBranch": "fix/inland-comparison-7251",
+      "developCandidateBranch": "fix/inland-comparison-7251",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.24.6",
+      "observedDevelopVersion": "7.25.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.24.6",
+      "observedMasterVersion": "7.25.0",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1643,
+      "developPullRequest": null,
       "developCandidateSha": null
     },
     {
@@ -89,26 +89,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.25.0",
-      "previousVersion": "7.24.6",
+      "version": "7.25.1",
+      "previousVersion": "7.25.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feature/document-management-7250",
-      "developCandidateBranch": "feature/document-management-7250",
-      "candidateSha": "129bce0c2af3ca7900c4e61a2147a71845709700",
+      "candidateBranch": "fix/inland-comparison-7251",
+      "developCandidateBranch": "fix/inland-comparison-7251",
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.24.6",
+      "observedDevelopVersion": "7.25.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.24.6",
+      "observedMasterVersion": "7.25.0",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1879,
-      "developCandidateSha": "129bce0c2af3ca7900c4e61a2147a71845709700"
+      "developPullRequest": null,
+      "developCandidateSha": null
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -185,21 +185,21 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "4.4.6",
-      "previousVersion": "4.4.5",
+      "version": "4.4.7",
+      "previousVersion": "4.4.6",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/itinerary-existing-env-7244",
-      "developCandidateBranch": "fix/itinerary-existing-env-7244",
+      "candidateBranch": "fix/inland-comparison-7251",
+      "developCandidateBranch": "fix/inland-comparison-7251",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "4.4.5",
+      "observedDevelopVersion": "4.4.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "4.4.4",
+      "observedMasterVersion": "4.4.6",
       "observedVersion": "4.3.14",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -523,9 +523,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Latest CI and staging pending.",
-    "Historical documents without proven security ownership remain protected; verify historical provenance and effective permission matrix.",
-    "Verify native image decoder across formats, correction integration and realtime end-to-end."
+    "Inland candidate CI and staging pending; production not authorized.",
+    "Previous 7.25.0 validation blockers remain tracked; do not treat earlier release as verified."
   ],
   "validationEvidence": {
     "status": "partial-candidate-validation",
@@ -539,16 +538,12 @@
     "operationsPostgresIntegrationTests": 160
   },
   "releaseComponents": [
+    "DholePricingService",
     "DholeWeb",
-    "DholeOperationsService",
-    "DholeAuthService",
-    "DholeStorageService",
     "DholeSystem"
   ],
   "changes": [
-    "Document removal with effective permissions and logical retention; QUO attachments remain read-only.",
-    "Independent uploads and immutable version history for IMAGES and COMMERCIAL_INVOICE; bounded image decoding and original content retention.",
-    "Canonical invoice references retained on file deletion; explicit individual reference correction in Origin, with audit and realtime events."
+    "Fix FCL wizard comparison of separately evaluated Merchant and Carrier conditions with no change to financial write validation."
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -597,7 +592,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261222-DOCUMENT-MANAGEMENT-7250",
+  "businessReleaseId": "DH-20261222-INLAND-COMPARISON-7251",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26660,7 +26655,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261221-PRICING-COMMERCIAL-ORDER-7233",
+  "previousReleaseId": "DH-20261222-DOCUMENT-MANAGEMENT-7250",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -69299,5 +69294,13 @@
       "Native decoder formats and realtime QA",
       "Staging deployment and health"
     ]
+  },
+  "inlandComparison7251": {
+    "status": "candidate",
+    "previousRelease": "DH-20261222-DOCUMENT-MANAGEMENT-7250",
+    "productionAuthorized": false,
+    "tests": "pending",
+    "staging": "pending",
+    "rollback": "Revert coordinated patch; no schema changes"
   }
 }
