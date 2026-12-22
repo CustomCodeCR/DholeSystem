@@ -1,3 +1,8 @@
+## [7.24.6] - 2026-12-21 (candidato)
+
+- Coordinar la corrección de capacidades de itinerarios sin dependencias de asignación personal de IDTRA. No se modifican los despliegues, permisos de usuarios ni valores reales.
+- CI, staging y comparación autenticada pendientes. Producción no autorizada.
+
 ## [7.24.5] - 2026-12-21 (candidato)
 
 - Desacoplar el preflight F10 del despliegue ordinario de infraestructura; reservarlo para el rollout realtime explícito, sin modificar su evidencia ni flags.
