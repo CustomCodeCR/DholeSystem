@@ -1,3 +1,7 @@
+## [7.29.0] - 2026-12-23 (candidato a validación CI/staging)
+
+- Registra los candidatos de Operations y Web para transporte de itinerarios LCL/LTL. Integración condicionada al CI completo y validación staging: se amplían sincronización, asignaciones explícitas, UI DH, protección de datos heredados y Booking Listo; faltan CI completo del último commit y validación end-to-end/staging. Excluye Dynamics, F10 y el piloto relacional general.
+
 ## [7.28.5] - 2026-12-23 (candidato)
 
 - ETD/ETA de planificación como fechas de calendario, sin hora ni zona horaria en UI; sincronización bidireccional Origen POL/POE e itinerario, estimaciones independientes por tramo HUB y proyección compartida de Destino. Conserva fechas reales, ACL, historial y calendario oficial; sin migraciones, Dynamics ni F10.
