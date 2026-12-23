@@ -31,7 +31,7 @@
       "observedDevelopVersion": "7.28.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.28.3",
+      "observedMasterVersion": "7.28.5",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -99,13 +99,13 @@
       "developMergeSha": null,
       "masterCandidateBranch": "release/7.29.0-itinerary-transport-master",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "ci-passed-staging-pending",
       "observedDevelopVersion": "7.28.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.28.3",
+      "observedMasterVersion": "7.28.5",
       "observedVersion": "7.28.2",
-      "masterCandidateSha": "6d3c2d57ee6835e972dd8315469749caae9e0a3f",
+      "masterCandidateSha": "a9e100636a2fc25b408b2bd80103950b753188ff",
       "masterPullRequest": 1914,
       "developPullRequest": 1910,
       "developCandidateSha": "4ae27d0764eac5caa9b9826b8d2c127cdf8516b9"
@@ -411,13 +411,13 @@
       "developMergeSha": null,
       "masterCandidateBranch": "release/7.29.0-itinerary-transport-master",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
+      "validationStatus": "ci-passed-staging-pending",
       "observedDevelopVersion": "1.27.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.27.3",
+      "observedMasterVersion": "1.27.5",
       "observedVersion": "1.27.2",
-      "masterCandidateSha": "73236a4ffbbe1329a81d19fad05999668431722f",
+      "masterCandidateSha": "24553d8d363c7f72489664ed2dc34eec2d06bd1d",
       "masterPullRequest": 418,
       "developPullRequest": 414,
       "developCandidateSha": "4d6728f5dbc28c7f366028616d97a4249e7834cc"
@@ -523,33 +523,31 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Latest Operations fanout regression CI must pass before develop merge",
     "Authenticated or equivalent staging acceptance and deployment health required before production",
     "Selective production backport must exclude Dynamics, F10 and general relational pilot"
   ],
   "validationEvidence": {
     "operations": {
-      "status": "previous-ci-passed-final-fanout-ci-pending",
-      "previousCommit": "abf5445cb0b9d0e3e3ac490d604a143fc15cac2e",
-      "candidateCommit": "4d6728f5dbc28c7f366028616d97a4249e7834cc",
+      "status": "ci-passed",
+      "commit": "4d6728f5dbc28c7f366028616d97a4249e7834cc",
+      "runs": [
+        51369237979,
+        51369238009
+      ],
       "unitTestsPassed": 507,
       "integrationTestsPassed": 181,
-      "previousRuns": [
-        51365857921,
-        51365857859
-      ]
+      "fanoutAndBookingAuditOutbox": "passed via expanded OrdinaryOriginOperatorCanCreateEditReadAndLinkWithGranularGrants"
     },
     "web": {
       "status": "ci-passed",
-      "commit": "c4d8ccd426a8c0fd73fa804c51736021c6e7e438",
+      "commit": "4ae27d0764eac5caa9b9826b8d2c127cdf8516b9",
       "runs": [
-        51365864135,
-        51365864189,
-        51365864567,
-        51365864078,
-        51365864044
-      ],
-      "candidateCommit": "4ae27d0764eac5caa9b9826b8d2c127cdf8516b9"
+        51369252294,
+        51369252350,
+        51369252438,
+        51369252331,
+        51369252480
+      ]
     },
     "system": {
       "status": "release-gate-blocked",
@@ -69830,14 +69828,13 @@
       "F10"
     ],
     "remaining": [
-      "Latest Operations fanout regression CI must pass before develop merge",
       "Authenticated or equivalent staging acceptance and deployment health required before production",
       "Selective production backport must exclude Dynamics, F10 and general relational pilot"
     ],
     "conditionalAuthorizationReceived": true
   },
   "integrationBlockers": [
-    "Await final CI for all candidate heads"
+    "Wait final manifest CI"
   ],
   "acceptance7290": {
     "source": "25-point matrix reconstructed from the requirements visible in the conversation, explicitly authorized by the user on 2026-12-23; not a recovered verbatim earlier list",
@@ -69930,7 +69927,7 @@
         "id": 13,
         "requirement": "Propagación automática a todos los vinculados",
         "evidence": "Prueba de dos IDTRAs agregada; CI nuevo en ejecución",
-        "preStagingStatus": "final-fanout-ci-pending",
+        "preStagingStatus": "ci-passed-with-expanded-postgres-scenario",
         "stagingStatus": "pending"
       },
       {
@@ -69979,7 +69976,7 @@
         "id": 20,
         "requirement": "Booking Listo cuando aplica, sin fabricar evidencias",
         "evidence": "OperationsOriginBookingSynchronizer y nueva aserción de estado",
-        "preStagingStatus": "final-fanout-ci-pending",
+        "preStagingStatus": "ci-passed-with-expanded-postgres-scenario",
         "stagingStatus": "pending"
       },
       {
@@ -69993,14 +69990,14 @@
         "id": 22,
         "requirement": "Auditoría anterior/nuevo con actor",
         "evidence": "OperationsAuditWriter y nuevas aserciones HTTP",
-        "preStagingStatus": "final-fanout-ci-pending",
+        "preStagingStatus": "ci-passed-with-expanded-postgres-scenario",
         "stagingStatus": "pending"
       },
       {
         "id": 23,
         "requirement": "Realtime, outbox, Redis Inbox y reconciliación",
         "evidence": "Worker de calendarios, invalidaciones persistentes; prueba nueva",
-        "preStagingStatus": "final-fanout-ci-pending",
+        "preStagingStatus": "ci-passed-with-expanded-postgres-scenario",
         "stagingStatus": "pending"
       },
       {
@@ -70024,19 +70021,19 @@
     "strategy": "selective backport onto current master, not merge of divergent develop history",
     "branches": {
       "DholeOperationsService": {
-        "head": "73236a4ffbbe1329a81d19fad05999668431722f",
+        "head": "24553d8d363c7f72489664ed2dc34eec2d06bd1d",
         "tree": "b85041e999d2597fad0331c7d33e36eca8abb249",
         "pr": 418,
         "branch": "release/7.29.0-itinerary-transport-master",
-        "master": "5cc2df90b2c9f319d75b4196bf7ea01089e38dfc",
+        "master": "59dcff63d66709d5687bac4f7303a0eca57b52e5",
         "source": "4d6728f5dbc28c7f366028616d97a4249e7834cc"
       },
       "DholeWeb": {
-        "head": "6d3c2d57ee6835e972dd8315469749caae9e0a3f",
+        "head": "a9e100636a2fc25b408b2bd80103950b753188ff",
         "tree": "fac537f0452357c7537f05b9e83129d0a0981b72",
         "pr": 1914,
         "branch": "release/7.29.0-itinerary-transport-master",
-        "master": "15c035de402e9b91cc1efd9ddf2a35aa260f419a",
+        "master": "bec5bfd287f67532507e371114740862c8cfeb33",
         "source": "4ae27d0764eac5caa9b9826b8d2c127cdf8516b9"
       }
     },
