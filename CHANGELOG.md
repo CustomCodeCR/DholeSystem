@@ -1,6 +1,6 @@
-## [7.29.0] - 2026-12-23 (borrador parcial, no integrar)
+## [7.29.0] - 2026-12-23 (candidato a validación CI/staging)
 
-- Registra los candidatos de Operations y Web para transporte de itinerarios LCL/LTL. No se autoriza integración ni despliegue: se amplían sincronización, asignaciones explícitas, UI DH, protección de datos heredados y Booking Listo; faltan CI completo del último commit y validación end-to-end/staging. Excluye Dynamics, F10 y el piloto relacional general.
+- Registra los candidatos de Operations y Web para transporte de itinerarios LCL/LTL. Integración condicionada al CI completo y validación staging: se amplían sincronización, asignaciones explícitas, UI DH, protección de datos heredados y Booking Listo; faltan CI completo del último commit y validación end-to-end/staging. Excluye Dynamics, F10 y el piloto relacional general.
 
 ## [7.28.5] - 2026-12-23 (candidato)
 
