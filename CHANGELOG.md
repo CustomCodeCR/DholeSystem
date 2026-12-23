@@ -1,3 +1,7 @@
+## [7.28.2] - 2026-12-23 (borrador parcial, no integrar)
+
+- Coordina los candidatos Web y Operations para la corrección de Tránsito, ruta HUB compartida, autorizaciones de planificación por etapa, reconciliación de estimaciones del checklist y conservación de borradores. Sin cambios de despliegue. La autorización de promoción fue recibida; se mantiene bloqueada hasta completar criterios, CI y staging, incluyendo comprobación autenticada pendiente.
+
 ## [7.28.1] - 2026-12-22 (candidato)
 
 - PATCH de despliegue de 7.28.0: autoriza solamente la nueva migración aditiva del HUB en staging y verifica columnas, FK, historial y diagnóstico IDTRA13110 en solo lectura. Sin promoción del piloto relacional anterior.
