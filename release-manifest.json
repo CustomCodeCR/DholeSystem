@@ -1,34 +1,34 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261222-OPERATIONS-DRAWER-REFRESH-7262",
+  "releaseId": "DH-20261222-OPERATIONS-CASE-FILTERS-7274",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.26.2",
+  "ecosystemVersion": "7.27.4",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-drawer-background-refresh-7262",
-    "webCandidate": "fix/operations-drawer-background-refresh-7262"
+    "candidate": "fix/operations-case-filters-7274",
+    "webCandidate": "fix/operations-case-filters-7274"
   },
-  "candidateBranch": "fix/operations-drawer-background-refresh-7262",
+  "candidateBranch": "fix/operations-case-filters-7274",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.26.2",
-      "previousVersion": "7.26.1",
+      "version": "7.27.4",
+      "previousVersion": "7.26.2",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-drawer-background-refresh-7262",
-      "developCandidateBranch": "fix/operations-drawer-background-refresh-7262",
+      "candidateBranch": "fix/operations-case-filters-7274",
+      "developCandidateBranch": "fix/operations-case-filters-7274",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.26.1",
+      "observedDevelopVersion": "7.26.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.26.0",
@@ -89,26 +89,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.26.2",
-      "previousVersion": "7.26.1",
+      "version": "7.27.4",
+      "previousVersion": "7.26.2",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-drawer-background-refresh-7262",
-      "developCandidateBranch": "fix/operations-drawer-background-refresh-7262",
-      "candidateSha": "56a7df10b255d5d0c7514fac55d5ef0dc1ec38db",
+      "candidateBranch": "fix/operations-case-filters-7274",
+      "developCandidateBranch": "fix/operations-case-filters-7274",
+      "candidateSha": "55de71da002f805a4d70980b22bddbb80911f000",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.26.1",
+      "observedDevelopVersion": "7.26.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.26.0",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1897,
-      "developCandidateSha": "56a7df10b255d5d0c7514fac55d5ef0dc1ec38db"
+      "developPullRequest": 1899,
+      "developCandidateSha": "55de71da002f805a4d70980b22bddbb80911f000"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -401,26 +401,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.25.0",
+      "version": "1.26.4",
       "previousVersion": "1.25.0",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "feat/document-intake-comments-7260",
-      "developCandidateBranch": "feat/document-intake-comments-7260",
-      "candidateSha": "5c67bf4a315c989b8956257def8b371a95630430",
+      "candidateBranch": "fix/operations-case-filters-7274",
+      "developCandidateBranch": "fix/operations-case-filters-7274",
+      "candidateSha": "74cc0d10c884c71b5bc76455940dfe0a7a6a4999",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "1.24.5",
+      "observedDevelopVersion": "1.26.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.24.5",
       "observedVersion": "1.22.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 395,
-      "developCandidateSha": "5c67bf4a315c989b8956257def8b371a95630430"
+      "developPullRequest": 402,
+      "developCandidateSha": "74cc0d10c884c71b5bc76455940dfe0a7a6a4999"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -534,7 +534,8 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeOperationsService"
   ],
   "changes": [
     "Keep populated Operations cases rows mounted during case and dashboard realtime invalidations",
@@ -588,7 +589,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261222-OPERATIONS-DRAWER-REFRESH-7262",
+  "businessReleaseId": "DH-20261222-OPERATIONS-CASE-FILTERS-7274",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -69614,5 +69615,28 @@
     "rootCause": "case join/recovery and dashboard realtime call foreground load, unmounting DhDataTable rows",
     "test": "3/3 local; authenticated visual confirmation pending",
     "productionAuthorized": false
+  },
+  "operationsCaseFilters7274": {
+    "status": "candidate-ci-staging-pending",
+    "scope": "Status vigente, operativos responsables, presencia de QUO vinculada",
+    "productionAuthorized": false,
+    "localWebRegressions": "4/4",
+    "baselineOperations": "1.26.3 / 7.27.3",
+    "rollback": "Redeploy the preceding validated app images; no migration or writes to business data.",
+    "pending": [
+      "complete CI",
+      "staging health",
+      "authenticated UI and SQL parity"
+    ],
+    "candidateCommits": {
+      "DholeWeb": "55de71da002f805a4d70980b22bddbb80911f000",
+      "DholeOperationsService": "74cc0d10c884c71b5bc76455940dfe0a7a6a4999"
+    },
+    "pullRequests": {
+      "DholeWeb": 1899,
+      "DholeOperationsService": 402,
+      "DholeSystem": 1663
+    },
+    "manualBranchProtectionVerificationAuthorized": true
   }
 }

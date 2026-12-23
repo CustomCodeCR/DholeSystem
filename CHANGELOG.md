@@ -1,3 +1,7 @@
+## [7.27.4] - 2026-12-22 (candidato)
+
+- Coordina filtros de trámites operativos de Web y Operations; CI y staging pendientes, master y producción no autorizados.
+
 ## [7.26.2] - 2026-12-22 (candidato)
 
 - Coordina PATCH de actualización silenciosa del listado de trámites durante reconciliación realtime. Pendientes CI, staging y prueba visual autenticada. No autorizado master ni producción.
