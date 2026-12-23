@@ -95,7 +95,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/operations-transit-hubs-checklist-7282",
       "developCandidateBranch": "fix/operations-transit-hubs-checklist-7282",
-      "candidateSha": "a08115edf117397bf1172a0a183ac1703c6fcd69",
+      "candidateSha": "798ced10ab6b0ba653017d3c3b49b698bf5fa273",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -108,7 +108,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1906,
-      "developCandidateSha": "a08115edf117397bf1172a0a183ac1703c6fcd69"
+      "developCandidateSha": "798ced10ab6b0ba653017d3c3b49b698bf5fa273"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -407,7 +407,7 @@
       "versionVerified": false,
       "candidateBranch": "fix/operations-transit-hubs-checklist-7282",
       "developCandidateBranch": "fix/operations-transit-hubs-checklist-7282",
-      "candidateSha": "05a00f1696926aea3dc6448c316a86e1b5385107",
+      "candidateSha": "0a2fa6008b4ac951143158856e9005b21e90d4ab",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -420,7 +420,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 410,
-      "developCandidateSha": "05a00f1696926aea3dc6448c316a86e1b5385107"
+      "developCandidateSha": "0a2fa6008b4ac951143158856e9005b21e90d4ab"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,13 +523,13 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Acceptance coverage incomplete: verify topology editing after initial creation, all checklist facts, transfers between HUBs, cargo consistency and end-to-end realtime",
-    "Latest commit CI and coordinated staging pending",
-    "Authenticated verification of case 140df25f-bfa7-449f-b431-a0e60a45c32d and Genesis effective grants pending"
+    "Current-head CI pending",
+    "Authenticated staging case and Genesis effective access pending",
+    "Validate end-to-end future HUB transfer and realtime, cargo projection consistency"
   ],
   "validationEvidence": {
-    "webFocusedTests": "22/22 focused local assertions; previous full CI failed one read-only overview regression; corrected, current-head CI pending",
-    "operations": "Previous candidate 9cb04feed293078384f785df4c81b8e4bfdc21d7: 488 unit + 173 integration passed (run 51345445738); current head pending",
+    "webFocusedTests": "40/40 local targeted tests, current head CI pending",
+    "operations": "Prior head 488 unit + 173 integration passed; additional shared-plan and current-fact regressions, latest CI pending",
     "staging": "7.28.1 login observed; case validation pending",
     "excluded": [
       "General relational migration",
@@ -551,12 +551,15 @@
     "Authorize route planning for explicitly scoped active stage owners",
     "Reconcile checklist after persisted leg estimate changes",
     "Keep estimate drafts during refresh and block stale writes",
-    "Resolve verified historical POE via catalog when persisted entry country is missing"
+    "Resolve verified historical POE via catalog when persisted entry country is missing",
+    "Shared estimates for active planning actors with explicit action grant",
+    "Revise unexecuted unlinked HUB plans preserving stable leg identity; optimistic concurrency and transactional audit/outbox",
+    "Reconcile stored route and tracking evidence without inventing movement; regional HUB checklist owner parity"
   ],
   "stagingValidation": {
     "status": "pending",
     "runId": null,
-    "reason": "Incomplete coordinated candidate"
+    "reason": "Current-head CI and authenticated staging pending"
   },
   "f6F7F8": {
     "status": "partial"
@@ -6364,7 +6367,7 @@
     "status": "candidate-ci-staging-pending"
   },
   "scope": [
-    "Dhole Operations: HUBs compartidos, ACL por etapa, checklist, guardado de estimaciones y transferencias; candidato parcial"
+    "Dhole Operations: HUBs compartidos, permisos por etapa, checklist, guardado progresivo, transferencias y realtime"
   ],
   "excludedScope": [
     "Cambios de contratos REST, esquemas de datos o reglas de negocio",
