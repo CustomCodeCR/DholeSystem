@@ -20,7 +20,7 @@
       "version": "7.29.1",
       "previousVersion": "7.29.0",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "fix/transit-checklist-ownership-7291",
       "developCandidateBranch": "fix/transit-checklist-ownership-7291",
       "candidateSha": null,
@@ -35,7 +35,7 @@
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1680,
       "developCandidateSha": null
     },
     {
@@ -92,10 +92,10 @@
       "version": "7.29.1",
       "previousVersion": "7.29.0",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "fix/transit-checklist-ownership-7291",
       "developCandidateBranch": "fix/transit-checklist-ownership-7291",
-      "candidateSha": "74517d920519cf212cc7b8afd0543f472c870dae",
+      "candidateSha": "f4771e22f10b2f52989c46b071b1870560cc39aa",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -108,7 +108,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1915,
-      "developCandidateSha": "74517d920519cf212cc7b8afd0543f472c870dae"
+      "developCandidateSha": "f4771e22f10b2f52989c46b071b1870560cc39aa"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -404,10 +404,10 @@
       "version": "1.28.1",
       "previousVersion": "1.28.0",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "fix/transit-checklist-ownership-7291",
       "developCandidateBranch": "fix/transit-checklist-ownership-7291",
-      "candidateSha": "a3bea97e22e0483c81667b150f6eda022d6fa579",
+      "candidateSha": "920abc4723ef176362f29794d0f5ca26fa2ba080",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -420,7 +420,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 419,
-      "developCandidateSha": "a3bea97e22e0483c81667b150f6eda022d6fa579"
+      "developCandidateSha": "920abc4723ef176362f29794d0f5ca26fa2ba080"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,24 +523,35 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Partial implementation: complete transfer matrix and arrival notice/origin review verification",
-    "CI and authenticated staging pending",
-    "Production not authorized; do not merge incomplete release"
+    "CI of final candidate commits and coordinated staging health/version verification pending",
+    "Production requires express authorization"
   ],
   "validationEvidence": {
     "operations": {
-      "status": "ci-pending",
-      "commit": "a3bea97e22e0483c81667b150f6eda022d6fa579"
+      "status": "ci-in-progress",
+      "commit": "920abc4723ef176362f29794d0f5ca26fa2ba080",
+      "runs": [
+        51387278401,
+        51387277861
+      ]
     },
     "web": {
-      "status": "ci-pending",
-      "commit": "74517d920519cf212cc7b8afd0543f472c870dae"
+      "status": "ci-in-progress",
+      "commit": "f4771e22f10b2f52989c46b071b1870560cc39aa",
+      "runs": [
+        51387419267,
+        51387418898,
+        51387418915,
+        51387418944,
+        51387419026
+      ]
     },
     "system": {
       "status": "pending"
     },
     "staging": {
-      "status": "not-deployed"
+      "status": "not-deployed",
+      "authenticatedScreen": "deferred by user; PostgreSQL, full CI, health and versions required"
     }
   },
   "releaseComponents": [
@@ -552,12 +563,15 @@
     "Manual transit follow-up with audited completion",
     "Verified domestic final road leg owned by destination",
     "Independent transit handoff without waiting for local delivery",
-    "Display checklist blocking reasons and leg owner"
+    "Display checklist blocking reasons and leg owner",
+    "Separate originating transit execution from verified destination and regional HUB road ownership; preserve shared planning and existing authorization",
+    "Independent confirmation of origin review and arrival notice; PostgreSQL regression covers manual completion/reopen, prohibited road actuals, transfer task as result, and replay."
   ],
   "stagingValidation": {
     "status": "pending",
     "runId": null,
-    "reason": "Candidate not complete; no develop merge"
+    "reason": "Awaiting final CI and coordinated develop deployment",
+    "authenticatedScreen": "deferred by user"
   },
   "f6F7F8": {
     "status": "partial"
@@ -69217,7 +69231,7 @@
       "CI .NET, integration, staging, authenticated tests, cache and revocation verification, production authorization"
     ]
   },
-  "authenticatedValidationWaived": false,
+  "authenticatedValidationWaived": true,
   "operationsItineraryScopeDecoupling7243": {
     "status": "candidate-ci-staging-pending",
     "scope": [
@@ -69812,9 +69826,8 @@
     "conditionalAuthorizationReceived": true
   },
   "integrationBlockers": [
-    "Partial implementation: complete transfer matrix and arrival notice/origin review verification",
-    "CI and authenticated staging pending",
-    "Production not authorized; do not merge incomplete release"
+    "CI of final candidate commits and coordinated staging health/version verification pending",
+    "Production requires express authorization"
   ],
   "acceptance7290": {
     "source": "25-point matrix reconstructed from the requirements visible in the conversation, explicitly authorized by the user on 2026-12-23; not a recovered verbatim earlier list",
@@ -70610,18 +70623,18 @@
     }
   },
   "operationsTransitHandoff7291": {
-    "status": "draft-partial",
+    "status": "candidate-ci-staging-pending",
     "caseId": "7526575a-3b36-49ff-9f17-8f79524078e4",
     "productionAuthorized": false,
     "candidateCommits": {
-      "DholeOperationsService": "a3bea97e22e0483c81667b150f6eda022d6fa579",
-      "DholeWeb": "74517d920519cf212cc7b8afd0543f472c870dae",
+      "DholeOperationsService": "920abc4723ef176362f29794d0f5ca26fa2ba080",
+      "DholeWeb": "f4771e22f10b2f52989c46b071b1870560cc39aa",
       "DholeSystem": null
     },
     "pullRequests": {
       "DholeOperationsService": 419,
       "DholeWeb": 1915,
-      "DholeSystem": null
+      "DholeSystem": 1680
     },
     "excluded": [
       "Dynamics",
@@ -70629,9 +70642,9 @@
       "general relational pilot"
     ],
     "pending": [
-      "Partial implementation: complete transfer matrix and arrival notice/origin review verification",
-      "CI and authenticated staging pending",
-      "Production not authorized; do not merge incomplete release"
-    ]
+      "CI of final candidate commits and coordinated staging health/version verification pending",
+      "Production requires express authorization"
+    ],
+    "authenticatedScreen": "deferred by user"
   }
 }

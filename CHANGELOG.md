@@ -1,6 +1,6 @@
-## [7.29.1] - 2026-12-23 (borrador parcial, no integrar)
+## [7.29.1] - 2026-12-23 (candidato a validación CI/staging)
 
-- Registra candidatos de Operations y Web para seguimiento manual, responsabilidad de entrega nacional y bloqueo de transferencia. Pendiente completar matriz operativa, CI y staging. Producción no autorizada; excluye Dynamics, F10 y piloto relacional.
+- Coordina Operations y Web para seguimiento manual, responsabilidad de ejecución por Destino/HUB y transferencia sin dependencia circular. Incluye prueba PostgreSQL de revisión de Origen, aviso de arribo, entrega local y reintento idempotente. CI completo y salud/versiones de staging requeridos; prueba autenticada diferida por autorización del usuario. Producción no autorizada; excluye Dynamics, F10 y piloto relacional.
 
 ## [7.29.0] - 2026-12-23 (candidato a validación CI/staging)
 
