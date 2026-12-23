@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261222-OPERATIONS-TRANSIT-HUBS-7280",
+  "releaseId": "DH-20261222-OPERATIONS-HUB-MIGRATION-GATE-7281",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.28.0",
+  "ecosystemVersion": "7.28.1",
   "status": "candidate-ci-production-pending",
   "branches": {
     "develop": null,
@@ -17,26 +17,26 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.28.0",
-      "previousVersion": "7.27.5",
+      "version": "7.28.1",
+      "previousVersion": "7.28.0",
       "mergeState": "intermediate-master-backport",
       "versionVerified": false,
       "candidateBranch": "release/operations-transit-hubs-7280-production",
-      "developCandidateBranch": "feature/operations-transit-hubs-7280",
+      "developCandidateBranch": "fix/operations-hub-migration-gate-7281",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": "release/operations-transit-hubs-7280-production",
       "masterMergeSha": null,
-      "validationStatus": "master-ci-staging-pending",
-      "observedDevelopVersion": "7.27.5",
+      "validationStatus": "candidate-ci-pending",
+      "observedDevelopVersion": "7.28.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.27.5",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
-      "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "masterPullRequest": 1668,
+      "developPullRequest": 1669,
+      "developCandidateSha": "7fa591de355ddfdac52bd832d0e7055ba43467a1"
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -89,26 +89,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.28.0",
-      "previousVersion": "7.27.5",
+      "version": "7.28.1",
+      "previousVersion": "7.28.0",
       "mergeState": "intermediate-master-backport",
       "versionVerified": false,
       "candidateBranch": "release/operations-transit-hubs-7280-production",
-      "developCandidateBranch": "feature/operations-transit-hubs-7280",
-      "candidateSha": "5cc59108c1e96ecfdbce34f67d53f75b361d8ebb",
+      "developCandidateBranch": "fix/operations-hub-migration-gate-7281",
+      "candidateSha": "dc36aeb92c23a61489c007c046b149737f49bc92",
       "developMergeSha": null,
       "masterCandidateBranch": "release/operations-transit-hubs-7280-production",
       "masterMergeSha": null,
-      "validationStatus": "master-ci-staging-pending",
-      "observedDevelopVersion": "7.27.5",
+      "validationStatus": "candidate-ci-pending",
+      "observedDevelopVersion": "7.28.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.27.5",
       "observedVersion": "7.22.3",
-      "masterCandidateSha": "5cc59108c1e96ecfdbce34f67d53f75b361d8ebb",
+      "masterCandidateSha": "dc36aeb92c23a61489c007c046b149737f49bc92",
       "masterPullRequest": 1904,
-      "developPullRequest": 1903,
-      "developCandidateSha": "1233c154795983eb7ee6bd3f705ffb5789088c4f"
+      "developPullRequest": 1905,
+      "developCandidateSha": "f14b2b5a17f882c00ef93fc44b1227c6a06fff36"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -401,26 +401,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.27.0",
-      "previousVersion": "1.26.5",
+      "version": "1.27.1",
+      "previousVersion": "1.27.0",
       "mergeState": "intermediate-master-backport",
       "versionVerified": false,
       "candidateBranch": "release/operations-transit-hubs-7280-production",
-      "developCandidateBranch": "feature/operations-transit-hubs-7280",
-      "candidateSha": "fcc1655ebab5176278d2b8ba3b80ed81640409ee",
+      "developCandidateBranch": "fix/operations-hub-migration-gate-7281",
+      "candidateSha": "0b848c0848c47d7b738ab102cd18d4852050e8d3",
       "developMergeSha": null,
       "masterCandidateBranch": "release/operations-transit-hubs-7280-production",
       "masterMergeSha": null,
-      "validationStatus": "master-ci-staging-pending",
-      "observedDevelopVersion": "1.26.5",
+      "validationStatus": "candidate-ci-pending",
+      "observedDevelopVersion": "1.27.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.26.5",
       "observedVersion": "1.22.1",
-      "masterCandidateSha": "fcc1655ebab5176278d2b8ba3b80ed81640409ee",
+      "masterCandidateSha": "0b848c0848c47d7b738ab102cd18d4852050e8d3",
       "masterPullRequest": 407,
-      "developPullRequest": 406,
-      "developCandidateSha": "8caf994558fe945cbd836fc8b3c6bca26566afdf"
+      "developPullRequest": 408,
+      "developCandidateSha": "45a0980c0a06549af571be24c7f7871912f0dce8"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,17 +523,15 @@
   "mergeState": "intermediate-master-backport",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Final release verification and historical reconciliation pending",
-    "CI and staging not validated",
-    "Branch-protection API returns 403",
-    "Relational staging schema and IDTRA13110 actual data unverified"
+    "7.28.0 Operations staging deployment rejected additive migration; 7.28.1 allows only that migration",
+    "Final CI, staging schema evidence and read-only IDTRA13110 diagnosis pending"
   ],
   "validationEvidence": {
     "status": "candidate-validation-pending",
-    "webLocal": "18/18 focused source regressions",
-    "operations": "488 unit and 172 integration passed on develop candidate; isolated master CI pending",
-    "production": "authorized subject to gates",
-    "browser": "not validated"
+    "operations": "7.28.0 488 unit + 172 integration passed; isolated master CI green",
+    "web": "7.28.0 5 workflows passed",
+    "production": "Authorized but pending staging",
+    "staging": "7.28.0 Web and System deploy green; Operations preflight refused pending migration."
   },
   "releaseComponents": [
     "DholeSystem",
@@ -541,14 +539,13 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Origin protection and audited same-country POL correction",
-    "Standard FCL/LCL/LTL HUB legs and per-leg consolidation FK",
-    "Actual-arrival regional handoffs with owner transfer and realtime outbox",
-    "Remove generic edit and show consolidation/MBL references"
+    "7.28.0 complete HUB functionality plus targeted staging migration gate",
+    "Post-deploy FK, columns, migration history and read-only IDTRA13110 diagnosis"
   ],
   "stagingValidation": {
     "status": "pending",
-    "note": "Staging validation of 7.28.0 must precede master."
+    "runId": 51244410660,
+    "reason": "7.28.0 Operations migration preflight refused; 7.28.1 targeted correction pending"
   },
   "f6F7F8": {
     "status": "partial"
@@ -594,7 +591,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261222-OPERATIONS-TRANSIT-HUBS-7280",
+  "businessReleaseId": "DH-20261222-OPERATIONS-HUB-MIGRATION-GATE-7281",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1377,7 +1374,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": true,
-  "productionAuthorizationScope": "7.28.0 only; exclude previous relational pilot, F10 and Dynamics",
+  "productionAuthorizationScope": "7.28.0 functionality and 7.28.1 deployment patch only; excludes prior relational pilot, F10 and Dynamics",
   "releaseMasterIntegrationRequested": true,
   "releaseProductionDeploymentPolicy": "Promote only after CI and authenticated staging validation.",
   "inlandStep67Release": {
@@ -69716,5 +69713,22 @@
       "DholeWeb": 1904,
       "DholeOperationsService": 407
     }
+  },
+  "operationsHubMigrationGate7281": {
+    "previousRelease": "7.28.0",
+    "status": "candidate-ci-staging-pending",
+    "migration": "202612220020_OperationsItineraryHubConsolidation",
+    "excluded": [
+      "Dynamics",
+      "F10",
+      "prior relational pilot availability in production",
+      "historical writes"
+    ],
+    "candidateCommits": {
+      "DholeOperationsService": "0b848c0848c47d7b738ab102cd18d4852050e8d3",
+      "DholeWeb": "dc36aeb92c23a61489c007c046b149737f49bc92"
+    },
+    "productionAuthorizationReceived": true,
+    "stagingFailure": "51244410660"
   }
 }
