@@ -95,7 +95,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-transit-hubs-7280",
       "developCandidateBranch": "feature/operations-transit-hubs-7280",
-      "candidateSha": "ed6a24e6a84c78c037ff1a02bed4d320d2cfbf37",
+      "candidateSha": "1233c154795983eb7ee6bd3f705ffb5789088c4f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -108,7 +108,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1903,
-      "developCandidateSha": "ed6a24e6a84c78c037ff1a02bed4d320d2cfbf37"
+      "developCandidateSha": "1233c154795983eb7ee6bd3f705ffb5789088c4f"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -407,7 +407,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-transit-hubs-7280",
       "developCandidateBranch": "feature/operations-transit-hubs-7280",
-      "candidateSha": "5b7227e7f0fbff3e20be310a71f9f1f3d9d65dd8",
+      "candidateSha": "8caf994558fe945cbd836fc8b3c6bca26566afdf",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -420,7 +420,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 406,
-      "developCandidateSha": "5b7227e7f0fbff3e20be310a71f9f1f3d9d65dd8"
+      "developCandidateSha": "8caf994558fe945cbd836fc8b3c6bca26566afdf"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,7 +523,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Incomplete functional implementation: do not integrate",
+    "Final release verification and historical reconciliation pending",
     "CI and staging not validated",
     "Branch-protection API returns 403",
     "Relational staging schema and IDTRA13110 actual data unverified"
@@ -69671,16 +69671,14 @@
     "stagingIsolation": "Normal staging deployment uses read-only preflight and refuses pending migrations; preserves existing read switches. Staging-only changes excluded from master."
   },
   "operationsTransitHubs7280": {
-    "status": "draft-incomplete",
+    "status": "candidate-validation-pending",
     "productionAuthorized": false,
-    "localWebFocusedRegressions": "16/16",
+    "localWebFocusedRegressions": "18/18",
     "pending": [
-      "audited POL rectification and review workflow",
-      "automatic itinerary generation",
-      "full HUB transfers including CRC ownership",
-      "live schema/data verification, migration isolation and backfill plan",
-      "end-to-end realtime and commercial reconciliation",
-      "latest CI, staging, authenticated UI and read-only diagnostics"
+      "Web final CI; System CI",
+      "Staging runtime and authenticated transfer / POL correction validation",
+      "Read-only IDTRA13110 and historical data reconciliation",
+      "Isolate prior unrelated migration from master"
     ],
     "excluded": [
       "Dynamics",
@@ -69688,20 +69686,21 @@
       "production data changes"
     ],
     "candidateCommits": {
-      "DholeWeb": "ed6a24e6a84c78c037ff1a02bed4d320d2cfbf37",
-      "DholeOperationsService": "5b7227e7f0fbff3e20be310a71f9f1f3d9d65dd8"
+      "DholeWeb": "1233c154795983eb7ee6bd3f705ffb5789088c4f",
+      "DholeOperationsService": "8caf994558fe945cbd836fc8b3c6bca26566afdf"
     },
     "pullRequests": {
       "DholeWeb": 1903,
       "DholeOperationsService": 406,
       "DholeSystem": 1667
     },
-    "diagnostic": "Read-only SQL prepared for IDTRA13110; live database execution pending; two route guards confirmed in source; existing route edit can clear consolidation association, so no bypass deployed.",
+    "diagnostic": "Read-only SQL prepared, live case not mutated. Audited same-country POL correction implemented and verified on PostgreSQL; incompatible consolidation or country requires review.",
     "hubDraftValidation": "New standard hub plans must match the exact country sequence and transport modes; historical itineraries are not rewritten.",
-    "previousCandidateCi": "Prior Operations hub association candidate 2/2 green; latest commits require CI.",
+    "previousCandidateCi": "Operations final CI 2/2 green; 488 unit and 172 integration tests passed.",
     "productionAuthorizationReceived": true,
-    "promotionGate": "Incomplete scope; staging and CI on final candidate required before promotion.",
+    "promotionGate": "Complete CI, staging, historical data verification and migration isolation before master.",
     "hubAssociations": "New explicit per-leg consolidation schedule FK, persisted reference snapshot, optimistic versions, audit and itinerary.changed event. Origin case association unchanged by linking a leg.",
-    "legAssociationIntegration": "Red reproduced the ignored leg ID; green verified FK, saved snapshot and unchanged Origin JSON in PostgreSQL HTTP integration suite; earlier Operations CI fully passed."
+    "legAssociationIntegration": "Red reproduced the ignored leg ID; green verified FK, saved snapshot and unchanged Origin JSON in PostgreSQL HTTP integration suite; earlier Operations CI fully passed.",
+    "hubHandoffs": "Verified regional LCL and LTL transfers change owner on actual arrival only; preserve case and previous legs. Integration suite passed."
   }
 }

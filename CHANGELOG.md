@@ -1,6 +1,6 @@
-## [7.28.0] - 2026-12-22 (borrador, no integrar)
+## [7.28.0] - 2026-12-22 (candidato)
 
-- Candidato de trabajo incompleto para Tránsito y Hubs; no integrar ni desplegar hasta completar implementación, CI y staging. No promover migración anterior a producción.
+- Candidato Tránsito y Hubs con rectificación auditada de POL, generación de tramos y transferencias regionales Panamá–CRC–destino. Operations CI verde (488 unitarias, 172 integración); Web CI final y staging pendientes. No alterar datos históricos sin diagnóstico. No promover migración anterior a producción.
 - Coordina la relación de consolidados por tramo y la visualización del MBL FCL regional. Nueva migración aditiva aislada en candidato; requiere verificar que no arrastre la migración relacional anterior. Autorización de producción recibida, condicionada a release completo y staging.
 
 ## [7.27.5] - 2026-12-22 (candidato)
