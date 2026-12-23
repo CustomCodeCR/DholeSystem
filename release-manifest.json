@@ -95,7 +95,7 @@
       "versionVerified": false,
       "candidateBranch": "feat/operations-itinerary-transport-7290",
       "developCandidateBranch": "feat/operations-itinerary-transport-7290",
-      "candidateSha": "b8e89cf9c710198c09fa28bd5c429fccb2725f43",
+      "candidateSha": "124cf5378524370a1e2e2ba16a8428f2c8e4b6db",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -108,7 +108,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1910,
-      "developCandidateSha": "b8e89cf9c710198c09fa28bd5c429fccb2725f43"
+      "developCandidateSha": "124cf5378524370a1e2e2ba16a8428f2c8e4b6db"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -407,7 +407,7 @@
       "versionVerified": false,
       "candidateBranch": "feat/operations-itinerary-transport-7290",
       "developCandidateBranch": "feat/operations-itinerary-transport-7290",
-      "candidateSha": "b753d8748ab0af409166680e53576dc12622b6b5",
+      "candidateSha": "88a44c41e26e9b042d823c48fdebf3c76238a5e3",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -420,7 +420,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 414,
-      "developCandidateSha": "b753d8748ab0af409166680e53576dc12622b6b5"
+      "developCandidateSha": "88a44c41e26e9b042d823c48fdebf3c76238a5e3"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,13 +523,13 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Incomplete IDTRA/HUB synchronization, equipment assignment commands, Booking Listo, checklist, frontend form and end-to-end validation",
-    "Current-head CI and staging",
+    "Unverified end-to-end synchronization, multiple equipment allocations, HUB isolation, booking/checklist compatibility and frontend regression; Pricing calendar edits and concurrent unlink cases require validation",
+    "Current candidate heads have no completed CI evidence; PR mergeability and staging pending",
     "Production authorization not granted"
   ],
   "validationEvidence": {
-    "operations": "Unit and PostgreSQL regression added; CI pending final head",
-    "web": "Typed transport API only; CI pending",
+    "operations": "Transport projection, atomic manual schedule commands, allocation, audit/outbox and Booking Listo reuse implemented; PostgreSQL regression added; final-head CI pending",
+    "web": "DH transport editor, assignment drawer and inherited case references implemented; final-head CI pending",
     "staging": "not deployed"
   },
   "releaseComponents": [
@@ -540,7 +540,7 @@
   "changes": [
     "Operations-owned transport revision separate from authoritative Pricing calendar",
     "Typed transport persistence, allocation constraints, API and Web client",
-    "Draft; synchronization, UI and validation incomplete"
+    "Draft; synchronization, UI and assignment commands implemented but not validated end to end"
   ],
   "stagingValidation": {
     "status": "pending",
@@ -69769,8 +69769,8 @@
     "productionAuthorized": false,
     "previousRelease": "7.28.3",
     "candidateCommits": {
-      "DholeOperationsService": "b753d8748ab0af409166680e53576dc12622b6b5",
-      "DholeWeb": "b8e89cf9c710198c09fa28bd5c429fccb2725f43"
+      "DholeOperationsService": "88a44c41e26e9b042d823c48fdebf3c76238a5e3",
+      "DholeWeb": "124cf5378524370a1e2e2ba16a8428f2c8e4b6db"
     },
     "pullRequests": {
       "DholeOperationsService": 414,
