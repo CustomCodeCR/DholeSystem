@@ -1,3 +1,7 @@
+## [7.29.3] - 2026-12-23 (PATCH P0)
+
+- Aviso de arribo opcional y no bloqueante; revisión de Origen y checklist comparten confirmación persistida. Pruebas de transferencia sin aviso y diagnóstico de solo lectura en staging. La versión 7.29.2 está reservada por un hotfix independiente Air-LCL. Producción pendiente de autorización.
+
 ## [7.29.1] - 2026-12-23 (candidato a validación CI/staging)
 
 - Coordina Operations y Web para seguimiento manual, responsabilidad de ejecución por Destino/HUB y transferencia sin dependencia circular. Incluye prueba PostgreSQL de revisión de Origen, aviso de arribo, entrega local y reintento idempotente. CI completo y salud/versiones de staging requeridos; prueba autenticada diferida por autorización del usuario. Producción no autorizada; excluye Dynamics, F10 y piloto relacional.
