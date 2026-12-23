@@ -18,7 +18,7 @@
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
       "version": "7.29.0",
-      "previousVersion": "7.28.3",
+      "previousVersion": "7.28.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feat/operations-itinerary-transport-7290",
@@ -28,14 +28,14 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "draft-not-for-integration",
-      "observedDevelopVersion": "7.28.3",
+      "observedDevelopVersion": "7.28.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.28.2",
+      "observedMasterVersion": "7.28.3",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1676,
       "developCandidateSha": null
     },
     {
@@ -65,17 +65,17 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.59.2",
+      "version": "3.59.3",
       "previousVersion": "3.59.2",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
+      "mergeState": "intermediate-only",
+      "versionVerified": false,
+      "candidateBranch": "fix/operations-shared-hub-planning-7284",
+      "developCandidateBranch": "fix/operations-shared-hub-planning-7284",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "candidate-ci-pending",
       "observedDevelopVersion": "3.59.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -90,25 +90,25 @@
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
       "version": "7.29.0",
-      "previousVersion": "7.28.3",
+      "previousVersion": "7.28.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feat/operations-itinerary-transport-7290",
       "developCandidateBranch": "feat/operations-itinerary-transport-7290",
-      "candidateSha": "f4c61a23df7b06584febc6cc26e4f1503dbc5068",
+      "candidateSha": "bca453713ae3dd9c262a41a0a7f94bc8bbea8681",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "draft-not-for-integration",
-      "observedDevelopVersion": "7.28.3",
+      "observedDevelopVersion": "7.28.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.28.2",
+      "observedMasterVersion": "7.28.3",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1910,
-      "developCandidateSha": "f4c61a23df7b06584febc6cc26e4f1503dbc5068"
+      "developCandidateSha": "bca453713ae3dd9c262a41a0a7f94bc8bbea8681"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -402,25 +402,25 @@
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
       "version": "1.28.0",
-      "previousVersion": "1.27.3",
+      "previousVersion": "1.27.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
       "candidateBranch": "feat/operations-itinerary-transport-7290",
       "developCandidateBranch": "feat/operations-itinerary-transport-7290",
-      "candidateSha": "ceee9d07e7e4e0a20b63a158cdbd54c86055bb6d",
+      "candidateSha": "788d4217daabc6678de20670bcf4d6ea8343e7d9",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "draft-not-for-integration",
-      "observedDevelopVersion": "1.27.3",
+      "observedDevelopVersion": "1.27.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.27.2",
+      "observedMasterVersion": "1.27.3",
       "observedVersion": "1.27.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 414,
-      "developCandidateSha": "ceee9d07e7e4e0a20b63a158cdbd54c86055bb6d"
+      "developCandidateSha": "788d4217daabc6678de20670bcf4d6ea8343e7d9"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,21 +523,24 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Unverified end-to-end synchronization, multiple equipment allocations, HUB isolation, booking/checklist compatibility and frontend regression; Pricing calendar edits and concurrent unlink cases require validation",
-    "Current candidate heads have no completed CI evidence; PR mergeability and staging pending",
-    "Production authorization not granted"
+    "Exact 25 acceptance criteria not recovered; end-to-end tests and authenticated staging evidence pending",
+    "Current-head CI and release gate required",
+    "Production authorization conditional on successful validation"
   ],
   "validationEvidence": {
-    "operations": "Transport projection, atomic manual schedule commands, allocation, audit/outbox and Booking Listo reuse implemented; PostgreSQL regression added; final-head CI pending",
-    "web": "DH transport editor, assignment drawer and inherited case references implemented; final-head CI pending",
+    "operations": "Merged develop 7.28.4 with transport candidate; CI pending",
+    "web": "Merged develop 7.28.4 with DH transport candidate; CI pending",
     "staging": "not deployed"
   },
   "releaseComponents": [
-    "DholeSystem",
+    "DholeOperationsService",
     "DholeWeb",
-    "DholeOperationsService"
+    "DholeSystem"
   ],
   "changes": [
+    "Operational team scoped planning action grants; no administration or global calendar edit",
+    "Case-specific shared plan projection, stage preparation, consolidation selection/link and commercial-service labels",
+    "Responsive cargo table with non-sticky action option",
     "Operations-owned transport revision separate from authoritative Pricing calendar",
     "Typed transport persistence, allocation constraints, API and Web client",
     "Draft; synchronization, UI and assignment commands implemented but not validated end to end"
@@ -545,7 +548,7 @@
   "stagingValidation": {
     "status": "pending",
     "runId": null,
-    "reason": "Draft incomplete; do not deploy"
+    "reason": "CI and acceptance validation required"
   },
   "f6F7F8": {
     "status": "partial"
@@ -1374,7 +1377,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "None for 7.29.0",
+  "productionAuthorizationScope": "conditional-on-ci-staging-and-acceptance",
   "releaseMasterIntegrationRequested": false,
   "releaseProductionDeploymentPolicy": "Promote only after CI and authenticated staging validation.",
   "inlandStep67Release": {
@@ -1413,15 +1416,15 @@
   },
   "versionChanges": {
     "DholeSystem": {
-      "from": "7.28.3",
+      "from": "7.28.4",
       "to": "7.29.0"
     },
     "DholeWeb": {
-      "from": "7.28.3",
+      "from": "7.28.4",
       "to": "7.29.0"
     },
     "DholeOperationsService": {
-      "from": "1.27.3",
+      "from": "1.27.4",
       "to": "1.28.0"
     }
   },
@@ -69767,10 +69770,10 @@
   "operationsConsolidationTransport7290": {
     "status": "draft-not-for-integration",
     "productionAuthorized": false,
-    "previousRelease": "7.28.3",
+    "previousRelease": "7.28.4",
     "candidateCommits": {
-      "DholeOperationsService": "ceee9d07e7e4e0a20b63a158cdbd54c86055bb6d",
-      "DholeWeb": "f4c61a23df7b06584febc6cc26e4f1503dbc5068"
+      "DholeOperationsService": "788d4217daabc6678de20670bcf4d6ea8343e7d9",
+      "DholeWeb": "bca453713ae3dd9c262a41a0a7f94bc8bbea8681"
     },
     "pullRequests": {
       "DholeOperationsService": 414,
@@ -69782,9 +69785,10 @@
       "F10"
     ],
     "remaining": [
-      "Incomplete IDTRA/HUB synchronization, equipment assignment commands, Booking Listo, checklist, frontend form and end-to-end validation",
-      "Current-head CI and staging",
-      "Production authorization not granted"
-    ]
+      "Exact 25 acceptance criteria not recovered; end-to-end tests and authenticated staging evidence pending",
+      "Current-head CI and release gate required",
+      "Production authorization conditional on successful validation"
+    ],
+    "conditionalAuthorizationReceived": true
   }
 }
