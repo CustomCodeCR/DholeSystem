@@ -1,3 +1,7 @@
+## [7.29.5] - 2026-12-23 (PATCH P0; candidato)
+
+- Coordina hotfix aislado de edición AIR/AirConsol en Web, restaurando revisión P6→P7 sin relajar guardado; establece autorización explícita para cualquier impacto en Pricing desde otros módulos. PricingService, Operations, Dynamics, F10 y migraciones no se modifican. CI, staging y autorización de producción pendientes.
+
 ## [7.29.4] - 2026-12-23 (candidato P0)
 
 - Recuperación individual de Air-LCL automático, persistencia AIR, metadatos de ruta y reconciliación del checklist. Requiere CI, staging y verificación individual de IDTRA999.13066; excluye Dynamics, F10 y migración relacional.
