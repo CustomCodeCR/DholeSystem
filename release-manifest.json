@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261222-OPERATIONS-CASE-FILTERS-7274",
+  "releaseId": "DH-20261222-OPERATIONS-CURRENT-QUOTES-7275",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.27.4",
+  "ecosystemVersion": "7.27.5",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-case-filters-7274",
-    "webCandidate": "fix/operations-case-filters-7274"
+    "candidate": "fix/operations-current-quotes-7275",
+    "webCandidate": "fix/operations-current-quotes-7275"
   },
-  "candidateBranch": "fix/operations-case-filters-7274",
+  "candidateBranch": "fix/operations-current-quotes-7275",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.27.4",
-      "previousVersion": "7.26.2",
+      "version": "7.27.5",
+      "previousVersion": "7.27.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-case-filters-7274",
-      "developCandidateBranch": "fix/operations-case-filters-7274",
+      "candidateBranch": "fix/operations-current-quotes-7275",
+      "developCandidateBranch": "fix/operations-current-quotes-7275",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.26.2",
+      "observedDevelopVersion": "7.27.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.26.0",
+      "observedMasterVersion": "7.27.4",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -89,26 +89,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.27.4",
-      "previousVersion": "7.26.2",
+      "version": "7.27.5",
+      "previousVersion": "7.27.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-case-filters-7274",
-      "developCandidateBranch": "fix/operations-case-filters-7274",
-      "candidateSha": "55de71da002f805a4d70980b22bddbb80911f000",
+      "candidateBranch": "fix/operations-current-quotes-7275",
+      "developCandidateBranch": "fix/operations-current-quotes-7275",
+      "candidateSha": "7866b16d15ef02cb160c34fe521fc55e0ba64f01",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.26.2",
+      "observedDevelopVersion": "7.27.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.26.0",
+      "observedMasterVersion": "7.27.4",
       "observedVersion": "7.22.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1899,
-      "developCandidateSha": "55de71da002f805a4d70980b22bddbb80911f000"
+      "developPullRequest": 1901,
+      "developCandidateSha": "7866b16d15ef02cb160c34fe521fc55e0ba64f01"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -401,26 +401,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.26.4",
-      "previousVersion": "1.25.0",
+      "version": "1.26.5",
+      "previousVersion": "1.26.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-case-filters-7274",
-      "developCandidateBranch": "fix/operations-case-filters-7274",
-      "candidateSha": "74cc0d10c884c71b5bc76455940dfe0a7a6a4999",
+      "candidateBranch": "fix/operations-current-quotes-7275",
+      "developCandidateBranch": "fix/operations-current-quotes-7275",
+      "candidateSha": "78221f0bddf8d0e66ac65d48276ac052200e6d86",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "1.26.3",
+      "observedDevelopVersion": "1.26.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.24.5",
+      "observedMasterVersion": "1.26.4",
       "observedVersion": "1.22.1",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 402,
-      "developCandidateSha": "74cc0d10c884c71b5bc76455940dfe0a7a6a4999"
+      "developPullRequest": 404,
+      "developCandidateSha": "78221f0bddf8d0e66ac65d48276ac052200e6d86"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,14 +523,13 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI and staging pending; authenticated reproduction and user confirmation needed before production."
+    "Complete CI, branch controls, staging and read-only SQL reconciliation; master/production not authorized"
   ],
   "validationEvidence": {
     "status": "candidate",
-    "webLocal": "3/3 targeted operations tests passed; two failures reproduced on 7.26.1",
-    "previousStaging": "7.26.1 deployed; user reports persistent background flicker on both environments",
+    "webLocal": "5/5",
     "production": "not authorized",
-    "browser": "authenticated visual confirmation pending"
+    "browser": "authenticated verification pending"
   },
   "releaseComponents": [
     "DholeSystem",
@@ -538,9 +537,9 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Keep populated Operations cases rows mounted during case and dashboard realtime invalidations",
-    "Retain last authorized rows on temporary background failures, clear on access denial",
-    "Preserve manual loading, sorting, filtering, permissions and Glass"
+    "Use confirmed ACCEPTED/LINKED relations for quote filtering, display, search and related cases",
+    "Return multiple current quote associations; preserve legacy REST scalars",
+    "Reuse existing realtime invalidations; no schema or business-data changes"
   ],
   "stagingValidation": {
     "status": "not-run"
@@ -589,7 +588,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261222-OPERATIONS-CASE-FILTERS-7274",
+  "businessReleaseId": "DH-20261222-OPERATIONS-CURRENT-QUOTES-7275",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -69638,5 +69637,33 @@
       "DholeSystem": 1663
     },
     "manualBranchProtectionVerificationAuthorized": true
+  },
+  "operationsCurrentQuotes7275": {
+    "status": "candidate-ci-staging-pending",
+    "cause": "7.27.4 used only LINKED, whereas automatic/manual confirmed links persist as ACCEPTED",
+    "productionAuthorized": false,
+    "excluded": [
+      "relational architecture migration",
+      "Dynamics",
+      "F10",
+      "historical data writes",
+      "authorization changes"
+    ],
+    "localWebRegressions": "5/5",
+    "reconciliation": "read-only SQL prepared; live execution pending",
+    "pending": [
+      "CI",
+      "staging",
+      "authenticated UI",
+      "read-only SQL"
+    ],
+    "candidateCommits": {
+      "DholeWeb": "7866b16d15ef02cb160c34fe521fc55e0ba64f01",
+      "DholeOperationsService": "78221f0bddf8d0e66ac65d48276ac052200e6d86"
+    },
+    "pullRequests": {
+      "DholeWeb": 1901,
+      "DholeOperationsService": 404
+    }
   }
 }
