@@ -1,35 +1,36 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261223-OPERATIONS-OPTIONAL-DIMENSIONS-7298",
+  "releaseId": "DH-20261223-QUO-IDTRA-CONFLICT-7299",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.29.8",
+  "ecosystemVersion": "7.29.9",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-optional-dimensions-7298",
-    "webCandidate": "fix/operations-optional-dimensions-7298",
-    "operationsCandidate": "fix/operations-optional-dimensions-7298"
+    "candidate": "fix/quo-idtra-conflict-7299",
+    "webCandidate": "fix/quo-idtra-conflict-7299",
+    "pricingCandidate": "fix/quo-idtra-conflict-7299",
+    "operationsCandidate": "fix/quo-idtra-conflict-7299"
   },
-  "candidateBranch": "fix/operations-optional-dimensions-7298",
+  "candidateBranch": "fix/quo-idtra-conflict-7299",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.29.8",
-      "previousVersion": "7.29.7",
-      "mergeState": "intermediate-only",
-      "versionVerified": true,
-      "candidateBranch": "fix/operations-optional-dimensions-7298",
-      "developCandidateBranch": "fix/operations-optional-dimensions-7298",
+      "version": "7.29.9",
+      "previousVersion": "7.29.8",
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "fix/quo-idtra-conflict-7299",
+      "developCandidateBranch": "fix/quo-idtra-conflict-7299",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.29.7",
+      "validationStatus": "ci-pending",
+      "observedDevelopVersion": "7.29.8",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.29.5",
@@ -90,18 +91,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.29.8",
-      "previousVersion": "7.29.7",
-      "mergeState": "intermediate-only",
-      "versionVerified": true,
-      "candidateBranch": "fix/operations-optional-dimensions-7298",
-      "developCandidateBranch": "fix/operations-optional-dimensions-7298",
+      "version": "7.29.9",
+      "previousVersion": "7.29.8",
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "fix/quo-idtra-conflict-7299",
+      "developCandidateBranch": "fix/quo-idtra-conflict-7299",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.29.7",
+      "validationStatus": "ci-pending",
+      "observedDevelopVersion": "7.29.8",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.29.5",
@@ -186,17 +187,17 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "4.4.12",
+      "version": "4.4.13",
       "previousVersion": "4.4.12",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "fix/quo-idtra-conflict-7299",
+      "developCandidateBranch": "fix/quo-idtra-conflict-7299",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "ci-pending",
       "observedDevelopVersion": "4.4.12",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -402,18 +403,18 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.28.6",
-      "previousVersion": "1.28.5",
-      "mergeState": "intermediate-only",
-      "versionVerified": true,
-      "candidateBranch": "fix/operations-optional-dimensions-7298",
-      "developCandidateBranch": "fix/operations-optional-dimensions-7298",
+      "version": "1.28.7",
+      "previousVersion": "1.28.6",
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "fix/quo-idtra-conflict-7299",
+      "developCandidateBranch": "fix/quo-idtra-conflict-7299",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "1.28.5",
+      "validationStatus": "ci-pending",
+      "observedDevelopVersion": "1.28.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.27.5",
@@ -530,22 +531,26 @@
   ],
   "validationEvidence": {
     "web": {
-      "status": "pending"
+      "status": "10 focused tests passed"
     },
     "operations": {
-      "status": "pending"
+      "status": "PostgreSQL regression pending CI"
+    },
+    "pricing": {
+      "status": "CI pending"
     },
     "system": {
-      "status": "pending"
+      "status": "CI pending"
     },
     "staging": {
-      "status": "pending"
+      "status": "not-deployed"
     }
   },
   "releaseComponents": [
     "DholeWeb",
-    "DholeOperationsService",
-    "DholeSystem"
+    "DholeSystem",
+    "DholePricingService",
+    "DholeOperationsService"
   ],
   "changes": [
     "Optional cargo dimension fields and manual volume fallback",
@@ -1421,21 +1426,21 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
-    "DholeSystem": {
-      "from": "7.29.6",
-      "to": "7.29.7"
-    },
     "DholeWeb": {
-      "from": "7.29.6",
-      "to": "7.29.7"
+      "from": "7.29.8",
+      "to": "7.29.9"
+    },
+    "DholeSystem": {
+      "from": "7.29.8",
+      "to": "7.29.9"
     },
     "DholePricingService": {
-      "from": "4.4.11",
-      "to": "4.4.12"
+      "from": "4.4.12",
+      "to": "4.4.13"
     },
     "DholeOperationsService": {
-      "from": "1.28.4",
-      "to": "1.28.5"
+      "from": "1.28.6",
+      "to": "1.28.7"
     }
   },
   "pricingP7EditRelease": {
@@ -69814,9 +69819,9 @@
     "conditionalAuthorizationReceived": true
   },
   "integrationBlockers": [
-    "Full CI and PostgreSQL integration pending",
-    "Staging verification pending",
-    "Production authorization required"
+    "CI and PostgreSQL fixture pending",
+    "Real QUO/IDTRA authenticated reproduction blocked: login declined",
+    "Master and production require explicit authorization"
   ],
   "acceptance7290": {
     "source": "25-point matrix reconstructed from the requirements visible in the conversation, explicitly authorized by the user on 2026-12-23; not a recovered verbatim earlier list",
@@ -70000,7 +70005,7 @@
     "status": "candidate-ready-for-ci-and-staging-validation"
   },
   "productionPromotion": {
-    "strategy": "selective backport after CI, staging and authorization",
+    "strategy": "selective backport; requires authorization after full authenticated verification",
     "status": "not-authorized",
     "branches": {},
     "excluded": [
@@ -72423,5 +72428,19 @@
     "productionAuthorized": false,
     "realtimeContractChanged": false,
     "realPostgresVerified": false
+  },
+  "quoIdtraConflict7299": {
+    "releaseId": "DH-20261223-QUO-IDTRA-CONFLICT-7299",
+    "incident": {
+      "quote": "QUO-00000-001025",
+      "idtra": "13107",
+      "mode": "AIR"
+    },
+    "rootCauseConfirmedInSource": "Operations duplicate ACCEPTED short circuit can skip Pricing operational override for legacy PENDING_LINK; client trusted response alone",
+    "realRootCauseVerified": false,
+    "authenticatedStaging": false,
+    "databaseMigration": false,
+    "productionAuthorized": false,
+    "rollback": "Selective forward PATCH reverting code changes only; preserve existing quote and case associations. 7.29.8 dimensions incorporated in develop baseline only."
   }
 }
