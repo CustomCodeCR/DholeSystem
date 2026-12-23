@@ -521,8 +521,8 @@
     }
   ],
   "policyCheck": "candidate-ci-passed-master-ci-pending",
-  "mergeState": "develop-integrated-master-candidate",
-  "productionDeploymentAuthorized": true,
+  "mergeState": "intermediate-master-backport",
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Master candidate CI and production deployment verification pending",
     "Authenticated production screen verification deferred by user"
@@ -1105,7 +1105,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "User expressly authorized promotion after complete CI, schema and staging health, explicitly deferring authenticated screen validation on 2026-12-23.",
+  "productionAuthorizationNote": "Business hotfix 7.29.3 expressly authorized; independent realtime rollout remains disabled.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -71365,5 +71365,8 @@
         "authenticatedScreen": "pending"
       }
     }
-  }
+  },
+  "integrationBlockers": [
+    "Master CI and production verification pending; authenticated screen deferred"
+  ]
 }
