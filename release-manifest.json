@@ -24,12 +24,12 @@
       "candidateBranch": "release/operations-transit-hubs-7280-production",
       "developCandidateBranch": "fix/operations-hub-migration-gate-7281",
       "candidateSha": null,
-      "developMergeSha": null,
+      "developMergeSha": "da25ede9fb4c4acd478e1dbc59877be5d3330bb4",
       "masterCandidateBranch": "release/operations-transit-hubs-7280-production",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
+      "validationStatus": "staging-passed",
       "observedDevelopVersion": "7.28.0",
-      "stagingRunId": null,
+      "stagingRunId": 51245462234,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.27.5",
       "observedVersion": "7.22.3",
@@ -96,12 +96,12 @@
       "candidateBranch": "release/operations-transit-hubs-7280-production",
       "developCandidateBranch": "fix/operations-hub-migration-gate-7281",
       "candidateSha": "dc36aeb92c23a61489c007c046b149737f49bc92",
-      "developMergeSha": null,
+      "developMergeSha": "7211c4577a3928fbf9f3cfa29273d0f6ff896192",
       "masterCandidateBranch": "release/operations-transit-hubs-7280-production",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
+      "validationStatus": "staging-passed",
       "observedDevelopVersion": "7.28.0",
-      "stagingRunId": null,
+      "stagingRunId": 51245471132,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.27.5",
       "observedVersion": "7.22.3",
@@ -407,17 +407,17 @@
       "versionVerified": false,
       "candidateBranch": "release/operations-transit-hubs-7280-production",
       "developCandidateBranch": "fix/operations-hub-migration-gate-7281",
-      "candidateSha": "0b848c0848c47d7b738ab102cd18d4852050e8d3",
-      "developMergeSha": null,
+      "candidateSha": "93a11aa86f0dd76ef8895fae4c5735ead6a28c06",
+      "developMergeSha": "c3f8bcf4a92870708c079fa0fa5cc71b91380add",
       "masterCandidateBranch": "release/operations-transit-hubs-7280-production",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
+      "validationStatus": "staging-passed",
       "observedDevelopVersion": "1.27.0",
-      "stagingRunId": null,
+      "stagingRunId": 51245454925,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.26.5",
       "observedVersion": "1.22.1",
-      "masterCandidateSha": "0b848c0848c47d7b738ab102cd18d4852050e8d3",
+      "masterCandidateSha": "93a11aa86f0dd76ef8895fae4c5735ead6a28c06",
       "masterPullRequest": 407,
       "developPullRequest": 408,
       "developCandidateSha": "45a0980c0a06549af571be24c7f7871912f0dce8"
@@ -523,15 +523,15 @@
   "mergeState": "intermediate-master-backport",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "7.28.0 Operations staging deployment rejected additive migration; 7.28.1 allows only that migration",
-    "Final CI, staging schema evidence and read-only IDTRA13110 diagnosis pending"
+    "Production read-only IDTRA13110 verification; no historical mutation automatically",
+    "Master CI and coordinated production deployment pending"
   ],
   "validationEvidence": {
-    "status": "candidate-validation-pending",
-    "operations": "7.28.0 488 unit + 172 integration passed; isolated master CI green",
-    "web": "7.28.0 5 workflows passed",
-    "production": "Authorized but pending staging",
-    "staging": "7.28.0 Web and System deploy green; Operations preflight refused pending migration."
+    "status": "staging-passed",
+    "operations": "488 unit and 172 integration tests passed; final staging SQL verification passed",
+    "web": "all 5 develop PR checks passed; exact staging deployment success",
+    "production": "Explicit authorization received; CI and sequential promotion pending",
+    "authenticatedUi": "not tested"
   },
   "releaseComponents": [
     "DholeSystem",
@@ -543,9 +543,16 @@
     "Post-deploy FK, columns, migration history and read-only IDTRA13110 diagnosis"
   ],
   "stagingValidation": {
-    "status": "pending",
-    "runId": 51244410660,
-    "reason": "7.28.0 Operations migration preflight refused; 7.28.1 targeted correction pending"
+    "status": "passed",
+    "runs": {
+      "DholeOperationsService": 51245454925,
+      "DholeWeb": 51245471132,
+      "DholeSystem": 51245462234
+    },
+    "schema": "Migration 202612220020_OperationsItineraryHubConsolidation, columns and constraints verified; API readiness and worker checks passed",
+    "idtra13110": "Target case absent in staging (0 rows); read-only diagnostic completed; production case verification remains required.",
+    "historicalCoverage": "108 active cases without active legs in staging; not proof of invalid itinerary; no synthetic backfill.",
+    "authenticatedUi": "not verified"
   },
   "f6F7F8": {
     "status": "partial"
@@ -1029,7 +1036,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "Explicit authorization received; promotion conditional on successful CI and staging evidence.",
+  "productionDeploymentAuthorization": "Explicit user authorization received; CI and staging passed, master candidate checks required.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -69716,7 +69723,7 @@
   },
   "operationsHubMigrationGate7281": {
     "previousRelease": "7.28.0",
-    "status": "candidate-ci-staging-pending",
+    "status": "staging-passed",
     "migration": "202612220020_OperationsItineraryHubConsolidation",
     "excluded": [
       "Dynamics",
@@ -69725,10 +69732,23 @@
       "historical writes"
     ],
     "candidateCommits": {
-      "DholeOperationsService": "0b848c0848c47d7b738ab102cd18d4852050e8d3",
+      "DholeOperationsService": "93a11aa86f0dd76ef8895fae4c5735ead6a28c06",
       "DholeWeb": "dc36aeb92c23a61489c007c046b149737f49bc92"
     },
     "productionAuthorizationReceived": true,
-    "stagingFailure": "51244410660"
+    "stagingFailure": "51244410660",
+    "stagingValidation": {
+      "status": "passed",
+      "runs": {
+        "DholeOperationsService": 51245454925,
+        "DholeWeb": 51245471132,
+        "DholeSystem": 51245462234
+      },
+      "schema": "Migration 202612220020_OperationsItineraryHubConsolidation, columns and constraints verified; API readiness and worker checks passed",
+      "idtra13110": "Target case absent in staging (0 rows); read-only diagnostic completed; production case verification remains required.",
+      "historicalCoverage": "108 active cases without active legs in staging; not proof of invalid itinerary; no synthetic backfill.",
+      "authenticatedUi": "not verified"
+    },
+    "productionReadOnlyDiagnostic": true
   }
 }
