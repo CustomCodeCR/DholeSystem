@@ -27,14 +27,14 @@
       "developMergeSha": "c64b1b54deacecc7ed7b56528c1ad57fb9f62aec",
       "masterCandidateBranch": "release/7.29.8-optional-dimensions-master",
       "masterMergeSha": null,
-      "validationStatus": "master-ci-pending",
+      "validationStatus": "master-ci-pending-evidence-update",
       "observedDevelopVersion": "7.29.8",
       "stagingRunId": 51451440217,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.29.7",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "masterPullRequest": 1697,
       "developPullRequest": 1694,
       "developCandidateSha": "0fe94f086d84c86521ff193a143ae3bbee4ba752"
     },
@@ -99,14 +99,14 @@
       "developMergeSha": "da82cc0f05b01662ae35941d18ae6c5f9cdb3082",
       "masterCandidateBranch": "release/7.29.8-optional-dimensions-master",
       "masterMergeSha": null,
-      "validationStatus": "master-ci-pending",
+      "validationStatus": "master-ci-passed-except-system-version-gate",
       "observedDevelopVersion": "7.29.8",
       "stagingRunId": 51451424590,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.29.7",
       "observedVersion": "7.28.2",
-      "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "masterCandidateSha": "1bc2137405fe6dfe68f9508b20d1877192888621",
+      "masterPullRequest": 1933,
       "developPullRequest": 1930,
       "developCandidateSha": "9d551a1121d0d11071ef34adaa0e6b80045692d1"
     },
@@ -411,14 +411,14 @@
       "developMergeSha": "4d3301a52c35dcc5dae1eef43f77a5184c98dfda",
       "masterCandidateBranch": "release/7.29.8-optional-dimensions-master",
       "masterMergeSha": null,
-      "validationStatus": "master-ci-pending",
+      "validationStatus": "master-ci-passed",
       "observedDevelopVersion": "1.28.6",
       "stagingRunId": 51451432740,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.28.5",
       "observedVersion": "1.27.2",
-      "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "masterCandidateSha": "21e32a36729740f1f1dfc4e381a7e877584c31e1",
+      "masterPullRequest": 433,
       "developPullRequest": 430,
       "developCandidateSha": "7f5943e40bbba9168f1e783fab1298b8d8486082"
     },
@@ -523,14 +523,17 @@
   "mergeState": "intermediate-master-backport",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Coordinated authenticated staging gate running",
-    "Master CI and production verification pending"
+    "External authenticated staging gate failed before authentication: HTTP 403 on public Web version endpoint from GitHub hosted runner",
+    "Web/master exact version gate awaits DholeSystem/master",
+    "Production deployment pending"
   ],
   "validationEvidence": {
     "web": {
       "status": "develop-ci-and-staging-passed",
       "localTests": 25,
-      "stagingRunId": 51451424590
+      "stagingRunId": 51451424590,
+      "masterCiRunId": 51453485848,
+      "masterExactVersionGate": "awaits-system-master"
     },
     "operations": {
       "status": "develop-ci-and-staging-passed",
@@ -538,17 +541,22 @@
       "unitTests": 516,
       "integrationTests": 190,
       "postgresFixture": "passed",
-      "stagingRunId": 51451432740
+      "stagingRunId": 51451432740,
+      "masterCiRunId": 51453493589,
+      "masterUnitTests": 516,
+      "masterIntegrationTests": 186,
+      "masterPostgresFixture": "passed"
     },
     "system": {
       "status": "develop-ci-passed",
       "stagingRunId": 51451440217
     },
     "staging": {
-      "status": "public-health-passed-authenticated-gate-pending",
+      "status": "public-health-passed-external-gate-failed",
       "webVersion": "7.29.8",
       "operationsVersion": "1.28.6",
-      "authenticatedOriginalCaseVerified": false
+      "authenticatedOriginalCaseVerified": false,
+      "gateFailure": "HTTP 403 before authentication"
     }
   },
   "releaseComponents": [
@@ -562,13 +570,15 @@
     "ENTREPISO 2 packages / 2368 kg / 10.35 CBM in PostgreSQL fixture"
   ],
   "stagingValidation": {
-    "status": "public-health-passed-authenticated-gate-pending",
+    "status": "public-health-passed-external-gate-failed",
     "runs": {
       "DholeWeb": 51451424590,
       "DholeOperationsService": 51451432740,
       "DholeSystem": 51451440217
     },
-    "runId": 51451440217
+    "runId": 51451440217,
+    "gateFailure": "HTTP 403 Web version endpoint from hosted runner; authentication not reached",
+    "authenticatedCaseVerified": false
   },
   "f6F7F8": {
     "status": "partial"
@@ -70183,7 +70193,7 @@
   },
   "productionPromotion": {
     "strategy": "selective backport; merge only after CI and staging gate or explicit authorization to defer authenticated verification",
-    "status": "authorized-master-ci-pending-staging-gate",
+    "status": "awaiting-explicit-authorization-to-defer-external-gate",
     "branches": {
       "DholeWeb": "release/7.29.8-optional-dimensions-master",
       "DholeSystem": "release/7.29.8-optional-dimensions-master",
@@ -71378,8 +71388,9 @@
     }
   },
   "integrationBlockers": [
-    "Coordinated authenticated staging gate running",
-    "Master CI and production verification pending"
+    "External authenticated staging gate failed before authentication: HTTP 403 on public Web version endpoint from GitHub hosted runner",
+    "Web/master exact version gate awaits DholeSystem/master",
+    "Production deployment pending"
   ],
   "acceptedAirRecovery7294": {
     "status": "ci-staging-validated-master-ci-pending",
