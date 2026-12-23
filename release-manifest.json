@@ -1,34 +1,34 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261223-OPERATIONS-SHARED-HUB-PLANNING-7284",
+  "releaseId": "DH-20261223-OPERATIONS-ITINERARY-CALENDAR-DATES-7285",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.28.4",
+  "ecosystemVersion": "7.28.5",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-shared-hub-planning-7284",
-    "webCandidate": "fix/operations-shared-hub-planning-7284"
+    "candidate": "fix/operations-itinerary-calendar-dates-7285",
+    "webCandidate": "fix/operations-itinerary-calendar-dates-7285"
   },
-  "candidateBranch": "fix/operations-shared-hub-planning-7284",
+  "candidateBranch": "fix/operations-itinerary-calendar-dates-7285",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.28.4",
-      "previousVersion": "7.28.3",
+      "version": "7.28.5",
+      "previousVersion": "7.28.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-shared-hub-planning-7284",
-      "developCandidateBranch": "fix/operations-shared-hub-planning-7284",
+      "candidateBranch": "fix/operations-itinerary-calendar-dates-7285",
+      "developCandidateBranch": "fix/operations-itinerary-calendar-dates-7285",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.28.3",
+      "observedDevelopVersion": "7.28.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.28.3",
@@ -66,17 +66,17 @@
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
       "version": "3.59.3",
-      "previousVersion": "3.59.2",
-      "mergeState": "intermediate-only",
-      "versionVerified": false,
-      "candidateBranch": "fix/operations-shared-hub-planning-7284",
-      "developCandidateBranch": "fix/operations-shared-hub-planning-7284",
+      "previousVersion": "3.59.3",
+      "mergeState": "unchanged",
+      "versionVerified": true,
+      "candidateBranch": null,
+      "developCandidateBranch": null,
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "3.59.2",
+      "validationStatus": "unchanged",
+      "observedDevelopVersion": "3.59.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "3.59.2",
@@ -89,18 +89,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.28.4",
-      "previousVersion": "7.28.3",
+      "version": "7.28.5",
+      "previousVersion": "7.28.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-shared-hub-planning-7284",
-      "developCandidateBranch": "fix/operations-shared-hub-planning-7284",
+      "candidateBranch": "fix/operations-itinerary-calendar-dates-7285",
+      "developCandidateBranch": "fix/operations-itinerary-calendar-dates-7285",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "7.28.3",
+      "observedDevelopVersion": "7.28.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.28.3",
@@ -401,18 +401,18 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.27.4",
-      "previousVersion": "1.27.3",
+      "version": "1.27.5",
+      "previousVersion": "1.27.4",
       "mergeState": "intermediate-only",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-shared-hub-planning-7284",
-      "developCandidateBranch": "fix/operations-shared-hub-planning-7284",
+      "candidateBranch": "fix/operations-itinerary-calendar-dates-7285",
+      "developCandidateBranch": "fix/operations-itinerary-calendar-dates-7285",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "candidate-ci-pending",
-      "observedDevelopVersion": "1.27.3",
+      "observedDevelopVersion": "1.27.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.27.3",
@@ -524,7 +524,7 @@
   "productionDeploymentAuthorized": false,
   "blockers": [
     "Current head CI and staging pending",
-    "Authenticated Genesis and Alejandro validation pending",
+    "Authenticated route validation pending",
     "Production authorization required"
   ],
   "validationEvidence": {
@@ -534,13 +534,12 @@
   "releaseComponents": [
     "DholeWeb",
     "DholeOperationsService",
-    "DholeAuthService",
     "DholeSystem"
   ],
   "changes": [
-    "Operational team scoped planning action grants; no administration or global calendar edit",
-    "Case-specific shared plan projection, stage preparation, consolidation selection/link and commercial-service labels",
-    "Responsive cargo table with non-sticky action option"
+    "Date-only ETD/ETA in all shared route planning views",
+    "Bidirectional origin POL/POE estimates, independent HUB boundaries and destination projection",
+    "Versioned transactional sync, audit and realtime"
   ],
   "stagingValidation": {
     "status": "pending"
@@ -589,7 +588,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261223-OPERATIONS-SHARED-HUB-PLANNING-7284",
+  "businessReleaseId": "DH-20261223-OPERATIONS-ITINERARY-CALENDAR-DATES-7285",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1014,7 +1013,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "PATCH 7.28.4: correction of shared HUB planning and effective team authorization",
+  "releaseSummary": "PATCH 7.28.5: calendar dates and synchronized itineraries",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -69761,5 +69760,15 @@
       "Reference-only FCL/LCL/AIR save, no downgrade, audit/outbox in transaction, rollback",
       "Web narrow progressive patch and existing realtime invalidation"
     ]
+  },
+  "operationsItineraryCalendar7285": {
+    "releaseId": "DH-20261223-OPERATIONS-ITINERARY-CALENDAR-DATES-7285",
+    "version": "7.28.5",
+    "originMapping": "POL departure and POE arrival",
+    "dateOnly": true,
+    "preserveActuals": true,
+    "migration": false,
+    "productionDeploymentAuthorized": false,
+    "status": "candidate"
   }
 }
