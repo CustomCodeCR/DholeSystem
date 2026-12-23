@@ -47,3 +47,14 @@ test('7223 requires the same cargo records and read-only permissions in non-edit
   assert.equal(stages,6)
   await assert.rejects(()=>verifyCargo('qa','IDTRA123',async(url,token)=>url.endsWith('?stage=TRANSITO')?{status:200,data:{...read,canEdit:true}}:request(url,token),async()=>{},true),/TRANSITO/)
 })
+
+test('optional-dimensions release requires exact Web and Operations health/version without unrelated component deployments',async()=>{
+  const versions={DholeWeb:'7.29.8',DholeOperationsService:'1.28.6'}
+  const request=async url=>{
+    if(url.includes('/version.json')) return {status:200,data:{version:'7.29.8',channel:'staging'}}
+    assert.ok(url.endsWith('/operations'))
+    return {status:200,data:{version:'1.28.6',status:'Ready'}}
+  }
+  await verifyVersions(versions,request,['operations'])
+  await assert.rejects(()=>verifyVersions(versions,async url=>url.endsWith('/operations')?{status:200,data:{version:'1.28.5',status:'Ready'}}:request(url),['operations']),/operations/)
+})
