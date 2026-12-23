@@ -95,11 +95,11 @@
       "versionVerified": false,
       "candidateBranch": "fix/operations-transit-hubs-checklist-7282",
       "developCandidateBranch": "fix/operations-transit-hubs-checklist-7282",
-      "candidateSha": "722ce22eb649d6db18db62511d3e3b654b494ced",
+      "candidateSha": "9a8b2bf2d4008130391430f67d46f0095c48a6b6",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
+      "validationStatus": "current-head-ci-pending",
       "observedDevelopVersion": "7.28.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -108,7 +108,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1906,
-      "developCandidateSha": "722ce22eb649d6db18db62511d3e3b654b494ced"
+      "developCandidateSha": "9a8b2bf2d4008130391430f67d46f0095c48a6b6"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -407,11 +407,11 @@
       "versionVerified": false,
       "candidateBranch": "fix/operations-transit-hubs-checklist-7282",
       "developCandidateBranch": "fix/operations-transit-hubs-checklist-7282",
-      "candidateSha": "f762378131746fc7c7fb6db36d296f038c294a82",
+      "candidateSha": "9cb04feed293078384f785df4c81b8e4bfdc21d7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-pending",
+      "validationStatus": "current-head-ci-pending",
       "observedDevelopVersion": "1.27.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -420,7 +420,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 410,
-      "developCandidateSha": "f762378131746fc7c7fb6db36d296f038c294a82"
+      "developCandidateSha": "9cb04feed293078384f785df4c81b8e4bfdc21d7"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,14 +523,20 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Partial draft; do not integrate until all operational acceptance criteria are satisfied",
-    "HUB creation and shared editing, automatic checklist evidence, transfers and realtime pending",
-    "Full CI and authenticated staging pending"
+    "Acceptance coverage incomplete: verify topology editing after initial creation, all checklist facts, transfers between HUBs, cargo consistency and end-to-end realtime",
+    "Latest commit CI and coordinated staging pending",
+    "Authenticated verification of case 140df25f-bfa7-449f-b431-a0e60a45c32d and Genesis effective grants pending"
   ],
   "validationEvidence": {
-    "webFocusedTests": "20/20",
-    "operations": "PostgreSQL regression added, CI pending",
-    "staging": "7.28.1 login observed; case validation pending"
+    "webFocusedTests": "22/22 local focused source assertions (before last small ACL/cancel refinements)",
+    "operations": "New PostgreSQL route planning/ACL regression; latest CI pending",
+    "staging": "7.28.1 login observed; case validation pending",
+    "excluded": [
+      "General relational migration",
+      "Dynamics",
+      "F10"
+    ],
+    "productionAuthorization": "User authorized develop/master deployment after acceptance, CI and staging; no production promotion yet"
   },
   "releaseComponents": [
     "DholeSystem",
@@ -540,7 +546,11 @@
   "changes": [
     "Remove redundant transfer button from checklist",
     "Hide blocked/not-applicable operational tabs",
-    "Limit Origin and Transit navigation and Origin reads to stage responsibility"
+    "Limit Origin and Transit navigation and Origin reads to stage responsibility",
+    "Expose shared HUB route and planned countries in Origin, Transit and Destination",
+    "Authorize route planning for explicitly scoped active stage owners",
+    "Reconcile checklist after persisted leg estimate changes",
+    "Keep estimate drafts during refresh and block stale writes"
   ],
   "stagingValidation": {
     "status": "pending",
@@ -6353,7 +6363,7 @@
     "status": "candidate-ci-staging-pending"
   },
   "scope": [
-    "Dhole Operations: gestión documental integral; DholeWeb, DholeAuthService, DholeOperationsService, DholeStorageService y DholeSystem."
+    "Dhole Operations: HUBs compartidos, ACL por etapa, checklist, guardado de estimaciones y transferencias; candidato parcial"
   ],
   "excludedScope": [
     "Cambios de contratos REST, esquemas de datos o reglas de negocio",
