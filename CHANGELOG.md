@@ -1,3 +1,7 @@
+## [7.28.0] - 2026-12-22 (borrador, no integrar)
+
+- Candidato de trabajo incompleto para Tránsito y Hubs; no integrar ni desplegar hasta completar implementación, CI y staging. No promover migración anterior a producción.
+
 ## [7.27.5] - 2026-12-22 (candidato)
 
 - Corrige la presencia de QUO confirmadas (ACCEPTED y LINKED), múltiples asociaciones vigentes, búsqueda y reconciliación realtime del listado. Sin migraciones, cambios comerciales, permisos, Dynamics ni F10. CI y staging pendientes.
