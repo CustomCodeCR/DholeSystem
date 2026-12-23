@@ -1,3 +1,7 @@
+## [7.29.4] - 2026-12-23 (candidato P0)
+
+- Recuperación individual de Air-LCL automático, persistencia AIR, metadatos de ruta y reconciliación del checklist. Requiere CI, staging y verificación individual de IDTRA999.13066; excluye Dynamics, F10 y migración relacional.
+
 ## [7.29.3] - 2026-12-23 (PATCH P0)
 
 - Aviso de arribo opcional y no bloqueante; revisión de Origen y checklist comparten confirmación persistida. Pruebas de transferencia sin aviso y diagnóstico de solo lectura en staging. La versión 7.29.2 está reservada por un hotfix independiente Air-LCL. Producción pendiente de autorización.
