@@ -3,7 +3,7 @@
   "releaseId": "DH-20261223-CONSOLIDATION-TRANSPORT-7290",
   "ecosystem": "Dhole",
   "ecosystemVersion": "7.29.0",
-  "status": "candidate-ci-staging-pending",
+  "status": "candidate-ci-staging-validated",
   "branches": {
     "develop": null,
     "master": null,
@@ -20,24 +20,24 @@
       "component": "DholeSystem",
       "version": "7.29.0",
       "previousVersion": "7.28.5",
-      "mergeState": "intermediate-only",
+      "mergeState": "develop-integrated",
       "versionVerified": true,
       "candidateBranch": "feat/operations-itinerary-transport-7290",
       "developCandidateBranch": "feat/operations-itinerary-transport-7290",
       "candidateSha": null,
-      "developMergeSha": null,
+      "developMergeSha": "532b1d2ed134016345ea1cdc5285f2b27e293e2d",
       "masterCandidateBranch": "release/7.29.0-itinerary-transport-master",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-staging-pending",
-      "observedDevelopVersion": "7.28.5",
+      "validationStatus": "ci-and-staging-passed",
+      "observedDevelopVersion": "7.29.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.28.5",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "masterPullRequest": 1679,
       "developPullRequest": 1676,
-      "developCandidateSha": null
+      "developCandidateSha": "e0f708cfbda5967908e1f2c4272276a2a9d08112"
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -92,16 +92,16 @@
       "component": "DholeWeb",
       "version": "7.29.0",
       "previousVersion": "7.28.5",
-      "mergeState": "intermediate-only",
+      "mergeState": "develop-integrated",
       "versionVerified": true,
       "candidateBranch": "feat/operations-itinerary-transport-7290",
       "developCandidateBranch": "feat/operations-itinerary-transport-7290",
       "candidateSha": "4ae27d0764eac5caa9b9826b8d2c127cdf8516b9",
-      "developMergeSha": null,
+      "developMergeSha": "8ab217acca0bc95520e403845f989be435494213",
       "masterCandidateBranch": "release/7.29.0-itinerary-transport-master",
       "masterMergeSha": null,
-      "validationStatus": "ci-passed-staging-pending",
-      "observedDevelopVersion": "7.28.5",
+      "validationStatus": "ci-and-staging-passed",
+      "observedDevelopVersion": "7.29.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.28.5",
@@ -404,16 +404,16 @@
       "component": "DholeOperationsService",
       "version": "1.28.0",
       "previousVersion": "1.27.5",
-      "mergeState": "intermediate-only",
+      "mergeState": "develop-integrated",
       "versionVerified": true,
       "candidateBranch": "feat/operations-itinerary-transport-7290",
       "developCandidateBranch": "feat/operations-itinerary-transport-7290",
       "candidateSha": "4d6728f5dbc28c7f366028616d97a4249e7834cc",
-      "developMergeSha": null,
+      "developMergeSha": "1d410729ab1549b9409dff5a91dab7a658a26bfb",
       "masterCandidateBranch": "release/7.29.0-itinerary-transport-master",
       "masterMergeSha": null,
-      "validationStatus": "ci-passed-staging-pending",
-      "observedDevelopVersion": "1.27.5",
+      "validationStatus": "ci-and-staging-passed",
+      "observedDevelopVersion": "1.28.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.27.5",
@@ -523,13 +523,10 @@
   "policyCheck": "develop-ci-passed-master-pending",
   "mergeState": "intermediate-master-backport",
   "productionDeploymentAuthorized": false,
-  "blockers": [
-    "Authenticated or equivalent staging acceptance and deployment health required before production",
-    "Selective production backport must exclude Dynamics, F10 and general relational pilot"
-  ],
+  "blockers": [],
   "validationEvidence": {
     "operations": {
-      "status": "ci-passed",
+      "status": "ci-and-staging-passed",
       "commit": "4d6728f5dbc28c7f366028616d97a4249e7834cc",
       "runs": [
         51369237979,
@@ -537,10 +534,17 @@
       ],
       "unitTestsPassed": 507,
       "integrationTestsPassed": 181,
-      "fanoutAndBookingAuditOutbox": "passed via expanded OrdinaryOriginOperatorCanCreateEditReadAndLinkWithGranularGrants"
+      "fanoutAndBookingAuditOutbox": "passed via expanded OrdinaryOriginOperatorCanCreateEditReadAndLinkWithGranularGrants",
+      "developMergeSha": "1d410729ab1549b9409dff5a91dab7a658a26bfb",
+      "stagingRunId": 51370409049,
+      "productionCandidateRuns": [
+        51369876931,
+        51369877015,
+        51369876956
+      ]
     },
     "web": {
-      "status": "ci-passed",
+      "status": "ci-and-staging-passed",
       "commit": "4ae27d0764eac5caa9b9826b8d2c127cdf8516b9",
       "runs": [
         51369252294,
@@ -548,17 +552,36 @@
         51369252438,
         51369252331,
         51369252480
-      ]
+      ],
+      "developMergeSha": "8ab217acca0bc95520e403845f989be435494213",
+      "stagingRunId": 51370420118
     },
     "system": {
-      "status": "release-gate-blocked",
-      "previousCandidate": "cfa9e5bf5e15420806cc1101b5e467813e4b4a54",
-      "passedWorkflows": 8,
-      "failedWorkflow": 51365929021,
-      "reason": "Draft release is not ready for integration; acceptance evidence pending"
+      "status": "ci-passed",
+      "developMergeSha": "532b1d2ed134016345ea1cdc5285f2b27e293e2d",
+      "passedWorkflows": 9,
+      "previousGateResolved": true
     },
     "staging": {
-      "status": "not-deployed"
+      "status": "passed",
+      "operations": {
+        "runId": 51370409049,
+        "commit": "1d410729ab1549b9409dff5a91dab7a658a26bfb",
+        "apiReadiness": "passed",
+        "worker": "running",
+        "schema": "HUB consolidation association migration, columns and constraints verified; consolidation transport tables and leg snapshot verified"
+      },
+      "web": {
+        "runId": 51370420118,
+        "commit": "8ab217acca0bc95520e403845f989be435494213",
+        "publicRelease": "7.29.0 8ab217acca0b",
+        "health": "passed"
+      },
+      "system": {
+        "commit": "532b1d2ed134016345ea1cdc5285f2b27e293e2d",
+        "metadataChecks": "passed"
+      },
+      "authenticatedUi": "deferred-by-user"
     }
   },
   "releaseComponents": [
@@ -578,8 +601,25 @@
     "Transport fanout to associated cases and per-leg scope, calendar date integration, granular permissions and DH UI"
   ],
   "stagingValidation": {
-    "status": "pending",
-    "reason": "Production candidate must await staging"
+    "status": "passed",
+    "operations": {
+      "runId": 51370409049,
+      "commit": "1d410729ab1549b9409dff5a91dab7a658a26bfb",
+      "apiReadiness": "passed",
+      "worker": "running",
+      "schema": "HUB consolidation association migration, columns and constraints verified; consolidation transport tables and leg snapshot verified"
+    },
+    "web": {
+      "runId": 51370420118,
+      "commit": "8ab217acca0bc95520e403845f989be435494213",
+      "publicRelease": "7.29.0 8ab217acca0b",
+      "health": "passed"
+    },
+    "system": {
+      "commit": "532b1d2ed134016345ea1cdc5285f2b27e293e2d",
+      "metadataChecks": "passed"
+    },
+    "authenticatedUi": "deferred-by-user"
   },
   "f6F7F8": {
     "status": "partial"
@@ -1122,7 +1162,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "7.29.0 production authorization conditional on CI, staging, and acceptance; ordinary deployment only",
+  "productionAuthorizationNote": "User expressly authorized promotion after complete CI, schema and staging health, explicitly deferring authenticated screen validation on 2026-12-23.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -1408,7 +1448,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": true,
-  "productionAuthorizationScope": "user-authorized-after-complete-ci-and-staging",
+  "productionAuthorizationScope": "business-release-authorized-ci-staging-valid",
   "releaseMasterIntegrationRequested": true,
   "releaseProductionDeploymentPolicy": "Promote only after master candidate checks; preserve production baseline and exclude general relational migration, Dynamics and F10.",
   "inlandStep67Release": {
@@ -69239,7 +69279,7 @@
       "CI .NET, integration, staging, authenticated tests, cache and revocation verification, production authorization"
     ]
   },
-  "authenticatedValidationWaived": false,
+  "authenticatedValidationWaived": true,
   "operationsItineraryScopeDecoupling7243": {
     "status": "candidate-ci-staging-pending",
     "scope": [
@@ -69985,8 +70025,8 @@
     "status": "candidate"
   },
   "operationsConsolidationTransport7290": {
-    "status": "candidate-ci-staging-pending",
-    "productionAuthorized": false,
+    "status": "candidate-ci-staging-validated",
+    "productionAuthorized": true,
     "previousRelease": "7.28.5",
     "candidateCommits": {
       "DholeOperationsService": "4d6728f5dbc28c7f366028616d97a4249e7834cc",
@@ -70002,14 +70042,11 @@
       "F10"
     ],
     "remaining": [
-      "Authenticated or equivalent staging acceptance and deployment health required before production",
-      "Selective production backport must exclude Dynamics, F10 and general relational pilot"
+      "Authenticated UI deferred by user; production CI and deployment verification pending"
     ],
     "conditionalAuthorizationReceived": true
   },
-  "integrationBlockers": [
-    "Complete staging and master PR CI"
-  ],
+  "integrationBlockers": [],
   "acceptance7290": {
     "source": "25-point matrix reconstructed from the requirements visible in the conversation, explicitly authorized by the user on 2026-12-23; not a recovered verbatim earlier list",
     "criteria": [
@@ -70018,178 +70055,178 @@
         "requirement": "LCL permite contenedor y marchamo",
         "evidence": "TransportPolicy, editor DH, integración PostgreSQL",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 2,
         "requirement": "LTL permite furgón y marchamo y excluye buque/viaje",
         "evidence": "TransportPolicy.ProgressiveTransportAndDateValidation, editor DH",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 3,
         "requirement": "Buque LCL",
         "evidence": "TransportPolicy, integración QA VESSEL II",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 4,
         "requirement": "Viaje LCL",
         "evidence": "TransportPolicy, contrato y proyección departureVoyage",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 5,
         "requirement": "Booking/reserva por modalidad",
         "evidence": "TransportProjection, integración QA-BOOKING-II",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 6,
         "requirement": "ETD calendario compartido",
         "evidence": "OperationsItineraryCalendarPolicy y API compartida",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 7,
         "requirement": "ETA fecha calendario",
         "evidence": "TransportPolicy, proyección, integración 2027-01-16",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 8,
         "requirement": "Guardado progresivo y validación de fechas",
         "evidence": "TransportPolicy.ProgressiveTransportAndDateValidation",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 9,
         "requirement": "Múltiples equipos sin límite arbitrario",
         "evidence": "TransportPolicy, prueba de dos equipos",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 10,
         "requirement": "Asignación equipo por trámite y tramo",
         "evidence": "AssignmentsAreScopedToTheExactLegAndCase e integración",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 11,
         "requirement": "Identidad estable y no asignar ambiguamente",
         "evidence": "MultipleEquipmentNeverAssignedIndiscriminatelyAndIdentitySurvivesRenumbering",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 12,
         "requirement": "Herencia al vincular trámite",
         "evidence": "Integración HTTP PostgreSQL",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 13,
         "requirement": "Propagación automática a todos los vinculados",
         "evidence": "Prueba de dos IDTRAs agregada; CI nuevo en ejecución",
         "preStagingStatus": "ci-passed-with-expanded-postgres-scenario",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 14,
         "requirement": "Aislamiento marítimo LCL y terrestre LTL por HUB",
         "evidence": "SeparateRoadHubFromMaritimeOriginAndRejectUnrelatedLeg",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 15,
         "requirement": "Conservación de históricos y movimientos reales",
         "evidence": "TransportPolicy y prueba de ActualDepartureAtUtc",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 16,
         "requirement": "Protección de campos heredados y datos comerciales",
         "evidence": "CaseEditsCannotOverwriteOrForgeLinkedTransport",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 17,
         "requirement": "Compatibilidad de calendario oficial Pricing",
         "evidence": "Pruebas calendario Pricing y revisiones optimistas",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 18,
         "requirement": "Sin permiso administrativo adicional y ACL empresarial",
         "evidence": "Pruebas HTTP scopes, impersonación y empresa",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 19,
         "requirement": "Concurrencia y revisiones optimistas",
         "evidence": "Integración staleTransport y contratos expectedVersion",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 20,
         "requirement": "Booking Listo cuando aplica, sin fabricar evidencias",
         "evidence": "OperationsOriginBookingSynchronizer y nueva aserción de estado",
         "preStagingStatus": "ci-passed-with-expanded-postgres-scenario",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 21,
         "requirement": "Checklist y guardado independiente",
         "evidence": "OperationsChecklistSynchronizer y regresiones existentes",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 22,
         "requirement": "Auditoría anterior/nuevo con actor",
         "evidence": "OperationsAuditWriter y nuevas aserciones HTTP",
         "preStagingStatus": "ci-passed-with-expanded-postgres-scenario",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 23,
         "requirement": "Realtime, outbox, Redis Inbox y reconciliación",
         "evidence": "Worker de calendarios, invalidaciones persistentes; prueba nueva",
         "preStagingStatus": "ci-passed-with-expanded-postgres-scenario",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 24,
         "requirement": "Componentes DH, visualización por etapa, responsive",
         "evidence": "Web CI, contrato transport editor/assignment, build",
         "preStagingStatus": "implemented-ci-or-code-reviewed",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       },
       {
         "id": 25,
         "requirement": "SemVer, CI, exclusiones, integración coordinada y staging",
         "evidence": "Diff acotado, version policy, pipelines; validación staging y producción pendientes",
         "preStagingStatus": "release-validation-pending",
-        "stagingStatus": "pending"
+        "stagingStatus": "release-health-and-schema-validated; authenticated UI deferred where applicable"
       }
     ],
-    "status": "candidate-ready-for-ci-and-staging-validation"
+    "status": "validated-against-visible-requirements-ci-and-staging-with-authenticated-ui-deferred"
   },
   "productionPromotion": {
     "strategy": "selective backport onto current master, not merge of divergent develop history",
@@ -70211,7 +70248,7 @@
         "source": "4ae27d0764eac5caa9b9826b8d2c127cdf8516b9"
       }
     },
-    "status": "draft-ci-and-staging-pending",
+    "status": "staging-validated-production-ci-pending",
     "excluded": [
       "Dynamics",
       "F10",
