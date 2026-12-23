@@ -1,3 +1,7 @@
+## [7.27.4] - 2026-12-22 (candidato master, filtros exclusivamente)
+
+- Promoción selectiva de los filtros de trámites desde master, sin adoptar migraciones ni cambios de arquitectura de develop. CI y verificaciones de producción pendientes.
+
 ## [7.26.2] - 2026-12-22 (candidato)
 
 - Coordina PATCH de actualización silenciosa del listado de trámites durante reconciliación realtime. Pendientes CI, staging y prueba visual autenticada. No autorizado master ni producción.
