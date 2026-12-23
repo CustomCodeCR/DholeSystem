@@ -1,3 +1,8 @@
+## [7.27.5] - 2026-12-22 (candidato master, hotfix QUO exclusivamente)
+
+- Corrige la presencia de QUO confirmadas (ACCEPTED y LINKED), múltiples asociaciones vigentes, búsqueda y reconciliación realtime del listado. Sin migraciones, cambios comerciales, permisos, Dynamics ni F10. CI y staging pendientes.
+
+
 ## [7.27.4] - 2026-12-22 (candidato master, filtros exclusivamente)
 
 - Promoción selectiva de los filtros de trámites desde master, sin adoptar migraciones ni cambios de arquitectura de develop. CI y verificaciones de producción pendientes.
