@@ -1,3 +1,7 @@
+## [7.28.2] - 2026-12-23 (borrador parcial, no integrar)
+
+- Registra candidatos Web y Operations para la corrección de Tránsito. Sin cambios de despliegue. Pendientes HUBs compartidos, checklist automático, transferencias, validación autenticada, CI completo y staging. Producción no autorizada.
+
 ## [7.28.1] - 2026-12-22 (candidato)
 
 - PATCH de despliegue de 7.28.0: autoriza solamente la nueva migración aditiva del HUB en staging y verifica columnas, FK, historial y diagnóstico IDTRA13110 en solo lectura. Sin promoción del piloto relacional anterior.
