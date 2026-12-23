@@ -1,3 +1,7 @@
+## [7.28.1] - 2026-12-22 (candidato)
+
+- PATCH de despliegue de 7.28.0: autoriza solamente la nueva migración aditiva del HUB en staging y verifica columnas, FK, historial y diagnóstico IDTRA13110 en solo lectura. Sin promoción del piloto relacional anterior.
+
 ## [7.28.0] - 2026-12-22 (candidato)
 
 - Candidato Tránsito y Hubs con rectificación auditada de POL, generación de tramos y transferencias regionales Panamá–CRC–destino. Operations CI verde (488 unitarias, 172 integración); Web CI final y staging pendientes. No alterar datos históricos sin diagnóstico. No promover migración anterior a producción.
