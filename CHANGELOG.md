@@ -1,6 +1,6 @@
 ## [7.28.2] - 2026-12-23 (borrador parcial, no integrar)
 
-- Registra candidatos Web y Operations para la corrección de Tránsito. Sin cambios de despliegue. Pendientes HUBs compartidos, checklist automático, transferencias, validación autenticada, CI completo y staging. Producción no autorizada.
+- Coordina los candidatos Web y Operations para la corrección de Tránsito, ruta HUB compartida, autorizaciones de planificación por etapa, reconciliación de estimaciones del checklist y conservación de borradores. Sin cambios de despliegue. La autorización de promoción fue recibida; se mantiene bloqueada hasta completar criterios, CI y staging, incluyendo comprobación autenticada pendiente.
 
 ## [7.28.1] - 2026-12-22 (candidato)
 
