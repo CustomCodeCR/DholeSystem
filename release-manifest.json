@@ -19,7 +19,7 @@
       "component": "DholeSystem",
       "version": "7.27.4",
       "previousVersion": "7.26.2",
-      "mergeState": "master-candidate",
+      "mergeState": "intermediate-master-backport",
       "versionVerified": false,
       "candidateBranch": "fix/promote-7274-filters-only-master",
       "developCandidateBranch": "fix/operations-drawer-background-refresh-7262",
@@ -91,7 +91,7 @@
       "component": "DholeWeb",
       "version": "7.27.4",
       "previousVersion": "7.26.2",
-      "mergeState": "master-candidate",
+      "mergeState": "intermediate-master-backport",
       "versionVerified": false,
       "candidateBranch": "fix/promote-7274-filters-only-master",
       "developCandidateBranch": "fix/operations-drawer-background-refresh-7262",
@@ -403,7 +403,7 @@
       "component": "DholeOperationsService",
       "version": "1.26.4",
       "previousVersion": "1.25.0",
-      "mergeState": "master-candidate",
+      "mergeState": "intermediate-master-backport",
       "versionVerified": false,
       "candidateBranch": "fix/promote-7274-filters-only-master",
       "developCandidateBranch": "feat/document-intake-comments-7260",
@@ -520,8 +520,8 @@
     }
   ],
   "policyCheck": "develop-ci-passed",
-  "mergeState": "master-candidate",
-  "productionDeploymentAuthorized": true,
+  "mergeState": "intermediate-master-backport",
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Master CI pending; authenticated visual confirmation of original flicker remains pending."
   ],
@@ -69650,6 +69650,8 @@
       "DholeWeb": 51223943279
     },
     "rollback": "Revert application images to previous production versions; no new schema changes.",
-    "authenticatedUI": "pending"
+    "authenticatedUI": "pending",
+    "businessProductionAuthorizedByUser": true,
+    "realtimeProductionAuthorizationUnchanged": true
   }
 }
