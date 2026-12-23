@@ -1,3 +1,7 @@
+## [7.29.3] - 2026-12-23 (PATCH P0)
+
+- Aviso de arribo opcional y no bloqueante; revisión de Origen y checklist comparten confirmación persistida. Pruebas de transferencia sin aviso y diagnóstico de solo lectura en staging. La versión 7.29.2 está reservada por un hotfix independiente Air-LCL. Producción pendiente de autorización.
+
 ## [7.29.2] - 2026-12-23 (PATCH P0; CI y staging aprobados, promoción condicionada al CI de master)
 
 - Coordina Pricing, Operations y Web para corregir Air-LCL, preservar snapshot y detectar discrepancias. Diagnóstico y reparación individual pendientes de evidencia real y autorización de producción. Excluye Dynamics, F10 y piloto relacional.
