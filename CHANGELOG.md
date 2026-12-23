@@ -1,3 +1,7 @@
+## [7.29.2] - 2026-12-23 (PATCH P0; CI y staging aprobados, promoción condicionada al CI de master)
+
+- Coordina Pricing, Operations y Web para corregir Air-LCL, preservar snapshot y detectar discrepancias. Diagnóstico y reparación individual pendientes de evidencia real y autorización de producción. Excluye Dynamics, F10 y piloto relacional.
+
 ## [7.29.1] - 2026-12-23 (CI y staging aprobados; producción autorizada)
 
 - PATCH de seguimiento manual, ejecución por propietario y transferencia sin dependencia circular. CI de Operations y Web y prueba PostgreSQL aprobados; Web 7.29.1, imágenes de Operations y esquema de staging verificados. Prueba autenticada diferida por el usuario. Promoción selectiva sin Dynamics, F10 ni piloto relacional general.
