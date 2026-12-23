@@ -1,3 +1,8 @@
+## [7.29.6] - 2026-12-23 (PATCH P0; candidato)
+
+- Coordina PricingService 4.4.11 y Web 7.29.6 para eliminar validación marítima de carrier en AIR/AirConsol, normalizar el snapshot y preservar costos históricos. CI y staging aprobados; reproducción autenticada de IDTRA999.13066 pendiente. Excluye Operations, Dynamics, F10 y migración relacional; producción autorizada tras CI de master.
+
+
 ## [7.29.5] - 2026-12-23 (PATCH P0; candidato)
 
 - Coordina hotfix aislado de edición AIR/AirConsol en Web, restaurando revisión P6→P7 sin relajar guardado; establece autorización explícita para cualquier impacto en Pricing desde otros módulos. PricingService, Operations, Dynamics, F10 y migraciones no se modifican. CI, staging y autorización de producción pendientes.
