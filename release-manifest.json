@@ -92,14 +92,14 @@
       "version": "7.29.0",
       "previousVersion": "7.28.5",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feat/operations-itinerary-transport-7290",
       "developCandidateBranch": "feat/operations-itinerary-transport-7290",
       "candidateSha": "c4d8ccd426a8c0fd73fa804c51736021c6e7e438",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "draft-not-for-integration",
+      "validationStatus": "ci-passed-staging-pending",
       "observedDevelopVersion": "7.28.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -404,14 +404,14 @@
       "version": "1.28.0",
       "previousVersion": "1.27.5",
       "mergeState": "intermediate-only",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feat/operations-itinerary-transport-7290",
       "developCandidateBranch": "feat/operations-itinerary-transport-7290",
       "candidateSha": "abf5445cb0b9d0e3e3ac490d604a143fc15cac2e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "draft-not-for-integration",
+      "validationStatus": "ci-passed-staging-pending",
       "observedDevelopVersion": "1.27.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -523,14 +523,42 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Exact 25 acceptance criteria not recovered; end-to-end tests and authenticated staging evidence pending",
-    "Current-head CI and release gate required",
-    "Production authorization conditional on successful validation"
+    "Literal list of the 25 original acceptance criteria unavailable; end-to-end acceptance and authenticated staging evidence pending",
+    "Release manifest gate intentionally blocks draft; staging not deployed",
+    "Develop and master histories diverge; production promotion must exclude Dynamics, F10 and general relational pilot"
   ],
   "validationEvidence": {
-    "operations": "Reconciled develop 1.27.5 date-only planning with transport candidate; latest CI pending",
-    "web": "Reconciled develop 7.28.5 date-only UI with transport candidate; latest CI pending",
-    "staging": "not deployed"
+    "operations": {
+      "status": "ci-passed",
+      "commit": "abf5445cb0b9d0e3e3ac490d604a143fc15cac2e",
+      "runs": [
+        51365857921,
+        51365857859
+      ],
+      "unitTestsPassed": 507,
+      "integrationTestsPassed": 181
+    },
+    "web": {
+      "status": "ci-passed",
+      "commit": "c4d8ccd426a8c0fd73fa804c51736021c6e7e438",
+      "runs": [
+        51365864135,
+        51365864189,
+        51365864567,
+        51365864078,
+        51365864044
+      ]
+    },
+    "system": {
+      "status": "release-gate-blocked",
+      "previousCandidate": "cfa9e5bf5e15420806cc1101b5e467813e4b4a54",
+      "passedWorkflows": 8,
+      "failedWorkflow": 51365929021,
+      "reason": "Draft release is not ready for integration; acceptance evidence pending"
+    },
+    "staging": {
+      "status": "not-deployed"
+    }
   },
   "releaseComponents": [
     "DholeOperationsService",
@@ -69798,9 +69826,9 @@
       "F10"
     ],
     "remaining": [
-      "Exact 25 acceptance criteria not recovered; end-to-end tests and authenticated staging evidence pending",
-      "Current-head CI and release gate required",
-      "Production authorization conditional on successful validation"
+      "Literal list of the 25 original acceptance criteria unavailable; end-to-end acceptance and authenticated staging evidence pending",
+      "Release manifest gate intentionally blocks draft; staging not deployed",
+      "Develop and master histories diverge; production promotion must exclude Dynamics, F10 and general relational pilot"
     ],
     "conditionalAuthorizationReceived": true
   }
