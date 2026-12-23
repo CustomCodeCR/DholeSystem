@@ -95,7 +95,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-transit-hubs-7280",
       "developCandidateBranch": "feature/operations-transit-hubs-7280",
-      "candidateSha": "42b82edd9cee0366f0a0ca22809a7a30ecd6b6e1",
+      "candidateSha": "68fcb0d71c2017bd3555ad2a7f1120cc1ad20414",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -108,7 +108,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1903,
-      "developCandidateSha": "42b82edd9cee0366f0a0ca22809a7a30ecd6b6e1"
+      "developCandidateSha": "68fcb0d71c2017bd3555ad2a7f1120cc1ad20414"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -407,7 +407,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-transit-hubs-7280",
       "developCandidateBranch": "feature/operations-transit-hubs-7280",
-      "candidateSha": "2153fa4db834d9ee3940607722a08bc47f032324",
+      "candidateSha": "58eefbf9222027a135a3382ef94232cfd2e9af52",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -420,7 +420,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 406,
-      "developCandidateSha": "2153fa4db834d9ee3940607722a08bc47f032324"
+      "developCandidateSha": "58eefbf9222027a135a3382ef94232cfd2e9af52"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -69673,15 +69673,14 @@
   "operationsTransitHubs7280": {
     "status": "draft-incomplete",
     "productionAuthorized": false,
-    "localWebFocusedRegressions": "8/8",
+    "localWebFocusedRegressions": "16/16",
     "pending": [
       "audited POL rectification and review workflow",
       "automatic itinerary generation",
-      "real per-leg consolidation/MBL associations",
-      "hub transfers",
-      "relational persistence and actual schema verification",
+      "full HUB transfers including CRC ownership",
+      "live schema/data verification, migration isolation and backfill plan",
       "end-to-end realtime and commercial reconciliation",
-      "CI, staging, authenticated UI and read-only data diagnostics"
+      "latest CI, staging, authenticated UI and read-only diagnostics"
     ],
     "excluded": [
       "Dynamics",
@@ -69689,8 +69688,8 @@
       "production data changes"
     ],
     "candidateCommits": {
-      "DholeWeb": "42b82edd9cee0366f0a0ca22809a7a30ecd6b6e1",
-      "DholeOperationsService": "2153fa4db834d9ee3940607722a08bc47f032324"
+      "DholeWeb": "68fcb0d71c2017bd3555ad2a7f1120cc1ad20414",
+      "DholeOperationsService": "58eefbf9222027a135a3382ef94232cfd2e9af52"
     },
     "pullRequests": {
       "DholeWeb": 1903,
@@ -69699,8 +69698,9 @@
     },
     "diagnostic": "Read-only SQL prepared for IDTRA13110; live database execution pending; two route guards confirmed in source; existing route edit can clear consolidation association, so no bypass deployed.",
     "hubDraftValidation": "New standard hub plans must match the exact country sequence and transport modes; historical itineraries are not rewritten.",
-    "previousCandidateCi": "Web 5/5, Operations 2/2 and System 9/9 green; fresh Operations and System CI required for changed SHAs.",
+    "previousCandidateCi": "Prior candidates: Web 5/5, Operations 2/2, System 9/9 green. Red integration repro confirmed; new candidate CI pending.",
     "productionAuthorizationReceived": true,
-    "promotionGate": "Incomplete scope; staging and CI on final candidate required before promotion."
+    "promotionGate": "Incomplete scope; staging and CI on final candidate required before promotion.",
+    "hubAssociations": "New explicit per-leg consolidation schedule FK, persisted reference snapshot, optimistic versions, audit and itinerary.changed event. Origin case association unchanged by linking a leg."
   }
 }
