@@ -1,3 +1,7 @@
+## [7.29.0] - 2026-12-23 (borrador parcial, no integrar)
+
+- Registra los candidatos de Operations y Web para transporte de itinerarios LCL/LTL. No se autoriza integración ni despliegue: faltan sincronización, asignaciones, UI, CI completo y staging. Excluye Dynamics, F10 y el piloto relacional general.
+
 ## [7.28.3] - 2026-12-23 (candidato)
 
 - Coordina el PATCH 7.28.3 de Booking listo; sin migraciones ni cambios de Dynamics, transferencias o F10. Producción requiere autorización y validación.
