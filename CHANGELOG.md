@@ -1,3 +1,7 @@
+## [7.28.3] - 2026-12-23 (candidato)
+
+- Coordina el PATCH 7.28.3 de Booking listo; sin migraciones ni cambios de Dynamics, transferencias o F10. Producción requiere autorización y validación.
+
 ## [7.28.2] - 2026-12-23 (borrador parcial, no integrar)
 
 - Coordina los candidatos Web y Operations para la corrección de Tránsito, ruta HUB compartida, autorizaciones de planificación por etapa, reconciliación de estimaciones del checklist y conservación de borradores. Sin cambios de despliegue. La autorización de promoción fue recibida; se mantiene bloqueada hasta completar criterios, CI y staging, incluyendo comprobación autenticada pendiente.
