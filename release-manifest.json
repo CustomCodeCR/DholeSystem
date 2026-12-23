@@ -3,7 +3,7 @@
   "releaseId": "DH-20261223-OPERATIONS-TRANSIT-HUBS-CHECKLIST-7282",
   "ecosystem": "Dhole",
   "ecosystemVersion": "7.28.2",
-  "status": "develop-integrated-production-candidate",
+  "status": "develop-integrated-staging-technical-passed",
   "branches": {
     "develop": "66c743fe8132418d6b0ac997d19a0a660788d2dc",
     "master": null,
@@ -27,7 +27,7 @@
       "developMergeSha": "66c743fe8132418d6b0ac997d19a0a660788d2dc",
       "masterCandidateBranch": "fix/operations-transit-hubs-checklist-7282-master",
       "masterMergeSha": null,
-      "validationStatus": "develop-ci-passed-staging-pending",
+      "validationStatus": "staging-technical-passed",
       "observedDevelopVersion": "7.28.2",
       "stagingRunId": 51349088913,
       "stagingWorkflowSeconds": null,
@@ -99,7 +99,7 @@
       "developMergeSha": "6a851edec5f776a99c38942dac75591187e68a9c",
       "masterCandidateBranch": "fix/operations-transit-hubs-checklist-7282-master",
       "masterMergeSha": null,
-      "validationStatus": "develop-ci-passed-staging-pending",
+      "validationStatus": "staging-technical-passed",
       "observedDevelopVersion": "7.28.2",
       "stagingRunId": 51349109621,
       "stagingWorkflowSeconds": null,
@@ -411,7 +411,7 @@
       "developMergeSha": "8c4a0b1ec35ef301d554abfc300490792baaf69c",
       "masterCandidateBranch": "fix/operations-transit-hubs-checklist-7282-master",
       "masterMergeSha": null,
-      "validationStatus": "develop-ci-passed-staging-pending",
+      "validationStatus": "staging-technical-passed",
       "observedDevelopVersion": "1.27.2",
       "stagingRunId": 51349100297,
       "stagingWorkflowSeconds": null,
@@ -523,8 +523,8 @@
   "mergeState": "intermediate-master-backport",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Staging deployment and authenticated validation pending",
-    "Master candidate CI pending"
+    "Master candidate final CI; Web version gate requires System master first",
+    "Authenticated case UI and effective Genesis permissions not verified: secure sign-in declined"
   ],
   "validationEvidence": {
     "developCI": [
@@ -641,8 +641,22 @@
       ]
     ],
     "localFocusedTests": "40/40",
-    "staging": "Deployments triggered; results pending",
-    "productionAuthorization": "Express authorization received; promotion gated by CI and staging"
+    "staging": {
+      "status": "passed-technical",
+      "runs": {
+        "DholeOperationsService": 51349100297,
+        "DholeWeb": 51349109621,
+        "DholeSystem": 51349088913
+      },
+      "authenticatedUi": "not verified; secure sign-in declined",
+      "evidence": [
+        "Browser title v7.28.2",
+        "Operations API readiness, SQL schema without general relational migration, worker acceptance, Panama handoff acceptance passed",
+        "Web staging build/deploy passed"
+      ]
+    },
+    "productionAuthorization": "User expressly authorized production. Automated staging validation passed; case-level authenticated verification unavailable",
+    "operationsTests": "490 unit + 173 integration passed"
   },
   "releaseComponents": [
     "DholeSystem",
@@ -663,13 +677,18 @@
     "Reconcile stored route and tracking evidence without inventing movement; regional HUB checklist owner parity"
   ],
   "stagingValidation": {
-    "status": "in-progress",
+    "status": "passed-technical",
     "runs": {
       "DholeOperationsService": 51349100297,
       "DholeWeb": 51349109621,
       "DholeSystem": 51349088913
     },
-    "authenticatedUi": "pending"
+    "authenticatedUi": "not verified; secure sign-in declined",
+    "evidence": [
+      "Browser title v7.28.2",
+      "Operations API readiness, SQL schema without general relational migration, worker acceptance, Panama handoff acceptance passed",
+      "Web staging build/deploy passed"
+    ]
   },
   "f6F7F8": {
     "status": "partial"
@@ -69870,7 +69889,7 @@
     "productionReadOnlyDiagnostic": true
   },
   "operationsTransitHubs7282": {
-    "status": "develop-integrated-production-candidate",
+    "status": "develop-integrated-staging-technical-passed",
     "previousRelease": "7.28.1",
     "developPullRequests": {
       "DholeWeb": 1906,
@@ -69884,7 +69903,8 @@
     },
     "productionPullRequests": {
       "DholeWeb": 1907,
-      "DholeOperationsService": 411
+      "DholeOperationsService": 411,
+      "DholeSystem": 1672
     },
     "excluded": [
       "General relational migration",
@@ -70006,8 +70026,22 @@
         ]
       ],
       "localFocusedTests": "40/40",
-      "staging": "Deployments triggered; results pending",
-      "productionAuthorization": "Express authorization received; promotion gated by CI and staging"
+      "staging": {
+        "status": "passed-technical",
+        "runs": {
+          "DholeOperationsService": 51349100297,
+          "DholeWeb": 51349109621,
+          "DholeSystem": 51349088913
+        },
+        "authenticatedUi": "not verified; secure sign-in declined",
+        "evidence": [
+          "Browser title v7.28.2",
+          "Operations API readiness, SQL schema without general relational migration, worker acceptance, Panama handoff acceptance passed",
+          "Web staging build/deploy passed"
+        ]
+      },
+      "productionAuthorization": "User expressly authorized production. Automated staging validation passed; case-level authenticated verification unavailable",
+      "operationsTests": "490 unit + 173 integration passed"
     }
   }
 }
