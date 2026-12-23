@@ -1,3 +1,7 @@
+## [7.28.3] - 2026-12-23 (candidato)
+
+- Coordina el PATCH 7.28.3 de Booking listo; sin migraciones ni cambios de Dynamics, transferencias o F10. Producción requiere autorización y validación.
+
 ## [7.28.2] - 2026-12-23 (candidato de producción)
 
 - Coordina la corrección de Tránsito, planificación HUB compartida, permisos por etapa, reconciliación automática y guardado progresivo; CI de candidatos develop 16/16 aprobado, PR de producción aislados; despliegue sujeto a staging y CI de master. Sin migración relacional general, Dynamics ni F10.
