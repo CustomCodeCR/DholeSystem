@@ -1,3 +1,7 @@
+## [7.29.0] - 2026-12-23 (borrador incompleto, no integrar)
+
+- Primera entrega de conciliación IDTRA/QUO: corrige falsos positivos en FCL/FTL y carga consolidada y evita resolver discrepancias por el estado de la solicitud. Operations 1.28.0; fases restantes, CI completo y staging pendientes. Sin autorización de producción para este release.
+
 ## [7.28.1] - 2026-12-22 (candidato)
 
 - PATCH de despliegue de 7.28.0: autoriza solamente la nueva migración aditiva del HUB en staging y verifica columnas, FK, historial y diagnóstico IDTRA13110 en solo lectura. Sin promoción del piloto relacional anterior.
