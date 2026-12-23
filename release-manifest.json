@@ -95,7 +95,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-transit-hubs-7280",
       "developCandidateBranch": "feature/operations-transit-hubs-7280",
-      "candidateSha": "68fcb0d71c2017bd3555ad2a7f1120cc1ad20414",
+      "candidateSha": "ed6a24e6a84c78c037ff1a02bed4d320d2cfbf37",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -108,7 +108,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1903,
-      "developCandidateSha": "68fcb0d71c2017bd3555ad2a7f1120cc1ad20414"
+      "developCandidateSha": "ed6a24e6a84c78c037ff1a02bed4d320d2cfbf37"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -407,7 +407,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-transit-hubs-7280",
       "developCandidateBranch": "feature/operations-transit-hubs-7280",
-      "candidateSha": "58eefbf9222027a135a3382ef94232cfd2e9af52",
+      "candidateSha": "5b7227e7f0fbff3e20be310a71f9f1f3d9d65dd8",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -420,7 +420,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 406,
-      "developCandidateSha": "58eefbf9222027a135a3382ef94232cfd2e9af52"
+      "developCandidateSha": "5b7227e7f0fbff3e20be310a71f9f1f3d9d65dd8"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -69688,8 +69688,8 @@
       "production data changes"
     ],
     "candidateCommits": {
-      "DholeWeb": "68fcb0d71c2017bd3555ad2a7f1120cc1ad20414",
-      "DholeOperationsService": "58eefbf9222027a135a3382ef94232cfd2e9af52"
+      "DholeWeb": "ed6a24e6a84c78c037ff1a02bed4d320d2cfbf37",
+      "DholeOperationsService": "5b7227e7f0fbff3e20be310a71f9f1f3d9d65dd8"
     },
     "pullRequests": {
       "DholeWeb": 1903,
@@ -69698,9 +69698,10 @@
     },
     "diagnostic": "Read-only SQL prepared for IDTRA13110; live database execution pending; two route guards confirmed in source; existing route edit can clear consolidation association, so no bypass deployed.",
     "hubDraftValidation": "New standard hub plans must match the exact country sequence and transport modes; historical itineraries are not rewritten.",
-    "previousCandidateCi": "Prior candidates: Web 5/5, Operations 2/2, System 9/9 green. Red integration repro confirmed; new candidate CI pending.",
+    "previousCandidateCi": "Prior Operations hub association candidate 2/2 green; latest commits require CI.",
     "productionAuthorizationReceived": true,
     "promotionGate": "Incomplete scope; staging and CI on final candidate required before promotion.",
-    "hubAssociations": "New explicit per-leg consolidation schedule FK, persisted reference snapshot, optimistic versions, audit and itinerary.changed event. Origin case association unchanged by linking a leg."
+    "hubAssociations": "New explicit per-leg consolidation schedule FK, persisted reference snapshot, optimistic versions, audit and itinerary.changed event. Origin case association unchanged by linking a leg.",
+    "legAssociationIntegration": "Red reproduced the ignored leg ID; green verified FK, saved snapshot and unchanged Origin JSON in PostgreSQL HTTP integration suite; earlier Operations CI fully passed."
   }
 }

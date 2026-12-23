@@ -1,6 +1,7 @@
 ## [7.28.0] - 2026-12-22 (borrador, no integrar)
 
 - Candidato de trabajo incompleto para Tránsito y Hubs; no integrar ni desplegar hasta completar implementación, CI y staging. No promover migración anterior a producción.
+- Coordina la relación de consolidados por tramo y la visualización del MBL FCL regional. Nueva migración aditiva aislada en candidato; requiere verificar que no arrastre la migración relacional anterior. Autorización de producción recibida, condicionada a release completo y staging.
 
 ## [7.27.5] - 2026-12-22 (candidato)
 
