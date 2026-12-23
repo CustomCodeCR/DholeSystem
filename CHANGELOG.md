@@ -1,3 +1,7 @@
+## [7.29.7] - 2026-12-23 (PATCH P0; candidato)
+
+- Corrige búsqueda y reserva QUO ↔ IDTRA AIR/AirConsol, conserva LCL marítimo, evita aceptación con búsqueda pendiente. CI y validación real pendientes; sin Dynamics, F10 ni migración relacional.
+
 ## [7.29.6] - 2026-12-23 (PATCH P0; candidato)
 
 - Coordina PricingService 4.4.11 y Web 7.29.6 para eliminar validación marítima de carrier en AIR/AirConsol, normalizar el snapshot y preservar costos históricos. CI, staging y reproducción autenticada de IDTRA999.13066 pendientes. Excluye Operations, Dynamics, F10 y migración relacional; producción no autorizada.
