@@ -1,3 +1,7 @@
+## [7.28.2] - 2026-12-23 (candidato de producción)
+
+- Coordina la corrección de Tránsito, planificación HUB compartida, permisos por etapa, reconciliación automática y guardado progresivo; CI de candidatos develop 16/16 aprobado, PR de producción aislados; despliegue sujeto a staging y CI de master. Sin migración relacional general, Dynamics ni F10.
+
 ## [7.28.1] - 2026-12-22 (candidato)
 
 - PATCH de despliegue de 7.28.0: autoriza solamente la nueva migración aditiva del HUB en staging y verifica columnas, FK, historial y diagnóstico IDTRA13110 en solo lectura. Sin promoción del piloto relacional anterior.
