@@ -1,3 +1,7 @@
+## [7.29.1] - 2026-12-23 (candidato a validación CI/staging)
+
+- Coordina Operations y Web para seguimiento manual, responsabilidad de ejecución por Destino/HUB y transferencia sin dependencia circular. Incluye prueba PostgreSQL de revisión de Origen, aviso de arribo, entrega local y reintento idempotente. CI completo y salud/versiones de staging requeridos; prueba autenticada diferida por autorización del usuario. Producción no autorizada; excluye Dynamics, F10 y piloto relacional.
+
 ## [7.29.0] - 2026-12-23 (candidato a validación CI/staging)
 
 - Registra los candidatos de Operations y Web para transporte de itinerarios LCL/LTL. Integración condicionada al CI completo y validación staging: se amplían sincronización, asignaciones explícitas, UI DH, protección de datos heredados y Booking Listo; faltan CI completo del último commit y validación end-to-end/staging. Excluye Dynamics, F10 y el piloto relacional general.
