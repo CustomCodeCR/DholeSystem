@@ -95,20 +95,20 @@
       "versionVerified": true,
       "candidateBranch": "feat/operations-itinerary-transport-7290",
       "developCandidateBranch": "feat/operations-itinerary-transport-7290",
-      "candidateSha": "c4d8ccd426a8c0fd73fa804c51736021c6e7e438",
+      "candidateSha": "4ae27d0764eac5caa9b9826b8d2c127cdf8516b9",
       "developMergeSha": null,
-      "masterCandidateBranch": null,
+      "masterCandidateBranch": "release/7.29.0-itinerary-transport-master",
       "masterMergeSha": null,
-      "validationStatus": "ci-passed-staging-pending",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "7.28.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.28.3",
       "observedVersion": "7.28.2",
-      "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "masterCandidateSha": "6d3c2d57ee6835e972dd8315469749caae9e0a3f",
+      "masterPullRequest": 1914,
       "developPullRequest": 1910,
-      "developCandidateSha": "c4d8ccd426a8c0fd73fa804c51736021c6e7e438"
+      "developCandidateSha": "4ae27d0764eac5caa9b9826b8d2c127cdf8516b9"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -407,20 +407,20 @@
       "versionVerified": true,
       "candidateBranch": "feat/operations-itinerary-transport-7290",
       "developCandidateBranch": "feat/operations-itinerary-transport-7290",
-      "candidateSha": "040f2183fa2426e6614b16e34169ef1ade8f5f29",
+      "candidateSha": "4d6728f5dbc28c7f366028616d97a4249e7834cc",
       "developMergeSha": null,
-      "masterCandidateBranch": null,
+      "masterCandidateBranch": "release/7.29.0-itinerary-transport-master",
       "masterMergeSha": null,
-      "validationStatus": "latest-ci-pending",
+      "validationStatus": "candidate-ci-staging-pending",
       "observedDevelopVersion": "1.27.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.27.3",
       "observedVersion": "1.27.2",
-      "masterCandidateSha": null,
-      "masterPullRequest": null,
+      "masterCandidateSha": "73236a4ffbbe1329a81d19fad05999668431722f",
+      "masterPullRequest": 418,
       "developPullRequest": 414,
-      "developCandidateSha": "040f2183fa2426e6614b16e34169ef1ade8f5f29"
+      "developCandidateSha": "4d6728f5dbc28c7f366028616d97a4249e7834cc"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -531,7 +531,7 @@
     "operations": {
       "status": "previous-ci-passed-final-fanout-ci-pending",
       "previousCommit": "abf5445cb0b9d0e3e3ac490d604a143fc15cac2e",
-      "candidateCommit": "040f2183fa2426e6614b16e34169ef1ade8f5f29",
+      "candidateCommit": "4d6728f5dbc28c7f366028616d97a4249e7834cc",
       "unitTestsPassed": 507,
       "integrationTestsPassed": 181,
       "previousRuns": [
@@ -548,7 +548,8 @@
         51365864567,
         51365864078,
         51365864044
-      ]
+      ],
+      "candidateCommit": "4ae27d0764eac5caa9b9826b8d2c127cdf8516b9"
     },
     "system": {
       "status": "release-gate-blocked",
@@ -69816,8 +69817,8 @@
     "productionAuthorized": false,
     "previousRelease": "7.28.5",
     "candidateCommits": {
-      "DholeOperationsService": "040f2183fa2426e6614b16e34169ef1ade8f5f29",
-      "DholeWeb": "c4d8ccd426a8c0fd73fa804c51736021c6e7e438"
+      "DholeOperationsService": "4d6728f5dbc28c7f366028616d97a4249e7834cc",
+      "DholeWeb": "4ae27d0764eac5caa9b9826b8d2c127cdf8516b9"
     },
     "pullRequests": {
       "DholeOperationsService": 414,
@@ -70018,5 +70019,33 @@
       }
     ],
     "status": "candidate-ready-for-ci-and-staging-validation"
+  },
+  "productionPromotion": {
+    "strategy": "selective backport onto current master, not merge of divergent develop history",
+    "branches": {
+      "DholeOperationsService": {
+        "head": "73236a4ffbbe1329a81d19fad05999668431722f",
+        "tree": "b85041e999d2597fad0331c7d33e36eca8abb249",
+        "pr": 418,
+        "branch": "release/7.29.0-itinerary-transport-master",
+        "master": "5cc2df90b2c9f319d75b4196bf7ea01089e38dfc",
+        "source": "4d6728f5dbc28c7f366028616d97a4249e7834cc"
+      },
+      "DholeWeb": {
+        "head": "6d3c2d57ee6835e972dd8315469749caae9e0a3f",
+        "tree": "fac537f0452357c7537f05b9e83129d0a0981b72",
+        "pr": 1914,
+        "branch": "release/7.29.0-itinerary-transport-master",
+        "master": "15c035de402e9b91cc1efd9ddf2a35aa260f419a",
+        "source": "4ae27d0764eac5caa9b9826b8d2c127cdf8516b9"
+      }
+    },
+    "status": "draft-ci-and-staging-pending",
+    "excluded": [
+      "Dynamics",
+      "F10",
+      "general relational pilot",
+      "staging-only preflight script from production"
+    ]
   }
 }
