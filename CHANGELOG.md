@@ -14,6 +14,10 @@
 
 - Candidato aislado de la fase 1 del motor de alcance comercial y operativo (sin integración ni despliegue).
 
+## [7.34.3] - 2026-12-24
+
+- Coordina el PATCH de DholeWeb para reconciliar la Validación de gerencia confirmada mientras hay borradores operativos abiertos. Conserva Operations 1.33.0, sin cambios de permisos o esquema; CI y staging pendientes.
+
 ## [7.34.2] - 2026-12-24
 
 - Selección directa de Validación de gerencia, sin modal ni sección separada de solicitudes; Operations 1.33.0 conserva su persistencia y auditoría.
