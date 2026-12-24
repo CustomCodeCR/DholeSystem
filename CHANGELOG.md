@@ -2,6 +2,7 @@
 
 - Registra las versiones candidatas de Operations 1.33.0 y Web 7.34.0 para el catálogo oficial y filtros agrupados.
 - Incorpora persistencia logística por scope de Destino/HUB en el JSON existente, estado financiero separado, transición autorizada con evidencia, auditoría, outbox, proyección y filtros.
+- Amplía el catálogo de filtro según responsabilidad y selecciona la etapa del equipo cuando se consulta su bandeja.
 - Añade diagnóstico paginado de solo lectura para las equivalencias históricas y códigos ambiguos, sin modificar datos.
 - Mantiene bloqueada la integración hasta verificar todas las transiciones y modalidades, diagnóstico y normalización histórica, equipos, dashboards, realtime, CI y staging. Producción sin autorización.
 
