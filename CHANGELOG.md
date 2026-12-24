@@ -1,3 +1,7 @@
+## [7.32.2] - 2026-12-24
+
+- Coordina Config, Operations y Web para el hotfix del catálogo de aerolíneas.
+
 ## [7.32.1] - 2026-12-24
 
 - Coordina la corrección de despliegue 7.32.1 para Operations en staging.
