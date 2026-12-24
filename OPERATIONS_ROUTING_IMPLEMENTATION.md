@@ -104,3 +104,5 @@ Los nuevos baselines 7.34.1 (Web/System) y Operations 1.33.0, incluyendo estados
 ### Segundo baseline concurrente 7.34.2
 
 Se incorporó únicamente a los candidatos Web/System la corrección concurrente de selector directo de Validación de gerencia ya integrada en develop (`7.34.2`), sin alterar Operations ni su CI definitivo (576 + 206). Web candidate `14d8d95218078c6b9705dfad88ad726f85fa7b1c`. Los CI de Web/System sobre este segundo baseline se deben verificar antes de considerar cerrada la evidencia coordinada. No se modifica develop/master ni se despliega.
+
+Validación sobre baseline 7.34.2: Web `14d8d95218078c6b9705dfad88ad726f85fa7b1c`, [build/test](https://github.com/CustomCodeCR/DholeWeb/actions/runs/51673709957), **5/5 checks aprobados**. System `9aad8a78da6e4401f8a251af0a0c63dd04bfeea0`, [gate](https://github.com/CustomCodeCR/DholeSystem/actions/runs/51673755339), **10/10 checks aprobados y 4 trabajos de despliegue omitidos**. Operations permanece `a6711d733290b64b884b80ba7796be5a54642e36`, 576 + 206 aprobados. El commit de cierre exclusivamente documental tiene su propio CI. Se detiene la ejecución al finalizar Fase 3.
