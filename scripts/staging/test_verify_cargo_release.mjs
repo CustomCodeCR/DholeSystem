@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {verifyCargo,verifyVersions,verifyDeploymentEvidence} from './verify_cargo_release.mjs'
+import {verifyCargo,verifyVersions,verifyDeploymentEvidence,verifyEntrepiso} from './verify_cargo_release.mjs'
 const uuid='eefa427d-d2f1-49c8-898a-02e9d3cd3791'
 test('read-only cargo gate requires actual token, exact case, denial, replay and both hub joins',async()=>{
   let joins=0
@@ -57,4 +57,14 @@ test('optional-dimensions release requires exact Web and Operations health/versi
   }
   await verifyVersions(versions,request,['operations'])
   await assert.rejects(()=>verifyVersions(versions,async url=>url.endsWith('/operations')?{status:200,data:{version:'1.28.5',status:'Ready'}}:request(url),['operations']),/operations/)
+})
+
+test('actual case gate checks ENTREPISO values without mutation',async()=>{
+  const request=async(url,token)=>{
+    assert.ok(url.includes('7ca50b63-8faa-497e-a867-6152533f8daa/cargo-detail/?stage=COORDINACION_ORIGEN'))
+    assert.equal(token,'qa')
+    return {status:200,data:{lines:[{line:{commercialDescription:'ENTREPISO',quantity:2,stackable:true,size:null},grossKg:2368,volumeCbm:10.35}]}}
+  }
+  await verifyEntrepiso('qa',request)
+  await assert.rejects(()=>verifyEntrepiso('qa',async()=>({status:404})),/not accessible/)
 })

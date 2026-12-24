@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261223-OPERATIONS-ETD-ETA-7300",
+  "releaseId": "DH-20261223-OPERATIONS-CARGO-CONFIRM-7301",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.30.0",
+  "ecosystemVersion": "7.30.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "feat/operations-etd-eta-7300",
-    "webCandidate": "feat/operations-etd-eta-7300",
-    "operationsCandidate": "feat/operations-etd-eta-7300"
+    "candidate": "hotfix/operations-cargo-confirm-7301",
+    "webCandidate": "hotfix/operations-cargo-confirm-7301",
+    "operationsCandidate": "hotfix/operations-cargo-confirm-7301"
   },
-  "candidateBranch": "feat/operations-etd-eta-7300",
+  "candidateBranch": "hotfix/operations-cargo-confirm-7301",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.30.0",
-      "previousVersion": "7.29.9",
+      "version": "7.30.1",
+      "previousVersion": "7.30.0",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "feat/operations-etd-eta-7300",
-      "developCandidateBranch": "feat/operations-etd-eta-7300",
+      "candidateBranch": "hotfix/operations-cargo-confirm-7301",
+      "developCandidateBranch": "hotfix/operations-cargo-confirm-7301",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.29.9",
+      "observedDevelopVersion": "7.30.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.29.9",
+      "observedMasterVersion": "7.30.0",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -90,21 +90,21 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.30.0",
-      "previousVersion": "7.29.9",
+      "version": "7.30.1",
+      "previousVersion": "7.30.0",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "feat/operations-etd-eta-7300",
-      "developCandidateBranch": "feat/operations-etd-eta-7300",
+      "candidateBranch": "hotfix/operations-cargo-confirm-7301",
+      "developCandidateBranch": "hotfix/operations-cargo-confirm-7301",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.29.9",
+      "observedDevelopVersion": "7.30.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.29.9",
+      "observedMasterVersion": "7.30.0",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -402,21 +402,21 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.29.0",
-      "previousVersion": "1.28.7",
+      "version": "1.29.1",
+      "previousVersion": "1.29.0",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "feat/operations-etd-eta-7300",
-      "developCandidateBranch": "feat/operations-etd-eta-7300",
+      "candidateBranch": "hotfix/operations-cargo-confirm-7301",
+      "developCandidateBranch": "hotfix/operations-cargo-confirm-7301",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "1.28.7",
+      "observedDevelopVersion": "1.29.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.28.7",
+      "observedMasterVersion": "1.29.0",
       "observedVersion": "1.27.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -524,16 +524,16 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Full CI and PostgreSQL integration pending",
-    "Staging verification pending",
-    "Production authorization required"
+    "Full CI and PostgreSQL tests pending",
+    "Authenticated reported-case staging verification pending",
+    "Master/production authorization required"
   ],
   "validationEvidence": {
     "web": {
-      "status": "4 focused node tests passed; full CI pending"
+      "status": "5 focused tests including mounted SFC passed; full CI pending"
     },
     "operations": {
-      "status": "PostgreSQL regression pending CI"
+      "status": "PostgreSQL integration pending CI"
     },
     "system": {
       "status": "CI pending"
@@ -548,7 +548,7 @@
     "DholeSystem"
   ],
   "changes": [
-    "Incorpora ETD inicial y ETA final al listado de trámites, con filtros inclusivos combinables, ordenamiento servidor y paginación PostgreSQL. Reutiliza componentes DH y la actualización realtime existente. Sin cambios de permisos, Pricing, Dynamics, F10 ni migración relacional."
+    "Corrige la regresión de promoción 7.29.9/7.30.0 que exigía dimensiones en master, elimina la condición del checklist aéreo, conserva volumen manual con dimensiones ausentes o parciales y separa el formulario de mercancías de la tabla DH. Caso ENTREPISO: 2 bultos, 2368 KG, 10.35 CBM. CI y reproducción autenticada pendientes; sin Pricing, Dynamics, F10 ni migración relacional."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -598,7 +598,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261223-OPERATIONS-ETD-ETA-7300",
+  "businessReleaseId": "DH-20261223-OPERATIONS-CARGO-CONFIRM-7301",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1023,7 +1023,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "MINOR 7.30.0 — ETD inicial y ETA final en trámites operativos",
+  "releaseSummary": "PATCH P0 7.30.1 — Confirmación de mercancías sin dimensiones y checklist aéreo",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1036,7 +1036,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "Not authorized for 7.29.7. Request after CI and staging.",
+  "productionDeploymentAuthorization": "Not authorized for 7.30.1. Request after CI and authenticated staging.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -1381,7 +1381,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "7.29.7 requires new explicit authorization",
+  "productionAuthorizationScope": "7.30.1 requires new explicit authorization",
   "releaseMasterIntegrationRequested": false,
   "releaseProductionDeploymentPolicy": "Promote only after CI and authenticated staging validation.",
   "inlandStep67Release": {
@@ -1420,16 +1420,16 @@
   },
   "versionChanges": {
     "DholeSystem": {
-      "from": "7.29.9",
-      "to": "7.30.0"
+      "from": "7.30.0",
+      "to": "7.30.1"
     },
     "DholeWeb": {
-      "from": "7.29.9",
-      "to": "7.30.0"
+      "from": "7.30.0",
+      "to": "7.30.1"
     },
     "DholeOperationsService": {
-      "from": "1.28.7",
-      "to": "1.29.0"
+      "from": "1.29.0",
+      "to": "1.29.1"
     }
   },
   "pricingP7EditRelease": {
@@ -6360,9 +6360,10 @@
     "status": "candidate-ci-staging-pending"
   },
   "scope": [
-    "Operations case list",
-    "DholeWeb operations list",
-    "DholeSystem release metadata"
+    "Operations cargo confirmation",
+    "Operations origin checklist and transfer",
+    "DholeWeb cargo detail modal",
+    "DholeSystem release gate"
   ],
   "excludedScope": [
     "Pricing",
@@ -26657,7 +26658,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261223-QUO-IDTRA-CONFLICT-7299",
+  "previousReleaseId": "DH-20261223-OPERATIONS-ETD-ETA-7300",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -37273,7 +37274,7 @@
     },
     "validationObservation": "Previous Web, Operations and System CI passed. Manual LTL reference replaces Pricing LCL-only catalog by user instruction; new heads require CI."
   },
-  "rollbackPlan": "Revert the isolated Pricing/Web changes via authorized forward PATCH. No schema migration or historical bulk rewrite.",
+  "rollbackPlan": "Selective forward patch; no schema change or bulk historical data rewrite.",
   "previousDocumentationBentoBaseline": {
     "releaseId": "DH-20261208-ORIGIN-AIR-BENTO-3240",
     "ecosystemVersion": "3.24.0",
@@ -69808,9 +69809,9 @@
     "conditionalAuthorizationReceived": true
   },
   "integrationBlockers": [
-    "CI and PostgreSQL fixture pending",
-    "Real QUO/IDTRA authenticated reproduction blocked: login declined",
-    "Master and production require explicit authorization"
+    "Full CI and PostgreSQL tests pending",
+    "Authenticated staging verification pending",
+    "Master/production authorization required"
   ],
   "acceptance7290": {
     "source": "25-point matrix reconstructed from the requirements visible in the conversation, explicitly authorized by the user on 2026-12-23; not a recovered verbatim earlier list",
@@ -69994,7 +69995,7 @@
     "status": "candidate-ready-for-ci-and-staging-validation"
   },
   "productionPromotion": {
-    "strategy": "selective backport only after CI and staging",
+    "strategy": "selective backport including omitted optional dimensions change and exact regression tests, never merge develop wholesale",
     "status": "not-authorized",
     "branches": {},
     "excluded": [
@@ -72441,5 +72442,20 @@
     "productionAuthorized": false,
     "stagingAuthenticated": false,
     "rollback": "selective forward patch without data changes"
+  },
+  "operationsCargoConfirm7301": {
+    "releaseId": "DH-20261223-OPERATIONS-CARGO-CONFIRM-7301",
+    "incidentCaseId": "7ca50b63-8faa-497e-a867-6152533f8daa",
+    "rootCause": "master 7.30.0 omitted 7.29.8 optional-dimensions source despite release metadata; air checklist additionally required all three dimensions on develop",
+    "baselineMaster": {
+      "DholeWeb": "94e72cc",
+      "DholeOperationsService": "b3694f6",
+      "DholeSystem": "aa9e5c2"
+    },
+    "databaseMigration": false,
+    "permissionsChanged": false,
+    "productionAuthorized": false,
+    "stagingAuthenticated": false,
+    "rollback": "selective forward patch"
   }
 }

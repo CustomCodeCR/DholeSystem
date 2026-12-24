@@ -20,7 +20,7 @@ jobs:
   staging:
     if: github.ref == 'refs/heads/develop' && github.event_name != 'pull_request'
     needs: contract
-    runs-on: ubuntu-latest
+    runs-on: dhole-staging
     timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
