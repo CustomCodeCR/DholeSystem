@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261224-OPERATIONS-NORMALIZED-STATUS-7340",
+  "releaseId": "DH-20261224-MANAGEMENT-VALIDATION-SELECTORS-7341",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.34.0",
+  "ecosystemVersion": "7.34.1",
   "status": "candidate-ci-production-pending",
   "branches": {
     "develop": "develop",
@@ -16,26 +16,26 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.34.0",
+      "version": "7.34.1",
       "previousVersion": "7.33.4",
       "mergeState": "develop-integrated",
       "versionVerified": true,
       "candidateBranch": "release/operations-normalized-status-7340-production",
-      "developCandidateBranch": "feature/operations-normalized-status-catalog",
+      "developCandidateBranch": "fix/management-validation-stage-selectors-7341",
       "candidateSha": "6d03668d5d24b823332f9b24ee45e6741623ef04",
-      "developMergeSha": "dfdf1b26e221394ddcc313331b4c6a6d80dbd720",
+      "developMergeSha": "66c017e4faf67e18cbc5994a49be0003bf75a05f",
       "masterCandidateBranch": "release/operations-normalized-status-7340-production",
       "masterMergeSha": null,
-      "validationStatus": "staging-passed-production-ci-pending",
-      "observedDevelopVersion": "7.34.0",
+      "validationStatus": "candidate-ci-passed-staging-pending",
+      "observedDevelopVersion": "7.34.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.33.4",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1718,
-      "developCandidateSha": "6d03668d5d24b823332f9b24ee45e6741623ef04"
+      "developPullRequest": 1729,
+      "developCandidateSha": "f2282fc9dd0df9d0e3b15c5d0fc9ab4fb2784738"
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.34.0",
+      "version": "7.34.1",
       "previousVersion": "7.33.4",
       "mergeState": "develop-integrated",
       "versionVerified": true,
       "candidateBranch": "release/operations-normalized-status-7340-production",
-      "developCandidateBranch": "feature/operations-normalized-status-catalog",
+      "developCandidateBranch": "fix/management-validation-stage-selectors-7341",
       "candidateSha": "dba8fcdcd342c669487ccb893ebbb756e1ed4583",
-      "developMergeSha": "6b417a271c68ac406e57ab3c176a107da1562d39",
+      "developMergeSha": "6128a59427edb83e65bfb215c0cf09043c9c363a",
       "masterCandidateBranch": "release/operations-normalized-status-7340-production",
       "masterMergeSha": null,
-      "validationStatus": "staging-passed-production-ci-pending",
-      "observedDevelopVersion": "7.34.0",
-      "stagingRunId": 51670181958,
+      "validationStatus": "candidate-ci-passed-staging-pending",
+      "observedDevelopVersion": "7.34.1",
+      "stagingRunId": 51671736510,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.33.4",
       "observedVersion": "7.28.2",
-      "masterCandidateSha": "0b4e4aa1cf6385ecb60e6410c4dd7fc679e78495",
+      "masterCandidateSha": "1787842e5f6efe3bc148a118d6e3ed7e3692f762",
       "masterPullRequest": 1964,
-      "developPullRequest": 1954,
-      "developCandidateSha": "dba8fcdcd342c669487ccb893ebbb756e1ed4583"
+      "developPullRequest": 1965,
+      "developCandidateSha": "1639dfbc68144e6caad4d33f6742147d7d9bd258"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-master-backport",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI exacto de las ramas selectivas de producción; normalización histórica y aceptación funcional integral permanecen pendientes y no se declaran completadas."
+    "Verificar staging 7.34.1 y CI exacto de master antes de integrar; normalización histórica y cobertura funcional integral permanecen pendientes."
   ],
   "validationEvidence": {
     "operations": {
@@ -559,7 +559,35 @@
         51670084586
       ]
     },
-    "historicalNormalization": "not executed"
+    "historicalNormalization": "not executed",
+    "managementSelector7341": {
+      "web": {
+        "status": "5/5 CI passed",
+        "sha": "1639dfbc68144e6caad4d33f6742147d7d9bd258",
+        "runIds": [
+          51671294498,
+          51671294461,
+          51671294485,
+          51671294506,
+          51671294542
+        ]
+      },
+      "system": {
+        "status": "9/9 CI passed",
+        "sha": "f2282fc9dd0df9d0e3b15c5d0fc9ab4fb2784738",
+        "runIds": [
+          51671292060,
+          51671292102,
+          51671292020,
+          51671292061,
+          51671292148,
+          51671292169,
+          51671292079,
+          51671292051,
+          51671292091
+        ]
+      }
+    }
   },
   "releaseComponents": [
     "DholeOperationsService",
@@ -579,14 +607,13 @@
     "Promoción solicitada expresamente del alcance implementado y probado; las comprobaciones integrales y normalización histórica no ejecutada permanecen como seguimiento explícito, sin asignar datos ambiguos."
   ],
   "stagingValidation": {
-    "status": "passed",
+    "status": "pending-7341-web",
     "operationsRun": 51670176624,
-    "webRun": 51670181958,
-    "operationsCiRun": 51670176620,
-    "webCommit": "6b417a271c68ac406e57ab3c176a107da1562d39",
     "operationsCommit": "5c6bb814bbc38e27a18b358e121a97bcd5683a00",
     "schema": "verified including independent financial and management validation columns",
-    "publicWebVersion": "7.34.0",
+    "webRun": 51671736510,
+    "webCommit": "6128a59427edb83e65bfb215c0cf09043c9c363a",
+    "previousWebVersion": "7.34.0",
     "authenticatedFunctionalValidation": "pending"
   },
   "f6F7F8": {
@@ -633,7 +660,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261224-OPERATIONS-NORMALIZED-STATUS-7340",
+  "businessReleaseId": "DH-20261224-MANAGEMENT-VALIDATION-SELECTORS-7341",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1058,7 +1085,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Catálogo operativo de 34 códigos y validación de gerencia; promoción solicitada del alcance implementado, seguimiento de normalización histórica.",
+  "releaseSummary": "Corrección de UX solicitada: Validación de gerencia dentro del selector Actualizar estado operativo de cada etapa; conserva la autorización y auditoría existentes.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1071,7 +1098,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "Autorización expresa reiterada por el usuario para integrar develop y promover master; producción sólo después de CI exacto y staging saludable. No autoriza mutar datos históricos ambiguos.",
+  "productionDeploymentAuthorization": "Autorización expresa para master/develop; corrección de ubicación solicitada durante staging. Promoción del alcance corregido condicionada a CI y staging; no autoriza mutación histórica ambigua.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -1411,7 +1438,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": true,
-  "productionAuthorizationScope": "7.34.0",
+  "productionAuthorizationScope": "7.34.1",
   "releaseMasterIntegrationRequested": true,
   "releaseProductionDeploymentPolicy": "Promote only after all master candidate CI passes; preserve production baseline.",
   "inlandStep67Release": {
@@ -26689,7 +26716,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261224-OPERATIONS-HISTORICAL-WILDCARD-7334",
+  "previousReleaseId": "DH-20261224-OPERATIONS-NORMALIZED-STATUS-7340",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -70195,7 +70222,7 @@
   },
   "productionPromotion": {
     "strategy": "selective backport only",
-    "status": "authorized pending exact production PR CI",
+    "status": "authorized pending corrected staging and exact master CI",
     "authorizedByUser": true,
     "excluded": [
       "Pricing",
@@ -72996,5 +73023,15 @@
     "additionalUserRequestedCodes": [
       "MANAGEMENT_VALIDATION"
     ]
+  },
+  "managementValidationSelectors7341": {
+    "source": "Aclaración con evidencia de selector origen en staging 7.34.0",
+    "status": "candidate",
+    "pending": [
+      "CI",
+      "staging",
+      "comprobación autenticada"
+    ],
+    "operationsVersion": "1.33.0"
   }
 }
