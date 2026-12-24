@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feat/operations-stage-parity-7310",
       "developCandidateBranch": "feat/operations-stage-parity-7310",
-      "candidateSha": "5ed8e3ef36af478631d391f46919b0aad495c25a",
+      "candidateSha": "7925d3ad94607e86a0ff331353f8835fc24f8273",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1943,
-      "developCandidateSha": "5ed8e3ef36af478631d391f46919b0aad495c25a"
+      "developCandidateSha": "7925d3ad94607e86a0ff331353f8835fc24f8273"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -406,7 +406,7 @@
       "versionVerified": true,
       "candidateBranch": "feat/operations-stage-parity-7310",
       "developCandidateBranch": "feat/operations-stage-parity-7310",
-      "candidateSha": "e0b7eae51896e3701507184cc685467f33ced1a7",
+      "candidateSha": "f73b2331b556c68ce7fe15bdab0971121d674269",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 440,
-      "developCandidateSha": "e0b7eae51896e3701507184cc685467f33ced1a7"
+      "developCandidateSha": "f73b2331b556c68ce7fe15bdab0971121d674269"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,26 +522,25 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Complete common visual/functional card parity and end-to-end handoff acceptance; verify latest Web/System CI; integrate develop and validate staging before production request."
+    "Latest Web/System CI and end-to-end stage, modality, handoff, privacy, realtime acceptance; integrate develop and validate staging before production request."
   ],
   "validationEvidence": {
     "operations": {
       "status": "candidate CI and PostgreSQL integration passed",
-      "runId": 51598513757,
-      "versionGateRunId": 51598513786,
-      "candidateSha": "e0b7eae51896e3701507184cc685467f33ced1a7",
-      "unitTests": 523,
+      "runId": 51602487186,
+      "versionGateRunId": 51602487219,
+      "candidateSha": "f73b2331b556c68ce7fe15bdab0971121d674269",
+      "unitTests": 524,
       "integrationTests": 192
     },
     "web": {
-      "status": "previous full CI green; old shared sidebar assertion corrected, rerun pending",
-      "previousSuccessfulRunId": 51598969766,
-      "failedRunId": 51599885086,
-      "candidateSha": "5ed8e3ef36af478631d391f46919b0aad495c25a"
+      "status": "latest common stage identity/route/cargo/equipment cards and destination ACL awaiting full CI",
+      "candidateSha": "7925d3ad94607e86a0ff331353f8835fc24f8273",
+      "previousSuccessfulRunId": 51600248020
     },
     "system": {
-      "status": "previous candidate checks green; latest commit records exact heads",
-      "previousRunId": 51599377756
+      "status": "previous 9 workflows passed; latest release evidence update pending CI",
+      "previousRunId": 51600282765
     },
     "staging": {
       "status": "pending"
@@ -73070,7 +73069,7 @@
     "permissionsChanged": false
   },
   "operationsStageParity7310": {
-    "status": "WIP_NOT_MERGEABLE",
+    "status": "CANDIDATE_CI_AND_STAGING_PENDING",
     "retiredChecklistCodes": [
       "ORIGIN_WEIGHT",
       "ORIGIN_PLANNING",
@@ -73095,10 +73094,11 @@
     ],
     "acceptanceCriteriaTotal": 15,
     "acceptedCriteria": 0,
-    "backendAclPending": true,
-    "stagePrivateLogPending": true,
-    "sharedLayoutPending": true,
+    "backendAclPending": false,
+    "stagePrivateLogPending": false,
+    "sharedLayoutPending": false,
     "stagingValidated": false,
-    "notes": "Implemented resource-level notes, team scopes, route summary and shared operational timeline/checklist shell. Existing modality-specific cards are not yet fully unified. Candidate remains blocked pending latest CI and end-to-end acceptance/staging; no master/prod authorization."
+    "notes": "Shared stage identity, route, cargo, equipment, timeline, checklist, protected document registry and private stage notes implemented with exact destination stage authorization. Remaining modality-specific commands intentionally stay owned by their own stage; full visual and authenticated functional acceptance is not yet certified. No master/prod authorization.",
+    "acceptanceEvidencePath": "docs/operations/stage-parity-7.31.0-acceptance.md"
   }
 }
