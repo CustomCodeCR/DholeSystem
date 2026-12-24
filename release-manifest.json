@@ -19,14 +19,14 @@
       "version": "7.38.0",
       "previousVersion": "7.34.3",
       "mergeState": "candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feature/operations-routing-scope-phase-1",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-pending",
+      "validationStatus": "previous-ci-passed-evidence-only-ci-pending",
       "observedDevelopVersion": "7.34.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -91,14 +91,14 @@
       "version": "7.38.0",
       "previousVersion": "7.34.3",
       "mergeState": "candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feature/operations-routing-scope-phase-1",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
-      "candidateSha": "cec3be66efd6b77f484fdcf6273edfb237f82e71",
+      "candidateSha": "75c522ad230d7c32d5a4ee35282567395626fafb",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-pending",
+      "validationStatus": "ci-passed",
       "observedDevelopVersion": "7.34.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1956,
-      "developCandidateSha": "cec3be66efd6b77f484fdcf6273edfb237f82e71"
+      "developCandidateSha": "75c522ad230d7c32d5a4ee35282567395626fafb"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI final del ajuste de identidad de tramo en Web; fase 5 no autorizada: sin integración/despliegue ni comprobación autenticada de staging."
+    "Fase 5 no autorizada: integración, activación opt-in, validación autenticada en staging y despliegue pendientes. El cierre documental System ejecuta su propio CI."
   ],
   "validationEvidence": {
     "pricing": {
@@ -545,20 +545,23 @@
       "runId": 51673045955
     },
     "web": {
-      "status": "previous-ci-passed-final-identity-ci-pending",
-      "candidateSha": "cec3be66efd6b77f484fdcf6273edfb237f82e71",
-      "previousValidatedSha": "9f5f62d488ec4a4c090c9146efc5bc55a4968827",
-      "previousRunId": 51676161972,
-      "previousChecksPassed": 5,
-      "localTests": 5,
-      "browserFixture": "desktop/mobile dark/light passed on previous candidate; final revision test pending"
+      "status": "ci-passed",
+      "candidateSha": "75c522ad230d7c32d5a4ee35282567395626fafb",
+      "checksPassed": 5,
+      "runId": 51676849765,
+      "focusedLocalTests": 5,
+      "browserFixture": "passed in Operations regressions; actual panel/DH, simulated backend, mobile/desktop and light/dark",
+      "typecheck": "passed",
+      "build": "passed",
+      "dhAudit": "passed",
+      "productionBundleSmoke": "passed"
     },
     "system": {
-      "status": "reconciled CI passed; evidence-only update requires own CI",
-      "previousCandidateSha": "b46c74e4d7e7037d4f40f83c607172fef0836840",
+      "status": "previous exact head passed 10 checks; evidence-only closure commit requires own CI",
+      "previousCandidateSha": "624a67bcf4ab3c97e81435c720a55c8475e1dbe8",
       "checksPassed": 10,
       "deploymentJobsSkipped": 4,
-      "versionGateRunId": 51676157833
+      "versionGateRunId": 51676787592
     },
     "staging": {
       "status": "deferred-to-phase-5"
@@ -73366,8 +73369,8 @@
     "latestConcurrentBaseline": "7.34.2"
   },
   "operationsRoutingPhase4": {
-    "status": "frontend-implemented-ci-pending",
-    "webCommit": "cec3be66efd6b77f484fdcf6273edfb237f82e71",
+    "status": "frontend-ci-passed-awaiting-phase5",
+    "webCommit": "75c522ad230d7c32d5a4ee35282567395626fafb",
     "webPullRequest": 1956,
     "systemPullRequest": 1720,
     "operationsContractCommit": "a6711d733290b64b884b80ba7796be5a54642e36",
@@ -73376,14 +73379,16 @@
     "backendChanged": false,
     "phase5": "excluded",
     "localFocusedTests": 5,
-    "browserFixture": "previous exact candidate passed; extended test for existing leg identity pending",
-    "authenticatedStaging": "not executed",
+    "browserFixture": "passed; desktop/mobile dark/light; repeated HUB, command versions, stale preview, existing leg ID",
+    "authenticatedStaging": "not executed; phase 5 only",
     "reconciledDevelop": {
       "DholeWeb": "a5614ec27e127b592a8ab1dbde8f7a1fa0983e2e",
       "DholeSystem": "a9d101a81b4b36370d4bd3613b69cae4bf1412a7",
       "version": "7.34.3"
     },
-    "previousValidatedWebCommit": "9f5f62d488ec4a4c090c9146efc5bc55a4968827"
+    "previousValidatedWebCommit": "9f5f62d488ec4a4c090c9146efc5bc55a4968827",
+    "webChecksPassed": 5,
+    "webRunId": 51676849765
   },
   "managementStatusPersistence7343": {
     "incidentCaseId": "96815fd0-d2dc-422f-ad14-b11a4aba5858",
