@@ -10,6 +10,10 @@
 
 - Candidato aislado de la fase 1 del motor de alcance comercial y operativo (sin integración ni despliegue).
 
+## [7.34.2] - 2026-12-24
+
+- Selección directa de Validación de gerencia, sin modal ni sección separada de solicitudes; Operations 1.33.0 conserva su persistencia y auditoría.
+
 ## [7.34.1] - 2026-12-24
 
 - Coordina la corrección de ubicación de Validación de gerencia dentro del selector de estado operativo. Operations 1.33.0 se conserva; los PR de producción previos permanecen sin integrar.

@@ -100,3 +100,7 @@ Los nuevos baselines 7.34.1 (Web/System) y Operations 1.33.0, incluyendo estados
 - System `0ebf180809baa5d061310a09c50eb770ebc3b6c4`: 10/10 checks de validación exitosos; cuatro trabajos de despliegue omitidos. El cierre documental de evidencia ejecuta su propio CI.
 - Pricing intacto con CI de Fase 1. PR continúan draft con base develop; no se integró ni desplegó nada en staging/producción. No se modificaron protecciones.
 - La prueba PostgreSQL nueva verifica migración aditiva, activación del primer HUB, dos instancias del mismo departamento, ACL de empresa, bloqueo por checklist, avance mismo equipo y replay. No equivale a una prueba autenticada end-to-end con catálogo Config real, ni a cobertura de todas las automatizaciones y comprobantes de las pantallas legadas. La ruta dinámica es opt-in; los casos históricos/manuales sin snapshot v1 y los casos con ejecución legada requieren revisión y conservan flujo existente. Fase 4 no iniciada.
+
+### Segundo baseline concurrente 7.34.2
+
+Se incorporó únicamente a los candidatos Web/System la corrección concurrente de selector directo de Validación de gerencia ya integrada en develop (`7.34.2`), sin alterar Operations ni su CI definitivo (576 + 206). Web candidate `14d8d95218078c6b9705dfad88ad726f85fa7b1c`. Los CI de Web/System sobre este segundo baseline se deben verificar antes de considerar cerrada la evidencia coordinada. No se modifica develop/master ni se despliega.
