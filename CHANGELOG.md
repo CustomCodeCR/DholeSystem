@@ -1,3 +1,7 @@
+## [7.33.4] - 2026-12-24
+
+- Recuperación por regla única de origen comodín autorizada para históricos validados; verificación PostgreSQL de los cuatro IDTRA.
+
 ## [7.33.3] - 2026-12-24
 
 - Recuperación de Origen histórico validado; promoción selectiva con verificación obligatoria de cuatro expedientes en PostgreSQL.
