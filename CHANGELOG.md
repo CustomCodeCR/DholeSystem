@@ -1,3 +1,7 @@
+## [7.31.1] - 2026-12-24 (PATCH; candidato)
+
+- Corrección visual de Destino, HUB y Finanzas en DholeWeb. El despliegue requiere CI completo y verificación del ambiente; revisión autenticada pendiente.
+
 ## [7.31.0] - 2026-12-24 (MINOR; candidato WIP)
 
 - Unifica en el candidato las tarjetas de identidad de etapa, ruta, mercancía y equipo; conserva edición por propietario, guardado progresivo y documentos. Elimina el bloqueo residual de consolidación/WHS para salida real LTL y restringe seguimiento por etapa. CI de Operations: 524 unitarias y 192 integraciones PostgreSQL aprobadas. Web y System pendientes en los últimos commits.
