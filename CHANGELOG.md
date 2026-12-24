@@ -1,3 +1,7 @@
+## [7.33.3] - 2026-12-24
+
+- Recuperación de Origen histórico validado; promoción selectiva con verificación obligatoria de cuatro expedientes en PostgreSQL.
+
 ## [7.33.2] - 2026-12-24
 
 - Recuperación de responsabilidad operativa histórica; promoción selectiva con evidencia PostgreSQL antes/después.
