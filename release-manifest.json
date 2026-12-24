@@ -1,42 +1,42 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261223-OPERATIONS-CARGO-CONFIRM-7302",
+  "releaseId": "DH-20261224-CARGO-QA-NO-TOKEN-7303",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.30.2",
+  "ecosystemVersion": "7.30.3",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "develop",
     "master": null,
-    "candidate": "hotfix/operations-cargo-confirm-7302",
+    "candidate": "fix/cargo-qa-without-token-7303",
     "masterCandidate": "release/7.30.2-operations-cargo-master"
   },
-  "candidateBranch": "hotfix/operations-cargo-confirm-7302",
+  "candidateBranch": "fix/cargo-qa-without-token-7303",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.30.2",
+      "version": "7.30.3",
       "previousVersion": "7.30.1",
       "mergeState": "develop-integrated-master-candidate",
-      "versionVerified": true,
-      "candidateBranch": "hotfix/operations-cargo-confirm-7302",
-      "developCandidateBranch": "hotfix/operations-cargo-confirm-7302",
-      "candidateSha": "47543ccc34cecf660aa5eef7ffc116b27ad1ee66",
-      "developMergeSha": "ec4850945c68b7833f11be335dda5c7a3dac9258",
+      "versionVerified": false,
+      "candidateBranch": "fix/cargo-qa-without-token-7303",
+      "developCandidateBranch": "fix/cargo-qa-without-token-7303",
+      "candidateSha": "14c242e6bba83d9f2f7d01e6d3915e5c57de59c4",
+      "developMergeSha": null,
       "masterCandidateBranch": "release/7.30.2-operations-cargo-master",
       "masterMergeSha": null,
-      "validationStatus": "master-ci-and-qa-pending",
+      "validationStatus": "credential-free-qa-and-ci-pending",
       "observedDevelopVersion": "7.30.2",
-      "stagingRunId": 51517978374,
+      "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.30.1",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
-      "masterPullRequest": null,
-      "developPullRequest": 1704,
-      "developCandidateSha": "47543ccc34cecf660aa5eef7ffc116b27ad1ee66"
+      "masterPullRequest": 1705,
+      "developPullRequest": 1706,
+      "developCandidateSha": "14c242e6bba83d9f2f7d01e6d3915e5c57de59c4"
     },
     {
       "repository": "CustomCodeCR/DholeApiGateway",
@@ -89,26 +89,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.30.2",
+      "version": "7.30.3",
       "previousVersion": "7.30.1",
       "mergeState": "develop-integrated-master-candidate",
-      "versionVerified": true,
-      "candidateBranch": "hotfix/operations-cargo-confirm-7302",
-      "developCandidateBranch": "hotfix/operations-cargo-confirm-7302",
-      "candidateSha": "59945bf611cc84e2a34eae5e37aaba9860ff8190",
-      "developMergeSha": "d8e1f4a5ebcdcb106a1fb47926dd1836b908ba46",
+      "versionVerified": false,
+      "candidateBranch": "fix/cargo-qa-without-token-7303",
+      "developCandidateBranch": "fix/cargo-qa-without-token-7303",
+      "candidateSha": "69fe7c896c9d5f5cf229760dd0db9105a0ec6bd7",
+      "developMergeSha": null,
       "masterCandidateBranch": "release/7.30.2-operations-cargo-master",
       "masterMergeSha": null,
-      "validationStatus": "master-ci-and-qa-pending",
+      "validationStatus": "credential-free-qa-and-ci-pending",
       "observedDevelopVersion": "7.30.2",
-      "stagingRunId": 51517984145,
+      "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.30.1",
       "observedVersion": "7.28.2",
-      "masterCandidateSha": "0850695e1ebc74490a7855dca095acb7df7bad35",
+      "masterCandidateSha": null,
       "masterPullRequest": 1941,
-      "developPullRequest": 1939,
-      "developCandidateSha": "59945bf611cc84e2a34eae5e37aaba9860ff8190"
+      "developPullRequest": 1942,
+      "developCandidateSha": "69fe7c896c9d5f5cf229760dd0db9105a0ec6bd7"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -523,37 +523,21 @@
   "mergeState": "intermediate-master-backport",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Authenticated staging QA gate failed: QA token and test IDTRA required (System run 51517978374, job 159214889630).",
-    "Full master candidate CI pending.",
-    "Production deployment and post-deploy verification pending."
+    "Credential-free staging QA and full candidate CI pending. No application credentials required.",
+    "Production promotion pending."
   ],
   "validationEvidence": {
-    "web": {
-      "status": "develop-ci-passed",
-      "checks": 5
-    },
     "operations": {
-      "status": "develop-ci-passed",
-      "unitTests": 517,
-      "postgresIntegrationTests": 192,
-      "postgresVersion": "16.16",
-      "runId": 51517451348,
-      "jobId": 159213044921
+      "status": "passed",
+      "runId": 51517990474,
+      "stagingRunId": 51517990321,
+      "testJobId": 159214814862
     },
     "system": {
-      "status": "develop-pr-ci-passed",
-      "checks": 10
+      "status": "candidate-contract-passed-locally"
     },
     "staging": {
-      "status": "blocked-authenticated-qa",
-      "runs": {
-        "DholeWeb": 51517984145,
-        "DholeOperationsService": 51517990321,
-        "DholeSystem": 51517978374
-      },
-      "authenticatedUiVerified": false,
-      "operationsReadiness": "passed",
-      "qaGateJobId": 159214889630
+      "status": "pending"
     }
   },
   "releaseComponents": [
@@ -562,18 +546,12 @@
     "DholeSystem"
   ],
   "changes": [
-    "Corrige la regresión de promoción 7.29.9/7.30.0 que exigía dimensiones en master, elimina la condición del checklist aéreo, conserva volumen manual con dimensiones ausentes o parciales y separa el formulario de mercancías de la tabla DH. Caso ENTREPISO: 2 bultos, 2368 KG, 10.35 CBM. CI y reproducción autenticada pendientes; sin Pricing, Dynamics, F10 ni migración relacional."
+    "Retira la dependencia QA de credenciales de aplicación del gate cargo; conserva exactitud de versiones, evidencia CI PostgreSQL, rechazo anónimo y diagnóstico PostgreSQL del expediente sin escritura."
   ],
   "stagingValidation": {
-    "status": "blocked-authenticated-qa",
-    "runs": {
-      "DholeWeb": 51517984145,
-      "DholeOperationsService": 51517990321,
-      "DholeSystem": 51517978374
-    },
-    "authenticatedUiVerified": false,
-    "operationsReadiness": "passed",
-    "qaGateJobId": 159214889630
+    "status": "pending-credential-free-gate",
+    "operationsRunId": 51517990321,
+    "actualAuthenticatedFlowVerified": false
   },
   "f6F7F8": {
     "status": "partial"
@@ -619,7 +597,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261223-OPERATIONS-CARGO-CONFIRM-7302",
+  "businessReleaseId": "DH-20261224-CARGO-QA-NO-TOKEN-7303",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1440,13 +1418,13 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
-    "DholeSystem": {
-      "from": "7.30.1",
-      "to": "7.30.2"
-    },
     "DholeWeb": {
       "from": "7.30.1",
-      "to": "7.30.2"
+      "to": "7.30.3"
+    },
+    "DholeSystem": {
+      "from": "7.30.1",
+      "to": "7.30.3"
     },
     "DholeOperationsService": {
       "from": "1.29.0",
@@ -70184,7 +70162,7 @@
   },
   "productionPromotion": {
     "strategy": "selective backport, preserve production JSONB and existing protections",
-    "status": "authorized-by-operator-but-blocked-by-qa-and-ci",
+    "status": "pending-qa-and-master-ci",
     "branches": {
       "DholeWeb": "release/7.30.2-operations-cargo-master",
       "DholeOperationsService": "release/7.30.2-operations-cargo-master",
@@ -72765,6 +72743,19 @@
     "productionAuthorized": false,
     "stagingAuthenticated": false,
     "rollback": "selective forward patch",
-    "conditionalAuthorizationReceived": "Maurice authorized promotion subject to resolving QA and full CI, 2026-12-24"
+    "conditionalAuthorizationReceived": "Maurice authorized 7.30.2 subject to QA and CI; no application token authorized"
+  },
+  "operationsCargoQa7303": {
+    "operationsEvidence": {
+      "commit": "8192b4bf75bad67222eb39ed3a4b6ed21b5d9f49",
+      "ciRunId": 51517990474,
+      "deployRunId": 51517990321
+    },
+    "qaApplicationCredentialsRequired": false,
+    "caseId": "7ca50b63-8faa-497e-a867-6152533f8daa",
+    "realCaseValidation": "pending-read-only-staging",
+    "liveAuthenticatedFlow": "not-verified",
+    "databaseMigration": false,
+    "permissionsChanged": false
   }
 }

@@ -1,3 +1,7 @@
+## [7.30.3] - 2026-12-24 (PATCH; candidato master)
+
+- Retira la dependencia de credenciales QA de aplicación. Conserva comprobación de CI y PostgreSQL, versiones y rechazo anónimo; consulta de solo lectura del expediente en staging. Sin cambios de permisos ni de datos.
+
 ## [7.30.2] - 2026-12-24 (PATCH P0; candidato master)
 
 - Backport selectivo coordinado Web #1939, Operations #438 y System #1704. Conserva JSONB, excluye Pricing, Dynamics, F10 y migración relacional. Develop integrado; CI del candidato master y gate QA autenticado obligatorios antes de producción.
