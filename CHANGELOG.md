@@ -1,3 +1,7 @@
+## [7.32.0] - 2026-12-24
+
+- Coordina las versiones de Operations, Auth y Web. La autorización utiliza los roles existentes de Auth y conserva el acceso empresarial al expediente.
+
 ## [7.31.1] - 2026-12-24 (PATCH; candidato master)
 
 - Promoción selectiva de la arquitectura operativa 7.31.0 y corrección visual de Destino, HUB y Finanzas. Mantiene exclusiones y datos históricos. CI y staging pendientes.
