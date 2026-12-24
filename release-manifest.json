@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-normalized-status-catalog",
       "developCandidateBranch": "feature/operations-normalized-status-catalog",
-      "candidateSha": "cb5e5e7d5ecdcd316720a8e30f08adee2a0e92f7",
+      "candidateSha": "215ef2e33b1cbec3e0c2613ab5b0ffc5bf6a2014",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1954,
-      "developCandidateSha": "cb5e5e7d5ecdcd316720a8e30f08adee2a0e92f7"
+      "developCandidateSha": "215ef2e33b1cbec3e0c2613ab5b0ffc5bf6a2014"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -406,7 +406,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-normalized-status-catalog",
       "developCandidateBranch": "feature/operations-normalized-status-catalog",
-      "candidateSha": "a46e73505da8ddae15d3d2a7e0bada36ddbc37d8",
+      "candidateSha": "8d622d0b1074a546d7bf2268075b1a817a59668b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 450,
-      "developCandidateSha": "a46e73505da8ddae15d3d2a7e0bada36ddbc37d8"
+      "developCandidateSha": "8d622d0b1074a546d7bf2268075b1a817a59668b"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,13 +522,15 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Persistencia y transiciones por instancia, proyección de Destino/HUB y Finanzas, normalización histórica, detalle y dashboards, CI completo, staging y autorización de producción pendientes."
+    "Completar cobertura de transiciones por modalidad y evidencia de todos los estados, diagnóstico histórico no destructivo y normalización, proyección de todos los equipos y dashboards, verificación realtime integral, CI completo y staging. Producción sin autorización."
   ],
   "validationEvidence": {
     "web": {
       "status": "targeted-local-tests-passed-ci-pending",
-      "candidateSha": "cb5e5e7d5ecdcd316720a8e30f08adee2a0e92f7",
-      "unitTests": 7
+      "candidateSha": "215ef2e33b1cbec3e0c2613ab5b0ffc5bf6a2014",
+      "unitTests": 15,
+      "runId": 51655579097,
+      "versionGateRunId": 51655578957
     },
     "system": {
       "status": "pending"
@@ -582,8 +584,10 @@
       }
     },
     "operations": {
-      "status": "pending",
-      "candidateSha": "a46e73505da8ddae15d3d2a7e0bada36ddbc37d8"
+      "status": "version-policy-passed-build-and-postgresql-pending",
+      "candidateSha": "8d622d0b1074a546d7bf2268075b1a817a59668b",
+      "versionGateRunId": 51655381635,
+      "runId": 51655381742
     }
   },
   "releaseComponents": [
@@ -593,7 +597,9 @@
   ],
   "changes": [
     "Catálogo central de 33 estados del Excel y matriz declarativa por modalidad.",
-    "Filtros agrupados por etapa con metadatos observados autorizados, retrocompatibilidad y DhMultiSelect existente.",
+    "Filtros agrupados por etapa con metadatos observados autorizados, retrocompatibilidad y componentes DH existentes.",
+    "Persistencia por instancia y scope Destino/HUB en JSON existente; cálculo de avance por evidencia operativa y auditoría.",
+    "Estado financiero independiente en columna PostgreSQL nullable, transición autorizada con evidencia, versión, auditoría y outbox; proyección, filtro y etiquetas financieras separadas.",
     "Candidato incompleto: no integrar ni desplegar."
   ],
   "stagingValidation": {
@@ -73149,15 +73155,20 @@
   "operationsNormalizedStatusCatalog7340": {
     "status": "incomplete-draft",
     "officialCodes": 33,
-    "source": "Estados de Dhole.xlsx",
+    "source": "Estados de Dhole(1).xlsx (7 hojas)",
     "noProductionAuthorization": true,
     "remaining": [
-      "Persistencia y transiciones por instancia",
-      "Proyección y filtrado de Destino/HUB/Finanzas",
-      "Diagnóstico histórico no destructivo",
-      "Realtime y pruebas de integración",
-      "Detalle, equipos y dashboards",
+      "Cobertura y verificación completa de transiciones y matriz de modalidades",
+      "Diagnóstico histórico no destructivo y normalización auditable",
+      "Proyección por todos los equipos y dashboards",
+      "Realtime y pruebas de integración completas",
       "CI y staging"
+    ],
+    "implemented": [
+      "Catálogo central y primeras proyecciones/filtros",
+      "Persistencia operacional Destino/HUB por scope",
+      "Dimensión financiera persistida independiente y transición autorizada por evidencia",
+      "Pruebas específicas Web y nuevas pruebas de dominio/PostgreSQL"
     ]
   }
 }

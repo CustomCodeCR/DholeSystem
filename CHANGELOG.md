@@ -1,7 +1,8 @@
 ## [7.34.0] - 2026-12-24 (MINOR; borrador incompleto)
 
 - Registra las versiones candidatas de Operations 1.33.0 y Web 7.34.0 para el catálogo oficial y filtros agrupados.
-- Mantiene bloqueada la integración hasta completar persistencia, transiciones, normalización, CI y staging. Producción sin autorización.
+- Incorpora persistencia logística por scope de Destino/HUB en el JSON existente, estado financiero separado, transición autorizada con evidencia, auditoría, outbox, proyección y filtros.
+- Mantiene bloqueada la integración hasta verificar todas las transiciones y modalidades, diagnóstico y normalización histórica, equipos, dashboards, realtime, CI y staging. Producción sin autorización.
 
 ## [7.33.0] - 2026-12-24
 
