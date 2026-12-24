@@ -1,3 +1,7 @@
+## [7.33.2] - 2026-12-24
+
+- Recuperación de responsabilidad operativa histórica; promoción selectiva con evidencia PostgreSQL antes/después.
+
 ## [7.33.1] - 2026-12-24
 
 - Coordina Operations 1.32.1 y Web 7.33.1 para recuperar asignaciones de Origen validadas sin reemplazar responsables vigentes. Staging validado; promoción a master y producción autorizada, condicionada al CI completo.
