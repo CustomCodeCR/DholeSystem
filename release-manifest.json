@@ -91,14 +91,14 @@
       "version": "7.34.0",
       "previousVersion": "7.33.0",
       "mergeState": "candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feature/operations-normalized-status-catalog",
       "developCandidateBranch": "feature/operations-normalized-status-catalog",
       "candidateSha": "215ef2e33b1cbec3e0c2613ab5b0ffc5bf6a2014",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-pending",
+      "validationStatus": "ci-passed",
       "observedDevelopVersion": "7.33.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -406,7 +406,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-normalized-status-catalog",
       "developCandidateBranch": "feature/operations-normalized-status-catalog",
-      "candidateSha": "8d622d0b1074a546d7bf2268075b1a817a59668b",
+      "candidateSha": "8654fa951cfce08d729e07e1753ded6e449abdae",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 450,
-      "developCandidateSha": "8d622d0b1074a546d7bf2268075b1a817a59668b"
+      "developCandidateSha": "8654fa951cfce08d729e07e1753ded6e449abdae"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,15 +522,20 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Completar cobertura de transiciones por modalidad y evidencia de todos los estados, diagnóstico histórico no destructivo y normalización, proyección de todos los equipos y dashboards, verificación realtime integral, CI completo y staging. Producción sin autorización."
+    "Completar cobertura de transiciones por modalidad y evidencia de todos los estados, ejecutar diagnóstico real y normalización histórica auditable, proyección de todos los equipos y dashboards, verificación realtime integral, CI completo y staging. Producción sin autorización."
   ],
   "validationEvidence": {
     "web": {
-      "status": "targeted-local-tests-passed-ci-pending",
+      "status": "success-full-ci-five-workflows",
       "candidateSha": "215ef2e33b1cbec3e0c2613ab5b0ffc5bf6a2014",
-      "unitTests": 15,
-      "runId": 51655579097,
-      "versionGateRunId": 51655578957
+      "unitTestsLocal": 15,
+      "runIds": [
+        51655579097,
+        51655578961,
+        51655578957,
+        51655579463,
+        51655579175
+      ]
     },
     "system": {
       "status": "pending"
@@ -584,10 +589,16 @@
       }
     },
     "operations": {
-      "status": "version-policy-passed-build-and-postgresql-pending",
-      "candidateSha": "8d622d0b1074a546d7bf2268075b1a817a59668b",
-      "versionGateRunId": 51655381635,
-      "runId": 51655381742
+      "status": "new-diagnostic-commit-ci-pending",
+      "candidateSha": "8654fa951cfce08d729e07e1753ded6e449abdae",
+      "previousCandidate": {
+        "sha": "8d622d0b1074a546d7bf2268075b1a817a59668b",
+        "runId": 51655381742,
+        "versionGateRunId": 51655381635,
+        "unitTests": 535,
+        "postgresIntegrationTests": 197,
+        "status": "success"
+      }
     }
   },
   "releaseComponents": [
@@ -600,6 +611,7 @@
     "Filtros agrupados por etapa con metadatos observados autorizados, retrocompatibilidad y componentes DH existentes.",
     "Persistencia por instancia y scope Destino/HUB en JSON existente; cálculo de avance por evidencia operativa y auditoría.",
     "Estado financiero independiente en columna PostgreSQL nullable, transición autorizada con evidencia, versión, auditoría y outbox; proyección, filtro y etiquetas financieras separadas.",
+    "Diagnóstico paginado de solo lectura con equivalencias del Excel, clasificación de estados anteriores y casos ambiguos, sin asignación ni escritura histórica.",
     "Candidato incompleto: no integrar ni desplegar."
   ],
   "stagingValidation": {
@@ -73159,7 +73171,7 @@
     "noProductionAuthorization": true,
     "remaining": [
       "Cobertura y verificación completa de transiciones y matriz de modalidades",
-      "Diagnóstico histórico no destructivo y normalización auditable",
+      "Ejecutar diagnóstico contra datos existentes y normalizar únicamente casos inequívocos con auditoría",
       "Proyección por todos los equipos y dashboards",
       "Realtime y pruebas de integración completas",
       "CI y staging"
@@ -73168,7 +73180,8 @@
       "Catálogo central y primeras proyecciones/filtros",
       "Persistencia operacional Destino/HUB por scope",
       "Dimensión financiera persistida independiente y transición autorizada por evidencia",
-      "Pruebas específicas Web y nuevas pruebas de dominio/PostgreSQL"
+      "Pruebas específicas Web y nuevas pruebas de dominio/PostgreSQL",
+      "Diagnóstico de sólo lectura de códigos existentes, proyección y scopes por expediente con clasificación conceptual"
     ]
   }
 }
