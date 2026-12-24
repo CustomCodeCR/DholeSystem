@@ -3,9 +3,9 @@
 ## FASE 1 — Candidato aislado · 2026-12-24
 
 Estado: **implementación candidata; CI en ejecución; no integrado**. Fases 2–5 no autorizadas. No despliegues.
-Rama intermedia en los tres repositorios: `feature/operations-routing-scope-phase-1`.
-Versión global candidata 7.35.0; Pricing 4.4.13 → 4.5.0; Operations 1.32.0 → 1.34.0; System 7.33.0 → 7.35.0.
-Se reserva una versión posterior a la candidata concurrente 7.34.0 / Operations 1.33.0 sin integrar esa rama ni sobrescribir cambios.
+Rama intermedia en los repositorios involucrados: `feature/operations-routing-scope-phase-1`.
+Versión global candidata 7.35.0; Pricing 4.4.13 → 4.5.0; Operations 1.32.1 → 1.34.0; System y Web 7.33.1 → 7.35.0.
+Se reserva una versión posterior a la candidata concurrente 7.34.0 / Operations 1.33.0 sin integrar esa rama ni sobrescribir cambios. Se incorporó el nuevo baseline concurrente 7.33.1 solo dentro de las ramas candidatas para conservar sus correcciones.
 
 ## Contrato v1
 
@@ -21,7 +21,7 @@ Se reserva una versión posterior a la candidata concurrente 7.34.0 / Operations
 
 - Pricing persiste Incoterm/descripción y puntos comerciales, no un campo estructurado independiente de lugar convenido ni una lista física completa de múltiples HUB. Se conservan evidencias existentes; no se inventa lugar convenido ni trayecto físico. La resolución de localización/segmentos inciertos, incluida identidad de equipo configurado, requiere confirmación en fases siguientes. No inferir países de ciudades o códigos comerciales; se usa país explícito o etiqueta verificable por OperationsOriginRouting.
 - Snapshots históricos sin el campo aditivo quedan pendientes de revisión; no se reescriben ni se altera la aceptación histórica.
-- Sin cambios al ciclo de vida, checklist, permisos, flujos de transferencias, UI, backfill, esquema PostgreSQL, Dynamics, F10 ni piloto relacional. No hay necesidad de publicar eventos nuevos o añadir SignalR en el motor puro; se reutiliza el snapshot/evento ya existente.
+- Sin cambios al ciclo de vida, checklist, permisos, flujos de transferencias, UI (DholeWeb solo sincroniza SemVer porque el gate exige Web=System), backfill, esquema PostgreSQL, Dynamics, F10 ni piloto relacional. No hay necesidad de publicar eventos nuevos o añadir SignalR en el motor puro; se reutiliza el snapshot/evento ya existente.
 - Fase 2 consumirá este contrato y resolverá los itinerarios físicos detallados y las instancias de etapas/HUB con cobertura real. Fase 3 conectará el ciclo de vida. Fase 5 integra y despliega.
 
 ## Pruebas y trazabilidad
@@ -29,6 +29,7 @@ Se reserva una versión posterior a la candidata concurrente 7.34.0 / Operations
 - Pricing: `RateCommercialRoutingScopeTests.cs`: once Incoterms × tres direcciones × seis embarques, selección explícita, flete externo, EXW/FOB, conflicto modal, servicios no localizados.
 - Operations: `OperationsCommercialRoutingScopeTests.cs`: CIF/CFR directo y onward, EXW/FOB, CPT CR marítimo/aéreo/terrestre, cobertura de Panamá/Regional, snapshot histórico, JSON y versión desconocida.
 - Pricing PR [#573](https://github.com/CustomCodeCR/DholePricingService/pull/573), commit `a0b3f8c152dd31b1a02dedf0b5de90ec49c35c95`.
-- Operations PR [#452](https://github.com/CustomCodeCR/DholeOperationsService/pull/452), commit `429bcdf9c6a88928b1763e613e48a7c81a2a4989`.
-- CI: gate SemVer de ambos candidatos observado exitoso; build/test de ambos en ejecución al registrar este documento. El entorno local no dispone de SDK .NET. No afirmar validación completa hasta verificar el CI exacto.
+- Operations PR [#452](https://github.com/CustomCodeCR/DholeOperationsService/pull/452), commit `5ddb57adf4f40dd1d47a052005394d3f811f26f1`.
+- CI: Pricing 7/7 checks exitosos, build y suites completas (509 + 385 tests). Operations: corregido MSTEST0037 (Assert.IsEmpty), CI del candidato actualizado pendiente. System: gate inicial exigió igualdad Web/System; corregido con metadatos únicamente. El entorno local no dispone de SDK .NET. No afirmar validación completa hasta verificar CI exacto.
+- Web PR [#1956](https://github.com/CustomCodeCR/DholeWeb/pull/1956), commit `795b8b9f910c7605cde3bc35ed3f1d7ad578880a`: únicamente cuatro archivos de versionamiento, sin cambios de código ni UI.
 - develop/master sin modificaciones de esta fase. Staging y producción no ejecutados; integración definitiva en fase 5. Rollback antes de integrar: cerrar PRs y descartar ramas candidatas.
