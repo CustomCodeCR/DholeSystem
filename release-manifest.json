@@ -64,17 +64,17 @@
     {
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
-      "version": "3.59.3",
+      "version": "3.60.0",
       "previousVersion": "3.59.3",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "feat/operations-stage-parity-7310",
+      "developCandidateBranch": "feat/operations-stage-parity-7310",
+      "candidateSha": "f63b81b67f57dc3beb14905bc4b78a7e8ba7ba81",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "pending",
       "observedDevelopVersion": "3.59.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -82,8 +82,8 @@
       "observedVersion": "3.56.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 189,
+      "developCandidateSha": "f63b81b67f57dc3beb14905bc4b78a7e8ba7ba81"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feat/operations-stage-parity-7310",
       "developCandidateBranch": "feat/operations-stage-parity-7310",
-      "candidateSha": "c883310b0ed8e5e8f0b35d786a50d42122d015e0",
+      "candidateSha": "006f0b1f0ead1dbe4ad3f3b29d2daa0e313120d1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1943,
-      "developCandidateSha": "c883310b0ed8e5e8f0b35d786a50d42122d015e0"
+      "developCandidateSha": "006f0b1f0ead1dbe4ad3f3b29d2daa0e313120d1"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -403,14 +403,14 @@
       "version": "1.30.0",
       "previousVersion": "1.29.1",
       "mergeState": "candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feat/operations-stage-parity-7310",
       "developCandidateBranch": "feat/operations-stage-parity-7310",
-      "candidateSha": "53456f233f9090d9e79b7328c7761cbdf9588a23",
+      "candidateSha": "e0b7eae51896e3701507184cc685467f33ced1a7",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "candidate-ci-passed",
       "observedDevelopVersion": "1.29.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 440,
-      "developCandidateSha": "53456f233f9090d9e79b7328c7761cbdf9588a23"
+      "developCandidateSha": "e0b7eae51896e3701507184cc685467f33ced1a7"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -526,29 +526,38 @@
   ],
   "validationEvidence": {
     "operations": {
-      "status": "new ACL/notes build and PostgreSQL tests pending",
-      "previousSuccessfulRunId": 51597514083,
-      "candidateSha": "53456f233f9090d9e79b7328c7761cbdf9588a23"
+      "status": "candidate CI and PostgreSQL integration passed",
+      "runId": 51598513757,
+      "versionGateRunId": 51598513786,
+      "candidateSha": "e0b7eae51896e3701507184cc685467f33ced1a7"
     },
     "web": {
-      "status": "initial run failed tab inventory assertion after adding authorized Aperturas/Finanzas; revised regression pending",
-      "previousRunId": 51597848883,
-      "candidateSha": "c883310b0ed8e5e8f0b35d786a50d42122d015e0"
+      "status": "latest CI pending after test expectation correction",
+      "runId": 51598969766,
+      "candidateSha": "006f0b1f0ead1dbe4ad3f3b29d2daa0e313120d1"
     },
     "system": {
-      "status": "candidate"
+      "status": "previous candidate CI passed; manifest update restarts gates",
+      "previousRunId": 51598365475
     },
     "staging": {
       "status": "pending"
+    },
+    "auth": {
+      "status": "candidate CI pending",
+      "runId": 51599220147,
+      "candidateSha": "f63b81b67f57dc3beb14905bc4b78a7e8ba7ba81"
     }
   },
   "releaseComponents": [
     "DholeWeb",
     "DholeOperationsService",
+    "DholeAuthService",
     "DholeSystem"
   ],
   "changes": [
-    "Retire twenty generated checklist rules without deleting historical rows; expose safe stage and route summary; stage-instance authorizations and shared private note panel with exact stage ID and scoped drafts; add authorized Aperturas and Finanzas tabs. Cross-stage layout and operational handoff acceptance remain pending."
+    "Retire twenty generated checklist rules without deleting historical rows; expose safe stage and route summary; stage-instance authorizations and shared private note panel with exact stage ID and scoped drafts; add authorized Aperturas and Finanzas tabs. Cross-stage layout and operational handoff acceptance remain pending.",
+    "Auth: extend existing stage log scopes to all eligible team memberships, including Documentación, Finanzas and Inventarios; no global or general edit privileges."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -1419,12 +1428,20 @@
   },
   "versionChanges": {
     "DholeWeb": {
-      "from": "7.30.2",
-      "to": "7.30.3"
+      "from": "7.30.3",
+      "to": "7.31.0"
+    },
+    "DholeOperationsService": {
+      "from": "1.29.1",
+      "to": "1.30.0"
+    },
+    "DholeAuthService": {
+      "from": "3.59.3",
+      "to": "3.60.0"
     },
     "DholeSystem": {
-      "from": "7.30.2",
-      "to": "7.30.3"
+      "from": "7.30.3",
+      "to": "7.31.0"
     }
   },
   "pricingP7EditRelease": {
