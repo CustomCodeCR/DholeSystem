@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261224-OPERATIONS-PRIORITY-7320",
+  "releaseId": "DH-20261224-OPERATIONS-URGENCY-STAGING-7321",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.32.0",
+  "ecosystemVersion": "7.32.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "feature/operations-priority-urgent"
+    "candidate": "fix/operations-urgency-staging-7321"
   },
-  "candidateBranch": "feature/operations-priority-urgent",
+  "candidateBranch": "fix/operations-urgency-staging-7321",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.32.0",
-      "previousVersion": "7.31.1",
+      "version": "7.32.1",
+      "previousVersion": "7.32.0",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-priority-urgent",
-      "developCandidateBranch": "feature/operations-priority-urgent",
+      "candidateBranch": "fix/operations-urgency-staging-7321",
+      "developCandidateBranch": "fix/operations-urgency-staging-7321",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.31.1",
+      "observedDevelopVersion": "7.32.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.31.1",
+      "observedMasterVersion": "7.32.0",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -88,21 +88,21 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.32.0",
-      "previousVersion": "7.31.1",
+      "version": "7.32.1",
+      "previousVersion": "7.32.0",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-priority-urgent",
-      "developCandidateBranch": "feature/operations-priority-urgent",
+      "candidateBranch": "fix/operations-urgency-staging-7321",
+      "developCandidateBranch": "fix/operations-urgency-staging-7321",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.31.1",
+      "observedDevelopVersion": "7.32.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.31.1",
+      "observedMasterVersion": "7.32.0",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -400,21 +400,21 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.31.0",
-      "previousVersion": "1.30.0",
+      "version": "1.31.1",
+      "previousVersion": "1.31.0",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-priority-urgent",
-      "developCandidateBranch": "feature/operations-priority-urgent",
+      "candidateBranch": "fix/operations-urgency-staging-7321",
+      "developCandidateBranch": "fix/operations-urgency-staging-7321",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "1.30.0",
+      "observedDevelopVersion": "1.31.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.30.0",
+      "observedMasterVersion": "1.31.0",
       "observedVersion": "1.27.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -571,18 +571,17 @@
   },
   "releaseComponents": [
     "DholeOperationsService",
-    "DholeAuthService",
     "DholeWeb",
     "DholeSystem"
   ],
   "changes": [
-    "Ordena los trámites autorizados por urgencia, bloque y fecha operativa antes de paginar. Registra la prioridad independiente, audita cada cambio y publica la actualización del expediente.",
-    "Agrega el permiso de urgencia para SuperAdmin, Jefe de Operaciones y Supervisor de Operaciones.",
-    "Muestra la urgencia junto al IDTRA, agrega filtros de prioridad y carga lista y distingue el ETA del tramo abierto.",
-    "Coordina las versiones de Operations, Auth y Web. La autorización utiliza los roles existentes de Auth y conserva el acceso empresarial al expediente."
+    "Autoriza en el preflight de staging la migración aditiva de urgencia por su ID exacto y verifica la columna y su registro de migración después del arranque.",
+    "Sincroniza la versión del frontend de staging con la corrección de despliegue 7.32.1.",
+    "Coordina la corrección de despliegue 7.32.1 para Operations en staging."
   ],
   "stagingValidation": {
-    "status": "pending"
+    "status": "pending",
+    "previousDeployRunId": 51633786246
   },
   "f6F7F8": {
     "status": "partial"
@@ -628,7 +627,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261224-OPERATIONS-PRIORITY-7320",
+  "businessReleaseId": "DH-20261224-OPERATIONS-URGENCY-STAGING-7321",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1066,7 +1065,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "Autorizado para 7.32.0 tras CI completo y staging autenticado.",
+  "productionDeploymentAuthorization": "Staging correction authorized. Production retains the validated 7.32.0 release.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -1450,20 +1449,16 @@
   },
   "versionChanges": {
     "DholeOperationsService": {
-      "from": "1.30.0",
-      "to": "1.31.0"
-    },
-    "DholeAuthService": {
-      "from": "3.60.0",
-      "to": "3.61.0"
+      "from": "1.31.0",
+      "to": "1.31.1"
     },
     "DholeWeb": {
-      "from": "7.31.1",
-      "to": "7.32.0"
+      "from": "7.32.0",
+      "to": "7.32.1"
     },
     "DholeSystem": {
-      "from": "7.31.1",
-      "to": "7.32.0"
+      "from": "7.32.0",
+      "to": "7.32.1"
     }
   },
   "pricingP7EditRelease": {
@@ -37308,7 +37303,7 @@
     },
     "validationObservation": "Previous Web, Operations and System CI passed. Manual LTL reference replaces Pricing LCL-only catalog by user instruction; new heads require CI."
   },
-  "rollbackPlan": "Revocar el permiso de los roles operativos y revertir el cambio de aplicación mediante una corrección selectiva. Promover una corrección selectiva y conservar la columna aditiva y su auditoría.",
+  "rollbackPlan": "Retain the existing staging operations image if the deployment check fails. Preserve the additive urgency column and audit history.",
   "previousDocumentationBentoBaseline": {
     "releaseId": "DH-20261208-ORIGIN-AIR-BENTO-3240",
     "ecosystemVersion": "3.24.0",
@@ -68948,15 +68943,8 @@
     "compatibility": "Existing opening-data tracking projection remains synchronized for legacy APIs and checklist evidence."
   },
   "releaseComponentsByBase": {
-    "440cda8259c6e269428331614aa1084b19baeb25": [
+    "9424861b32f44ed286d08c534437f95f788e2f7e": [
       "DholeOperationsService",
-      "DholeAuthService",
-      "DholeWeb",
-      "DholeSystem"
-    ],
-    "1cc1413ad1ea6d9548bfdfc3a9cb6ab555d1335d": [
-      "DholeOperationsService",
-      "DholeAuthService",
       "DholeWeb",
       "DholeSystem"
     ]
