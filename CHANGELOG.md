@@ -1,3 +1,23 @@
+## [7.38.1] - 2026-12-24 (PATCH; Fase 5)
+
+- Coordina validación del candidato, migración aditiva permitida expresamente solo en el despliegue autorizado, diagnóstico de expedientes históricos de solo lectura y staging opt-in. Producción condicionada.
+
+## [7.38.0] - 2026-12-24 (MINOR; candidato Fase 4)
+
+- Registra interfaz de rutas dinámicas de DholeWeb, manifiesto y evidencia de validación. Sin integración ni despliegue.
+
+## [7.37.0] - 2026-12-24 (MINOR; candidato Fase 3)
+
+- Coordina persistencia y ejecución opt-in, aprobación de Aperturas y traspasos de rutas dinámicas. Conserva baseline concurrente 7.34.1.
+
+## [7.36.0] - 2026-12-24 (MINOR; candidato Fase 2)
+
+- Coordina rutas dinámicas, HUB múltiples y cobertura de equipos de Operations, sin integración ni despliegue.
+
+## [7.35.0] - 2026-12-24 (MINOR; candidato Fase 1)
+
+- Candidato aislado de la fase 1 del motor de alcance comercial y operativo (sin integración ni despliegue).
+
 ## [7.34.3] - 2026-12-24
 
 - Coordina el PATCH de DholeWeb para reconciliar la Validación de gerencia confirmada mientras hay borradores operativos abiertos. Conserva Operations 1.33.0, sin cambios de permisos o esquema; CI y staging pendientes.
