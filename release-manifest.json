@@ -67,14 +67,14 @@
       "version": "3.60.0",
       "previousVersion": "3.59.3",
       "mergeState": "candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feat/operations-stage-parity-7310",
       "developCandidateBranch": "feat/operations-stage-parity-7310",
-      "candidateSha": "f63b81b67f57dc3beb14905bc4b78a7e8ba7ba81",
+      "candidateSha": "c97da8e830047fbfbdf133fe2dc50703da60e535",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "candidate-ci-passed",
       "observedDevelopVersion": "3.59.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -83,7 +83,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 189,
-      "developCandidateSha": "f63b81b67f57dc3beb14905bc4b78a7e8ba7ba81"
+      "developCandidateSha": "c97da8e830047fbfbdf133fe2dc50703da60e535"
     },
     {
       "repository": "CustomCodeCR/DholeWeb",
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feat/operations-stage-parity-7310",
       "developCandidateBranch": "feat/operations-stage-parity-7310",
-      "candidateSha": "006f0b1f0ead1dbe4ad3f3b29d2daa0e313120d1",
+      "candidateSha": "8a054c331bcb71db0a453809a785a9db5e504a55",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1943,
-      "developCandidateSha": "006f0b1f0ead1dbe4ad3f3b29d2daa0e313120d1"
+      "developCandidateSha": "8a054c331bcb71db0a453809a785a9db5e504a55"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -522,31 +522,38 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Complete shared component/layout parity and handoff acceptance still pending; CI for latest commits and staging not yet verified; do not merge."
+    "Complete common visual/functional card parity and end-to-end handoff acceptance; verify latest Web/System CI; integrate develop and validate staging before production request."
   ],
   "validationEvidence": {
     "operations": {
       "status": "candidate CI and PostgreSQL integration passed",
       "runId": 51598513757,
       "versionGateRunId": 51598513786,
-      "candidateSha": "e0b7eae51896e3701507184cc685467f33ced1a7"
+      "candidateSha": "e0b7eae51896e3701507184cc685467f33ced1a7",
+      "unitTests": 523,
+      "integrationTests": 192
     },
     "web": {
-      "status": "latest CI pending after test expectation correction",
-      "runId": 51598969766,
-      "candidateSha": "006f0b1f0ead1dbe4ad3f3b29d2daa0e313120d1"
+      "status": "previous candidate CI green; latest common shell changes awaiting CI",
+      "previousSuccessfulRunId": 51598969766,
+      "runId": 51599603579,
+      "candidateSha": "8a054c331bcb71db0a453809a785a9db5e504a55"
     },
     "system": {
-      "status": "previous candidate CI passed; manifest update restarts gates",
-      "previousRunId": 51598365475
+      "status": "previous candidate checks green; latest commit records exact heads",
+      "previousRunId": 51599377756
     },
     "staging": {
       "status": "pending"
     },
     "auth": {
-      "status": "candidate CI pending",
-      "runId": 51599220147,
-      "candidateSha": "f63b81b67f57dc3beb14905bc4b78a7e8ba7ba81"
+      "status": "CI and realtime candidate tests passed; staging deployment skipped for draft PR",
+      "runId": 51599438574,
+      "realtimeRunId": 51599438579,
+      "stagingBuildRunId": 51599438563,
+      "candidateSha": "c97da8e830047fbfbdf133fe2dc50703da60e535",
+      "unitTests": 112,
+      "integrationTests": 49
     }
   },
   "releaseComponents": [
@@ -73092,6 +73099,6 @@
     "stagePrivateLogPending": true,
     "sharedLayoutPending": true,
     "stagingValidated": false,
-    "notes": "Stage-specific ACL and private note implementation committed; latest CI, handoff audit and authenticated acceptance remain pending. No historical deletion, no new schema migration, no production authorization."
+    "notes": "Implemented resource-level notes, team scopes, route summary and shared operational timeline/checklist shell. Existing modality-specific cards are not yet fully unified. Candidate remains blocked pending latest CI and end-to-end acceptance/staging; no master/prod authorization."
   }
 }
