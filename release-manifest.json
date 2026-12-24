@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261224-MANAGEMENT-VALIDATION-SELECTORS-7341",
+  "releaseId": "DH-20261224-MANAGEMENT-STATUS-DIRECT-7342",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.34.1",
+  "ecosystemVersion": "7.34.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/management-validation-stage-selectors-7341"
+    "candidate": "fix/management-status-direct-selection-7342"
   },
-  "candidateBranch": "fix/management-validation-stage-selectors-7341",
+  "candidateBranch": "fix/management-status-direct-selection-7342",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.34.1",
-      "previousVersion": "7.34.0",
+      "version": "7.34.2",
+      "previousVersion": "7.34.1",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/management-validation-stage-selectors-7341",
-      "developCandidateBranch": "fix/management-validation-stage-selectors-7341",
+      "candidateBranch": "fix/management-status-direct-selection-7342",
+      "developCandidateBranch": "fix/management-status-direct-selection-7342",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.34.0",
+      "observedDevelopVersion": "7.34.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.33.4",
@@ -88,18 +88,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.34.1",
-      "previousVersion": "7.34.0",
+      "version": "7.34.2",
+      "previousVersion": "7.34.1",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/management-validation-stage-selectors-7341",
-      "developCandidateBranch": "fix/management-validation-stage-selectors-7341",
-      "candidateSha": "1639dfbc68144e6caad4d33f6742147d7d9bd258",
+      "candidateBranch": "fix/management-status-direct-selection-7342",
+      "developCandidateBranch": "fix/management-status-direct-selection-7342",
+      "candidateSha": "56cab8ba19a7b0515f8722423edbe3fc321c9d31",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.34.0",
+      "observedDevelopVersion": "7.34.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.33.4",
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1954,
-      "developCandidateSha": "1639dfbc68144e6caad4d33f6742147d7d9bd258"
+      "developCandidateSha": "56cab8ba19a7b0515f8722423edbe3fc321c9d31"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -409,8 +409,8 @@
       "candidateSha": "f80b3b0fc56bb8399c0a5da5985c1a769f7e3615",
       "developMergeSha": "5c6bb814bbc38e27a18b358e121a97bcd5683a00",
       "masterCandidateBranch": "release/operations-normalized-status-7340-production",
-      "masterMergeSha": null,
-      "validationStatus": "staging-passed",
+      "masterMergeSha": "1fec82f2e31319d4045a932b9294af4dd8730e68",
+      "validationStatus": "staging-passed-production-deploy-pending",
       "observedDevelopVersion": "1.32.4",
       "stagingRunId": 51670176624,
       "stagingWorkflowSeconds": null,
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI exacto y comprobación de staging de 7.34.1; promoción 7.34.0 suspendida a petición de aclaración del usuario."
+    "CI y staging 7.34.2; validación histórica integral pendiente."
   ],
   "validationEvidence": {
     "web": {
@@ -827,9 +827,10 @@
   "stagingValidation": {
     "status": "pending",
     "previousRelease": {
-      "version": "7.34.0",
+      "version": "7.34.1",
+      "webRun": 51671736510,
+      "webCommit": "6128a59427edb83e65bfb215c0cf09043c9c363a",
       "operationsRun": 51670176624,
-      "webRun": 51670181958,
       "schema": "verified"
     }
   },
@@ -877,7 +878,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261224-MANAGEMENT-VALIDATION-SELECTORS-7341",
+  "businessReleaseId": "DH-20261224-MANAGEMENT-STATUS-DIRECT-7342",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1302,7 +1303,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Corrección de UX solicitada: Validación de gerencia dentro del selector Actualizar estado operativo de cada etapa; conserva la autorización y auditoría existentes.",
+  "releaseSummary": "Validación de gerencia como estado seleccionable directamente, sin modal ni tarjeta separada.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1655,7 +1656,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "7.34.1",
+  "productionAuthorizationScope": "7.34.2",
   "releaseMasterIntegrationRequested": false,
   "releaseProductionDeploymentPolicy": "Promote only after CI and authenticated staging validation.",
   "inlandStep67Release": {
@@ -26933,7 +26934,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261224-OPERATIONS-NORMALIZED-STATUS-7340",
+  "previousReleaseId": "DH-20261224-MANAGEMENT-VALIDATION-SELECTORS-7341",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -73544,5 +73545,21 @@
       "comprobación autenticada"
     ],
     "operationsVersion": "1.33.0"
+  },
+  "managementStatusDirect7342": {
+    "status": "candidate",
+    "remove": [
+      "modal",
+      "motivo manual",
+      "tarjeta de solicitudes en Resumen",
+      "badge redundante"
+    ],
+    "preserve": [
+      "selector de estado operativo",
+      "ACL",
+      "auditoría",
+      "persistencia",
+      "estado logístico independiente"
+    ]
   }
 }
