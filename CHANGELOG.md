@@ -1,3 +1,7 @@
+## [7.38.2] - 2026-12-24 (PATCH)
+
+- Coordina únicamente el PATCH visual de filtros avanzados de Trámites en DholeWeb. Conserva los componentes y la evidencia del candidato de rutas anterior; promoción condicionada a CI y staging. Sin cambios de infraestructura ni backend.
+
 ## [7.38.1] - 2026-12-24 (PATCH; Fase 5)
 
 - Coordina validación del candidato, migración aditiva permitida expresamente solo en el despliegue autorizado, diagnóstico de expedientes históricos de solo lectura y staging opt-in. Producción condicionada.
