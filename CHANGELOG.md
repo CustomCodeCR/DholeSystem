@@ -1,6 +1,6 @@
 ## [7.33.1] - 2026-12-24
 
-- Coordina Operations 1.32.1 y Web 7.33.1 para recuperar asignaciones de Origen validadas sin reemplazar responsables vigentes. CI y staging pendientes; producción no autorizada.
+- Coordina Operations 1.32.1 y Web 7.33.1 para recuperar asignaciones de Origen validadas sin reemplazar responsables vigentes. Staging validado; promoción a master y producción autorizada, condicionada al CI completo.
 
 ## [7.33.0] - 2026-12-24
 
