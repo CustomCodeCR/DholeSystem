@@ -2,7 +2,7 @@
 
 ## FASE 1 — Candidato aislado · 2026-12-24
 
-Estado: **implementación candidata; CI en ejecución; no integrado**. Fases 2–5 no autorizadas. No despliegues.
+Estado: **implementación candidata con CI funcional de Pricing, Operations y Web aprobado; no integrado**. Fases 2–5 no autorizadas. No despliegues.
 Rama intermedia en los repositorios involucrados: `feature/operations-routing-scope-phase-1`.
 Versión global candidata 7.35.0; Pricing 4.4.13 → 4.5.0; Operations 1.32.1 → 1.34.0; System y Web 7.33.1 → 7.35.0.
 Se reserva una versión posterior a la candidata concurrente 7.34.0 / Operations 1.33.0 sin integrar esa rama ni sobrescribir cambios. Se incorporó el nuevo baseline concurrente 7.33.1 solo dentro de las ramas candidatas para conservar sus correcciones.
@@ -30,6 +30,11 @@ Se reserva una versión posterior a la candidata concurrente 7.34.0 / Operations
 - Operations: `OperationsCommercialRoutingScopeTests.cs`: CIF/CFR directo y onward, EXW/FOB, CPT CR marítimo/aéreo/terrestre, cobertura de Panamá/Regional, snapshot histórico, JSON y versión desconocida.
 - Pricing PR [#573](https://github.com/CustomCodeCR/DholePricingService/pull/573), commit `a0b3f8c152dd31b1a02dedf0b5de90ec49c35c95`.
 - Operations PR [#452](https://github.com/CustomCodeCR/DholeOperationsService/pull/452), commit `5ddb57adf4f40dd1d47a052005394d3f811f26f1`.
-- CI: Pricing 7/7 checks exitosos, build y suites completas (509 + 385 tests). Operations: corregido MSTEST0037 (Assert.IsEmpty), CI del candidato actualizado pendiente. System: gate inicial exigió igualdad Web/System; corregido con metadatos únicamente. El entorno local no dispone de SDK .NET. No afirmar validación completa hasta verificar CI exacto.
+- CI verificado en GitHub Actions:
+  - Pricing: 7/7 checks, compilación y suites completas (509 + 385 tests); [build/test](https://github.com/CustomCodeCR/DholePricingService/actions/runs/51655483473).
+  - Operations: 2/2 checks, build correcto, 539 unitarias y 200 integración PostgreSQL/Redis, cero fallos; [build/test](https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/51656043556). MSTEST0037 inicial corregido.
+  - Web: 5/5 checks, regresiones, TypeScript, build y smoke de bundle; solo metadata SemVer.
+  - System: 10 checks exitosos y 4 jobs de despliegue omitidos en el commit `cdad6cd7c34212bc807782da6dc0c51d505b7317`; [gate](https://github.com/CustomCodeCR/DholeSystem/actions/runs/51656119943). La actualización exclusivamente documental de evidencia genera un nuevo CI del sistema.
+  - El entorno local no disponía de SDK .NET; validación ejecutada en CI, no simulada localmente.
 - Web PR [#1956](https://github.com/CustomCodeCR/DholeWeb/pull/1956), commit `795b8b9f910c7605cde3bc35ed3f1d7ad578880a`: únicamente cuatro archivos de versionamiento, sin cambios de código ni UI.
 - develop/master sin modificaciones de esta fase. Staging y producción no ejecutados; integración definitiva en fase 5. Rollback antes de integrar: cerrar PRs y descartar ramas candidatas.
