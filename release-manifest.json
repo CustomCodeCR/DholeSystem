@@ -34,7 +34,7 @@
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1707,
       "developCandidateSha": null
     },
     {
@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feat/operations-stage-parity-7310",
       "developCandidateBranch": "feat/operations-stage-parity-7310",
-      "candidateSha": "4fe2ce97fa2eed8ecc61a1ab9b1ea292437f02bc",
+      "candidateSha": "c883310b0ed8e5e8f0b35d786a50d42122d015e0",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1943,
-      "developCandidateSha": "4fe2ce97fa2eed8ecc61a1ab9b1ea292437f02bc"
+      "developCandidateSha": "c883310b0ed8e5e8f0b35d786a50d42122d015e0"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -406,7 +406,7 @@
       "versionVerified": false,
       "candidateBranch": "feat/operations-stage-parity-7310",
       "developCandidateBranch": "feat/operations-stage-parity-7310",
-      "candidateSha": "5530b12cd379a544564bed0a8ce57d1a9279f022",
+      "candidateSha": "53456f233f9090d9e79b7328c7761cbdf9588a23",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 440,
-      "developCandidateSha": "5530b12cd379a544564bed0a8ce57d1a9279f022"
+      "developCandidateSha": "53456f233f9090d9e79b7328c7761cbdf9588a23"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,17 +522,18 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Private stage-instance ACL, notes, complete shared layout and handoff validation pending; do not merge."
+    "Complete shared component/layout parity and handoff acceptance still pending; CI for latest commits and staging not yet verified; do not merge."
   ],
   "validationEvidence": {
     "operations": {
-      "status": "previous build passed compilation but unit/integration assertions failed; revised tests pending CI",
-      "previousRunId": 51595107863,
-      "versionGateRunId": 51595107873
+      "status": "new ACL/notes build and PostgreSQL tests pending",
+      "previousSuccessfulRunId": 51597514083,
+      "candidateSha": "53456f233f9090d9e79b7328c7761cbdf9588a23"
     },
     "web": {
-      "status": "candidate CI restarted after navigation regression test update",
-      "previousRunId": 51595016943
+      "status": "initial run failed tab inventory assertion after adding authorized Aperturas/Finanzas; revised regression pending",
+      "previousRunId": 51597848883,
+      "candidateSha": "c883310b0ed8e5e8f0b35d786a50d42122d015e0"
     },
     "system": {
       "status": "candidate"
@@ -547,7 +548,7 @@
     "DholeSystem"
   ],
   "changes": [
-    "Partial WIP: retire 20 generated checklist codes, introduce read-only stage/leg summary and hide locked tabs; mandatory shared workspace policy."
+    "Retire twenty generated checklist rules without deleting historical rows; expose safe stage and route summary; stage-instance authorizations and shared private note panel with exact stage ID and scoped drafts; add authorized Aperturas and Finanzas tabs. Cross-stage layout and operational handoff acceptance remain pending."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -73074,6 +73075,6 @@
     "stagePrivateLogPending": true,
     "sharedLayoutPending": true,
     "stagingValidated": false,
-    "notes": "No historical task deletion; no production authorization."
+    "notes": "Stage-specific ACL and private note implementation committed; latest CI, handoff audit and authenticated acceptance remain pending. No historical deletion, no new schema migration, no production authorization."
   }
 }

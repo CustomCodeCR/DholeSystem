@@ -1,6 +1,6 @@
 ## [7.31.0] - 2026-12-24 (MINOR; candidato WIP)
 
-- Registra candidato parcial de paridad operativa, con trazabilidad a Web y Operations. No integrar hasta completar ACL, bitácoras por etapa, unificación de componentes, CI y staging.
+- Actualiza candidato de paridad operativa con trazabilidad al ACL por instancia, bitácora privada compartida, pestañas autorizadas y proyección de resumen de etapas y tramos. No integrar hasta completar unificación visual/funcional, CI y staging.
 - Mantiene las versiones de componentes excluidos y exige autorización independiente para producción.
 
 ## [7.30.3] - 2026-12-24 (PATCH; candidato)
