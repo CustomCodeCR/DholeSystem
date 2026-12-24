@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261224-OPERATIONS-CASE-SEARCH-7330",
+  "releaseId": "DH-20261224-OPERATIONS-ORIGIN-ASSIGNMENT-7331",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.33.0",
+  "ecosystemVersion": "7.33.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "feature/operations-case-reference-search"
+    "candidate": "hotfix/operations-origin-assignment-7331"
   },
-  "candidateBranch": "feature/operations-case-reference-search",
+  "candidateBranch": "hotfix/operations-origin-assignment-7331",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.33.0",
-      "previousVersion": "7.32.2",
+      "version": "7.33.1",
+      "previousVersion": "7.33.0",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-case-reference-search",
-      "developCandidateBranch": "feature/operations-case-reference-search",
+      "candidateBranch": "hotfix/operations-origin-assignment-7331",
+      "developCandidateBranch": "hotfix/operations-origin-assignment-7331",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.32.2",
+      "observedDevelopVersion": "7.33.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.32.2",
@@ -67,7 +67,7 @@
       "version": "3.61.0",
       "previousVersion": "3.61.0",
       "mergeState": "unchanged",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": null,
       "developCandidateBranch": null,
       "candidateSha": null,
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.33.0",
-      "previousVersion": "7.32.2",
+      "version": "7.33.1",
+      "previousVersion": "7.33.0",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-case-reference-search",
-      "developCandidateBranch": "feature/operations-case-reference-search",
-      "candidateSha": "b501fd9829cbf113d3453b1507d851a0a5a73ed7",
+      "candidateBranch": "hotfix/operations-origin-assignment-7331",
+      "developCandidateBranch": "hotfix/operations-origin-assignment-7331",
+      "candidateSha": "d624d4d4b4cc56c6ec00027b5aada399392946c0",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.32.2",
+      "observedDevelopVersion": "7.33.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.32.2",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1952,
-      "developCandidateSha": "b501fd9829cbf113d3453b1507d851a0a5a73ed7"
+      "developPullRequest": 1955,
+      "developCandidateSha": "d624d4d4b4cc56c6ec00027b5aada399392946c0"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -115,7 +115,7 @@
       "version": "2.2.1",
       "previousVersion": "2.2.1",
       "mergeState": "unchanged",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": null,
       "developCandidateBranch": null,
       "candidateSha": null,
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.32.0",
-      "previousVersion": "1.31.2",
+      "version": "1.32.1",
+      "previousVersion": "1.32.0",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "feature/operations-case-reference-search",
-      "developCandidateBranch": "feature/operations-case-reference-search",
-      "candidateSha": "514a9fa3af0d23ea0f2cd01fc74376856b84185b",
+      "candidateBranch": "hotfix/operations-origin-assignment-7331",
+      "developCandidateBranch": "hotfix/operations-origin-assignment-7331",
+      "candidateSha": "3db1b816de31b56c36db0e0a86c314df28cf5167",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "1.31.2",
+      "observedDevelopVersion": "1.32.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.31.2",
       "observedVersion": "1.27.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 448,
-      "developCandidateSha": "514a9fa3af0d23ea0f2cd01fc74376856b84185b"
+      "developPullRequest": 451,
+      "developCandidateSha": "3db1b816de31b56c36db0e0a86c314df28cf5167"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,51 +522,31 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI for the exact Web and System heads, staging and authenticated acceptance; master selective backport only."
+    "Complete CI on exact candidate heads, staging health, read-only incident diagnosis. Production authorization pending."
   ],
   "validationEvidence": {
+    "operations": {
+      "status": "ci-pending",
+      "candidateSha": "3db1b816de31b56c36db0e0a86c314df28cf5167",
+      "localVersionGate": "passed",
+      "localDeployPolicy": "passed"
+    },
     "web": {
-      "status": "pending",
-      "candidateSha": "b0767724d72fe0de8cbf04358ba56dead045cbf0"
+      "status": "ci-pending",
+      "candidateSha": "d624d4d4b4cc56c6ec00027b5aada399392946c0",
+      "localOverviewTests": 6,
+      "localVersionGate": "passed"
     },
     "system": {
-      "status": "pending"
+      "status": "ci-pending"
     },
     "staging": {
       "status": "pending"
     },
-    "previous7310": {
-      "operations": {
-        "status": "candidate CI and PostgreSQL integration passed",
-        "runId": 51602487186,
-        "versionGateRunId": 51602487219,
-        "candidateSha": "f73b2331b556c68ce7fe15bdab0971121d674269",
-        "unitTests": 524,
-        "integrationTests": 192
-      },
-      "web": {
-        "status": "full exact-commit CI, type-check, production build and Pricing browser smoke passed; 5/5 workflows",
-        "candidateSha": "e3d2658ec8ba7bf08b3b4cecb9ca9404244103c0",
-        "runId": 51603468982,
-        "versionGateRunId": 51603468825,
-        "universalVersionGateRunId": 51603468924
-      },
-      "system": {
-        "status": "all nine predecessor candidate workflows passed; exact-head release record rerun pending",
-        "previousRunId": 51603244811
-      },
-      "staging": {
-        "status": "pending"
-      },
-      "auth": {
-        "status": "CI and realtime candidate tests passed; staging deployment skipped for draft PR",
-        "runId": 51599438574,
-        "realtimeRunId": 51599438579,
-        "stagingBuildRunId": 51599438563,
-        "candidateSha": "c97da8e830047fbfbdf133fe2dc50703da60e535",
-        "unitTests": 112,
-        "integrationTests": 49
-      }
+    "incident": {
+      "idtra": "999.12930",
+      "quo": "QUO-00000-000855",
+      "status": "database evidence pending"
     }
   },
   "releaseComponents": [
@@ -575,10 +555,9 @@
     "DholeSystem"
   ],
   "changes": [
-    "Proyecta los proveedores activos de SRM categorizados como aerolíneas para Operaciones.",
-    "Valida y guarda el identificador SRM de las aerolíneas en el expediente y en cada tramo aéreo.",
-    "Recupera el selector de aerolíneas de SRM y distingue carga, catálogo vacío y errores.",
-    "Coordina Config, Operations y Web para el hotfix del catálogo de aerolíneas."
+    "Recover missing team from existing active assignment",
+    "Retry validated automatic Origin in ACTIVE cases through eligible pool",
+    "Preserve progress and released assignment history"
   ],
   "stagingValidation": {
     "status": "pending"
@@ -627,7 +606,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261224-OPERATIONS-CASE-SEARCH-7330",
+  "businessReleaseId": "DH-20261224-OPERATIONS-ORIGIN-ASSIGNMENT-7331",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1052,7 +1031,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Búsqueda de referencias operativas en Trámites",
+  "releaseSummary": "Recuperación de responsabilidad de Origen validado",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1405,7 +1384,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "7.33.0",
+  "productionAuthorizationScope": null,
   "releaseMasterIntegrationRequested": false,
   "releaseProductionDeploymentPolicy": "Promote only after CI and authenticated staging validation.",
   "inlandStep67Release": {
@@ -6384,13 +6363,15 @@
     "status": "candidate-ci-staging-pending"
   },
   "scope": [
-    "Listado /operations/cases y consulta PostgreSQL"
+    "Operations automatic validated Origin assignment recovery",
+    "Web and System version synchronization"
   ],
   "excludedScope": [
     "Pricing",
     "Dynamics",
     "F10",
-    "General relational architecture migration"
+    "General relational architecture migration",
+    "Branch protection changes"
   ],
   "previousOpeningComparisonCandidate": {
     "releaseId": "DH-20261126-OPS-COMPARISON-OPENING-NOTICES",
@@ -26679,7 +26660,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261224-OPERATIONS-SRM-AIRLINES-7322",
+  "previousReleaseId": "DH-20261224-OPERATIONS-CASE-SEARCH-7330",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -73128,6 +73109,77 @@
     "DholeSystem": {
       "develop": "38e31acab3fb7f498e8ec8c6f5f38043bc6c35d0",
       "master": "1c05fe94366fcbf3672206deb2fb13bb8b002ef2"
+    }
+  },
+  "operationsOriginAssignment7331": {
+    "previousDevelopHeads": {
+      "DholeOperationsService": "3cfa695430064c0e432b2dacafb679ec8990ef9f",
+      "DholeWeb": "df62335d6bce9e6f50e51764309e3a098811f6e0",
+      "DholeSystem": "45d9cbe91393435087a45076309a3cb55659c60a"
+    },
+    "productionAuthorized": false,
+    "rollback": "Revert candidate commits via normal PR and CI; no schema changes; do not delete valid assignments or audit history.",
+    "diagnostic": "DholeOperationsService/scripts/diagnose_origin_assignment_7331.sql",
+    "previousReleaseEvidence": {
+      "releaseId": "DH-20261224-OPERATIONS-CASE-SEARCH-7330",
+      "releaseComponents": [
+        "DholeOperationsService",
+        "DholeWeb",
+        "DholeSystem"
+      ],
+      "validationEvidence": {
+        "web": {
+          "status": "pending",
+          "candidateSha": "b0767724d72fe0de8cbf04358ba56dead045cbf0"
+        },
+        "system": {
+          "status": "pending"
+        },
+        "staging": {
+          "status": "pending"
+        },
+        "previous7310": {
+          "operations": {
+            "status": "candidate CI and PostgreSQL integration passed",
+            "runId": 51602487186,
+            "versionGateRunId": 51602487219,
+            "candidateSha": "f73b2331b556c68ce7fe15bdab0971121d674269",
+            "unitTests": 524,
+            "integrationTests": 192
+          },
+          "web": {
+            "status": "full exact-commit CI, type-check, production build and Pricing browser smoke passed; 5/5 workflows",
+            "candidateSha": "e3d2658ec8ba7bf08b3b4cecb9ca9404244103c0",
+            "runId": 51603468982,
+            "versionGateRunId": 51603468825,
+            "universalVersionGateRunId": 51603468924
+          },
+          "system": {
+            "status": "all nine predecessor candidate workflows passed; exact-head release record rerun pending",
+            "previousRunId": 51603244811
+          },
+          "staging": {
+            "status": "pending"
+          },
+          "auth": {
+            "status": "CI and realtime candidate tests passed; staging deployment skipped for draft PR",
+            "runId": 51599438574,
+            "realtimeRunId": 51599438579,
+            "stagingBuildRunId": 51599438563,
+            "candidateSha": "c97da8e830047fbfbdf133fe2dc50703da60e535",
+            "unitTests": 112,
+            "integrationTests": 49
+          }
+        }
+      },
+      "stagingValidation": {
+        "status": "pending"
+      },
+      "blockers": [
+        "CI for the exact Web and System heads, staging and authenticated acceptance; master selective backport only."
+      ],
+      "productionDeploymentAuthorized": false,
+      "productionAuthorizationScope": "7.33.0"
     }
   }
 }
