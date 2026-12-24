@@ -1,3 +1,7 @@
+## [7.38.0] - 2026-12-24 (MINOR; candidato Fase 4)
+
+- Registra interfaz de rutas dinámicas de DholeWeb, manifiesto y evidencia de validación. Sin integración ni despliegue.
+
 ## [7.37.0] - 2026-12-24 (MINOR; candidato Fase 3)
 
 - Coordina persistencia y ejecución opt-in, aprobación de Aperturas y traspasos de rutas dinámicas. Conserva baseline concurrente 7.34.1.

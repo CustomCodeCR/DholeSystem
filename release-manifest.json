@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261224-OPERATIONS-ROUTING-EXECUTION-7370",
+  "releaseId": "DH-20261224-OPERATIONS-ROUTING-WEB-7380",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.37.0",
+  "ecosystemVersion": "7.38.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.37.0",
+      "version": "7.38.0",
       "previousVersion": "7.34.2",
       "mergeState": "candidate",
       "versionVerified": false,
@@ -88,17 +88,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.37.0",
+      "version": "7.38.0",
       "previousVersion": "7.34.2",
       "mergeState": "candidate",
-      "versionVerified": true,
+      "versionVerified": false,
       "candidateBranch": "feature/operations-routing-scope-phase-1",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
-      "candidateSha": "14d8d95218078c6b9705dfad88ad726f85fa7b1c",
+      "candidateSha": "47ff32ea643a0577ea319139b04e870cdcc3bbda",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-passed",
+      "validationStatus": "ci-pending",
       "observedDevelopVersion": "7.34.2",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1956,
-      "developCandidateSha": "14d8d95218078c6b9705dfad88ad726f85fa7b1c"
+      "developCandidateSha": "47ff32ea643a0577ea319139b04e870cdcc3bbda"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Fases 4–5 no autorizadas; activación opt-in, UI, validación autenticada, integración y despliegues pendientes. CI del cierre documental final de System pendiente."
+    "CI de la interfaz y gate System pendientes; fase 5 no autorizada, sin integración/despliegue ni comprobación autenticada de staging."
   ],
   "validationEvidence": {
     "pricing": {
@@ -545,16 +545,13 @@
       "runId": 51673045955
     },
     "web": {
-      "status": "ci-passed",
-      "checksPassed": 5,
-      "metadataOnly": true,
-      "candidateSha": "14d8d95218078c6b9705dfad88ad726f85fa7b1c",
-      "runId": 51673709957
+      "status": "focused-local-tests-passed-ci-pending",
+      "candidateSha": "47ff32ea643a0577ea319139b04e870cdcc3bbda",
+      "localTests": 5,
+      "browserFixture": "pending"
     },
     "system": {
-      "status": "previous exact head passed 10 checks; 4 deployment jobs skipped; evidence-only commit requires own CI",
-      "previousCandidateSha": "9aad8a78da6e4401f8a251af0a0c63dd04bfeea0",
-      "versionGateRunId": 51673755339
+      "status": "candidate-ci-pending"
     },
     "staging": {
       "status": "deferred-to-phase-5"
@@ -570,7 +567,8 @@
     "Commercial routing projection on accepted Pricing snapshot.",
     "Pure Operations operational scope resolver and parameterized tests.",
     "Dynamic physical route plan, explicit multiple HUBs and tenant-scoped team coverage. Read-only authorized preview.",
-    "Opt-in persisted dynamic routing execution; aperture approval, route review, exact team ACL and checklist-based handoff."
+    "Opt-in persisted dynamic routing execution; aperture approval, route review, exact team ACL and checklist-based handoff.",
+    "DholeWeb: plan preview, ordered HUB instances, backend team assignments and review reasons, checklist and versioned commands, existing realtime invalidation."
   ],
   "stagingValidation": {
     "status": "deferred-to-phase-5"
@@ -619,7 +617,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261224-OPERATIONS-ROUTING-EXECUTION-7370",
+  "businessReleaseId": "DH-20261224-OPERATIONS-ROUTING-WEB-7380",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1044,7 +1042,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Fase 3: ejecución operativa dinámica y transferencias",
+  "releaseSummary": "Fase 4: interfaz de planificación y ejecución de rutas dinámicas",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -73359,5 +73357,19 @@
     "systemPreviousChecks": 10,
     "systemDeploymentJobsSkipped": 4,
     "latestConcurrentBaseline": "7.34.2"
+  },
+  "operationsRoutingPhase4": {
+    "status": "frontend-implemented-ci-pending",
+    "webCommit": "47ff32ea643a0577ea319139b04e870cdcc3bbda",
+    "webPullRequest": 1956,
+    "systemPullRequest": 1720,
+    "operationsContractCommit": "a6711d733290b64b884b80ba7796be5a54642e36",
+    "productionAuthorized": false,
+    "featureFlag": "OperationsRoutingExecution:Enabled (default false)",
+    "backendChanged": false,
+    "phase5": "excluded",
+    "localFocusedTests": 5,
+    "browserFixture": "pending CI",
+    "authenticatedStaging": "not executed"
   }
 }
