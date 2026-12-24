@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261224-OPERATIONS-ROUTING-WEB-7380",
+  "releaseId": "DH-20261224-OPERATIONS-ROUTING-VALIDATION-7381",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.38.0",
+  "ecosystemVersion": "7.38.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
@@ -16,17 +16,17 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.38.0",
+      "version": "7.38.1",
       "previousVersion": "7.34.3",
       "mergeState": "candidate",
-      "versionVerified": true,
+      "versionVerified": false,
       "candidateBranch": "feature/operations-routing-scope-phase-1",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "previous-ci-passed-evidence-only-ci-pending",
+      "validationStatus": "ci-pending",
       "observedDevelopVersion": "7.34.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -88,17 +88,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.38.0",
+      "version": "7.38.1",
       "previousVersion": "7.34.3",
       "mergeState": "candidate",
-      "versionVerified": true,
+      "versionVerified": false,
       "candidateBranch": "feature/operations-routing-scope-phase-1",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
-      "candidateSha": "75c522ad230d7c32d5a4ee35282567395626fafb",
+      "candidateSha": "1a870b2e4dbe49cec4c76e53514fe3cf54ddfd74",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-passed",
+      "validationStatus": "ci-pending",
       "observedDevelopVersion": "7.34.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1956,
-      "developCandidateSha": "75c522ad230d7c32d5a4ee35282567395626fafb"
+      "developCandidateSha": "1a870b2e4dbe49cec4c76e53514fe3cf54ddfd74"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,17 +400,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.36.0",
+      "version": "1.36.1",
       "previousVersion": "1.33.0",
       "mergeState": "candidate",
-      "versionVerified": true,
+      "versionVerified": false,
       "candidateBranch": "feature/operations-routing-scope-phase-1",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
-      "candidateSha": "a6711d733290b64b884b80ba7796be5a54642e36",
+      "candidateSha": "0730520c4b78026330998ba219d92e8f6ae9a2ff",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-passed",
+      "validationStatus": "ci-pending",
       "observedDevelopVersion": "1.33.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 452,
-      "developCandidateSha": "a6711d733290b64b884b80ba7796be5a54642e36"
+      "developCandidateSha": "0730520c4b78026330998ba219d92e8f6ae9a2ff"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Fase 5 no autorizada: integración, activación opt-in, validación autenticada en staging y despliegue pendientes. El cierre documental System ejecuta su propio CI."
+    "CI exacto del candidato Fase 5, evidencia PostgreSQL y aceptación autenticada en staging. Promoción master condicionada a validación y exclusión del piloto relacional."
   ],
   "validationEvidence": {
     "pricing": {
@@ -536,35 +536,21 @@
       "runId": 51655483473
     },
     "operations": {
-      "status": "ci-passed",
-      "checksPassed": 2,
-      "unitTests": 576,
-      "integrationTests": 206,
-      "failed": 0,
-      "candidateSha": "a6711d733290b64b884b80ba7796be5a54642e36",
-      "runId": 51673045955
+      "status": "phase5-ci-pending",
+      "candidateSha": "0730520c4b78026330998ba219d92e8f6ae9a2ff",
+      "priorPhase3UnitTests": 576,
+      "priorPhase3IntegrationTests": 206
     },
     "web": {
-      "status": "ci-passed",
-      "candidateSha": "75c522ad230d7c32d5a4ee35282567395626fafb",
-      "checksPassed": 5,
-      "runId": 51676849765,
-      "focusedLocalTests": 5,
-      "browserFixture": "passed in Operations regressions; actual panel/DH, simulated backend, mobile/desktop and light/dark",
-      "typecheck": "passed",
-      "build": "passed",
-      "dhAudit": "passed",
-      "productionBundleSmoke": "passed"
+      "status": "phase5-ci-pending",
+      "candidateSha": "1a870b2e4dbe49cec4c76e53514fe3cf54ddfd74",
+      "priorPhase4ChecksPassed": 5
     },
     "system": {
-      "status": "previous exact head passed 10 checks; evidence-only closure commit requires own CI",
-      "previousCandidateSha": "624a67bcf4ab3c97e81435c720a55c8475e1dbe8",
-      "checksPassed": 10,
-      "deploymentJobsSkipped": 4,
-      "versionGateRunId": 51676787592
+      "status": "phase5-ci-pending"
     },
     "staging": {
-      "status": "deferred-to-phase-5"
+      "status": "pending"
     }
   },
   "releaseComponents": [
@@ -581,7 +567,9 @@
     "DholeWeb: plan preview, ordered HUB instances, backend team assignments and review reasons, checklist and versioned commands, existing realtime invalidation."
   ],
   "stagingValidation": {
-    "status": "deferred-to-phase-5"
+    "status": "pending",
+    "routingFlag": "staging only",
+    "historicalWrites": false
   },
   "f6F7F8": {
     "status": "partial"
@@ -627,7 +615,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261224-OPERATIONS-ROUTING-WEB-7380",
+  "businessReleaseId": "DH-20261224-OPERATIONS-ROUTING-VALIDATION-7381",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1052,7 +1040,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Fase 4: interfaz de planificación y ejecución de rutas dinámicas",
+  "releaseSummary": "Fase 5: validación de staging y preservación de expedientes existentes",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1065,7 +1053,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "Not authorized: phase 4 only",
+  "productionDeploymentAuthorization": "Explicit user authorization conditional on successful validation; runtime promotion not yet approved by evidence",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -1405,7 +1393,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "7.38.0 candidate phase 4; no production authorization",
+  "productionAuthorizationScope": "7.38.1 only after full CI, staging health and authenticated acceptance; no relational pilot",
   "releaseMasterIntegrationRequested": false,
   "releaseProductionDeploymentPolicy": "Promote only after CI and authenticated staging validation.",
   "inlandStep67Release": {
@@ -1444,16 +1432,16 @@
   },
   "versionChanges": {
     "DholeWeb": {
-      "from": "7.34.3",
-      "to": "7.38.0"
+      "from": "7.38.0",
+      "to": "7.38.1"
     },
     "DholeSystem": {
-      "from": "7.34.3",
-      "to": "7.38.0"
+      "from": "7.38.0",
+      "to": "7.38.1"
     },
     "DholeOperationsService": {
       "from": "1.36.0",
-      "to": "1.36.0"
+      "to": "1.36.1"
     },
     "DholePricingService": {
       "from": "4.5.0",
@@ -73400,5 +73388,15 @@
     "dbMigration": false,
     "productionAuthorized": false,
     "webPr": 1967
+  },
+  "operationsRoutingPhase5": {
+    "status": "candidate-ci-pending",
+    "operationsCommit": "0730520c4b78026330998ba219d92e8f6ae9a2ff",
+    "webCommit": "1a870b2e4dbe49cec4c76e53514fe3cf54ddfd74",
+    "pricingCommit": "a0b3f8c152dd31b1a02dedf0b5de90ec49c35c95",
+    "productionAuthorization": "conditional",
+    "stagingOnlyFlag": true,
+    "legacyRepair": "read-only diagnostic; no blind historic mutation",
+    "masterPromotion": "selective; do not include excluded relational migration"
   }
 }

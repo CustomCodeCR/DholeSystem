@@ -1,3 +1,7 @@
+## [7.38.1] - 2026-12-24 (PATCH; Fase 5)
+
+- Coordina validación del candidato, migración aditiva permitida expresamente solo en el despliegue autorizado, diagnóstico de expedientes históricos de solo lectura y staging opt-in. Producción condicionada.
+
 ## [7.38.0] - 2026-12-24 (MINOR; candidato Fase 4)
 
 - Registra interfaz de rutas dinámicas de DholeWeb, manifiesto y evidencia de validación. Sin integración ni despliegue.
