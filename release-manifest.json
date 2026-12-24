@@ -7,7 +7,7 @@
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "hotfix/operations-origin-assignment-7331"
+    "candidate": "hotfix/assignment-recovery-7332"
   },
   "candidateBranch": "hotfix/assignment-recovery-7332",
   "expectedRepositories": 21,
@@ -27,10 +27,10 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.33.0",
+      "observedDevelopVersion": "7.33.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.32.2",
+      "observedMasterVersion": "7.33.1",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -99,15 +99,15 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.33.0",
+      "observedDevelopVersion": "7.33.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.32.2",
+      "observedMasterVersion": "7.33.1",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1955,
-      "developCandidateSha": "d624d4d4b4cc56c6ec00027b5aada399392946c0"
+      "developPullRequest": null,
+      "developCandidateSha": null
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -411,15 +411,15 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "1.32.0",
+      "observedDevelopVersion": "1.32.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.31.2",
+      "observedMasterVersion": "1.32.1",
       "observedVersion": "1.27.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 451,
-      "developCandidateSha": "3db1b816de31b56c36db0e0a86c314df28cf5167"
+      "developPullRequest": null,
+      "developCandidateSha": null
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -1044,7 +1044,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "Pendiente de autorización para DHOLE 7.33.0.",
+  "productionDeploymentAuthorization": "Business promotion authorized; F10 productionDeploymentAuthorized remains false.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -1103,7 +1103,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "Autorización explícita pendiente para DHOLE 7.33.0.",
+  "productionAuthorizationNote": "Maurice requested develop, master and deploy via existing workflows for 7.33.2.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -1194,7 +1194,7 @@
     "stagingValidation": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionAuthorization": false,
+  "productionAuthorization": true,
   "pricingRateRequestReturnPromotion": {
     "releaseId": "DH-20261119-PRICING-RETURN-PROMOTION-272",
     "description": "Pricing can return an incorrect seller request with a required reason, send system/email notification and allow seller correction and resubmission.",
@@ -1384,7 +1384,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": null,
+  "productionAuthorizationScope": "DHOLE 7.33.2 only; CI and existing workflows required",
   "releaseMasterIntegrationRequested": false,
   "releaseProductionDeploymentPolicy": "Promote only after CI and authenticated staging validation.",
   "inlandStep67Release": {
@@ -69999,7 +69999,8 @@
   },
   "productionPromotion": {
     "strategy": "selective backport only",
-    "status": "not authorized",
+    "status": "authorized pending CI and staging",
+    "authorizedByUser": true,
     "excluded": [
       "Pricing",
       "Dynamics",
