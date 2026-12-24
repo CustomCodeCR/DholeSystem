@@ -91,14 +91,14 @@
       "version": "7.37.0",
       "previousVersion": "7.34.1",
       "mergeState": "candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feature/operations-routing-scope-phase-1",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
       "candidateSha": "6f8a88b3d44dfd60caa344a89f7155418c4ce1a3",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-pending",
+      "validationStatus": "ci-passed",
       "observedDevelopVersion": "7.34.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -403,14 +403,14 @@
       "version": "1.36.0",
       "previousVersion": "1.33.0",
       "mergeState": "candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feature/operations-routing-scope-phase-1",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
-      "candidateSha": "906f2dc9d3bc876115af84219ba5eecba68e6fd2",
+      "candidateSha": "a6711d733290b64b884b80ba7796be5a54642e36",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-pending",
+      "validationStatus": "ci-passed",
       "observedDevelopVersion": "1.33.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 452,
-      "developCandidateSha": "906f2dc9d3bc876115af84219ba5eecba68e6fd2"
+      "developCandidateSha": "a6711d733290b64b884b80ba7796be5a54642e36"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI de la fase 3 pendiente; activación de feature flag, UI, integración y despliegue diferidos."
+    "Fases 4–5 no autorizadas; activación del feature flag, UI dinámica, validación autenticada, integración y despliegues pendientes. CI del cierre documental de System pendiente."
   ],
   "validationEvidence": {
     "pricing": {
@@ -536,16 +536,24 @@
       "runId": 51655483473
     },
     "operations": {
-      "status": "ci-pending",
-      "candidateSha": "906f2dc9d3bc876115af84219ba5eecba68e6fd2"
+      "status": "ci-passed",
+      "checksPassed": 2,
+      "unitTests": 576,
+      "integrationTests": 206,
+      "failed": 0,
+      "candidateSha": "a6711d733290b64b884b80ba7796be5a54642e36",
+      "runId": 51673045955
     },
     "web": {
-      "status": "ci-pending",
-      "candidateSha": "6f8a88b3d44dfd60caa344a89f7155418c4ce1a3",
-      "metadataOnly": true
+      "status": "ci-passed",
+      "checksPassed": 5,
+      "metadataOnly": true,
+      "candidateSha": "6f8a88b3d44dfd60caa344a89f7155418c4ce1a3"
     },
     "system": {
-      "status": "ci-pending"
+      "status": "previous exact candidate passed 10 checks; 4 deployment jobs skipped; evidence-only commit requires own CI",
+      "previousCandidateSha": "0ebf180809baa5d061310a09c50eb770ebc3b6c4",
+      "versionGateRunId": 51672878736
     },
     "staging": {
       "status": "deferred-to-phase-5"
@@ -73310,10 +73318,10 @@
     "systemDeploymentJobsSkipped": 4
   },
   "operationsRoutingPhase3": {
-    "status": "candidate-ci-pending",
+    "status": "implementation-ci-passed-opt-in-awaiting-next-phase",
     "branch": "feature/operations-routing-scope-phase-1",
     "phase1ContractVersion": 1,
-    "operationsCommit": "906f2dc9d3bc876115af84219ba5eecba68e6fd2",
+    "operationsCommit": "a6711d733290b64b884b80ba7796be5a54642e36",
     "operationsPullRequest": 452,
     "webMetadataOnlyCommit": "6f8a88b3d44dfd60caa344a89f7155418c4ce1a3",
     "webMetadataOnlyPr": 1956,
@@ -73324,6 +73332,14 @@
       "DholeSystem": "66c017e4faf67e18cbc5994a49be0003bf75a05f",
       "DholeWeb": "6128a59427edb83e65bfb215c0cf09043c9c363a",
       "DholeOperationsService": "5c6bb814bbc38e27a18b358e121a97bcd5683a00"
-    }
+    },
+    "initialReconciledOperationsCommit": "906f2dc9d3bc876115af84219ba5eecba68e6fd2",
+    "unitTests": 576,
+    "integrationTests": 206,
+    "failed": 0,
+    "operationsRunId": 51673045955,
+    "webChecks": 5,
+    "systemPreviousChecks": 10,
+    "systemDeploymentJobsSkipped": 4
   }
 }
