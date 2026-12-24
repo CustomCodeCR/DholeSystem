@@ -91,14 +91,14 @@
       "version": "7.31.0",
       "previousVersion": "7.30.3",
       "mergeState": "candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feat/operations-stage-parity-7310",
       "developCandidateBranch": "feat/operations-stage-parity-7310",
-      "candidateSha": "7925d3ad94607e86a0ff331353f8835fc24f8273",
+      "candidateSha": "e3d2658ec8ba7bf08b3b4cecb9ca9404244103c0",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "pending",
+      "validationStatus": "candidate-ci-passed",
       "observedDevelopVersion": "7.30.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1943,
-      "developCandidateSha": "7925d3ad94607e86a0ff331353f8835fc24f8273"
+      "developCandidateSha": "e3d2658ec8ba7bf08b3b4cecb9ca9404244103c0"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Latest Web/System CI and end-to-end stage, modality, handoff, privacy, realtime acceptance; integrate develop and validate staging before production request."
+    "Exact-head System CI, coordinated develop integration and staging validation. Full authenticated stage/mode/HUB, handoff, privacy and realtime acceptance still required."
   ],
   "validationEvidence": {
     "operations": {
@@ -534,13 +534,15 @@
       "integrationTests": 192
     },
     "web": {
-      "status": "latest common stage identity/route/cargo/equipment cards and destination ACL awaiting full CI",
-      "candidateSha": "7925d3ad94607e86a0ff331353f8835fc24f8273",
-      "previousSuccessfulRunId": 51600248020
+      "status": "full exact-commit CI, type-check, production build and Pricing browser smoke passed; 5/5 workflows",
+      "candidateSha": "e3d2658ec8ba7bf08b3b4cecb9ca9404244103c0",
+      "runId": 51603468982,
+      "versionGateRunId": 51603468825,
+      "universalVersionGateRunId": 51603468924
     },
     "system": {
-      "status": "previous 9 workflows passed; latest release evidence update pending CI",
-      "previousRunId": 51600282765
+      "status": "all nine predecessor candidate workflows passed; exact-head release record rerun pending",
+      "previousRunId": 51603244811
     },
     "staging": {
       "status": "pending"
