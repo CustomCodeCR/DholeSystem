@@ -520,7 +520,7 @@
   ],
   "policyCheck": "candidate-ci-with-web-system-sync-pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": true,
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Exact-head CI and staging of 7.31.1; authenticated acceptance pending."
   ],
@@ -70192,14 +70192,15 @@
   },
   "productionPromotion": {
     "strategy": "selective backport only",
-    "status": "authorized after exact CI and staging",
+    "status": "user authorized master; production gate pending CI and staging",
     "excluded": [
       "Pricing",
       "Dynamics",
       "F10",
       "failed relational migration",
       "branch protections"
-    ]
+    ],
+    "authorizedByUser": true
   },
   "previousTransitHandoff7291Baseline": {
     "releaseId": "DH-20261223-CONSOLIDATION-TRANSPORT-7290",
