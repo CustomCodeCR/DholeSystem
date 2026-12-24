@@ -1,3 +1,15 @@
+## [7.31.1] - 2026-12-24 (PATCH; candidato master)
+
+- Promoción selectiva de la arquitectura operativa 7.31.0 y corrección visual de Destino, HUB y Finanzas. Mantiene exclusiones y datos históricos. CI y staging pendientes.
+
+## [7.31.0] - 2026-12-24 (MINOR; candidato WIP)
+
+- Unifica en el candidato las tarjetas de identidad de etapa, ruta, mercancía y equipo; conserva edición por propietario, guardado progresivo y documentos. Elimina el bloqueo residual de consolidación/WHS para salida real LTL y restringe seguimiento por etapa. CI de Operations: 524 unitarias y 192 integraciones PostgreSQL aprobadas. Web y System pendientes en los últimos commits.
+- Actualiza candidato de paridad operativa con trazabilidad al ACL por instancia, bitácora privada compartida, pestañas autorizadas y proyección de resumen de etapas y tramos. No integrar hasta completar unificación visual/funcional, CI y staging.
+- Incluye Auth 3.60.0 para bitácoras de los equipos Documentación, Finanzas e Inventarios sin acceso general.
+- Mantiene las versiones de componentes excluidos y exige autorización independiente para producción.
+
+
 ## [7.30.3] - 2026-12-24 (PATCH; candidato master)
 
 - Retira la dependencia de credenciales QA de aplicación. Conserva comprobación de CI y PostgreSQL, versiones y rechazo anónimo; consulta de solo lectura del expediente en staging. Sin cambios de permisos ni de datos.
