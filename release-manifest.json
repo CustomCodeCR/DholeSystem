@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261224-OPERATIONS-ORIGIN-ASSIGNMENT-7331",
+  "releaseId": "DH-20261224-OPERATIONS-ASSIGNMENT-7332",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.33.1",
+  "ecosystemVersion": "7.33.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
     "candidate": "hotfix/operations-origin-assignment-7331"
   },
-  "candidateBranch": "hotfix/operations-origin-assignment-7331",
+  "candidateBranch": "hotfix/assignment-recovery-7332",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.33.1",
-      "previousVersion": "7.33.0",
+      "version": "7.33.2",
+      "previousVersion": "7.33.1",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/operations-origin-assignment-7331",
-      "developCandidateBranch": "hotfix/operations-origin-assignment-7331",
+      "candidateBranch": "hotfix/assignment-recovery-7332",
+      "developCandidateBranch": "hotfix/assignment-recovery-7332",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.33.1",
-      "previousVersion": "7.33.0",
+      "version": "7.33.2",
+      "previousVersion": "7.33.1",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/operations-origin-assignment-7331",
-      "developCandidateBranch": "hotfix/operations-origin-assignment-7331",
-      "candidateSha": "d624d4d4b4cc56c6ec00027b5aada399392946c0",
+      "candidateBranch": "hotfix/assignment-recovery-7332",
+      "developCandidateBranch": "hotfix/assignment-recovery-7332",
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -400,13 +400,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.32.1",
-      "previousVersion": "1.32.0",
+      "version": "1.32.2",
+      "previousVersion": "1.32.1",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/operations-origin-assignment-7331",
-      "developCandidateBranch": "hotfix/operations-origin-assignment-7331",
-      "candidateSha": "3db1b816de31b56c36db0e0a86c314df28cf5167",
+      "candidateBranch": "hotfix/assignment-recovery-7332",
+      "developCandidateBranch": "hotfix/assignment-recovery-7332",
+      "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -606,7 +606,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261224-OPERATIONS-ORIGIN-ASSIGNMENT-7331",
+  "businessReleaseId": "DH-20261224-OPERATIONS-ASSIGNMENT-7332",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1031,7 +1031,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Recuperación de responsabilidad de Origen validado",
+  "releaseSummary": "Recuperación de responsabilidad operativa histórica y verificación PostgreSQL",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -26660,7 +26660,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261224-OPERATIONS-CASE-SEARCH-7330",
+  "previousReleaseId": "DH-20261224-OPERATIONS-ORIGIN-ASSIGNMENT-7331",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -73181,5 +73181,20 @@
       "productionDeploymentAuthorized": false,
       "productionAuthorizationScope": "7.33.0"
     }
+  },
+  "operationsAssignment7332": {
+    "scope": [
+      "DholeOperationsService",
+      "DholeWeb",
+      "DholeSystem"
+    ],
+    "exclusions": [
+      "Pricing",
+      "Dynamics",
+      "F10",
+      "relational migration"
+    ],
+    "productionRequestedByUser": true,
+    "evidence": "pending CI and deployment"
   }
 }
