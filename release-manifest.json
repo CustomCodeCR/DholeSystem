@@ -94,7 +94,7 @@
       "versionVerified": false,
       "candidateBranch": "feature/operations-routing-scope-phase-1",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
-      "candidateSha": "9f5f62d488ec4a4c090c9146efc5bc55a4968827",
+      "candidateSha": "cec3be66efd6b77f484fdcf6273edfb237f82e71",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1956,
-      "developCandidateSha": "9f5f62d488ec4a4c090c9146efc5bc55a4968827"
+      "developCandidateSha": "cec3be66efd6b77f484fdcf6273edfb237f82e71"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI de la interfaz y gate System pendientes; fase 5 no autorizada, sin integración/despliegue ni comprobación autenticada de staging."
+    "CI final del ajuste de identidad de tramo en Web; fase 5 no autorizada: sin integración/despliegue ni comprobación autenticada de staging."
   ],
   "validationEvidence": {
     "pricing": {
@@ -545,14 +545,20 @@
       "runId": 51673045955
     },
     "web": {
-      "status": "final-reconciled-ci-pending",
-      "candidateSha": "9f5f62d488ec4a4c090c9146efc5bc55a4968827",
+      "status": "previous-ci-passed-final-identity-ci-pending",
+      "candidateSha": "cec3be66efd6b77f484fdcf6273edfb237f82e71",
+      "previousValidatedSha": "9f5f62d488ec4a4c090c9146efc5bc55a4968827",
+      "previousRunId": 51676161972,
+      "previousChecksPassed": 5,
       "localTests": 5,
-      "browserFixture": "pending"
+      "browserFixture": "desktop/mobile dark/light passed on previous candidate; final revision test pending"
     },
     "system": {
-      "status": "initial 10 checks passed; final reconciled head CI pending",
-      "previousCandidateSha": "bb40b947e85ed2bc767bbe8ae44eda1a6fd420eb"
+      "status": "reconciled CI passed; evidence-only update requires own CI",
+      "previousCandidateSha": "b46c74e4d7e7037d4f40f83c607172fef0836840",
+      "checksPassed": 10,
+      "deploymentJobsSkipped": 4,
+      "versionGateRunId": 51676157833
     },
     "staging": {
       "status": "deferred-to-phase-5"
@@ -73361,7 +73367,7 @@
   },
   "operationsRoutingPhase4": {
     "status": "frontend-implemented-ci-pending",
-    "webCommit": "9f5f62d488ec4a4c090c9146efc5bc55a4968827",
+    "webCommit": "cec3be66efd6b77f484fdcf6273edfb237f82e71",
     "webPullRequest": 1956,
     "systemPullRequest": 1720,
     "operationsContractCommit": "a6711d733290b64b884b80ba7796be5a54642e36",
@@ -73370,13 +73376,14 @@
     "backendChanged": false,
     "phase5": "excluded",
     "localFocusedTests": 5,
-    "browserFixture": "pending CI",
+    "browserFixture": "previous exact candidate passed; extended test for existing leg identity pending",
     "authenticatedStaging": "not executed",
     "reconciledDevelop": {
       "DholeWeb": "a5614ec27e127b592a8ab1dbde8f7a1fa0983e2e",
       "DholeSystem": "a9d101a81b4b36370d4bd3613b69cae4bf1412a7",
       "version": "7.34.3"
-    }
+    },
+    "previousValidatedWebCommit": "9f5f62d488ec4a4c090c9146efc5bc55a4968827"
   },
   "managementStatusPersistence7343": {
     "incidentCaseId": "96815fd0-d2dc-422f-ad14-b11a4aba5858",
