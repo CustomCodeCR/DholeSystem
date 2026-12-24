@@ -4,7 +4,7 @@ on:
     branches: [develop, master]
   push:
     branches: [develop]
-    paths: [release-manifest.json, scripts/staging/verify_cargo_release.mjs, .github/workflows/cargo-release-staging.yml]
+    paths: [release-manifest.json, scripts/staging/verify_cargo_release.mjs, scripts/staging/verify_entrepiso_readonly.sh, .github/workflows/cargo-release-staging.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,8 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Verify exact release and authenticated cargo contract through Gateway
-        env:
-          DHOLE_IDTRA_QA_TOKEN: ${{ secrets.DHOLE_IDTRA_QA_TOKEN }}
-          DHOLE_CARGO_QA_IDTRA: ${{ vars.DHOLE_CARGO_QA_IDTRA }}
+      - name: Verify exact staged versions, CI and anonymous denial without application credentials
         run: node scripts/staging/verify_cargo_release.mjs
+      - name: Verify reported cargo in existing staging PostgreSQL (read only)
+        run: bash scripts/staging/verify_entrepiso_readonly.sh

@@ -1,3 +1,7 @@
+## [7.30.3] - 2026-12-24 (PATCH; candidato)
+
+- Elimina el requisito de credenciales QA de aplicación introducido en el gate de mercancías. Verifica versiones, CI PostgreSQL exacto, denegación anónima y expediente ENTREPISO mediante consulta estrictamente de solo lectura en staging. No cambia permisos ni persiste datos.
+
 ## [7.30.2] - 2026-12-23 (PATCH P0; candidato)
 
 - Corrige la regresión de promoción 7.29.9/7.30.0 que exigía dimensiones en master, elimina la condición del checklist aéreo, conserva volumen manual con dimensiones ausentes o parciales y separa el formulario de mercancías de la tabla DH. Caso ENTREPISO: 2 bultos, 2368 KG, 10.35 CBM. CI y reproducción autenticada pendientes; sin Pricing, Dynamics, F10 ni migración relacional.
