@@ -27,7 +27,7 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.33.0",
+      "observedDevelopVersion": "7.33.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.33.0",
@@ -99,7 +99,7 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-passed",
-      "observedDevelopVersion": "7.33.0",
+      "observedDevelopVersion": "7.33.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.33.0",
@@ -411,7 +411,7 @@
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "1.32.0",
+      "observedDevelopVersion": "1.32.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.32.0",
@@ -522,7 +522,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Completar cobertura de transiciones por modalidad y evidencia de todos los estados, ejecutar diagnóstico real y normalización histórica auditable, proyección de todos los equipos y dashboards, verificación realtime integral, CI completo y staging. Producción sin autorización."
+    "Completar cobertura de transiciones por modalidad y evidencia de todos los estados, ejecutar diagnóstico real y normalización histórica auditable, proyección de todos los equipos y dashboards, verificación realtime integral, CI completo y staging. Producción sin autorización.",
+    "Reconciliar el hotfix concurrente DHOLE 7.33.1 / Operations 1.32.1 de develop antes de integrar; conservar su recuperación de asignaciones de Origen."
   ],
   "validationEvidence": {
     "web": {
@@ -73184,6 +73185,14 @@
       "Pruebas específicas Web y nuevas pruebas de dominio/PostgreSQL",
       "Diagnóstico de sólo lectura de códigos existentes, proyección y scopes por expediente con clasificación conceptual",
       "Filtro por catálogo oficial según responsabilidad y proyección de etapa por equipo seleccionado"
-    ]
+    ],
+    "concurrentReleaseBaseline": {
+      "develop": "7.33.1",
+      "master": "7.33.0",
+      "operationsDevelop": "1.32.1",
+      "operationsMaster": "1.32.0",
+      "reconciliationRequired": true,
+      "note": "Concurrent Origin assignment recovery hotfix merged to develop after candidate branched; preserve and reconcile before release; 7.34.0 remains unpublished MINOR."
+    }
   }
 }
