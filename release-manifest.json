@@ -26,7 +26,7 @@
       "developMergeSha": "66c017e4faf67e18cbc5994a49be0003bf75a05f",
       "masterCandidateBranch": "release/operations-normalized-status-7340-production",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-passed-staging-pending",
+      "validationStatus": "staging-passed-production-ci-pending",
       "observedDevelopVersion": "7.34.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -98,7 +98,7 @@
       "developMergeSha": "6128a59427edb83e65bfb215c0cf09043c9c363a",
       "masterCandidateBranch": "release/operations-normalized-status-7340-production",
       "masterMergeSha": null,
-      "validationStatus": "candidate-ci-passed-staging-pending",
+      "validationStatus": "staging-passed-production-ci-pending",
       "observedDevelopVersion": "7.34.1",
       "stagingRunId": 51671736510,
       "stagingWorkflowSeconds": null,
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-master-backport",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Verificar staging 7.34.1 y CI exacto de master antes de integrar; normalización histórica y cobertura funcional integral permanecen pendientes."
+    "CI exacto del registro actualizado y verificación de producción. Normalización histórica, cobertura funcional integral y prueba autenticada permanecen pendientes."
   ],
   "validationEvidence": {
     "operations": {
@@ -607,14 +607,16 @@
     "Promoción solicitada expresamente del alcance implementado y probado; las comprobaciones integrales y normalización histórica no ejecutada permanecen como seguimiento explícito, sin asignar datos ambiguos."
   ],
   "stagingValidation": {
-    "status": "pending-7341-web",
+    "status": "passed",
     "operationsRun": 51670176624,
     "operationsCommit": "5c6bb814bbc38e27a18b358e121a97bcd5683a00",
     "schema": "verified including independent financial and management validation columns",
     "webRun": 51671736510,
     "webCommit": "6128a59427edb83e65bfb215c0cf09043c9c363a",
     "previousWebVersion": "7.34.0",
-    "authenticatedFunctionalValidation": "pending"
+    "authenticatedFunctionalValidation": "pending",
+    "publicWebVersion": "7.34.1",
+    "publicWebCommit": "6128a59427edb83e65bfb215c0cf09043c9c363a"
   },
   "f6F7F8": {
     "status": "partial"
@@ -70222,7 +70224,7 @@
   },
   "productionPromotion": {
     "strategy": "selective backport only",
-    "status": "authorized pending corrected staging and exact master CI",
+    "status": "authorized pending exact master CI",
     "authorizedByUser": true,
     "excluded": [
       "Pricing",
@@ -73026,11 +73028,10 @@
   },
   "managementValidationSelectors7341": {
     "source": "Aclaración con evidencia de selector origen en staging 7.34.0",
-    "status": "candidate",
+    "status": "staging-deployed-verified-version",
     "pending": [
-      "CI",
-      "staging",
-      "comprobación autenticada"
+      "comprobación autenticada del selector",
+      "promoción de producción"
     ],
     "operationsVersion": "1.33.0"
   }
