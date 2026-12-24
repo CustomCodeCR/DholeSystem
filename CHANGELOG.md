@@ -1,3 +1,12 @@
+## [7.34.0] - 2026-12-24 (MINOR; borrador incompleto)
+
+- Añade Validación de gerencia como estado transversal para todas las etapas y modalidades, separado de los avances logísticos y financieros.
+- Registra las versiones candidatas de Operations 1.33.0 y Web 7.34.0 para el catálogo oficial y filtros agrupados.
+- Incorpora persistencia logística por scope de Destino/HUB en el JSON existente, estado financiero separado, transición autorizada con evidencia, auditoría, outbox, proyección y filtros.
+- Amplía el catálogo de filtro según responsabilidad y selecciona la etapa del equipo cuando se consulta su bandeja.
+- Añade diagnóstico paginado de solo lectura para las equivalencias históricas y códigos ambiguos, sin modificar datos.
+- Mantiene bloqueada la integración hasta verificar todas las transiciones y modalidades, diagnóstico y normalización histórica, equipos, dashboards, realtime, CI y staging. Promoción autorizada únicamente tras completar las validaciones.
+
 ## [7.33.4] - 2026-12-24
 
 - DHOLE 7.33.4: usa exclusivamente la regla activa de origen comodín única para históricos automáticos validados con país de origen ausente y destino conocido, sin inventar geografía ni usuarios.
