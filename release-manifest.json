@@ -91,14 +91,14 @@
       "version": "7.34.0",
       "previousVersion": "7.33.4",
       "mergeState": "candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feature/operations-normalized-status-catalog",
       "developCandidateBranch": "feature/operations-normalized-status-catalog",
       "candidateSha": "dba8fcdcd342c669487ccb893ebbb756e1ed4583",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-pending",
+      "validationStatus": "ci-passed",
       "observedDevelopVersion": "7.33.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -403,14 +403,14 @@
       "version": "1.33.0",
       "previousVersion": "1.32.4",
       "mergeState": "candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feature/operations-normalized-status-catalog",
       "developCandidateBranch": "feature/operations-normalized-status-catalog",
       "candidateSha": "f80b3b0fc56bb8399c0a5da5985c1a769f7e3615",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-pending",
+      "validationStatus": "ci-passed",
       "observedDevelopVersion": "1.32.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -520,14 +520,13 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": false,
+  "productionDeploymentAuthorized": true,
   "blockers": [
-    "Completar cobertura integral del catálogo, diagnóstico y normalización histórica real, dashboards y validaciones realtime y staging.",
-    "CI exacto del candidato ampliado de 34 estados. Promover con autorización existente al superar todos los requisitos."
+    "CI exacto del registro de release actualizado y validación del despliegue de staging antes de master."
   ],
   "validationEvidence": {
     "web": {
-      "status": "fixed-tab-watcher-ci-pending",
+      "status": "success-exact-head",
       "candidateSha": "dba8fcdcd342c669487ccb893ebbb756e1ed4583",
       "previousEvidence": {
         "status": "four-workflows-passed-build-pending",
@@ -563,31 +562,31 @@
           51668846777,
           51668846781
         ]
-      }
+      },
+      "runIds": [
+        51669058413,
+        51669058497,
+        51669058481,
+        51669058478,
+        51669058484
+      ]
     },
     "system": {
-      "status": "management-validation-candidate-ci-pending",
-      "previousEvidence": {
-        "status": "exact-head-ci-pending",
-        "previousReconciled": {
-          "sha": "2b1559ae52140795fe7587532d7606363a9008c3",
-          "status": "success-9-of-9-workflows",
-          "runIds": [
-            51658631764,
-            51658631817,
-            51658631816,
-            51658631583,
-            51658631813,
-            51658631914,
-            51658631832,
-            51658631762,
-            51658631884
-          ]
-        }
-      },
-      "previousExactCi": {
-        "sha": "001f9c86838ab8a8ff4becb9ff24c3cfd98f3415",
-        "status": "success-9-of-9"
+      "status": "release-record-ci-pending",
+      "previousCandidate": {
+        "sha": "11bb3d3ae06cc6007df85cd0d81f74b70a49a886",
+        "status": "success-9-of-9",
+        "runIds": [
+          51669123835,
+          51669123859,
+          51669123869,
+          51669123843,
+          51669123963,
+          51669123893,
+          51669123884,
+          51669123853,
+          51669123868
+        ]
       }
     },
     "staging": {
@@ -639,7 +638,7 @@
       }
     },
     "operations": {
-      "status": "management-validation-candidate-ci-pending",
+      "status": "success-exact-head",
       "candidateSha": "f80b3b0fc56bb8399c0a5da5985c1a769f7e3615",
       "previousEvidence": {
         "status": "mstest-analyzer-corrected-exact-ci-pending",
@@ -670,7 +669,13 @@
           51658887038
         ],
         "status": "success"
-      }
+      },
+      "runIds": [
+        51668915526,
+        51668915594
+      ],
+      "unitTests": 545,
+      "postgresIntegrationTests": 205
     },
     "previousOriginAssignment7331": {
       "releaseId": "DH-20261224-OPERATIONS-ORIGIN-ASSIGNMENT-7331",
@@ -818,7 +823,7 @@
     "Conserva íntegramente el hotfix concurrente de recuperación de asignaciones de Origen 7.33.1.",
     "Agrega Validación de gerencia como estado transversal aplicable a todas las etapas, con persistencia por instancia, permisos, motivo, auditoría y filtro ACL.",
     "Conserva las correcciones concurrentes 7.33.2–7.33.4.",
-    "Candidato incompleto: no integrar ni desplegar."
+    "Promoción solicitada expresamente del alcance implementado y probado; las comprobaciones integrales y normalización histórica no ejecutada permanecen como seguimiento explícito, sin asignar datos ambiguos."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -1292,7 +1297,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Catálogo operativo integral y Validación de gerencia (candidato incompleto)",
+  "releaseSummary": "Catálogo operativo de 34 códigos y validación de gerencia; promoción solicitada del alcance implementado, seguimiento de normalización histórica.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1305,7 +1310,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "Pendiente de autorización expresa para DHOLE 7.34.0; candidato incompleto.",
+  "productionDeploymentAuthorization": "Autorización expresa reiterada por el usuario para integrar develop y promover master; producción sólo después de CI exacto y staging saludable. No autoriza mutar datos históricos ambiguos.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -1645,7 +1650,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "7.33.0",
+  "productionAuthorizationScope": "7.34.0",
   "releaseMasterIntegrationRequested": false,
   "releaseProductionDeploymentPolicy": "Promote only after CI and authenticated staging validation.",
   "inlandStep67Release": {
@@ -73375,7 +73380,7 @@
     }
   },
   "operationsNormalizedStatusCatalog7340": {
-    "status": "incomplete-draft",
+    "status": "implemented-scope-authorized-for-staging-followups-open",
     "officialCodes": 34,
     "source": "Estados de Dhole(1).xlsx (7 hojas)",
     "noProductionAuthorization": false,
@@ -73384,7 +73389,7 @@
       "Ejecutar diagnóstico contra datos existentes y normalizar únicamente casos inequívocos con auditoría",
       "Proyección por todos los equipos y dashboards",
       "Realtime y pruebas de integración completas",
-      "CI y staging"
+      "Validación autenticada de todos los estados y datos reales; no declarada completa"
     ],
     "implemented": [
       "Catálogo central y primeras proyecciones/filtros",
@@ -73403,7 +73408,7 @@
       "reconciliationRequired": false,
       "note": "Preserved concurrent historical Origin assignment recovery releases 7.33.2-7.33.4 via merge parents."
     },
-    "productionAuthorizationConditional": "User authorized master and develop. Full acceptance, CI and staging required.",
+    "productionAuthorizationConditional": "Explicit repeated request authorizes staged promotion of the CI-validated scope with known followups recorded; master after healthy staging. Historical normalization is not executed.",
     "excelCodes": 33,
     "additionalUserRequestedCodes": [
       "MANAGEMENT_VALIDATION"
