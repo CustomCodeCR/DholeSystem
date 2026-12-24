@@ -1,3 +1,7 @@
+## [7.36.0] - 2026-12-24 (MINOR; candidato Fase 2)
+
+- Coordina rutas dinámicas, HUB múltiples y cobertura de equipos de Operations, sin integración ni despliegue.
+
 ## [7.35.0] - 2026-12-24 (MINOR; candidato Fase 1)
 
 - Candidato aislado de la fase 1 del motor de alcance comercial y operativo (sin integración ni despliegue).

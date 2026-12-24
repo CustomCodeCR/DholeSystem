@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261224-OPERATIONS-ROUTING-SCOPE-7350",
+  "releaseId": "DH-20261224-OPERATIONS-DYNAMIC-ROUTING-7360",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.35.0",
+  "ecosystemVersion": "7.36.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.35.0",
+      "version": "7.36.0",
       "previousVersion": "7.33.1",
       "mergeState": "candidate",
       "versionVerified": false,
@@ -88,17 +88,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.35.0",
+      "version": "7.36.0",
       "previousVersion": "7.33.1",
       "mergeState": "candidate",
-      "versionVerified": true,
+      "versionVerified": false,
       "candidateBranch": "feature/operations-routing-scope-phase-1",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
-      "candidateSha": "795b8b9f910c7605cde3bc35ed3f1d7ad578880a",
+      "candidateSha": "370588c9644b60f8352d1b5437f08422591a115a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-passed",
+      "validationStatus": "ci-pending",
       "observedDevelopVersion": "7.33.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1956,
-      "developCandidateSha": "795b8b9f910c7605cde3bc35ed3f1d7ad578880a"
+      "developCandidateSha": "370588c9644b60f8352d1b5437f08422591a115a"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,17 +400,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.34.0",
+      "version": "1.35.0",
       "previousVersion": "1.32.1",
       "mergeState": "candidate",
-      "versionVerified": true,
+      "versionVerified": false,
       "candidateBranch": "feature/operations-routing-scope-phase-1",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
-      "candidateSha": "5ddb57adf4f40dd1d47a052005394d3f811f26f1",
+      "candidateSha": "3ac13ca57eb99f665e3436d3d7416567fd6e0a74",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-passed",
+      "validationStatus": "ci-pending",
       "observedDevelopVersion": "1.32.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 452,
-      "developCandidateSha": "5ddb57adf4f40dd1d47a052005394d3f811f26f1"
+      "developCandidateSha": "3ac13ca57eb99f665e3436d3d7416567fd6e0a74"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "No integration or deployment authorized; phase 2–5 pending; final System evidence-only head CI pending."
+    "CI candidato Fase 2 pendiente; integración, staging y despliegue diferidos a fase 5."
   ],
   "validationEvidence": {
     "pricing": {
@@ -536,24 +536,16 @@
       "runId": 51655483473
     },
     "operations": {
-      "status": "ci-passed",
-      "checksPassed": 2,
-      "unitTests": 539,
-      "integrationTests": 200,
-      "failed": 0,
-      "candidateSha": "5ddb57adf4f40dd1d47a052005394d3f811f26f1",
-      "runId": 51656043556
+      "status": "ci-pending",
+      "candidateSha": "3ac13ca57eb99f665e3436d3d7416567fd6e0a74"
     },
     "web": {
-      "status": "ci-passed",
-      "checksPassed": 5,
-      "metadataOnly": true,
-      "candidateSha": "795b8b9f910c7605cde3bc35ed3f1d7ad578880a"
+      "status": "ci-pending",
+      "candidateSha": "370588c9644b60f8352d1b5437f08422591a115a",
+      "metadataOnly": true
     },
     "system": {
-      "status": "previous exact head passed 10 checks; 4 deployment jobs skipped; evidence-only commit requires own CI",
-      "previousCandidateSha": "cdad6cd7c34212bc807782da6dc0c51d505b7317",
-      "versionGateRunId": 51656119943
+      "status": "ci-pending"
     },
     "staging": {
       "status": "deferred-to-phase-5"
@@ -567,7 +559,8 @@
   ],
   "changes": [
     "Commercial routing projection on accepted Pricing snapshot.",
-    "Pure Operations operational scope resolver and parameterized tests."
+    "Pure Operations operational scope resolver and parameterized tests.",
+    "Dynamic physical route plan, explicit multiple HUBs and tenant-scoped team coverage. Read-only authorized preview."
   ],
   "stagingValidation": {
     "status": "deferred-to-phase-5"
@@ -616,7 +609,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261224-OPERATIONS-ROUTING-SCOPE-7350",
+  "businessReleaseId": "DH-20261224-OPERATIONS-DYNAMIC-ROUTING-7360",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1041,7 +1034,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Fase 1: motor de alcance comercial y operativo",
+  "releaseSummary": "Fase 2: rutas físicas dinámicas, HUB múltiples y cobertura de equipos",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1054,7 +1047,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "No autorizado: fase 1 exclusivamente.",
+  "productionDeploymentAuthorization": "No autorizado: fase 2 exclusivamente.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -1438,15 +1431,15 @@
     },
     "DholeOperationsService": {
       "from": "1.32.1",
-      "to": "1.34.0"
+      "to": "1.35.0"
     },
     "DholeSystem": {
       "from": "7.33.1",
-      "to": "7.35.0"
+      "to": "7.36.0"
     },
     "DholeWeb": {
       "from": "7.33.1",
-      "to": "7.35.0"
+      "to": "7.36.0"
     }
   },
   "pricingP7EditRelease": {
@@ -73202,8 +73195,20 @@
     "pricingPullRequest": 573,
     "operationsPullRequest": 452,
     "productionAuthorized": false,
-    "phases2To5": "excluded",
+    "phases2To5": "phase 2 authorized subsequently; phases 3–5 excluded",
     "webMetadataOnlyCommit": "795b8b9f910c7605cde3bc35ed3f1d7ad578880a",
     "webMetadataOnlyPr": 1956
+  },
+  "operationsRoutingPhase2": {
+    "status": "candidate-ci-pending",
+    "branch": "feature/operations-routing-scope-phase-1",
+    "phase1ContractVersion": 1,
+    "operationsCommit": "3ac13ca57eb99f665e3436d3d7416567fd6e0a74",
+    "operationsPullRequest": 452,
+    "webMetadataOnlyCommit": "370588c9644b60f8352d1b5437f08422591a115a",
+    "webMetadataOnlyPr": 1956,
+    "productionAuthorized": false,
+    "executionPersistence": "phase3",
+    "phases3To5": "excluded"
   }
 }

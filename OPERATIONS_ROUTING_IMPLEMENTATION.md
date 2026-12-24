@@ -38,3 +38,23 @@ Se reserva una versión posterior a la candidata concurrente 7.34.0 / Operations
   - El entorno local no disponía de SDK .NET; validación ejecutada en CI, no simulada localmente.
 - Web PR [#1956](https://github.com/CustomCodeCR/DholeWeb/pull/1956), commit `795b8b9f910c7605cde3bc35ed3f1d7ad578880a`: únicamente cuatro archivos de versionamiento, sin cambios de código ni UI.
 - develop/master sin modificaciones de esta fase. Staging y producción no ejecutados; integración definitiva en fase 5. Rollback antes de integrar: cerrar PRs y descartar ramas candidatas.
+
+## FASE 2 — Rutas dinámicas, múltiples HUB y equipos · 2026-12-24
+
+Estado: **candidato implementado, CI pendiente; sin integración ni despliegue**. Fases 3–5 excluidas. Se conserva la rama intermedia acumulativa `feature/operations-routing-scope-phase-1` y los PR draft de Fase 1. Versiones de candidato: Operations 1.34.0 → 1.35.0; System/Web 7.35.0 → 7.36.0; Pricing permanece 4.5.0 sin cambios.
+
+### Contrato y funcionamiento
+
+- `OperationsDynamicRoutingPlan.Build` consume el contrato de alcance v1 aceptado de Fase 1; no vuelve a calcular Incoterms ni modifica Pricing. Ordena tramos por secuencia y verifica identidad, continuidad por ubicación canónica, entrada, final, compatibilidad transporte/terminal y servicio aprobado para cada HUB. No crea HUB por escala ni por cruzar un país.
+- Cada etapa planificada tiene GUID determinista por expediente, clase, tramo y ubicación; orden, país, ubicación, transporte, modalidad (cuando está acreditada), departamento, equipo de catálogo, estado de planificación, fechas y predecesor. Repetir país/departamento no colisiona. Los equipos participantes son distintos; una transición de mismo equipo no requiere traslado de equipo. No se inventan usuarios ni equipos.
+- FCL, LCL/AIR y cobertura internacional se resuelven con las reglas existentes; marítimo usa Tránsito; terrestre CA sin PA usa Centroamérica, corredor PA↔CR usa equipos locales. HUB explícito de Panamá/Costa Rica mantiene su responsabilidad local. Si falta HUB CR en corredor terrestre PA al resto de CA, queda pendiente de revisión; no se inserta una ubicación ficticia. Equipo inactivo, ajeno a empresa, retirado o ambiguo no se asigna. Puede resolverse cobertura no estándar mediante regla exacta configurada.
+- GET `/api/operations/cases/{id}/routing-plan` y POST `/api/operations/cases/{id}/routing-plan/preview` (expectedCaseVersion, legs con identificadores, ubicaciones, transporte, destinationKind, serviceLineId y shipment opcional). Ambas rutas de solo lectura exigen permiso de itinerario, planificación y ACL de expediente; resuelven snapshot primario aceptado, ubicaciones Config y catálogo empresarial. No exponen montos. Se filtran fechas de etapas no autorizadas y se devuelven asignaciones vigentes solo de instancias legadas visibles.
+- Diferencia entre alcance y ruta física: EXW/FOB con flete contratado incluye origen y tránsito; CIF/CFR con flete externo comienza en destino o en HUB de entrada acreditado. No se completa una ruta incierta; un tramo directo derivado se marca provisional. Las modalidades de tramo no acreditadas quedan en revisión. No se activa ningún propietario, checklist, traslado, estado ni evento por consultar.
+- Fase 3: persistencia de etapas dinámicas e integración del ciclo de vida/transferencias, checklist/documentos/historial por nueva instancia, asignación efectiva de responsables, realtime y migración compatible. El índice legado de etapa única por departamento se conserva en Fase 2. La vista previa no sustituye el flujo persistido. La cobertura de equipos efectiva depende del catálogo de la empresa. No se modifica Web salvo versionamiento; no se modifica Gateway, Auth, Dynamics, F10, Pricing ni base de datos.
+
+### Evidencia candidata
+
+- Operations PR [#452](https://github.com/CustomCodeCR/DholeOperationsService/pull/452): `3ac13ca57eb99f665e3436d3d7416567fd6e0a74`, pruebas unitarias de los HUB múltiples/repetidos, identidad estable, cobertura regional, rutas discontinuas, alcance externo y equipo ajeno a empresa.
+- Web PR [#1956](https://github.com/CustomCodeCR/DholeWeb/pull/1956): `370588c9644b60f8352d1b5437f08422591a115a`, exclusivamente SemVer.
+- System PR [#1720](https://github.com/CustomCodeCR/DholeSystem/pull/1720): manifiesto y CHANGELOG. Pricing conserva commit y CI de Fase 1.
+- CI de los nuevos commits pendiente al registrar este candidato. Sin cambios en develop/master ni despliegue de staging/producción; no se valida catálogo real ni pantalla autenticada en esta fase.
