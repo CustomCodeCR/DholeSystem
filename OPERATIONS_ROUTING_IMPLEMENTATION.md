@@ -88,3 +88,7 @@ Este candidato es opt-in y no migra casos operativos existentes ni reconstruye s
 - Operations PR [#452](https://github.com/CustomCodeCR/DholeOperationsService/pull/452), `7e6a32b1c9fc2cc3a520778d9b5d77691e5a963e`. Pruebas unitarias de huella, prefijo inmutable y gates; prueba PostgreSQL del HUB repetido, activación, ACL empresarial, checklist y avance/replay.
 - Web PR [#1956](https://github.com/CustomCodeCR/DholeWeb/pull/1956), `b60b0e4d6744eea10f129c1d50791595d60114cc`, solo metadatos SemVer.
 - System PR [#1720](https://github.com/CustomCodeCR/DholeSystem/pull/1720), manifiesto y registro. CI pendiente en estos commits.
+
+### Reconciliación concurrente de develop
+
+Los nuevos baselines 7.34.1 (Web/System) y Operations 1.33.0, incluyendo estados normalizados/Validación de gerencia y hotfixes de recuperación, se incorporaron a las ramas intermedias sin modificar develop ni master. Los cambios propios de Web siguen limitados a SemVer. Commits de candidato reconciliado: Operations `906f2dc9d3bc876115af84219ba5eecba68e6fd2`; Web `6f8a88b3d44dfd60caa344a89f7155418c4ce1a3`. La verificación CI debe hacerse sobre esos heads.
