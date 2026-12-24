@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261224-CARGO-QA-NO-TOKEN-7303",
+  "releaseId": "DH-20261224-OPERATIONS-STAGE-PARITY-7310",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.30.3",
+  "ecosystemVersion": "7.31.0",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/cargo-qa-without-token-7303"
+    "candidate": "feat/operations-stage-parity-7310"
   },
-  "candidateBranch": "fix/cargo-qa-without-token-7303",
+  "candidateBranch": "feat/operations-stage-parity-7310",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.30.3",
-      "previousVersion": "7.30.2",
+      "version": "7.31.0",
+      "previousVersion": "7.30.3",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/cargo-qa-without-token-7303",
-      "developCandidateBranch": "fix/cargo-qa-without-token-7303",
+      "candidateBranch": "feat/operations-stage-parity-7310",
+      "developCandidateBranch": "feat/operations-stage-parity-7310",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "7.30.1",
+      "observedDevelopVersion": "7.30.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.30.0",
+      "observedMasterVersion": "7.30.3",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.30.3",
-      "previousVersion": "7.30.2",
+      "version": "7.31.0",
+      "previousVersion": "7.30.3",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/cargo-qa-without-token-7303",
-      "developCandidateBranch": "fix/cargo-qa-without-token-7303",
-      "candidateSha": null,
+      "candidateBranch": "feat/operations-stage-parity-7310",
+      "developCandidateBranch": "feat/operations-stage-parity-7310",
+      "candidateSha": "944df4b209d2a7f7ddf334b00e710c3fdf0efae4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "pending",
-      "observedDevelopVersion": "7.30.1",
+      "observedDevelopVersion": "7.30.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.30.0",
+      "observedMasterVersion": "7.30.3",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 1943,
+      "developCandidateSha": "944df4b209d2a7f7ddf334b00e710c3fdf0efae4"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.29.1",
+      "version": "1.30.0",
       "previousVersion": "1.29.1",
-      "mergeState": "unchanged",
+      "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/operations-cargo-confirm-7302",
-      "developCandidateBranch": "hotfix/operations-cargo-confirm-7302",
-      "candidateSha": null,
-      "developMergeSha": "8192b4bf75bad67222eb39ed3a4b6ed21b5d9f49",
+      "candidateBranch": "feat/operations-stage-parity-7310",
+      "developCandidateBranch": "feat/operations-stage-parity-7310",
+      "candidateSha": "fca7e600ba0e91f27148e40480804a1533bde590",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "staging-deployed-ci-passed",
+      "validationStatus": "pending",
       "observedDevelopVersion": "1.29.1",
-      "stagingRunId": 51517990321,
+      "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.29.0",
+      "observedMasterVersion": "1.29.1",
       "observedVersion": "1.27.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 440,
+      "developCandidateSha": "fca7e600ba0e91f27148e40480804a1533bde590"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,17 +522,19 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "QA staging credential-free gate and candidate CI pending. Authenticated actual flow not claimed."
+    "Private stage-instance ACL, notes, complete shared layout and handoff validation pending; do not merge."
   ],
   "validationEvidence": {
     "operations": {
-      "status": "passed",
-      "runId": 51517990474,
-      "stagingRunId": 51517990321,
-      "testJobId": 159214814862
+      "status": "version gate passed; build/test pending",
+      "runId": 51595107873
+    },
+    "web": {
+      "status": "version sync blocked pending System branch; build/test pending",
+      "runId": 51595016911
     },
     "system": {
-      "status": "candidate-contract-passed-locally"
+      "status": "candidate"
     },
     "staging": {
       "status": "pending"
@@ -540,10 +542,11 @@
   },
   "releaseComponents": [
     "DholeWeb",
+    "DholeOperationsService",
     "DholeSystem"
   ],
   "changes": [
-    "Retira la dependencia QA de credenciales de aplicación del gate cargo; conserva exactitud de versiones, evidencia CI PostgreSQL, rechazo anónimo y diagnóstico PostgreSQL del expediente sin escritura."
+    "Partial WIP: retire 20 generated checklist codes, introduce read-only stage/leg summary and hide locked tabs; mandatory shared workspace policy."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -592,7 +595,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261224-CARGO-QA-NO-TOKEN-7303",
+  "businessReleaseId": "DH-20261224-OPERATIONS-STAGE-PARITY-7310",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1030,7 +1033,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "Not authorized for 7.30.2. Request after CI and authenticated staging.",
+  "productionDeploymentAuthorization": "Not authorized for 7.31.0; request only after full CI and staging.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -26648,7 +26651,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261223-OPERATIONS-ETD-ETA-UX-7301",
+  "previousReleaseId": "DH-20261224-CARGO-QA-NO-TOKEN-7303",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -69799,8 +69802,9 @@
     "conditionalAuthorizationReceived": true
   },
   "integrationBlockers": [
-    "Full CI and PostgreSQL tests pending",
-    "Authenticated staging verification pending",
+    "Functional acceptance criteria incomplete",
+    "Full CI and PostgreSQL pending",
+    "Staging validation pending",
     "Master/production authorization required"
   ],
   "acceptance7290": {
@@ -69986,7 +69990,7 @@
   },
   "productionPromotion": {
     "strategy": "selective backport only",
-    "status": "pending-staging-and-master-ci",
+    "status": "not authorized",
     "excluded": [
       "Pricing",
       "Dynamics",
@@ -73038,5 +73042,37 @@
     "liveAuthenticatedFlow": "not-verified",
     "databaseMigration": false,
     "permissionsChanged": false
+  },
+  "operationsStageParity7310": {
+    "status": "WIP_NOT_MERGEABLE",
+    "retiredChecklistCodes": [
+      "ORIGIN_WEIGHT",
+      "ORIGIN_PLANNING",
+      "ORIGIN_DEPARTURE",
+      "CONSOLIDATION",
+      "PICKUP",
+      "ORIGIN_2027_NOMINATION",
+      "ORIGIN_2027_CONTACT",
+      "ORIGIN_2027_INSTRUCTIONS",
+      "ORIGIN_2027_COSTS",
+      "ORIGIN_2027_PREALERT",
+      "ORIGIN_2027_HANDOVER",
+      "ORIGIN_2027_WAREHOUSE",
+      "ORIGIN_2027_CONSOLIDATION_CLOSE",
+      "ORIGIN_2027_STACKABILITY",
+      "ORIGIN_2027_ROAD_CARRIER",
+      "ORIGIN_2027_TER_01",
+      "ORIGIN_2027_TER_03",
+      "ORIGIN_2027_TER_04",
+      "ORIGIN_2027_TER_07",
+      "ORIGIN_2027_TER_08"
+    ],
+    "acceptanceCriteriaTotal": 15,
+    "acceptedCriteria": 0,
+    "backendAclPending": true,
+    "stagePrivateLogPending": true,
+    "sharedLayoutPending": true,
+    "stagingValidated": false,
+    "notes": "No historical task deletion; no production authorization."
   }
 }

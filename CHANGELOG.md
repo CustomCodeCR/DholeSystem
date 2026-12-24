@@ -1,3 +1,8 @@
+## [7.31.0] - 2026-12-24 (MINOR; candidato WIP)
+
+- Registra candidato parcial de paridad operativa, con trazabilidad a Web y Operations. No integrar hasta completar ACL, bitácoras por etapa, unificación de componentes, CI y staging.
+- Mantiene las versiones de componentes excluidos y exige autorización independiente para producción.
+
 ## [7.30.3] - 2026-12-24 (PATCH; candidato)
 
 - Elimina el requisito de credenciales QA de aplicación introducido en el gate de mercancías. Verifica versiones, CI PostgreSQL exacto, denegación anónima y expediente ENTREPISO mediante consulta estrictamente de solo lectura en staging. No cambia permisos ni persiste datos.
