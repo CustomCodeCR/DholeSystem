@@ -1,3 +1,10 @@
+## [7.31.0] - 2026-12-24 (MINOR; candidato WIP)
+
+- Unifica en el candidato las tarjetas de identidad de etapa, ruta, mercancía y equipo; conserva edición por propietario, guardado progresivo y documentos. Elimina el bloqueo residual de consolidación/WHS para salida real LTL y restringe seguimiento por etapa. CI de Operations: 524 unitarias y 192 integraciones PostgreSQL aprobadas. Web y System pendientes en los últimos commits.
+- Actualiza candidato de paridad operativa con trazabilidad al ACL por instancia, bitácora privada compartida, pestañas autorizadas y proyección de resumen de etapas y tramos. No integrar hasta completar unificación visual/funcional, CI y staging.
+- Incluye Auth 3.60.0 para bitácoras de los equipos Documentación, Finanzas e Inventarios sin acceso general.
+- Mantiene las versiones de componentes excluidos y exige autorización independiente para producción.
+
 ## [7.30.3] - 2026-12-24 (PATCH; candidato)
 
 - Elimina el requisito de credenciales QA de aplicación introducido en el gate de mercancías. Verifica versiones, CI PostgreSQL exacto, denegación anónima y expediente ENTREPISO mediante consulta estrictamente de solo lectura en staging. No cambia permisos ni persiste datos.
