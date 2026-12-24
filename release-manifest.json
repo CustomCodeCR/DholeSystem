@@ -3,7 +3,7 @@
   "releaseId": "DH-20261224-CARGO-QA-NO-TOKEN-7303",
   "ecosystem": "Dhole",
   "ecosystemVersion": "7.30.3",
-  "status": "candidate-ci-staging-pending",
+  "status": "candidate-authorized-live-case-deferred",
   "branches": {
     "develop": "develop",
     "master": null,
@@ -20,16 +20,16 @@
       "version": "7.30.3",
       "previousVersion": "7.30.1",
       "mergeState": "develop-integrated-master-candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "fix/cargo-qa-without-token-7303",
       "developCandidateBranch": "fix/cargo-qa-without-token-7303",
       "candidateSha": "14c242e6bba83d9f2f7d01e6d3915e5c57de59c4",
-      "developMergeSha": null,
+      "developMergeSha": "08d39a604a7d0084afdefcac30071840d7636a24",
       "masterCandidateBranch": "release/7.30.2-operations-cargo-master",
       "masterMergeSha": null,
-      "validationStatus": "credential-free-qa-and-ci-pending",
-      "observedDevelopVersion": "7.30.2",
-      "stagingRunId": null,
+      "validationStatus": "staging-case-absent-user-deferred-final-ci-pending",
+      "observedDevelopVersion": "7.30.3",
+      "stagingRunId": 51589120337,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.30.1",
       "observedVersion": "7.28.2",
@@ -92,20 +92,20 @@
       "version": "7.30.3",
       "previousVersion": "7.30.1",
       "mergeState": "develop-integrated-master-candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "fix/cargo-qa-without-token-7303",
       "developCandidateBranch": "fix/cargo-qa-without-token-7303",
       "candidateSha": "69fe7c896c9d5f5cf229760dd0db9105a0ec6bd7",
-      "developMergeSha": null,
+      "developMergeSha": "71034a1a7b951142045e228413733ff842252a5a",
       "masterCandidateBranch": "release/7.30.2-operations-cargo-master",
       "masterMergeSha": null,
-      "validationStatus": "credential-free-qa-and-ci-pending",
-      "observedDevelopVersion": "7.30.2",
-      "stagingRunId": null,
+      "validationStatus": "staging-deployed-master-sync-pending",
+      "observedDevelopVersion": "7.30.3",
+      "stagingRunId": 51589363331,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.30.1",
       "observedVersion": "7.28.2",
-      "masterCandidateSha": null,
+      "masterCandidateSha": "2c3b26d2e84686d8a0f749786374ef03569e1769",
       "masterPullRequest": 1941,
       "developPullRequest": 1942,
       "developCandidateSha": "69fe7c896c9d5f5cf229760dd0db9105a0ec6bd7"
@@ -411,7 +411,7 @@
       "developMergeSha": "8192b4bf75bad67222eb39ed3a4b6ed21b5d9f49",
       "masterCandidateBranch": "release/7.30.2-operations-cargo-master",
       "masterMergeSha": null,
-      "validationStatus": "master-ci-and-qa-pending",
+      "validationStatus": "master-ci-passed-staging-healthy",
       "observedDevelopVersion": "1.29.1",
       "stagingRunId": 51517990321,
       "stagingWorkflowSeconds": null,
@@ -519,25 +519,58 @@
       "developCandidateSha": null
     }
   ],
-  "policyCheck": "master-ci-and-authenticated-qa-pending",
+  "policyCheck": "candidate-ci-with-web-system-sync-pending",
   "mergeState": "intermediate-master-backport",
-  "productionDeploymentAuthorized": false,
+  "productionDeploymentAuthorized": true,
   "blockers": [
-    "Credential-free staging QA and full candidate CI pending. No application credentials required.",
-    "Production promotion pending."
+    "System final manifest candidate CI and Web exact master version synchronization pending.",
+    "Production deployment and verification pending."
   ],
   "validationEvidence": {
     "operations": {
-      "status": "passed",
-      "runId": 51517990474,
-      "stagingRunId": 51517990321,
-      "testJobId": 159214814862
+      "develop": {
+        "runId": 51517990474,
+        "testJobId": 159214814862,
+        "unitPassed": 517,
+        "integrationPassed": 192,
+        "failures": 0,
+        "skipped": 0
+      },
+      "masterCandidate": {
+        "sha": "2098303654cc34f00543bcd20f599d15c0763ffe",
+        "runId": 51577449902,
+        "testJobId": 159410878942,
+        "unitPassed": 517,
+        "integrationPassed": 188,
+        "failures": 0,
+        "skipped": 0
+      },
+      "postgresVersion": "16.16"
+    },
+    "web": {
+      "developPrChecksPassed": 5,
+      "masterCandidateBuildRunId": 51589086791,
+      "masterCandidateBuild": "passed",
+      "masterVersionSync": "pending-system-master"
     },
     "system": {
-      "status": "candidate-contract-passed-locally"
+      "previousMasterCandidateChecksPassed": 9,
+      "finalManifestCi": "pending"
     },
     "staging": {
-      "status": "pending"
+      "status": "accepted-with-explicit-case-absence-deferral",
+      "gateRunId": 51589120337,
+      "gateJobId": 159449921432,
+      "gateConclusion": "failure",
+      "failureReason": "CASE_ABSENT",
+      "webRunId": 51589363331,
+      "operationsRunId": 51517990321,
+      "exactVersionsAndReadiness": "passed",
+      "exactOperationsCi": "passed",
+      "anonymousDenial": "passed",
+      "actualCaseReadOnly": "CASE_ABSENT",
+      "actualAuthenticatedFlowVerified": false,
+      "deferralAuthorizedByUser": true
     }
   },
   "releaseComponents": [
@@ -549,9 +582,19 @@
     "Retira la dependencia QA de credenciales de aplicación del gate cargo; conserva exactitud de versiones, evidencia CI PostgreSQL, rechazo anónimo y diagnóstico PostgreSQL del expediente sin escritura."
   ],
   "stagingValidation": {
-    "status": "pending-credential-free-gate",
+    "status": "accepted-with-explicit-case-absence-deferral",
+    "gateRunId": 51589120337,
+    "gateJobId": 159449921432,
+    "gateConclusion": "failure",
+    "failureReason": "CASE_ABSENT",
+    "webRunId": 51589363331,
     "operationsRunId": 51517990321,
-    "actualAuthenticatedFlowVerified": false
+    "exactVersionsAndReadiness": "passed",
+    "exactOperationsCi": "passed",
+    "anonymousDenial": "passed",
+    "actualCaseReadOnly": "CASE_ABSENT",
+    "actualAuthenticatedFlowVerified": false,
+    "deferralAuthorizedByUser": true
   },
   "f6F7F8": {
     "status": "partial"
@@ -70162,7 +70205,7 @@
   },
   "productionPromotion": {
     "strategy": "selective backport, preserve production JSONB and existing protections",
-    "status": "pending-qa-and-master-ci",
+    "status": "authorized-with-explicit-case-absence-deferral-pending-final-ci",
     "branches": {
       "DholeWeb": "release/7.30.2-operations-cargo-master",
       "DholeOperationsService": "release/7.30.2-operations-cargo-master",
@@ -70173,7 +70216,15 @@
       "Dynamics",
       "F10",
       "General relational architecture migration"
-    ]
+    ],
+    "authorization": {
+      "operator": "Maurice",
+      "date": "2026-12-24",
+      "message": "Sí, autorizo subir DHOLE 7.30.3 a master y producción con CI completo y las pruebas PostgreSQL aprobadas. Deja pendiente la validación del expediente real, sin tokens, modificar protecciones ni incluir los cambios excluidos.",
+      "scope": "DHOLE 7.30.3; actual reported case validation only deferred; require all master candidate CI",
+      "noApplicationTokens": true,
+      "noProtectionChanges": true
+    }
   },
   "previousTransitHandoff7291Baseline": {
     "releaseId": "DH-20261223-CONSOLIDATION-TRANSPORT-7290",
@@ -72753,9 +72804,13 @@
     },
     "qaApplicationCredentialsRequired": false,
     "caseId": "7ca50b63-8faa-497e-a867-6152533f8daa",
-    "realCaseValidation": "pending-read-only-staging",
+    "realCaseValidation": "deferred-by-user-case-absent-in-staging",
     "liveAuthenticatedFlow": "not-verified",
     "databaseMigration": false,
-    "permissionsChanged": false
+    "permissionsChanged": false,
+    "gateRunId": 51589120337,
+    "gateJobId": 159449921432,
+    "gateConclusion": "failure",
+    "deferralAuthorizedByUser": true
   }
 }
