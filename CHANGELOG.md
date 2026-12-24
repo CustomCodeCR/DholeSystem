@@ -1,3 +1,7 @@
+## [7.34.1] - 2026-12-24
+
+- Coordina la corrección de ubicación de Validación de gerencia dentro del selector de estado operativo. Operations 1.33.0 se conserva; los PR de producción previos permanecen sin integrar.
+
 ## [7.34.0] - 2026-12-24 (MINOR; borrador incompleto)
 
 - Añade Validación de gerencia como estado transversal para todas las etapas y modalidades, separado de los avances logísticos y financieros.
