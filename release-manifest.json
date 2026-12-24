@@ -91,14 +91,14 @@
       "version": "7.36.0",
       "previousVersion": "7.33.1",
       "mergeState": "candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feature/operations-routing-scope-phase-1",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
       "candidateSha": "370588c9644b60f8352d1b5437f08422591a115a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-pending",
+      "validationStatus": "ci-passed",
       "observedDevelopVersion": "7.33.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -403,14 +403,14 @@
       "version": "1.35.0",
       "previousVersion": "1.32.1",
       "mergeState": "candidate",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": "feature/operations-routing-scope-phase-1",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
-      "candidateSha": "3ac13ca57eb99f665e3436d3d7416567fd6e0a74",
+      "candidateSha": "83c2ed0edf4cb599f69f750c9f4ea44be53e5d7d",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-pending",
+      "validationStatus": "ci-passed",
       "observedDevelopVersion": "1.32.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 452,
-      "developCandidateSha": "3ac13ca57eb99f665e3436d3d7416567fd6e0a74"
+      "developCandidateSha": "83c2ed0edf4cb599f69f750c9f4ea44be53e5d7d"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI candidato Fase 2 pendiente; integración, staging y despliegue diferidos a fase 5."
+    "Fases 3–5 no autorizadas: persistencia/activación, integración y despliegues pendientes. CI del commit documental final de System pendiente."
   ],
   "validationEvidence": {
     "pricing": {
@@ -536,16 +536,24 @@
       "runId": 51655483473
     },
     "operations": {
-      "status": "ci-pending",
-      "candidateSha": "3ac13ca57eb99f665e3436d3d7416567fd6e0a74"
+      "status": "ci-passed",
+      "checksPassed": 2,
+      "unitTests": 554,
+      "integrationTests": 200,
+      "failed": 0,
+      "candidateSha": "83c2ed0edf4cb599f69f750c9f4ea44be53e5d7d",
+      "runId": 51658538884
     },
     "web": {
-      "status": "ci-pending",
-      "candidateSha": "370588c9644b60f8352d1b5437f08422591a115a",
-      "metadataOnly": true
+      "status": "ci-passed",
+      "checksPassed": 5,
+      "metadataOnly": true,
+      "candidateSha": "370588c9644b60f8352d1b5437f08422591a115a"
     },
     "system": {
-      "status": "ci-pending"
+      "status": "previous exact head passed 10 checks; 4 deployment jobs skipped; evidence-only commit requires own CI",
+      "previousCandidateSha": "a3d8ea77b00b42e843fcda1b616eb145bb246fca",
+      "versionGateRunId": "51658240023"
     },
     "staging": {
       "status": "deferred-to-phase-5"
@@ -73200,15 +73208,23 @@
     "webMetadataOnlyPr": 1956
   },
   "operationsRoutingPhase2": {
-    "status": "candidate-ci-pending",
+    "status": "implementation-ci-passed-awaiting-next-phase",
     "branch": "feature/operations-routing-scope-phase-1",
     "phase1ContractVersion": 1,
-    "operationsCommit": "3ac13ca57eb99f665e3436d3d7416567fd6e0a74",
+    "operationsCommit": "83c2ed0edf4cb599f69f750c9f4ea44be53e5d7d",
     "operationsPullRequest": 452,
     "webMetadataOnlyCommit": "370588c9644b60f8352d1b5437f08422591a115a",
     "webMetadataOnlyPr": 1956,
     "productionAuthorized": false,
     "executionPersistence": "phase3",
-    "phases3To5": "excluded"
+    "phases3To5": "excluded",
+    "initialOperationsCommit": "3ac13ca57eb99f665e3436d3d7416567fd6e0a74",
+    "unitTests": 554,
+    "integrationTests": 200,
+    "failed": 0,
+    "operationsRunId": 51658538884,
+    "webChecks": 5,
+    "systemPreviousChecks": 10,
+    "systemDeploymentJobsSkipped": 4
   }
 }
