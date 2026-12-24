@@ -1,3 +1,8 @@
+## [7.34.0] - 2026-12-24 (MINOR; borrador incompleto)
+
+- Registra las versiones candidatas de Operations 1.33.0 y Web 7.34.0 para el catálogo oficial y filtros agrupados.
+- Mantiene bloqueada la integración hasta completar persistencia, transiciones, normalización, CI y staging. Producción sin autorización.
+
 ## [7.33.0] - 2026-12-24
 
 - Coordina DholeOperationsService 1.32.0 y DholeWeb 7.33.0 para la búsqueda por referencias operativas en Trámites.
