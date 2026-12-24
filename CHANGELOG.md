@@ -1,3 +1,7 @@
+## [7.32.1] - 2026-12-24
+
+- Coordina la corrección de despliegue 7.32.1 para Operations en staging.
+
 ## [7.32.0] - 2026-12-24
 
 - Coordina las versiones de Operations, Auth y Web. La autorización utiliza los roles existentes de Auth y conserva el acceso empresarial al expediente.
