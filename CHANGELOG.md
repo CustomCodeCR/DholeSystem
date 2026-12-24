@@ -4,7 +4,11 @@
 - Incorpora persistencia logística por scope de Destino/HUB en el JSON existente, estado financiero separado, transición autorizada con evidencia, auditoría, outbox, proyección y filtros.
 - Amplía el catálogo de filtro según responsabilidad y selecciona la etapa del equipo cuando se consulta su bandeja.
 - Añade diagnóstico paginado de solo lectura para las equivalencias históricas y códigos ambiguos, sin modificar datos.
-- Mantiene bloqueada la integración hasta verificar todas las transiciones y modalidades, diagnóstico y normalización histórica, equipos, dashboards, realtime, CI y staging. Producción sin autorización.
+- Mantiene bloqueada la integración hasta verificar todas las transiciones y modalidades, diagnóstico y normalización histórica, equipos, dashboards, realtime, CI y staging. Promoción autorizada únicamente tras completar las validaciones.
+
+## [7.33.1] - 2026-12-24
+
+- Coordina Operations 1.32.1 y Web 7.33.1 para recuperar asignaciones de Origen validadas sin reemplazar responsables vigentes. CI y staging pendientes; producción no autorizada.
 
 ## [7.33.0] - 2026-12-24
 

@@ -17,7 +17,7 @@
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
       "version": "7.34.0",
-      "previousVersion": "7.33.0",
+      "previousVersion": "7.33.1",
       "mergeState": "candidate",
       "versionVerified": false,
       "candidateBranch": "feature/operations-normalized-status-catalog",
@@ -89,16 +89,16 @@
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
       "version": "7.34.0",
-      "previousVersion": "7.33.0",
+      "previousVersion": "7.33.1",
       "mergeState": "candidate",
-      "versionVerified": true,
+      "versionVerified": false,
       "candidateBranch": "feature/operations-normalized-status-catalog",
       "developCandidateBranch": "feature/operations-normalized-status-catalog",
-      "candidateSha": "215ef2e33b1cbec3e0c2613ab5b0ffc5bf6a2014",
+      "candidateSha": "eaac4e8fda93130096baa870d2fcddadeb8f6dfb",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-passed",
+      "validationStatus": "ci-pending",
       "observedDevelopVersion": "7.33.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1954,
-      "developCandidateSha": "215ef2e33b1cbec3e0c2613ab5b0ffc5bf6a2014"
+      "developCandidateSha": "eaac4e8fda93130096baa870d2fcddadeb8f6dfb"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -401,12 +401,12 @@
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
       "version": "1.33.0",
-      "previousVersion": "1.32.0",
+      "previousVersion": "1.32.1",
       "mergeState": "candidate",
       "versionVerified": false,
       "candidateBranch": "feature/operations-normalized-status-catalog",
       "developCandidateBranch": "feature/operations-normalized-status-catalog",
-      "candidateSha": "0d449c67a266d3199993e7ddcdea791961d2fdf2",
+      "candidateSha": "8bc9d59045af57ebb5cef5b52ee3f53f12f15b3f",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 450,
-      "developCandidateSha": "0d449c67a266d3199993e7ddcdea791961d2fdf2"
+      "developCandidateSha": "8bc9d59045af57ebb5cef5b52ee3f53f12f15b3f"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,24 +522,28 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Completar cobertura de transiciones por modalidad y evidencia de todos los estados, ejecutar diagnóstico real y normalización histórica auditable, proyección de todos los equipos y dashboards, verificación realtime integral, CI completo y staging. Producción sin autorización.",
-    "Reconciliar el hotfix concurrente DHOLE 7.33.1 / Operations 1.32.1 de develop antes de integrar; conservar su recuperación de asignaciones de Origen."
+    "Completar cobertura de transiciones por modalidad y evidencia de todos los estados, ejecutar diagnóstico real y normalización histórica auditable, proyección de todos los equipos y dashboards, verificación realtime integral, CI completo y staging.",
+    "Revalidar exactos candidatos reconciliados con el hotfix 7.33.1; promoción autorizada solo si se completan las validaciones."
   ],
   "validationEvidence": {
     "web": {
-      "status": "success-full-ci-five-workflows",
-      "candidateSha": "215ef2e33b1cbec3e0c2613ab5b0ffc5bf6a2014",
-      "unitTestsLocal": 15,
-      "runIds": [
-        51655579097,
-        51655578961,
-        51655578957,
-        51655579463,
-        51655579175
-      ]
+      "status": "reconciled-hotfix-exact-head-ci-pending",
+      "candidateSha": "eaac4e8fda93130096baa870d2fcddadeb8f6dfb",
+      "previousEvidence": {
+        "status": "success-full-ci-five-workflows",
+        "candidateSha": "215ef2e33b1cbec3e0c2613ab5b0ffc5bf6a2014",
+        "unitTestsLocal": 15,
+        "runIds": [
+          51655579097,
+          51655578961,
+          51655578957,
+          51655579463,
+          51655579175
+        ]
+      }
     },
     "system": {
-      "status": "pending"
+      "status": "reconciled-hotfix-exact-head-ci-pending"
     },
     "staging": {
       "status": "pending"
@@ -590,15 +594,60 @@
       }
     },
     "operations": {
-      "status": "historical-diagnostics-and-team-catalog-exact-commit-ci-pending",
-      "candidateSha": "0d449c67a266d3199993e7ddcdea791961d2fdf2",
-      "previousCandidate": {
-        "sha": "8d622d0b1074a546d7bf2268075b1a817a59668b",
-        "runId": 51655381742,
-        "versionGateRunId": 51655381635,
-        "unitTests": 535,
-        "postgresIntegrationTests": 197,
-        "status": "success"
+      "status": "reconciled-hotfix-exact-head-ci-pending",
+      "candidateSha": "8bc9d59045af57ebb5cef5b52ee3f53f12f15b3f",
+      "previousEvidence": {
+        "status": "historical-diagnostics-and-team-catalog-exact-commit-ci-pending",
+        "candidateSha": "0d449c67a266d3199993e7ddcdea791961d2fdf2",
+        "previousCandidate": {
+          "sha": "8d622d0b1074a546d7bf2268075b1a817a59668b",
+          "runId": 51655381742,
+          "versionGateRunId": 51655381635,
+          "unitTests": 535,
+          "postgresIntegrationTests": 197,
+          "status": "success"
+        }
+      }
+    },
+    "previousOriginAssignment7331": {
+      "releaseId": "DH-20261224-OPERATIONS-ORIGIN-ASSIGNMENT-7331",
+      "validation": {
+        "operations": {
+          "status": "ci-pending",
+          "candidateSha": "3db1b816de31b56c36db0e0a86c314df28cf5167",
+          "localVersionGate": "passed",
+          "localDeployPolicy": "passed"
+        },
+        "web": {
+          "status": "ci-pending",
+          "candidateSha": "d624d4d4b4cc56c6ec00027b5aada399392946c0",
+          "localOverviewTests": 6,
+          "localVersionGate": "passed"
+        },
+        "system": {
+          "status": "ci-pending"
+        },
+        "staging": {
+          "status": "pending"
+        },
+        "incident": {
+          "idtra": "999.12930",
+          "quo": "QUO-00000-000855",
+          "status": "database evidence pending"
+        }
+      },
+      "changes": [
+        "Recover missing team from existing active assignment",
+        "Retry validated automatic Origin in ACTIVE cases through eligible pool",
+        "Preserve progress and released assignment history"
+      ],
+      "blockers": [
+        "Complete CI on exact candidate heads, staging health, read-only incident diagnosis. Production authorization pending."
+      ],
+      "developHeads": {
+        "DholeOperationsService": "8168c1d3796f64d1095490b6898f0fa887af513b",
+        "DholeWeb": "2f61f6c46ad34328291ed33ce09b20a0cc282e4c",
+        "DholeSystem": "9a771c5732e111adbd34e82aec3ad696f553ba14"
       }
     }
   },
@@ -614,6 +663,7 @@
     "Estado financiero independiente en columna PostgreSQL nullable, transición autorizada con evidencia, versión, auditoría y outbox; proyección, filtro y etiquetas financieras separadas.",
     "Diagnóstico paginado de solo lectura con equivalencias del Excel, clasificación de estados anteriores y casos ambiguos, sin asignación ni escritura histórica.",
     "Catálogo de filtros oficial por responsabilidad (incluye estados con cero casos) y proyección SQL de etapa por equipo cuando se selecciona teamId.",
+    "Conserva íntegramente el hotfix concurrente de recuperación de asignaciones de Origen 7.33.1.",
     "Candidato incompleto: no integrar ni desplegar."
   ],
   "stagingValidation": {
@@ -1088,7 +1138,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Búsqueda de referencias operativas en Trámites",
+  "releaseSummary": "Normalización integral de estados operativos (candidato incompleto) y conservación de la recuperación de asignaciones de Origen 7.33.1",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -6420,13 +6470,17 @@
     "status": "candidate-ci-staging-pending"
   },
   "scope": [
-    "Listado /operations/cases y consulta PostgreSQL"
+    "Operations normalized status catalog and operational transitions",
+    "Web filters and status projections",
+    "System release coordination",
+    "Preserve 7.33.1 Origin assignment recovery"
   ],
   "excludedScope": [
     "Pricing",
     "Dynamics",
     "F10",
-    "General relational architecture migration"
+    "General relational architecture migration",
+    "Branch protection changes"
   ],
   "previousOpeningComparisonCandidate": {
     "releaseId": "DH-20261126-OPS-COMPARISON-OPENING-NOTICES",
@@ -26715,7 +26769,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261224-OPERATIONS-CASE-SEARCH-7330",
+  "previousReleaseId": "DH-20261224-OPERATIONS-ORIGIN-ASSIGNMENT-7331",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -73170,7 +73224,7 @@
     "status": "incomplete-draft",
     "officialCodes": 33,
     "source": "Estados de Dhole(1).xlsx (7 hojas)",
-    "noProductionAuthorization": true,
+    "noProductionAuthorization": false,
     "remaining": [
       "Cobertura y verificación completa de transiciones y matriz de modalidades",
       "Ejecutar diagnóstico contra datos existentes y normalizar únicamente casos inequívocos con auditoría",
@@ -73191,8 +73245,80 @@
       "master": "7.33.0",
       "operationsDevelop": "1.32.1",
       "operationsMaster": "1.32.0",
-      "reconciliationRequired": true,
-      "note": "Concurrent Origin assignment recovery hotfix merged to develop after candidate branched; preserve and reconcile before release; 7.34.0 remains unpublished MINOR."
+      "reconciliationRequired": false,
+      "note": "Concurrent hotfix 7.33.1 incorporated via merge commits on candidate branches; exact CI and staging still required."
+    },
+    "productionAuthorizationConditional": "User authorized develop and master promotion, subject to full CI, staging, completed acceptance and no protected branch changes."
+  },
+  "operationsOriginAssignment7331": {
+    "previousDevelopHeads": {
+      "DholeOperationsService": "3cfa695430064c0e432b2dacafb679ec8990ef9f",
+      "DholeWeb": "df62335d6bce9e6f50e51764309e3a098811f6e0",
+      "DholeSystem": "45d9cbe91393435087a45076309a3cb55659c60a"
+    },
+    "productionAuthorized": false,
+    "rollback": "Revert candidate commits via normal PR and CI; no schema changes; do not delete valid assignments or audit history.",
+    "diagnostic": "DholeOperationsService/scripts/diagnose_origin_assignment_7331.sql",
+    "previousReleaseEvidence": {
+      "releaseId": "DH-20261224-OPERATIONS-CASE-SEARCH-7330",
+      "releaseComponents": [
+        "DholeOperationsService",
+        "DholeWeb",
+        "DholeSystem"
+      ],
+      "validationEvidence": {
+        "web": {
+          "status": "pending",
+          "candidateSha": "b0767724d72fe0de8cbf04358ba56dead045cbf0"
+        },
+        "system": {
+          "status": "pending"
+        },
+        "staging": {
+          "status": "pending"
+        },
+        "previous7310": {
+          "operations": {
+            "status": "candidate CI and PostgreSQL integration passed",
+            "runId": 51602487186,
+            "versionGateRunId": 51602487219,
+            "candidateSha": "f73b2331b556c68ce7fe15bdab0971121d674269",
+            "unitTests": 524,
+            "integrationTests": 192
+          },
+          "web": {
+            "status": "full exact-commit CI, type-check, production build and Pricing browser smoke passed; 5/5 workflows",
+            "candidateSha": "e3d2658ec8ba7bf08b3b4cecb9ca9404244103c0",
+            "runId": 51603468982,
+            "versionGateRunId": 51603468825,
+            "universalVersionGateRunId": 51603468924
+          },
+          "system": {
+            "status": "all nine predecessor candidate workflows passed; exact-head release record rerun pending",
+            "previousRunId": 51603244811
+          },
+          "staging": {
+            "status": "pending"
+          },
+          "auth": {
+            "status": "CI and realtime candidate tests passed; staging deployment skipped for draft PR",
+            "runId": 51599438574,
+            "realtimeRunId": 51599438579,
+            "stagingBuildRunId": 51599438563,
+            "candidateSha": "c97da8e830047fbfbdf133fe2dc50703da60e535",
+            "unitTests": 112,
+            "integrationTests": 49
+          }
+        }
+      },
+      "stagingValidation": {
+        "status": "pending"
+      },
+      "blockers": [
+        "CI for the exact Web and System heads, staging and authenticated acceptance; master selective backport only."
+      ],
+      "productionDeploymentAuthorized": false,
+      "productionAuthorizationScope": "7.33.0"
     }
   }
 }
