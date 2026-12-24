@@ -65,3 +65,26 @@ Estado: **candidato implementado y CI funcional aprobado; sin integración ni de
 - Web `370588c9644b60f8352d1b5437f08422591a115a`: 5/5 checks, TypeScript, regresión, compilación y aceptación; gate Web/System reejecutado con éxito tras sincronizar la versión central.
 - System `a3d8ea77b00b42e843fcda1b616eb145bb246fca`: 10/10 checks exitosos; 4 jobs de despliegue omitidos. El commit exclusivamente documental de cierre tiene su propio CI.
 - Pricing sin cambios en Fase 2, conserva CI de Fase 1. No hubo merge en develop/master, modificación de protecciones, cambio de datos, staging ni producción. Las comprobaciones de catálogo real/flujo autenticado y la activación de etapas/transferencias se reservan para las fases autorizadas siguientes.
+
+## FASE 3 — Ejecución operativa dinámica · 2026-12-24
+
+Estado: candidato implementado; CI pendiente. Sin integración ni despliegue. Se reutiliza la rama acumulativa `feature/operations-routing-scope-phase-1`. Operations 1.35.0 → 1.36.0; Web/System 7.36.0 → 7.37.0; Pricing 4.5.0 sin cambios.
+
+### Integración y contrato
+
+- Persistencia aditiva: `operations_routing_executions` y `operations_routing_execution_stages` (migración nueva, sin cambiar el índice legado por departamento ni datos históricos). Instancias ordenadas, equipo real, usuario cuando se asigna, checklist con evidencia, timestamps, versión y bitácora. Plan comercial de Fase 1 y motor físico de Fase 2 sin duplicar Incoterms.
+- `POST /api/operations/cases/{id}/routing-plan/prepare` prepara exclusivamente un plan resuelto por el motor y sin motivos de revisión; permisos de itinerario, workflow.prepare y ACL de planificación. Feature flag `OperationsRoutingExecution:Enabled` falso por defecto; requiere habilitación explícita en ambiente autorizado. La aprobación normal de Aperturas verifica el plan preparado, revisión comercial y catálogo vigente; activa su primer responsable en lugar de crear Origen legado. Sin plan preparado, la apertura existente sigue intacta. Si ya existe ejecución legada, no se migra ni duplica.
+- `GET /api/operations/cases/{id}/routing-execution` devuelve solamente las instancias autorizadas, checklist y estado. `POST /api/operations/cases/{id}/routing-execution/stages/{stageId}/command` recibe expectedCaseVersion, expectedStageVersion, requestId y action CHECK / ASSIGN / ADVANCE; CHECK requiere ruleCode/evidence y actualAt para hechos de salida/arribo; ASSIGN exige userId elegible del equipo y permiso de gestión; ADVANCE exige permiso de transferencia, checklist bloqueante completo, revisión comercial y siguiente equipo activo; conserva asignee del mismo equipo cuando sigue vigente. Completa la actividad de transferencia como consecuencia; aviso de arribo opcional. Una repetición de ADVANCE con el mismo requestId no duplica el traspaso.
+- Edición de Aperturas y cambios de snapshot primario: huella de campos de ruta/servicios relevantes que invalida el plan sin alterar responsables ni histórico; la revisión requiere replanificación explícita. Replanifica sufijo pendiente; preserva prefijo ejecutado/activado por identidad y equipo; cambio de checklist activo exige revisión, no se sobrescriben sus evidencias. Los segmentos no verificados de Fase 2 siguen bloqueados.
+- ACL: filtros de casos incorporan equipo actual y asignado/supervisor de la empresa; la lectura de instancias usa permisos vigentes de departamento y propietario; usuarios de otros equipos o empresas no ganan privilegios. No se amplían scopes de Auth. Se utiliza el lock de checklist y transacciones de caso, concurrencia optimista, audit writer y evento existente operations.case.updated.v1 mediante Outbox. La UI y consumo realtime final se reservan para Fase 4.
+- La preparación legacy de itinerario/workflow se bloquea para casos con plan dinámico, evitando dos rutas. Checklist gate legado protege traspasos incompatibles. Documentación/Finanzas permanecen con su flujo legado y cola financiera solo tras finalizar ruta/documentación. No se modifica Pricing, Dynamics, F10 ni el piloto relacional.
+
+### Límites
+
+Este candidato es opt-in y no migra casos operativos existentes ni reconstruye snapshots históricos sin contrato. La selección automática solo asigna cuando hay un miembro disponible inequívoco; si hay varios, se mantiene el pool real para asignación autorizada, sin inventar usuario. Los nuevos checklists registran evidencia explícita de cada instancia; no se simula integración visual, carga de documentos ni automatización completa de cada hecho especializado legado. UI dinámica y validación autenticada pertenecen a fases posteriores. No hay producción, staging ni merge.
+
+### Evidencias candidatas
+
+- Operations PR [#452](https://github.com/CustomCodeCR/DholeOperationsService/pull/452), `7e6a32b1c9fc2cc3a520778d9b5d77691e5a963e`. Pruebas unitarias de huella, prefijo inmutable y gates; prueba PostgreSQL del HUB repetido, activación, ACL empresarial, checklist y avance/replay.
+- Web PR [#1956](https://github.com/CustomCodeCR/DholeWeb/pull/1956), `b60b0e4d6744eea10f129c1d50791595d60114cc`, solo metadatos SemVer.
+- System PR [#1720](https://github.com/CustomCodeCR/DholeSystem/pull/1720), manifiesto y registro. CI pendiente en estos commits.

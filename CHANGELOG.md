@@ -1,3 +1,7 @@
+## [7.37.0] - 2026-12-24 (MINOR; candidato Fase 3)
+
+- Coordina persistencia y ejecución opt-in del motor de rutas dinámicas, con aprobación, checklist y transferencias auditadas. Sin integración ni despliegue.
+
 ## [7.36.0] - 2026-12-24 (MINOR; candidato Fase 2)
 
 - Coordina rutas dinámicas, HUB múltiples y cobertura de equipos de Operations, sin integración ni despliegue.
