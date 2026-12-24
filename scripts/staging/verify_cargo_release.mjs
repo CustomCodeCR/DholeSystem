@@ -27,10 +27,11 @@ export async function verifyDeploymentEvidence(components, request=json) {
       data?.conclusion==='success' && /^Deploy Dhole .* - Staging$/.test(data?.name||''),'Deployment evidence not ready for '+service)
   }
 }
-export async function verifyVersions(versions,request=json) {
+export async function verifyVersions(versions,request=json,requiredServices=Object.keys(services)) {
   const front=await request(web+'/version.json?release='+encodeURIComponent(versions.DholeWeb)+'&check='+Date.now())
   scope(front.status===200 && front.data?.version===versions.DholeWeb && front.data?.channel==='staging','Web version/channel not ready (HTTP '+front.status+', version '+(front.data?.version||'unknown')+', channel '+(front.data?.channel||'unknown')+')')
-  for(const [service,component] of Object.entries(services)) {
+  for(const service of requiredServices) {
+    const component=services[service]
     const result=await request(api+'/api/health/'+service)
     const reported=result.data?.version
     const validVersion=reported===versions[component] ||
@@ -96,19 +97,39 @@ export async function verifyCargo(token,idtra,request=json,join=joinCase,stagePe
   await join(id,token)
   await join(id,token)
 }
+// Read-only: do not confirm or advance a real shared shipment from CI.
+export async function verifyEntrepiso(token,request=json) {
+  scope(Boolean(token),'Staging QA token required for reported case')
+  const id='7ca50b63-8faa-497e-a867-6152533f8daa'
+  const result=await request(api+'/api/operations/cases/'+id+'/cargo-detail/?stage=COORDINACION_ORIGEN',token)
+  scope(result.status===200,'Reported case not accessible in staging (HTTP '+result.status+')')
+  const row=result.data?.lines?.find(r=>r.line?.commercialDescription?.trim().toUpperCase()==='ENTREPISO')
+  scope(row?.line?.quantity===2 && row.grossKg===2368 && row.volumeCbm===10.35 &&
+    row.line.stackable===true,'Reported ENTREPISO measurements not present in staging')
+  scope(row.line.size==null || [row.line.size.length,row.line.size.width,row.line.size.height,row.line.size.unit].some(v=>v==null||v===''),
+    'Reported optional-dimension scenario no longer present')
+}
 async function main() {
   const manifest=JSON.parse(await readFile(new URL('../../release-manifest.json',import.meta.url),'utf8'))
-  if(!['DH-20261220-CARGO-DETAIL-7220','DH-20261220-CARGO-DETAIL-7221','DH-20261220-CARGO-UX-7222','DH-20261220-OPERATIONAL-EDIT-7223','DH-20261220-OPERATIONAL-REGRESSIONS-7224','DH-20261220-CARGO-PLANNING-7225'].includes(manifest.releaseId)) return
+  const confirmationPatch=manifest.releaseId==='DH-20261223-OPERATIONS-CARGO-CONFIRM-7302'
+  const optionalDimensions=confirmationPatch || manifest.releaseId==='DH-20261223-OPERATIONS-OPTIONAL-DIMENSIONS-7298'
+  if(!optionalDimensions && !['DH-20261220-CARGO-DETAIL-7220','DH-20261220-CARGO-DETAIL-7221','DH-20261220-CARGO-UX-7222','DH-20261220-OPERATIONAL-EDIT-7223','DH-20261220-OPERATIONAL-REGRESSIONS-7224','DH-20261220-CARGO-PLANNING-7225'].includes(manifest.releaseId)) return
   const versions=Object.fromEntries(manifest.components.map(c=>[c.component,c.version]))
   let last
   for(let attempt=0;attempt<30;attempt++) {
-    try {await verifyVersions(versions); last=null; break}
+    try {await verifyVersions(versions,json,optionalDimensions?['operations']:undefined); last=null; break}
     catch(error) { last=error; console.log('Waiting for coordinated staging versions: '+error.message); await new Promise(r=>setTimeout(r,30000)) }
   }
   if(last) throw last
-  await verifyDeploymentEvidence(manifest.components)
-  console.log('PASS: public staging versions, health and exact commit deployment evidence for legacy health endpoints')
-  await verifyCargo(process.env.DHOLE_IDTRA_QA_TOKEN,process.env.DHOLE_CARGO_QA_IDTRA,json,joinCase,['DH-20261220-OPERATIONAL-EDIT-7223','DH-20261220-OPERATIONAL-REGRESSIONS-7224','DH-20261220-CARGO-PLANNING-7225'].includes(manifest.releaseId))
+  if(!optionalDimensions) await verifyDeploymentEvidence(manifest.components)
+  console.log(optionalDimensions
+    ? 'PASS: exact staging Web and Operations versions and Operations readiness'
+    : 'PASS: public staging versions, health and exact commit deployment evidence for legacy health endpoints')
+  await verifyCargo(process.env.DHOLE_IDTRA_QA_TOKEN,process.env.DHOLE_CARGO_QA_IDTRA,json,joinCase,optionalDimensions || ['DH-20261220-OPERATIONAL-EDIT-7223','DH-20261220-OPERATIONAL-REGRESSIONS-7224','DH-20261220-CARGO-PLANNING-7225'].includes(manifest.releaseId))
+  if(confirmationPatch) {
+    await verifyEntrepiso(process.env.DHOLE_IDTRA_QA_TOKEN)
+    console.log('PASS: authenticated reported ENTREPISO case values read from staging; no business state changed')
+  }
   console.log('PASS: authorized cargo read, denied anonymous read, replay and two WSS subscriptions; no case data modified')
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)

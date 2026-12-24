@@ -1,3 +1,7 @@
+## [7.30.2] - 2026-12-24 (PATCH P0; candidato master)
+
+- Backport selectivo coordinado Web #1939, Operations #438 y System #1704. Conserva JSONB, excluye Pricing, Dynamics, F10 y migración relacional. Develop integrado; CI del candidato master y gate QA autenticado obligatorios antes de producción.
+
 ## [7.30.1] - 2026-12-23 (PATCH)
 
 - Separa ETD · Salida y ETA · Llegada en columnas DH ordenables, fecha DD/MM/YYYY, «Por definir» y fechas administrativas separadas. CI y staging aprobados; comprobación visual autenticada pendiente y expresamente dispensada para producción. Sin cambios de backend, Pricing, Dynamics, F10 ni migración relacional.
