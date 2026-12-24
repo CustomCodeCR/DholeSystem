@@ -1,3 +1,7 @@
+## [7.33.0] - 2026-12-24
+
+- Coordina DholeOperationsService 1.32.0 y DholeWeb 7.33.0 para la búsqueda por referencias operativas en Trámites.
+
 ## [7.32.2] - 2026-12-24
 
 - Coordina Config, Operations y Web para el hotfix del catálogo de aerolíneas.
