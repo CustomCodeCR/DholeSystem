@@ -1,3 +1,7 @@
+## [7.35.0] - 2026-12-24 (MINOR; candidato Fase 1)
+
+- Candidato aislado de la fase 1 del motor de alcance comercial y operativo (sin integración ni despliegue).
+
 ## [7.33.0] - 2026-12-24
 
 - Coordina DholeOperationsService 1.32.0 y DholeWeb 7.33.0 para la búsqueda por referencias operativas en Trámites.
