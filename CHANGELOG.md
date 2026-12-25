@@ -1,3 +1,11 @@
+## [7.38.6] - 2026-12-25
+
+- Coordina la migración de identidad de etapas y su validación en PostgreSQL y staging. La autorización de producción se gestiona por separado.
+
+## [7.38.5] - 2026-12-24
+
+- Registra el candidato de integración del motor operativo con Aperturas y el expediente. Aceptación de staging pendiente.
+
 ## [7.38.4] - 2026-12-24
 
 - Coordina la corrección P0 de asignación operativa, validación de FASE 5 y promoción condicionada.
