@@ -1,3 +1,7 @@
+## [7.43.0] - 2026-12-25
+
+- Coordina la publicación de solicitudes bidireccionales de Operations y Pricing.
+
 ## [7.42.0] - 2026-12-25
 
 - Coordina la publicación de la validación operativa de costos por rubro en Operations, Pricing y Web.
