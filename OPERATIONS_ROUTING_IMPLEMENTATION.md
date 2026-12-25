@@ -205,3 +205,9 @@ Durante la validación, develop recibió 7.34.3 (reconciliación de Validación 
 
 - Operations 1.36.8 y System/Web 7.38.9. Recupera ubicaciones por identidad inequívoca de Config, respeta el destino local persistido cuando coincide con el POD contratado y conserva las referencias de etapas futuras verificadas. La prueba autenticada de IDTRA12982 requiere su aprobación legítima desde Aperturas.
 - La segunda pasada comprueba las asignaciones después de publicar los eventos del primer lote. La evidencia protegida identifica referencias y etapas pendientes por expediente.
+
+- Staging 7.38.9 recuperó un expediente adicional, conservó su asignación y publicó un evento con auditoría. Verificó seis de 25 casos como correctos y efectuó cero cambios en la segunda pasada. IDTRA12982 conservó sus tres etapas preparadas y su DRAFT. Despliegues [Operations](https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/51809842232) y [Web](https://github.com/CustomCodeCR/DholeWeb/actions/runs/51809877404).
+
+### Hotfix 7.38.10 — Relevos físicos e Incoterms históricos
+
+- Operations 1.36.9 y System/Web 7.38.10. Usa el propietario efectivo del itinerario existente para validar el relevo, preserva las referencias del tramo y consulta el catálogo de términos comerciales por identidad exacta. Mantiene el rollback por expediente y la aprobación auténtica de Aperturas.
