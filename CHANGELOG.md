@@ -1,3 +1,7 @@
+## [7.38.13] - 2026-12-25
+
+- Coordina los candidatos del ciclo operativo, transferencias y recuperación de realtime.
+
 ## [7.38.12] - 2026-12-25
 
 - Coordina los candidatos del motor de rutas y asignaciones de Operations.
