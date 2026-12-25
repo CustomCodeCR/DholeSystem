@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261224-OPERATIONS-OPENING-SCOPE-7383",
+  "releaseId": "DH-20261224-OPERATIONS-ROUTING-AUTHORITY-7384",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.38.3",
+  "ecosystemVersion": "7.38.4",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-opening-scope-7383"
+    "candidate": "fix/operations-routing-authority-7384"
   },
-  "candidateBranch": "fix/operations-opening-scope-7383",
+  "candidateBranch": "fix/operations-routing-authority-7384",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.38.3",
-      "previousVersion": "7.38.2",
+      "version": "7.38.4",
+      "previousVersion": "7.38.3",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-opening-scope-7383",
-      "developCandidateBranch": "fix/operations-opening-scope-7383",
+      "candidateBranch": "fix/operations-routing-authority-7384",
+      "developCandidateBranch": "fix/operations-routing-authority-7384",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.38.3",
-      "previousVersion": "7.38.2",
+      "version": "7.38.4",
+      "previousVersion": "7.38.3",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-opening-scope-7383",
-      "developCandidateBranch": "fix/operations-opening-scope-7383",
-      "candidateSha": "4e2f69f01d39b063628019eeb21a3d77bb8ca607",
+      "candidateBranch": "fix/operations-routing-authority-7384",
+      "developCandidateBranch": "fix/operations-routing-authority-7384",
+      "candidateSha": "088624b2c8832a2c44b16cd5f62b727a938b5616",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -106,8 +106,8 @@
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1972,
-      "developCandidateSha": "4e2f69f01d39b063628019eeb21a3d77bb8ca607"
+      "developPullRequest": 1973,
+      "developCandidateSha": "088624b2c8832a2c44b16cd5f62b727a938b5616"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,13 +400,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.36.2",
-      "previousVersion": "1.36.1",
+      "version": "1.36.3",
+      "previousVersion": "1.36.2",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-opening-scope-7383",
-      "developCandidateBranch": "fix/operations-opening-scope-7383",
-      "candidateSha": "0ac68e76b72eff39f3d020a35f88df69ae5ddee4",
+      "candidateBranch": "fix/operations-routing-authority-7384",
+      "developCandidateBranch": "fix/operations-routing-authority-7384",
+      "candidateSha": "0ae8f5bc224590fc7e6244b461ef9e8328378f25",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -418,8 +418,8 @@
       "observedVersion": "1.27.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 462,
-      "developCandidateSha": "0ac68e76b72eff39f3d020a35f88df69ae5ddee4"
+      "developPullRequest": 463,
+      "developCandidateSha": "0ae8f5bc224590fc7e6244b461ef9e8328378f25"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,19 +522,15 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Exact-commit CI and staging for 7.38.3 pending.",
+    "Exact-commit CI and staging for 7.38.4 pending.",
     "Production promotion requires Phase 5 validation."
   ],
   "validationEvidence": {
     "operations": {
-      "status": "CI pending",
-      "candidateSha": "0ac68e76b72eff39f3d020a35f88df69ae5ddee4",
-      "developPullRequest": 462
+      "status": "CI pending"
     },
     "web": {
-      "status": "CI pending",
-      "candidateSha": "4e2f69f01d39b063628019eeb21a3d77bb8ca607",
-      "developPullRequest": 1972
+      "status": "CI pending"
     },
     "system": {
       "status": "CI pending"
@@ -1296,7 +1292,7 @@
     "productionDeploymentAuthorized": false
   },
   "releaseNotes": [
-    "Aperturas manuales y automáticas comparten el alcance operativo. CIF/CFR separa el seguimiento de la contratación."
+    "Motor operativo compartido y despacho según cobertura, contratos, elegibilidad y carga."
   ],
   "expiredRateAuthorizationRelease": {
     "releaseId": "DH-20261120-EXPIRED-RATE-APPROVAL-301",
@@ -1414,17 +1410,17 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
+    "DholeOperationsService": {
+      "from": "1.36.2",
+      "to": "1.36.3"
+    },
     "DholeWeb": {
-      "from": "7.38.2",
-      "to": "7.38.3"
+      "from": "7.38.3",
+      "to": "7.38.4"
     },
     "DholeSystem": {
-      "from": "7.38.2",
-      "to": "7.38.3"
-    },
-    "DholeOperationsService": {
-      "from": "1.36.1",
-      "to": "1.36.2"
+      "from": "7.38.3",
+      "to": "7.38.4"
     }
   },
   "pricingP7EditRelease": {
@@ -6355,9 +6351,9 @@
     "status": "candidate-ci-staging-pending"
   },
   "scope": [
-    "Operations opening scope and routing",
-    "DholeWeb authoritative opening preview",
-    "DholeSystem release metadata"
+    "Aperturas, asignación y recuperación operativa",
+    "Vista previa autorizada en DholeWeb",
+    "Metadatos y validación FASE 5"
   ],
   "excludedScope": [
     "All backend services",

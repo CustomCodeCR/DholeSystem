@@ -1,3 +1,7 @@
+## [7.38.4] - 2026-12-24
+
+- Coordina la corrección P0 de asignación operativa, validación de FASE 5 y promoción condicionada.
+
 ## [7.38.3] - 2026-12-24
 
 - Coordina el hotfix P0 de alcance operativo en Aperturas sobre la FASE 5 y la versión concurrente 7.38.2.
