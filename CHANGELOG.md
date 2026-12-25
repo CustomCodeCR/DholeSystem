@@ -1,3 +1,7 @@
+## [7.38.10] - 2026-12-25
+
+- Coordina Operations 1.36.9 para recuperar relevos históricos con itinerario y responsables verificados.
+
 ## [7.38.9] - 2026-12-25
 
 - Coordina Operations 1.36.8 para ampliar la recuperación respaldada por Config y conservar etapas futuras.
