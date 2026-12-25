@@ -1,3 +1,7 @@
+## [7.38.9] - 2026-12-25
+
+- Coordina Operations 1.36.8 para ampliar la recuperación respaldada por Config y conservar etapas futuras.
+
 ## [7.38.8] - 2026-12-25
 
 - Coordina la recuperación histórica de Operations 1.36.7 y la validación de rutas en staging.
