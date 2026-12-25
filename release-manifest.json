@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261225-PROGRESSIVE-COST-VALIDATION-7450",
+  "releaseId": "DH-20261225-REVERT-PROGRESSIVE-COST-VALIDATION-7451",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.45.0",
+  "ecosystemVersion": "7.45.1",
   "status": "candidate-ci-production-pending",
   "branches": {
     "develop": "develop",
     "master": null,
-    "candidate": "release/dhole-progressive-cost-validation"
+    "candidate": "hotfix/dhole-revert-phase7"
   },
-  "candidateBranch": "release/dhole-progressive-cost-validation",
+  "candidateBranch": "hotfix/dhole-revert-phase7",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.45.0",
-      "previousVersion": "7.44.0",
-      "mergeState": "manifest-validated",
-      "versionVerified": true,
-      "candidateBranch": "release/dhole-progressive-cost-validation",
+      "version": "7.45.1",
+      "previousVersion": "7.45.0",
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "hotfix/dhole-revert-phase7",
       "developCandidateBranch": "feature/dhole-progressive-cost-validation",
       "candidateSha": null,
       "developMergeSha": "ed8ea5e2af197132d002936ef4119f5097a81057",
-      "masterCandidateBranch": "release/dhole-progressive-cost-validation",
+      "masterCandidateBranch": "hotfix/dhole-revert-phase7",
       "masterMergeSha": null,
-      "validationStatus": "manifest-validated",
+      "validationStatus": "rollback-ci-pending",
       "observedDevelopVersion": "7.45.0",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.44.0",
+      "observedMasterVersion": "7.45.0",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -88,23 +88,23 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.45.0",
-      "previousVersion": "7.44.0",
-      "mergeState": "staging-verified",
-      "versionVerified": true,
-      "candidateBranch": "release/dhole-progressive-cost-validation",
+      "version": "7.45.1",
+      "previousVersion": "7.45.0",
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "hotfix/dhole-revert-phase7",
       "developCandidateBranch": "feature/dhole-progressive-cost-validation",
-      "candidateSha": "42515ae12c51983d4dd0d6326b10ac193b46cbfe",
+      "candidateSha": null,
       "developMergeSha": "da6af9dc5551fe0fe911476e6e7c556638eb3c13",
-      "masterCandidateBranch": "release/dhole-progressive-cost-validation",
+      "masterCandidateBranch": "hotfix/dhole-revert-phase7",
       "masterMergeSha": null,
-      "validationStatus": "staging-success",
+      "validationStatus": "rollback-ci-pending",
       "observedDevelopVersion": "7.45.0",
-      "stagingRunId": 51863175032,
+      "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.44.0",
+      "observedMasterVersion": "7.45.0",
       "observedVersion": "7.28.2",
-      "masterCandidateSha": "42515ae12c51983d4dd0d6326b10ac193b46cbfe",
+      "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": "https://github.com/CustomCodeCR/DholeWeb/pull/1996",
       "developCandidateSha": "3358169f2234fa6ba5ef1ac00c3943873dd02f33"
@@ -400,23 +400,23 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.43.0",
-      "previousVersion": "1.42.0",
-      "mergeState": "staging-verified",
-      "versionVerified": true,
-      "candidateBranch": "release/dhole-progressive-cost-validation",
+      "version": "1.43.1",
+      "previousVersion": "1.43.0",
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "hotfix/dhole-revert-phase7",
       "developCandidateBranch": "feature/dhole-progressive-cost-validation",
-      "candidateSha": "f69ef6feda2319c74f5a87328223c98d1307261c",
+      "candidateSha": null,
       "developMergeSha": "e915c8643bbf8e7f39d03fbc6708e58f28ea70fb",
-      "masterCandidateBranch": "release/dhole-progressive-cost-validation",
+      "masterCandidateBranch": "hotfix/dhole-revert-phase7",
       "masterMergeSha": null,
-      "validationStatus": "staging-success",
+      "validationStatus": "rollback-ci-pending",
       "observedDevelopVersion": "1.43.0",
-      "stagingRunId": 51864204225,
+      "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.42.0",
+      "observedMasterVersion": "1.43.0",
       "observedVersion": "1.27.2",
-      "masterCandidateSha": "f69ef6feda2319c74f5a87328223c98d1307261c",
+      "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": "https://github.com/CustomCodeCR/DholeOperationsService/pull/487",
       "developCandidateSha": "999893bd8cd431e6391ea278baa7a89ea0ae3783"
@@ -553,26 +553,10 @@
     "DholeSystem"
   ],
   "changes": [
-    "Validación progresiva de costos por etapa y tramo",
-    "Control integral antes de Finanzas y del cierre",
-    "Permisos por equipo responsable y estados vigentes de conciliación"
+    "Reversión de la Fase 7 en master y restauración del comportamiento de la Fase 6."
   ],
   "stagingValidation": {
-    "status": "success",
-    "components": {
-      "DholeWeb": {
-        "runId": 51863175032,
-        "version": "7.45.0",
-        "sha": "da6af9dc5551fe0fe911476e6e7c556638eb3c13",
-        "url": "https://github.com/CustomCodeCR/DholeWeb/actions/runs/51863175032"
-      },
-      "DholeOperationsService": {
-        "runId": 51864204225,
-        "version": "1.43.0",
-        "sha": "e915c8643bbf8e7f39d03fbc6708e58f28ea70fb",
-        "url": "https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/51864204225"
-      }
-    }
+    "status": "previous-production-baseline"
   },
   "f6F7F8": {
     "status": "partial"
@@ -617,7 +601,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261225-PROGRESSIVE-COST-VALIDATION-7450",
+  "businessReleaseId": "DH-20261225-REVERT-PROGRESSIVE-COST-VALIDATION-7451",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -74360,5 +74344,25 @@
     "staging": "success",
     "production": "pending",
     "rollback": "Revertir por PR los cambios de la entrega y preservar los registros de solicitudes y auditoría."
+  },
+  "progressiveCostValidationRollback7451": {
+    "releaseId": "DH-20261225-REVERT-PROGRESSIVE-COST-VALIDATION-7451",
+    "components": {
+      "DholeSystem": {
+        "restores": "3d03b0cb804350c1d2b1627f6f3dcab6f6ed8983",
+        "reverts": "2d8fbae967633018699c54fb0ee5daff246417f2",
+        "previousSuccessfulProductionRunId": null
+      },
+      "DholeWeb": {
+        "restores": "02b749b7fa5755424a32a1d1c2fdeb2d08278376",
+        "reverts": "1b70331c95d15866c1f9414e3faa2020697af934",
+        "previousSuccessfulProductionRunId": 51859845808
+      },
+      "DholeOperationsService": {
+        "restores": "80d29079eb09d46f3155f33da1491c6db4e51374",
+        "reverts": "d737ae580f7ff76e04cd532686fa4c75d24b6902",
+        "previousSuccessfulProductionRunId": 51859161446
+      }
+    }
   }
 }
