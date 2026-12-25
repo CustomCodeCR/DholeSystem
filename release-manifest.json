@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261225-OPERATIONS-ROUTING-WORKSPACES-7386",
+  "releaseId": "DH-20261225-OPERATIONS-ROUTING-RECONCILIATION-7387",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.38.6",
+  "ecosystemVersion": "7.38.7",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
     "master": null,
-    "candidate": "fix/operations-routing-lifecycle-7385"
+    "candidate": "fix/operations-routing-reconciliation-7387"
   },
-  "candidateBranch": "fix/operations-routing-lifecycle-7385",
+  "candidateBranch": "fix/operations-routing-reconciliation-7387",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.38.6",
-      "previousVersion": "7.38.4",
+      "version": "7.38.7",
+      "previousVersion": "7.38.6",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-routing-lifecycle-7385",
-      "developCandidateBranch": "fix/operations-routing-lifecycle-7385",
+      "candidateBranch": "fix/operations-routing-reconciliation-7387",
+      "developCandidateBranch": "fix/operations-routing-reconciliation-7387",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.38.4",
+      "observedDevelopVersion": "7.38.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.34.3",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.38.6",
-      "previousVersion": "7.38.4",
+      "version": "7.38.7",
+      "previousVersion": "7.38.6",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-routing-lifecycle-7385",
-      "developCandidateBranch": "fix/operations-routing-lifecycle-7385",
-      "candidateSha": "368a4a0f3d4eafcea8d235dc08624d1f93d8345e",
+      "candidateBranch": "fix/operations-routing-reconciliation-7387",
+      "developCandidateBranch": "fix/operations-routing-reconciliation-7387",
+      "candidateSha": "25065f4b24b881b8520d43a42fffdb99e0b10eaf",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.38.4",
+      "observedDevelopVersion": "7.38.6",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.34.3",
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1974,
-      "developCandidateSha": "368a4a0f3d4eafcea8d235dc08624d1f93d8345e"
+      "developPullRequest": null,
+      "developCandidateSha": "25065f4b24b881b8520d43a42fffdb99e0b10eaf"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.36.5",
-      "previousVersion": "1.36.3",
+      "version": "1.36.6",
+      "previousVersion": "1.36.5",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/operations-routing-lifecycle-7385",
-      "developCandidateBranch": "fix/operations-routing-lifecycle-7385",
-      "candidateSha": "12395debdbeb239160c14b98e953b7b360229ece",
+      "candidateBranch": "fix/operations-routing-reconciliation-7387",
+      "developCandidateBranch": "fix/operations-routing-reconciliation-7387",
+      "candidateSha": "ca02cece67e09fc846694e08ed346f6a9f24274e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "1.36.3",
+      "observedDevelopVersion": "1.36.5",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.32.3",
       "observedVersion": "1.27.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 464,
-      "developCandidateSha": "12395debdbeb239160c14b98e953b7b360229ece"
+      "developPullRequest": null,
+      "developCandidateSha": "ca02cece67e09fc846694e08ed346f6a9f24274e"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,21 +522,21 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Aceptación autenticada, recuperación de expedientes y verificación de IDTRA12982 pendientes en staging.",
-    "La promoción a master requiere autorización expresa para 7.38.6."
+    "Validación en staging de persistencia, segunda ejecución y criterios de Aperturas de IDTRA12982.",
+    "Promoción a master pendiente de autorización expresa."
   ],
   "validationEvidence": {
     "operations": {
-      "status": "CI pending"
-    },
-    "web": {
-      "status": "CI pending"
+      "status": "Local 613 unitarias y 216 integración; CI pendiente"
     },
     "system": {
-      "status": "CI pending"
+      "status": "CI pendiente"
     },
     "staging": {
       "status": "pending"
+    },
+    "web": {
+      "status": "CI pendiente, solo metadatos de versión"
     }
   },
   "releaseComponents": [
@@ -545,7 +545,7 @@
     "DholeSystem"
   ],
   "changes": [
-    "Identidad compartida de etapas operativas, navegación por instancia y recuperación auditada."
+    "Conciliación auditable de todos los expedientes activos, con informe protegido y diagnóstico de Aperturas de IDTRA12982."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -1372,7 +1372,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "Promoción de 7.38.6 pendiente de autorización expresa.",
+  "productionAuthorizationScope": "Promoción de 7.38.7 pendiente de autorización expresa.",
   "releaseMasterIntegrationRequested": false,
   "releaseProductionDeploymentPolicy": "Promote only after CI and authenticated staging validation.",
   "inlandStep67Release": {
@@ -1411,16 +1411,16 @@
   },
   "versionChanges": {
     "DholeOperationsService": {
-      "from": "1.36.3",
-      "to": "1.36.5"
-    },
-    "DholeWeb": {
-      "from": "7.38.4",
-      "to": "7.38.6"
+      "from": "1.36.5",
+      "to": "1.36.6"
     },
     "DholeSystem": {
-      "from": "7.38.4",
-      "to": "7.38.6"
+      "from": "7.38.6",
+      "to": "7.38.7"
+    },
+    "DholeWeb": {
+      "from": "7.38.6",
+      "to": "7.38.7"
     }
   },
   "pricingP7EditRelease": {

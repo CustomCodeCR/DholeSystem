@@ -183,3 +183,11 @@ Durante la validación, develop recibió 7.34.3 (reconciliación de Validación 
 - La recuperación admite lotes de expedientes activos con la sesión autorizada y registra el bloqueo de los expedientes con actividad o asignación que ameritan revisión. El flujo existente de staging incluye una consulta PostgreSQL de solo lectura para IDTRA12982 que registra las etapas, los equipos y la presencia de asignación.
 - Validación local aprobada: 613 pruebas unitarias y 211 de integración de Operations, con PostgreSQL y Redis aislados. Web pasó TypeScript, las regresiones, la compilación y el navegador en dos tamaños.
 - La prueba PostgreSQL del itinerario Shanghai–Balboa–San José es sintética. La recuperación de expedientes reales, el resultado de IDTRA12982 con los operativos de staging y la aceptación autenticada siguen pendientes. La promoción a master requiere autorización expresa.
+
+### Hotfix 7.38.7 — Conciliación de asignaciones activas
+
+- Operations 1.36.6 y System/Web 7.38.7. Web sincroniza sus metadatos para cumplir el gate de la versión global.
+- La conciliación toma en cuenta los expedientes activos con y sin responsable, compara la ruta, el departamento, el equipo y la elegibilidad del operativo contra el motor y conserva el progreso. Reutiliza los bloqueos, el reparto de carga, la auditoría y el outbox de Operations. Una segunda ejecución verifica la persistencia y la idempotencia.
+- El despliegue en staging ejecuta la conciliación con la identidad existente del worker. Registra totales públicos y conserva la matriz de detalle en el runner. La exportación autorizada del informe se cifra con el certificado del destinatario.
+- IDTRA12982 pasa por un diagnóstico de solo lectura, con los campos y revisiones de Aperturas pendientes y el plan que calcule el motor. La conciliación excluye los borradores.
+- Validación local aprobada con PostgreSQL y Redis, 613 pruebas unitarias y 216 de integración. La promoción a master requiere autorización expresa.

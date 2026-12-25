@@ -1,3 +1,7 @@
+## [7.38.7] - 2026-12-25
+
+- Coordina el despliegue de la conciliación de rutas y la publicación de la matriz de staging.
+
 ## [7.38.6] - 2026-12-25
 
 - Coordina la migración de identidad de etapas y su validación en PostgreSQL y staging. La autorización de producción se gestiona por separado.
