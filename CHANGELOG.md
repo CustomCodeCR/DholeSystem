@@ -1,3 +1,7 @@
+## [7.41.0] - 2026-12-25
+
+- Coordina la reasignación operativa por modificaciones de expediente y la publicación realtime de la estructura vigente.
+
 ## [7.40.0] - 2026-12-25
 
 - Coordina las versiones de Operations, Pricing y Web para la gestión de medidas de carga.
