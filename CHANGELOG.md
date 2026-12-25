@@ -1,3 +1,7 @@
+## [7.45.0] - 2026-12-25
+
+- Coordina la publicación de validaciones progresivas de costos y cierre integral.
+
 ## [7.44.0] - 2026-12-25
 
 - Coordina la publicación de la resolución comercial y la conciliación automática de Operations y Pricing.
