@@ -153,3 +153,11 @@ Durante la validación, develop recibió 7.34.3 (reconciliación de Validación 
 - CIF/CFR separa seguimiento de tránsito de contratación de flete. El itinerario estándar verificado por Panamá permite planificar el HUB y el destino aplicable. Con información insuficiente queda pendiente de definición.
 - La creación manual y la aprobación materializan el plan y el checklist en la transacción de Aperturas bajo el flag de FASE 5. Una asignación anterior con actividad conserva su flujo.
 - CI, staging y validación autenticada pendientes. Promoción a master condicionada a FASE 5. El hotfix no añade migraciones.
+
+### Hotfix 7.38.4 — Autoridad de asignación operativa
+
+- Operations 1.36.3, Web y System 7.38.4. Pricing 4.5.0 conserva el contrato de alcance v1 y la evidencia de flete aceptado.
+- El motor de fases 1–5 vincula equipos por cada tramo verificado, distingue seguimiento de contratación y concentra la cobertura regional. El operador se elige entre miembros elegibles por carga relativa, considerando asignaciones legadas y dinámicas. El equipo queda persistido si el pool no tiene un operador elegible y el worker reintenta bajo el mismo control de concurrencia.
+- La aprobación recalcula un plan preparado obsoleto. Los comandos de asignación y traspaso legados respetan la propiedad de una ruta dinámica. Una revisión activa conserva el prefijo ejecutado y su checklist.
+- La recuperación usa POST /api/operations/cases/{id}/routing-plan/recover, con expectedCaseVersion y permisos de planificación, asignación y liderazgo de expediente. Usa los datos registrados y catálogo verificado. Una etapa con actividad, documentos, tareas manuales, avance o asignación válida queda para revisión. Una asignación incompatible requiere evidencia de asignación automática; se libera y audita sin borrar historial. El diagnóstico de staging cuenta expedientes activos sin ejecución dinámica, etapas pendientes de operador y recuperaciones auditadas.
+- Candidato a develop y staging. La validación autenticada y la promoción a master permanecen condicionadas a la FASE 5. No hay migración relacional nueva.
