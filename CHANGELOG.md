@@ -1,3 +1,7 @@
+## [7.38.12] - 2026-12-25
+
+- Coordina los candidatos del motor de rutas y asignaciones de Operations.
+
 ## [7.38.10] - 2026-12-25
 
 - Coordina Operations 1.36.9 para recuperar relevos históricos con itinerario y responsables verificados.
