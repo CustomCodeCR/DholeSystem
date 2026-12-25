@@ -1,3 +1,7 @@
+## [7.40.0] - 2026-12-25
+
+- Coordina las versiones de Operations, Pricing y Web para la gestión de medidas de carga.
+
 ## [7.39.0] - 2026-12-25
 
 - Coordina la entrega de resolución comercial por campo entre Operations, Pricing y Web.
