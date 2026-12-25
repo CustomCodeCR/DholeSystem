@@ -1,3 +1,7 @@
+## [7.38.15] - 2026-12-25
+
+- Coordina la recuperación operativa de staging, la verificación funcional y el bloqueo de promoción pendiente de aceptación.
+
 ## [7.38.14] - 2026-12-25
 
 - Coordina el candidato Web y el contrato de lectura de Operaciones.
