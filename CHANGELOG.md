@@ -1,3 +1,7 @@
+## [7.38.3] - 2026-12-24
+
+- Coordina el hotfix P0 de alcance operativo en Aperturas sobre la FASE 5 y la versión concurrente 7.38.2.
+
 ## [7.38.2] - 2026-12-24 (PATCH)
 
 - Coordina únicamente el PATCH visual de filtros avanzados de Trámites en DholeWeb. Conserva los componentes y la evidencia del candidato de rutas anterior; promoción condicionada a CI y staging. Sin cambios de infraestructura ni backend.
