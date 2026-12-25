@@ -544,12 +544,14 @@
   },
   "releaseComponents": [
     "DholeOperationsService",
+    "DholePricingService",
     "DholeWeb",
     "DholeSystem"
   ],
   "changes": [
-    "Recalcula la ruta dinámica después de cambios operativos y aprobaciones de servicios.",
-    "Conserva etapas ejecutadas, histórico de responsables y discrepancias comerciales. Publica cambios por Outbox."
+    "Validación individual de rubros operativos de la QUO aceptada",
+    "Asignación por etapa y tramo con permisos del equipo responsable",
+    "Revisión consolidada y trazabilidad en Pricing"
   ],
   "stagingValidation": {
     "status": "pending"
@@ -6353,11 +6355,6 @@
     ],
     "status": "candidate-ci-staging-pending"
   },
-  "scope": [
-    "Validación individual de rubros operativos de la QUO aceptada",
-    "Asignación por etapa y tramo con permisos del equipo responsable",
-    "Revisión consolidada y trazabilidad en Pricing"
-  ],
   "excludedScope": [
     "Dynamics",
     "F10",
@@ -74029,12 +74026,6 @@
     "featureFlags": "unchanged",
     "rollback": "Revertir por PR los commits de esta entrega. Conservar las etapas históricas y los registros de auditoría."
   },
-  "changedRepositories": [
-    "DholeOperationsService",
-    "DholePricingService",
-    "DholeWeb",
-    "DholeSystem"
-  ],
   "operationalCostValidation7420": {
     "releaseId": "DH-20261225-OPERATIONAL-COST-VALIDATION-7420",
     "staging": "pending",
