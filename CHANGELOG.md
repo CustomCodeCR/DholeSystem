@@ -1,3 +1,19 @@
+## [7.38.15] - 2026-12-25
+
+- Coordina la recuperación operativa de staging, la verificación funcional y el bloqueo de promoción pendiente de aceptación.
+
+## [7.38.14] - 2026-12-25
+
+- Coordina el candidato Web y el contrato de lectura de Operaciones.
+
+## [7.38.13] - 2026-12-25
+
+- Coordina los candidatos del ciclo operativo, transferencias y recuperación de realtime.
+
+## [7.38.12] - 2026-12-25
+
+- Coordina los candidatos del motor de rutas y asignaciones de Operations.
+
 ## [7.38.10] - 2026-12-25
 
 - Coordina Operations 1.36.9 para recuperar relevos históricos con itinerario y responsables verificados.
