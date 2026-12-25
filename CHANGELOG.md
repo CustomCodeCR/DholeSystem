@@ -1,3 +1,7 @@
+## [7.38.14] - 2026-12-25
+
+- Coordina el candidato Web y el contrato de lectura de Operaciones.
+
 ## [7.38.13] - 2026-12-25
 
 - Coordina los candidatos del ciclo operativo, transferencias y recuperación de realtime.
