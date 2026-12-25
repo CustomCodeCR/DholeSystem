@@ -1,3 +1,7 @@
+## [7.39.0] - 2026-12-25
+
+- Coordina la entrega de resolución comercial por campo entre Operations, Pricing y Web.
+
 ## [7.38.2] - 2026-12-24 (PATCH)
 
 - Coordina únicamente el PATCH visual de filtros avanzados de Trámites en DholeWeb. Conserva los componentes y la evidencia del candidato de rutas anterior; promoción condicionada a CI y staging. Sin cambios de infraestructura ni backend.
