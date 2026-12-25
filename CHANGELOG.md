@@ -1,3 +1,7 @@
+## [7.44.0] - 2026-12-25
+
+- Coordina la publicación de la resolución comercial y la conciliación automática de Operations y Pricing.
+
 ## [7.43.0] - 2026-12-25
 
 - Coordina la publicación de solicitudes bidireccionales de Operations y Pricing.
