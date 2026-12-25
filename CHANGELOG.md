@@ -1,3 +1,7 @@
+## [7.38.16] - 2026-12-25
+
+- Registra la ejecución de recuperación en staging y coordina la comprobación del responsable efectivo de Panamá.
+
 ## [7.38.15] - 2026-12-25
 
 - Coordina la recuperación operativa de staging, la verificación funcional y el bloqueo de promoción pendiente de aceptación.
