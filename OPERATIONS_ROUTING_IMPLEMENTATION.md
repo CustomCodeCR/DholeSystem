@@ -191,3 +191,10 @@ Durante la validación, develop recibió 7.34.3 (reconciliación de Validación 
 - El despliegue en staging ejecuta la conciliación con la identidad existente del worker. Registra totales públicos y conserva la matriz de detalle en el runner. La exportación autorizada del informe se cifra con el certificado del destinatario.
 - IDTRA12982 pasa por un diagnóstico de solo lectura, con los campos y revisiones de Aperturas pendientes y el plan que calcule el motor. La conciliación excluye los borradores.
 - Validación local aprobada con PostgreSQL y Redis, 613 pruebas unitarias y 216 de integración. La promoción a master requiere autorización expresa.
+
+### Hotfix 7.38.8 — Recuperación histórica
+
+- Operations 1.36.7 y System/Web 7.38.8 en `fix/operations-routing-historical-7388`. La conciliación admite evidencia histórica de QUO o Aperturas verificadas y valida ubicaciones y equipos con los catálogos existentes.
+- La recuperación conserva el UUID operativo y los registros dependientes al adoptar una etapa histórica con identidad física inequívoca. Conserva las etapas completadas y los responsables vigentes que siguen siendo elegibles. Reporta incompatibilidades de etapa, servicio o tramo por expediente.
+- El workflow existente aplica el lote en PostgreSQL de staging, lo repite y verifica auditoría y outbox por versión. Para IDTRA12982 prepara la ruta sin activar operaciones. La aprobación requiere el flujo autenticado de Aperturas.
+- El rollback de código consiste en revertir el candidato. Para cualquier reversión de datos, usar el historial de conciliación por expediente y verificar versiones y actividad posterior antes de tocar la asignación.

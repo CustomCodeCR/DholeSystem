@@ -1,3 +1,7 @@
+## [7.38.8] - 2026-12-25
+
+- Coordina la recuperación histórica de Operations 1.36.7 y la validación de rutas en staging.
+
 ## [7.38.7] - 2026-12-25
 
 - Coordina el despliegue de la conciliación de rutas y la publicación de la matriz de staging.
