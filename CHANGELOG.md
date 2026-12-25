@@ -1,3 +1,7 @@
+## [7.39.0] - 2026-12-25
+
+- Coordina la entrega de resolución comercial por campo entre Operations, Pricing y Web.
+
 ## [7.38.16] - 2026-12-25
 
 - Registra la ejecución de recuperación en staging y coordina la comprobación del responsable efectivo de Panamá.
