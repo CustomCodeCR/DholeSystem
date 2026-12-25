@@ -1,3 +1,7 @@
+## [7.42.0] - 2026-12-25
+
+- Coordina la publicación de la validación operativa de costos por rubro en Operations, Pricing y Web.
+
 ## [7.41.0] - 2026-12-25
 
 - Coordina la reasignación operativa por modificaciones de expediente y la publicación realtime de la estructura vigente.
