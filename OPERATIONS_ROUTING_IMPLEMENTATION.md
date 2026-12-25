@@ -186,7 +186,7 @@ Durante la validación, develop recibió 7.34.3 (reconciliación de Validación 
 
 ### Hotfix 7.38.7 — Conciliación de asignaciones activas
 
-- Operations 1.36.6 y System 7.38.7. Web conserva su despliegue 7.38.6.
+- Operations 1.36.6 y System/Web 7.38.7. Web sincroniza sus metadatos para cumplir el gate de la versión global.
 - La conciliación toma en cuenta los expedientes activos con y sin responsable, compara la ruta, el departamento, el equipo y la elegibilidad del operativo contra el motor y conserva el progreso. Reutiliza los bloqueos, el reparto de carga, la auditoría y el outbox de Operations. Una segunda ejecución verifica la persistencia y la idempotencia.
 - El despliegue en staging ejecuta la conciliación con la identidad existente del worker. Registra totales públicos y conserva la matriz de detalle en el runner. La exportación autorizada del informe se cifra con el certificado del destinatario.
 - IDTRA12982 pasa por un diagnóstico de solo lectura, con los campos y revisiones de Aperturas pendientes y el plan que calcule el motor. La conciliación excluye los borradores.
