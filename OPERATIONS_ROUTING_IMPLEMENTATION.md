@@ -198,3 +198,10 @@ Durante la validación, develop recibió 7.34.3 (reconciliación de Validación 
 - La recuperación conserva el UUID operativo y los registros dependientes al adoptar una etapa histórica con identidad física inequívoca. Conserva las etapas completadas y los responsables vigentes que siguen siendo elegibles. Reporta incompatibilidades de etapa, servicio o tramo por expediente.
 - El workflow existente aplica el lote en PostgreSQL de staging, lo repite y verifica auditoría y outbox por versión. Para IDTRA12982 prepara la ruta sin activar operaciones. La aprobación requiere el flujo autenticado de Aperturas.
 - El rollback de código consiste en revertir el candidato. Para cualquier reversión de datos, usar el historial de conciliación por expediente y verificar versiones y actividad posterior antes de tocar la asignación.
+
+- Staging 7.38.8 recuperó cinco expedientes con la misma asignación válida y publicó cinco eventos con su auditoría. La segunda pasada efectuó cero cambios. IDTRA12982 quedó en DRAFT, con recepción en destino y las tres etapas persistidas en PREPARED. CI, despliegue y conciliación en [Operations](https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/51808358026) y [Web](https://github.com/CustomCodeCR/DholeWeb/actions/runs/51808122522). PRs [#466](https://github.com/CustomCodeCR/DholeOperationsService/pull/466), [#1976](https://github.com/CustomCodeCR/DholeWeb/pull/1976) y [#1740](https://github.com/CustomCodeCR/DholeSystem/pull/1740).
+
+### Hotfix 7.38.9 — Identidad de ubicaciones y etapas futuras
+
+- Operations 1.36.8 y System/Web 7.38.9. Recupera ubicaciones por identidad inequívoca de Config, respeta el destino local persistido cuando coincide con el POD contratado y conserva las referencias de etapas futuras verificadas. La prueba autenticada de IDTRA12982 requiere su aprobación legítima desde Aperturas.
+- La segunda pasada comprueba las asignaciones después de publicar los eventos del primer lote. La evidencia protegida identifica referencias y etapas pendientes por expediente.
