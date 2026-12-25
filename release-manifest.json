@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261224-OPERATIONS-ROUTING-LIFECYCLE-7385",
+  "releaseId": "DH-20261225-OPERATIONS-ROUTING-WORKSPACES-7386",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.38.5",
+  "ecosystemVersion": "7.38.6",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": null,
@@ -16,7 +16,7 @@
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.38.5",
+      "version": "7.38.6",
       "previousVersion": "7.38.4",
       "mergeState": "candidate",
       "versionVerified": false,
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.38.5",
+      "version": "7.38.6",
       "previousVersion": "7.38.4",
       "mergeState": "candidate",
       "versionVerified": false,
       "candidateBranch": "fix/operations-routing-lifecycle-7385",
       "developCandidateBranch": "fix/operations-routing-lifecycle-7385",
-      "candidateSha": "9e2e73d73a76bff0f66cb59e3ac103a20c7bf138",
+      "candidateSha": "c7e33c26c8ace7f0997bd7537f4c608b5c329943",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 1974,
-      "developCandidateSha": "9e2e73d73a76bff0f66cb59e3ac103a20c7bf138"
+      "developCandidateSha": "c7e33c26c8ace7f0997bd7537f4c608b5c329943"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,13 +400,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.36.4",
+      "version": "1.36.5",
       "previousVersion": "1.36.3",
       "mergeState": "candidate",
       "versionVerified": false,
       "candidateBranch": "fix/operations-routing-lifecycle-7385",
       "developCandidateBranch": "fix/operations-routing-lifecycle-7385",
-      "candidateSha": "275c7614cc30154182d3f52c969c847a6a0f99ab",
+      "candidateSha": "2293fa36852c9b4bec863ede5b204b6a0a9dc304",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 464,
-      "developCandidateSha": "275c7614cc30154182d3f52c969c847a6a0f99ab"
+      "developCandidateSha": "2293fa36852c9b4bec863ede5b204b6a0a9dc304"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,8 +522,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Candidato parcial 7.38.5 con aceptación autenticada y verificación del expediente real pendientes.",
-    "Production promotion requires Phase 5 validation."
+    "Aceptación autenticada, recuperación de expedientes y verificación de IDTRA12982 pendientes en staging.",
+    "La promoción a master requiere autorización expresa para 7.38.6."
   ],
   "validationEvidence": {
     "operations": {
@@ -545,7 +545,7 @@
     "DholeSystem"
   ],
   "changes": [
-    "Compact filters in /operations/cases; advanced filters are collapsible, preserve values and requests, show an active-criterion count, and retain clear actions."
+    "Identidad compartida de etapas operativas, navegación por instancia y recuperación auditada."
   ],
   "stagingValidation": {
     "status": "pending"
@@ -1372,7 +1372,7 @@
     "legacyDynamicsBackfill": "pending"
   },
   "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "Promoción de 7.38.5 condicionada a aceptación operativa autenticada y verificación PostgreSQL en staging.",
+  "productionAuthorizationScope": "Promoción de 7.38.6 pendiente de autorización expresa.",
   "releaseMasterIntegrationRequested": false,
   "releaseProductionDeploymentPolicy": "Promote only after CI and authenticated staging validation.",
   "inlandStep67Release": {
@@ -1412,15 +1412,15 @@
   "versionChanges": {
     "DholeOperationsService": {
       "from": "1.36.3",
-      "to": "1.36.4"
+      "to": "1.36.5"
     },
     "DholeWeb": {
       "from": "7.38.4",
-      "to": "7.38.5"
+      "to": "7.38.6"
     },
     "DholeSystem": {
       "from": "7.38.4",
-      "to": "7.38.5"
+      "to": "7.38.6"
     }
   },
   "pricingP7EditRelease": {
