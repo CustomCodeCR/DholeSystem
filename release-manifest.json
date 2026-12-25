@@ -522,7 +522,7 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-master-backport",
-  "productionDeploymentAuthorized": true,
+  "productionDeploymentAuthorized": false,
   "blockers": [
     "Exact production candidate CI; keep routing execution disabled until separate authenticated real acceptance."
   ],
@@ -73651,6 +73651,7 @@
     },
     "featureFlagProduction": false,
     "authenticatedAcceptance": "deferred by explicit user authorization; no claim of actual routing resolution",
-    "productionAuthorization": "Maurice: Sí, promover ambas versiones con el flag deshabilitado; dejar pendiente la aceptación real de rutas"
+    "productionAuthorization": "Maurice: Sí, promover ambas versiones con el flag deshabilitado; dejar pendiente la aceptación real de rutas",
+    "manifestPolicy": "Candidate manifest keeps productionDeploymentAuthorized=false as required by the existing fail-closed workflow; the explicit conditional user approval is recorded separately. No guard changes."
   }
 }
