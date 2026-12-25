@@ -95,7 +95,7 @@
       "versionVerified": false,
       "candidateBranch": "release/operations-routing-7381-production",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
-      "candidateSha": null,
+      "candidateSha": "1eae2488a3defdf2055db0e947365c8de2cf4a61",
       "developMergeSha": "f29c623f7c07c99152ffca58b21c1fe68c4a3fcd",
       "masterCandidateBranch": "release/operations-routing-7381-production",
       "masterMergeSha": null,
@@ -105,7 +105,7 @@
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.34.3",
       "observedVersion": "7.33.0",
-      "masterCandidateSha": null,
+      "masterCandidateSha": "1eae2488a3defdf2055db0e947365c8de2cf4a61",
       "masterPullRequest": null,
       "developPullRequest": 1956,
       "developCandidateSha": "1a870b2e4dbe49cec4c76e53514fe3cf54ddfd74",
@@ -192,7 +192,7 @@
       "versionVerified": false,
       "candidateBranch": "release/operations-routing-7381-production",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
-      "candidateSha": null,
+      "candidateSha": "1d3886ed55caa96a51dea9bc6cc239a002a1453a",
       "developMergeSha": "ad88be2a2bcbd868fb022c14aeb330a7447fa69c",
       "masterCandidateBranch": "release/operations-routing-7381-production",
       "masterMergeSha": null,
@@ -202,7 +202,7 @@
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "4.4.13",
       "observedVersion": "4.3.14",
-      "masterCandidateSha": null,
+      "masterCandidateSha": "1d3886ed55caa96a51dea9bc6cc239a002a1453a",
       "masterPullRequest": null,
       "developPullRequest": 573,
       "developCandidateSha": "a0b3f8c152dd31b1a02dedf0b5de90ec49c35c95"
@@ -408,7 +408,7 @@
       "versionVerified": false,
       "candidateBranch": "release/operations-routing-7381-production",
       "developCandidateBranch": "feature/operations-routing-scope-phase-1",
-      "candidateSha": null,
+      "candidateSha": "e0b8c521a6e9f34f9e5218e4ee79f12f18b7e0df",
       "developMergeSha": "528fe48cf7356717e9d51befa28335a55402195d",
       "masterCandidateBranch": "release/operations-routing-7381-production",
       "masterMergeSha": null,
@@ -418,7 +418,7 @@
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.33.0",
       "observedVersion": "1.27.2",
-      "masterCandidateSha": null,
+      "masterCandidateSha": "e0b8c521a6e9f34f9e5218e4ee79f12f18b7e0df",
       "masterPullRequest": null,
       "developPullRequest": 452,
       "developCandidateSha": "0730520c4b78026330998ba219d92e8f6ae9a2ff"
@@ -522,9 +522,9 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-master-backport",
-  "productionDeploymentAuthorized": false,
+  "productionDeploymentAuthorized": true,
   "blockers": [
-    "Exact production candidate CI and functional-acceptance decision; production dynamic execution remains disabled."
+    "Exact production candidate CI; keep routing execution disabled until separate authenticated real acceptance."
   ],
   "validationEvidence": {
     "staging": {
@@ -540,7 +540,7 @@
         "DholeOperationsService": "528fe48cf7356717e9d51befa28335a55402195d",
         "DholePricingService": "ad88be2a2bcbd868fb022c14aeb330a7447fa69c"
       },
-      "authenticatedAcceptance": "pending",
+      "authenticatedAcceptance": "explicitly deferred by user",
       "routingExecutionPrepared": 0,
       "routingExecutionActive": 0
     },
@@ -581,7 +581,7 @@
     "observedWebVersion": "7.38.1",
     "dynamicRoutesPrepared": 0,
     "dynamicRoutesActive": 0,
-    "authenticatedAcceptance": "pending"
+    "authenticatedAcceptance": "explicitly deferred for disabled-flag release"
   },
   "f6F7F8": {
     "status": "partial"
@@ -73650,7 +73650,7 @@
       "violations": 0
     },
     "featureFlagProduction": false,
-    "authenticatedAcceptance": "pending; no historical mutation or claim of restored CIF",
-    "productionAuthorization": "user requested sequential production promotion after CI and healthy staging; functional acceptance exception pending clarification"
+    "authenticatedAcceptance": "deferred by explicit user authorization; no claim of actual routing resolution",
+    "productionAuthorization": "Maurice: Sí, promover ambas versiones con el flag deshabilitado; dejar pendiente la aceptación real de rutas"
   }
 }
