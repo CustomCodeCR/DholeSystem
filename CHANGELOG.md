@@ -1,3 +1,7 @@
+## [7.45.10] - 2026-12-26
+
+- Coordina el cierre comercial y el guardado FCL para staging.
+
 ## [7.45.9] - 2026-12-26
 
 - Coordina el candidato web con las versiones de Pricing y Operations integradas para staging.
