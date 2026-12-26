@@ -1,3 +1,7 @@
+## [7.45.15] - 2026-12-26
+
+- Coordina la conciliación comercial y la corrección operativa para staging.
+
 ## [7.45.14] - 2026-12-26
 
 - Coordina la conciliación comercial, el guardado de recolecta EXW y la restauración de la interfaz operativa para staging.
