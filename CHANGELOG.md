@@ -1,3 +1,7 @@
+## [7.45.7] - 2026-12-26
+
+- Coordina el PATCH de cotización manual FCL, decisiones comerciales y aplicación de EXW.
+
 ## [7.45.6] - 2026-12-26
 
 - Coordina el hotfix de cotización manual FCL, decisiones comerciales, EXW y sincronización de la revisión aceptada con Operations.
