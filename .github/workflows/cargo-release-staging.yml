@@ -18,7 +18,7 @@ jobs:
           node-version: '24'
       - run: node --test scripts/staging/test_verify_cargo_release.mjs
   staging:
-    if: github.ref == 'refs/heads/develop' && github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/hotfix/commercial-reconciliation-74515-diagnostics'
     needs: contract
     runs-on: dhole-staging
     timeout-minutes: 22
