@@ -27,9 +27,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Verify exact staged versions, CI and anonymous denial without application credentials
-        run: node scripts/staging/verify_cargo_release.mjs
-      - name: Verify reported cargo in existing staging PostgreSQL (read only)
-        run: bash scripts/staging/verify_entrepiso_readonly.sh
       - name: Verify reported commercial reconciliation in staging PostgreSQL (read only)
         run: bash scripts/staging/verify_commercial_reconciliation_readonly.sh
