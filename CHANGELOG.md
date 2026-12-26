@@ -1,3 +1,7 @@
+## [7.45.3] - 2026-12-26
+
+- Consolida el hotfix de conciliación comercial de Pricing y Operations.
+
 ## [7.45.2] - 2026-12-25
 
 - Coordina el hotfix de Pricing, Operations y costos por tramos.
