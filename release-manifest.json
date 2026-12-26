@@ -3,7 +3,7 @@
   "releaseId": "DH-20261226-COMMERCIAL-RECONCILIATION-74515",
   "ecosystem": "Dhole",
   "ecosystemVersion": "7.45.15",
-  "status": "candidate-ci-staging-pending",
+  "status": "develop-integrated-staging-deployed-functional-pending",
   "branches": {
     "develop": "develop",
     "master": null,
@@ -26,7 +26,7 @@
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-pending",
+      "validationStatus": "release-metadata-only",
       "observedDevelopVersion": "7.45.14",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -34,7 +34,7 @@
       "observedVersion": "7.28.2",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1777,
       "developCandidateSha": null
     },
     {
@@ -100,14 +100,17 @@
       "masterMergeSha": null,
       "validationStatus": "ci-passed",
       "observedDevelopVersion": "7.45.15",
-      "stagingRunId": null,
-      "stagingWorkflowSeconds": null,
+      "stagingRunId": 52027051955,
+      "stagingWorkflowSeconds": 159,
       "observedMasterVersion": "7.45.3",
-      "observedVersion": "7.45.14",
+      "observedVersion": "7.45.15",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 2014,
-      "developCandidateSha": "c6eb33b6c93c45b0c1ee97c47c5ef6da14f78f88"
+      "developCandidateSha": "c6eb33b6c93c45b0c1ee97c47c5ef6da14f78f88",
+      "stagingImages": [
+        "dhole/web:staging-7198a15102fd"
+      ]
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -196,14 +199,18 @@
       "masterMergeSha": null,
       "validationStatus": "ci-passed",
       "observedDevelopVersion": "4.10.13",
-      "stagingRunId": null,
-      "stagingWorkflowSeconds": null,
+      "stagingRunId": 52027015760,
+      "stagingWorkflowSeconds": 262,
       "observedMasterVersion": "4.10.2",
-      "observedVersion": "4.10.12",
+      "observedVersion": "4.10.13",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 599,
-      "developCandidateSha": "e0337b76663216b8970196cc13c8c59e27d5e466"
+      "developCandidateSha": "e0337b76663216b8970196cc13c8c59e27d5e466",
+      "stagingImages": [
+        "dhole/pricing-api:staging-9e79f2df89a9",
+        "dhole/pricing-workers:staging-9e79f2df89a9"
+      ]
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -413,13 +420,17 @@
       "validationStatus": "ci-passed",
       "observedDevelopVersion": "1.43.14",
       "stagingRunId": 52026696582,
-      "stagingWorkflowSeconds": null,
+      "stagingWorkflowSeconds": 223,
       "observedMasterVersion": "1.43.3",
-      "observedVersion": "1.43.13",
+      "observedVersion": "1.43.14",
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": 504,
-      "developCandidateSha": "32099939fecc67781c69d05e3b2b57668875129a"
+      "developCandidateSha": "32099939fecc67781c69d05e3b2b57668875129a",
+      "stagingImages": [
+        "dhole/operations-api:staging-3bda90407cc6",
+        "dhole/operations-workers:staging-3bda90407cc6"
+      ]
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,7 +533,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI y salud de staging pendientes de verificación.",
+    "Verificación de conciliaciones históricas y aceptación funcional de staging pendientes.",
     "Producción pendiente de autorización expresa."
   ],
   "validationEvidence": {
@@ -539,7 +550,7 @@
       "status": "pending"
     },
     "staging": {
-      "status": "pending"
+      "status": "deployed-healthy-functional-pending"
     },
     "production": {
       "status": "pending"
@@ -556,7 +567,7 @@
     "Publica el estado comercial de Operations y retira el checklist de transferencia anterior."
   ],
   "stagingValidation": {
-    "status": "pending",
+    "status": "deployed-healthy",
     "functionalAcceptance": "pending",
     "historicalCasesVerification": "pending"
   },
