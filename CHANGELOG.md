@@ -1,3 +1,7 @@
+## [7.45.2] - 2026-12-25
+
+- Coordina el hotfix de Pricing, Operations y costos por tramos.
+
 ## [7.45.0] - 2026-12-25
 
 - Coordina la publicación de validaciones progresivas de costos y cierre integral.
