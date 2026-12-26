@@ -1,3 +1,7 @@
+## [7.45.9] - 2026-12-26
+
+- Coordina el candidato web con las versiones de Pricing y Operations integradas para staging.
+
 ## [7.45.8] - 2026-12-26
 
 - Coordina el hotfix de conciliación comercial y flete manual para staging.
