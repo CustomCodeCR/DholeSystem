@@ -1,3 +1,7 @@
+## [7.45.8] - 2026-12-26
+
+- Coordina el hotfix de conciliación comercial y flete manual para staging.
+
 ## [7.45.7] - 2026-12-26
 
 - Coordina el PATCH de cotización manual FCL, decisiones comerciales y aplicación de EXW.
