@@ -1,3 +1,7 @@
+## [7.45.6] - 2026-12-26
+
+- Coordina el hotfix de cotización manual FCL, decisiones comerciales, EXW y sincronización de la revisión aceptada con Operations.
+
 ## [7.45.5] - 2026-12-26
 
 - Coordina la recuperación de revisiones comerciales aceptadas y la actualización del borrador de Pricing.
