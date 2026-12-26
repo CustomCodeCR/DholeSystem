@@ -67,3 +67,39 @@ LEFT JOIN operations.operations_cases c ON c.id=CASE WHEN t.label='C' THEN t.req
 LEFT JOIN operations.operations_case_quote_links l ON l.case_id=c.id AND l.is_primary
 ORDER BY t.label, r.requested_at_utc DESC NULLS LAST;
 SQL
+echo 'Accepted revision publication attempts'
+query pricing <<'SQL'
+WITH targets(label,id) AS (VALUES ('A','fcdd0d97-d1fa-45d2-9839-b4e814513950'::uuid),
+  ('B','35450607-2922-4ab3-b490-ba362a8f8cc4'::uuid),('C','89e649c3-c3bd-46e5-bfe8-f13c8b1315ba'::uuid))
+SELECT jsonb_build_object('publicationFor',t.label,'status',o.status,'version',o.payload_json->>'Version',
+  'amendment',o.payload_json->>'amendmentVersion','generation',substring(o.correlation_id from 'reconcile-r[0-9]+(-[0-9]+)-a'))
+FROM targets t JOIN pricing.pricing_operations_review_requests r ON (t.id IN (r.id,r.operations_request_id) OR t.label='C' AND r.case_id=t.id)
+JOIN pricing.outbox_messages o ON o.event_name='pricing.operations-review.revision-saved.v1'
+  AND o.correlation_id LIKE 'pricing-review:'||r.operations_request_id::text||':%'
+ORDER BY t.label,o.created_at;
+SQL
+echo 'Operations acknowledgement events and residual cost evidence'
+query operations <<'SQL'
+WITH targets(label,id) AS (VALUES ('A','fcdd0d97-d1fa-45d2-9839-b4e814513950'::uuid),
+  ('B','35450607-2922-4ab3-b490-ba362a8f8cc4'::uuid))
+SELECT jsonb_build_object('ackFor',t.label,'status',o.status,'version',o.payload_json->>'Version',
+  'amendment',o.payload_json->>'amendmentVersion','matched',o.payload_json->>'matched','outcome',o.payload_json->>'outcome')
+FROM targets t JOIN operations.operations_quote_discrepancy_reviews r ON t.id IN (r.id,r.pricing_request_id)
+JOIN operations.outbox_messages o ON o.event_name='operations.pricing-review.reconciled.v1'
+  AND o.correlation_id LIKE 'operations-review:'||r.id::text||':%'
+ORDER BY t.label,o.created_at;
+WITH target AS (SELECT r.* FROM operations.operations_quote_discrepancy_reviews r
+ WHERE '35450607-2922-4ab3-b490-ba362a8f8cc4'::uuid IN (r.id,r.pricing_request_id))
+SELECT jsonb_build_object('costFieldKind',CASE WHEN field->>'Field'='cost:pickup:unquoted' THEN 'unquoted-pickup'
+  WHEN field->'AdditionalCost'<>'null'::jsonb THEN 'additional' ELSE 'quoted' END,
+  'expectedActualMatchesReport',field#>>'{CostValue,Actual}'='9250',
+  'expectedQuoteMatchesReport',field#>>'{CostValue,Quoted}'='9100',
+  'checkHistory',(SELECT jsonb_agg(jsonb_build_object('revision',c.commercial_revision,'status',c.status,
+    'matchesActual',c.actual_amount=9250,'matchesQuoted',c.quoted_amount=9100) ORDER BY c.commercial_revision)
+    FROM operations.operations_cost_checks c WHERE c.case_id=r.case_id AND 'cost:'||c.line_id=field->>'Field'),
+  'sameIdInAcceptedRevision',EXISTS (SELECT 1 FROM jsonb_array_elements(r.reconciled_snapshot_json->'costLines') line
+    WHERE 'cost:'||(line->>'rateDetailId')=field->>'Field'),
+  'acceptedFreightsAtReportedAmount',(SELECT count(*) FROM jsonb_array_elements(r.reconciled_snapshot_json->'costLines') line
+    WHERE line->>'costDetailType'='Freight' AND ((line->>'commercialUnitCost')::numeric=9250 OR (line->>'commercialCostSubtotal')::numeric=9250)))
+FROM target r CROSS JOIN LATERAL jsonb_array_elements(r.differences_json) field;
+SQL
