@@ -1,3 +1,7 @@
+## [7.45.12] - 2026-12-26
+
+- Coordina el hotfix de solicitudes comerciales y cargos históricos para staging.
+
 ## [7.45.10] - 2026-12-26
 
 ## [7.45.11] - 2026-12-26
