@@ -1,3 +1,7 @@
+## [7.45.5] - 2026-12-26
+
+- Coordina la recuperación de revisiones comerciales aceptadas y la actualización del borrador de Pricing.
+
 ## [7.45.4] - 2026-12-26
 
 - Coordina la corrección de solicitudes comerciales, decisiones por diferencia y recálculo de costos.
