@@ -1,3 +1,7 @@
+## [7.45.13] - 2026-12-26
+
+- Coordina el hotfix P0 de DholeWeb, DholePricingService y DholeOperationsService.
+
 ## [7.45.12] - 2026-12-26
 
 - Coordina el hotfix de solicitudes comerciales y cargos históricos para staging.
