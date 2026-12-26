@@ -4,7 +4,7 @@ on:
     branches: [develop, master]
   push:
     branches: [develop]
-    paths: [release-manifest.json, scripts/staging/verify_cargo_release.mjs, scripts/staging/verify_entrepiso_readonly.sh, .github/workflows/cargo-release-staging.yml]
+    paths: [release-manifest.json, scripts/staging/verify_cargo_release.mjs, scripts/staging/verify_entrepiso_readonly.sh, scripts/staging/verify_commercial_reconciliation_readonly.sh, .github/workflows/cargo-release-staging.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,3 +31,5 @@ jobs:
         run: node scripts/staging/verify_cargo_release.mjs
       - name: Verify reported cargo in existing staging PostgreSQL (read only)
         run: bash scripts/staging/verify_entrepiso_readonly.sh
+      - name: Verify reported commercial reconciliation in staging PostgreSQL (read only)
+        run: bash scripts/staging/verify_commercial_reconciliation_readonly.sh
