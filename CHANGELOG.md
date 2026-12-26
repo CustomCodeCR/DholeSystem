@@ -1,3 +1,7 @@
+## [7.45.4] - 2026-12-26
+
+- Coordina la corrección de solicitudes comerciales, decisiones por diferencia y recálculo de costos.
+
 ## [7.45.3] - 2026-12-26
 
 - Consolida el hotfix de conciliación comercial de Pricing y Operations.
