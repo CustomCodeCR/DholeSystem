@@ -1,3 +1,7 @@
+## [7.45.14] - 2026-12-26
+
+- Coordina la conciliación comercial, el guardado de recolecta EXW y la restauración de la interfaz operativa para staging.
+
 ## [7.45.13] - 2026-12-26
 
 - Coordina el hotfix P0 de DholeWeb, DholePricingService y DholeOperationsService.
