@@ -5,9 +5,14 @@ set -euo pipefail
 mapfile -t containers < <(docker ps -q --filter 'label=com.docker.compose.project=dhole-staging-infra' --filter 'label=com.docker.compose.service=postgres')
 [[ "${#containers[@]}" == 1 && -n "${containers[0]}" ]] || { echo 'Expected exactly one staging PostgreSQL container'; exit 1; }
 query() {
-  docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=10000' "${containers[0]}"     sh -ec 'exec psql -X -A -t -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1"' sh "$1"
+  docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=10000' "${containers[0]}"     sh -ec 'case "$1" in
+      pricing) database="${PRICING_DB:-dhole_pricing}";;
+      operations) database="${OPERATIONS_DB:-dhole_operations}";;
+      *) exit 1;;
+    esac
+    exec psql -X -A -t -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$database"' sh "$1"
 }
-pricing="$(query dhole_pricing <<'SQL'
+pricing="$(query pricing <<'SQL'
 WITH targets(label, request_id, quo, revision) AS (
   VALUES ('A', 'fcdd0d97-d1fa-45d2-9839-b4e814513950'::uuid, 'QUO-00000-000763', 2),
          ('B', '35450607-2922-4ab3-b490-ba362a8f8cc4'::uuid, 'QUO-00000-000665', 7)
@@ -25,7 +30,7 @@ LEFT JOIN pricing."RateHeaders" q ON q.id = r.accepted_option_id
 GROUP BY label ORDER BY label;
 SQL
 )"
-operations="$(query dhole_operations <<'SQL'
+operations="$(query operations <<'SQL'
 WITH targets(label, request_id, revision) AS (
   VALUES ('A', 'fcdd0d97-d1fa-45d2-9839-b4e814513950'::uuid, 2),
          ('B', '35450607-2922-4ab3-b490-ba362a8f8cc4'::uuid, 7)
