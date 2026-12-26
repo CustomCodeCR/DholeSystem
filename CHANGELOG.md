@@ -1,5 +1,9 @@
 ## [7.45.10] - 2026-12-26
 
+## [7.45.11] - 2026-12-26
+
+- Coordina el hotfix P0 de conciliación comercial, nuevas solicitudes y carga estructurada.
+
 - Coordina el cierre comercial y el guardado FCL para staging.
 
 ## [7.45.9] - 2026-12-26
