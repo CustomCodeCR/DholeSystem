@@ -19,11 +19,12 @@ jobs:
           }
           sql dhole_operations <<'SQL'
           SELECT 'case',idtra,status,version FROM operations.operations_cases WHERE id='edb8ea1b-0833-45f0-9355-ff3bacca418b';
-          SELECT 'legacy',r.id,r.status,r.service_code,r.quote_id,r.accepted_option_id,r.latest_pricing_version,
+          SELECT 'legacy',r.id,r.status,r.service_line_id,r.quote_id,r.accepted_option_id,r.latest_pricing_version,
             r.reason='Servicio de recolección requerido por cambio operativo a EXW.'
           FROM operations.operations_pricing_review_requests r WHERE r.case_id='edb8ea1b-0833-45f0-9355-ff3bacca418b';
           SELECT 'comparison_review',r.id,r.status,r.latest_pricing_version,r.commercial_revision,r.pricing_request_id
           FROM operations.operations_quote_discrepancy_reviews r WHERE r.case_id='edb8ea1b-0833-45f0-9355-ff3bacca418b';
+          SELECT 'alert',id,status,severity,service_line_id,reason='Servicio de recolección requerido por cambio operativo a EXW.' FROM operations.operations_commercial_alerts WHERE case_id='edb8ea1b-0833-45f0-9355-ff3bacca418b';
           SELECT 'checked',status,count(*) FROM operations.operations_cost_checks WHERE case_id='edb8ea1b-0833-45f0-9355-ff3bacca418b' GROUP BY status;
           SQL
           sql dhole_pricing <<'SQL'
