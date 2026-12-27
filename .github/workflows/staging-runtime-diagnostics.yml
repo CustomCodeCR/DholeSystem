@@ -33,17 +33,21 @@ jobs:
           SELECT 'linked', count(*) FROM operations.operations_case_quote_links l JOIN operations.operations_cases c
           ON (l.quote_id=c.source_quote_id OR l.quote_option_id=c.source_quote_option_id) AND l.case_id<>c.id
           WHERE c.id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba';
-          SELECT 'stage',department_code,status,version,team_id IS NOT NULL FROM operations.operations_case_stages
+          SELECT 'stage',department_code,status,version,team_id IS NOT NULL,to_jsonb(operations_case_stages)->>'is_routing_execution', (SELECT count(*) FROM operations.operations_stage_assignments a WHERE a.case_stage_id=operations_case_stages.id AND a.released_at_utc IS NULL) FROM operations.operations_case_stages
           WHERE case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba' AND status<>'SUPERSEDED' ORDER BY department_code;
+          SELECT 'route',state,version FROM operations.operations_routing_executions WHERE case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba';
+          SELECT 'leg',sequence,status,transport_code,to_jsonb(operations_itinerary_legs)->>'estimated_departure_at_utc' IS NOT NULL,to_jsonb(operations_itinerary_legs)->>'estimated_arrival_at_utc' IS NOT NULL FROM operations.operations_itinerary_legs WHERE case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba' ORDER BY sequence;
           SELECT 'operation',opening_data_json::jsonb->>'transportType',opening_data_json::jsonb->>'shipmentType', opening_data_json::jsonb->>'incoterm',
-                 (SELECT count(*) FROM jsonb_array_elements(coalesce(opening_data_json::jsonb->'equipment','[]'::jsonb)))
+                 (SELECT count(*) FROM jsonb_array_elements(coalesce(opening_data_json::jsonb->'equipment','[]'::jsonb))),
+                 jsonb_typeof(opening_data_json::jsonb->'equipmentUnits'), cargo_detail_json IS NOT NULL,
+                 opening_data_json::jsonb->>'etm',opening_data_json::jsonb->>'eta'
           FROM operations.operations_cases WHERE id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba';
           SELECT action_code,count(*) FROM operations.operations_case_audit_entries WHERE case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba' AND occurred_at_utc > now()-interval '1 day' GROUP BY action_code ORDER BY action_code;
           SQL
           sql dhole_pricing <<'SQL'
-          SELECT 'pricing',r.revision_number,r.status,count(*) FILTER (WHERE lower(d.cost_detail_type::text) IN ('agentcharge','7'))
+          SELECT 'pricing',r.revision_number,r.status,d.cost_detail_type,count(*),count(*) FILTER (WHERE lower(d.name) ~ '(^|[^a-z])(agente|agent|agency)([^a-z]|$)')
           FROM pricing."RateHeaders" r JOIN pricing."RateDetails" d ON d.rate_header_id=r.id
-          WHERE r.quo_number='QUO-00000-000755' GROUP BY r.revision_number,r.status ORDER BY r.revision_number;
+          WHERE r.quo_number='QUO-00000-000755' GROUP BY r.revision_number,r.status,d.cost_detail_type ORDER BY r.revision_number;
           SQL
           for container in $(docker ps -q --filter label=com.docker.compose.project=dhole-staging); do
             name="$(docker inspect -f '{{index .Config.Labels "com.docker.compose.service"}}' "$container")"
