@@ -8,6 +8,7 @@ query() {
   docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=10000' "${containers[0]}"     sh -ec 'case "$1" in
       pricing) database="${PRICING_DB:-dhole_pricing}";;
       operations) database="${OPERATIONS_DB:-dhole_operations}";;
+      config) database="${CONFIG_DB:-dhole_config}";;
       *) exit 1;;
     esac
     exec psql -X -A -t -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$database"' sh "$1"
@@ -157,4 +158,12 @@ JOIN operations.operations_cost_checks c ON 'cost:'||c.line_id=f->>'Field'
 CROSS JOIN LATERAL jsonb_array_elements(r.reconciled_snapshot_json->'costLines') line
 WHERE '35450607-2922-4ab3-b490-ba362a8f8cc4'::uuid IN (r.id,r.pricing_request_id) AND c.case_id=r.case_id
   AND line->>'rateDetailId'=c.line_id;
+SQL
+
+echo 'Staging Config currency alias'
+query config <<'SQL'
+SELECT jsonb_build_object('legacyCurrencyAliasIsActiveUsd', EXISTS (SELECT 1 FROM config."CatalogItems" c
+    WHERE coalesce(to_jsonb(c)->>'Code',to_jsonb(c)->>'code')='CUR-2026-001'
+      AND coalesce(to_jsonb(c)->>'Value',to_jsonb(c)->>'value')='USD'
+      AND coalesce(to_jsonb(c)->>'IsActive',to_jsonb(c)->>'is_active')='true'));
 SQL
