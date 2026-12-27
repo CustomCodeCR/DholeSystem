@@ -1,3 +1,7 @@
+## [7.46.3] - 2026-12-27
+
+- Coordina el hotfix de sobrepeso por contenedor y envío de cambios adicionales a Pricing en staging.
+
 ## [7.46.2] - 2026-12-27
 
 - Coordina la corrección del envío consolidado a Pricing y la representación monetaria en staging.
