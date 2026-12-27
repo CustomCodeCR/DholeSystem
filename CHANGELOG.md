@@ -1,3 +1,7 @@
+## [7.46.4] - 2026-12-27
+
+- Coordina la entrega en staging de la conciliación de pesos individuales FCL y FTL.
+
 ## [7.46.3] - 2026-12-27
 
 - Coordina el hotfix de sobrepeso por contenedor y envío de cambios adicionales a Pricing en staging.
