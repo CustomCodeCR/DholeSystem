@@ -33,7 +33,7 @@ jobs:
           SELECT 'linked', count(*) FROM operations.operations_case_quote_links l JOIN operations.operations_cases c
           ON (l.quote_id=c.source_quote_id OR l.quote_option_id=c.source_quote_option_id) AND l.case_id<>c.id
           WHERE c.id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba';
-          SELECT 'stage',department_code,status,version,team_id IS NOT NULL,to_jsonb(operations_case_stages)->>'is_routing_execution', (SELECT count(*) FROM operations.operations_stage_assignments a WHERE a.case_stage_id=operations_case_stages.id AND a.released_at_utc IS NULL) FROM operations.operations_case_stages
+          SELECT 'stage',department_code,status,version,team_id IS NOT NULL,to_jsonb(operations_case_stages)->>'is_routing_stage',to_jsonb(operations_case_stages)->>'assignee_id' IS NOT NULL,(SELECT m.is_available FROM operations.operations_team_members m WHERE m.team_id=operations_case_stages.team_id AND m.user_id::text=to_jsonb(operations_case_stages)->>'assignee_id' LIMIT 1), (SELECT count(*) FROM operations.operations_stage_assignments a WHERE a.case_stage_id=operations_case_stages.id AND a.released_at_utc IS NULL) FROM operations.operations_case_stages
           WHERE case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba' AND status<>'SUPERSEDED' ORDER BY department_code;
           SELECT 'route',state,version FROM operations.operations_routing_executions WHERE case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba';
           SELECT 'leg',sequence,status,transport_code,to_jsonb(operations_itinerary_legs)->>'estimated_departure_at_utc' IS NOT NULL,to_jsonb(operations_itinerary_legs)->>'estimated_arrival_at_utc' IS NOT NULL FROM operations.operations_itinerary_legs WHERE case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba' ORDER BY sequence;
