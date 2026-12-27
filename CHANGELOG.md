@@ -1,3 +1,7 @@
+## [7.46.6] - 2026-12-27
+
+- Coordina el hotfix de decisiones comerciales de Pricing y Operations en staging.
+
 ## [7.46.5] - 2026-12-27
 
 - Coordina el ajuste de persistencia de pesos individuales sin alterar bultos declarados.
