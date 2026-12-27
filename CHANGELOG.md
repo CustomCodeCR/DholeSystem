@@ -1,3 +1,7 @@
+## [7.45.19] - 2026-12-27
+
+- Coordina las versiones de Web y Operations para el hotfix de expedientes en staging.
+
 ## [7.45.18] - 2026-12-27
 
 - Coordina la restauración operativa y comercial en staging.
