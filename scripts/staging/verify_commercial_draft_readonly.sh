@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 [[ "${GITHUB_REF:-}" == refs/heads/develop ]]
-[[ "$(node -p "require('./release-manifest.json').releaseId")" == DH-20261227-OPERATIONS-COMMERCIAL-DRAFT-7460 ]] || exit 0
+case "$(node -p "require('./release-manifest.json').releaseId")" in
+  DH-20261227-OPERATIONS-COMMERCIAL-DRAFT-7460|DH-20261227-COMMERCIAL-REVIEW-7466) ;;
+  *) exit 0 ;;
+esac
 
 mapfile -t containers < <(docker ps -q --filter 'label=com.docker.compose.project=dhole-staging-infra' --filter 'label=com.docker.compose.service=postgres')
 [[ "${#containers[@]}" == 1 && -n "${containers[0]}" ]]
@@ -48,7 +51,11 @@ ORDER BY 1;
 SQL
 
 query pricing <<'SQL'
-SELECT r.operations_request_id, r.status, r.work_version, r.prepared_revision_number IS NOT NULL AS prepared_revision
+SELECT r.operations_request_id, r.status, r.work_status, r.work_version,
+    r.prepared_revision_number IS NOT NULL AS prepared_revision,
+    coalesce(jsonb_array_length(r.evidence_json::jsonb->'rows'), 0) AS evidence_rows,
+    coalesce(jsonb_array_length(r.evidence_json::jsonb->'pricingDecisions'), 0) AS decision_records,
+    coalesce(jsonb_array_length(r.evidence_json::jsonb->'pricingPendingNoApply'), 0) AS awaiting_confirmation
 FROM pricing.pricing_operations_review_requests r
 JOIN pricing."RateHeaders" q ON q.id = r.accepted_option_id
 WHERE r.case_id = 'edb8ea1b-0833-45f0-9355-ff3bacca418b'
