@@ -167,3 +167,20 @@ SELECT jsonb_build_object('legacyCurrencyAliasIsActiveUsd', EXISTS (SELECT 1 FRO
       AND coalesce(to_jsonb(c)->>'Value',to_jsonb(c)->>'value')='USD'
       AND coalesce(to_jsonb(c)->>'IsActive',to_jsonb(c)->>'is_active')='true'));
 SQL
+echo 'C requested commercial values against the accepted reference'
+query operations <<'SQL'
+SELECT jsonb_build_object('field',split_part(field->>'Field',':',1),
+  'referenceContainsRequestedValue',
+  CASE split_part(field->>'Field',':',1)
+    WHEN 'incoterm' THEN upper(field->>'Current') IN (upper(q.snapshot_json->>'incoterm'),upper(q.snapshot_json->>'incotermName'))
+    WHEN 'pickupAddress' THEN lower(trim(q.snapshot_json->>'pickupAddress'))=lower(trim(field->>'Current'))
+    WHEN 'service' THEN (field->>'Current' IS NOT NULL)=EXISTS (
+      SELECT FROM jsonb_array_elements(q.snapshot_json->'services') service
+      WHERE service->>'serviceId'=split_part(field->>'Field',':',2))
+  END)
+FROM operations.operations_quote_discrepancy_reviews r
+JOIN operations.operations_accepted_quote_snapshots q ON q.case_id=r.case_id AND q.quote_id=r.quote_id AND q.accepted_option_id=r.accepted_option_id
+CROSS JOIN LATERAL jsonb_array_elements(r.differences_json) field
+WHERE r.case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba'::uuid AND r.status IN ('PENDING_PRICING','REVIEWING')
+  AND q.commercial_revision=10;
+SQL
