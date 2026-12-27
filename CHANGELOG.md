@@ -1,3 +1,7 @@
+## [7.45.24] - 2026-12-27
+
+- Coordina la validación y conciliación de rubros asignados individualmente a un IDTRA.
+
 ## [7.45.23] - 2026-12-27
 
 - Coordina el hotfix de servicios adicionales y validación de costos para staging.
