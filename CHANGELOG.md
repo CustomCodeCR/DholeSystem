@@ -1,3 +1,7 @@
+## [7.45.18] - 2026-12-27
+
+- Coordina la restauración operativa y comercial en staging.
+
 ## [7.45.17] - 2026-12-27
 
 - Coordina la restauración visual de Operations y la recuperación de acciones comerciales en staging.
