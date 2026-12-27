@@ -30,7 +30,10 @@ SELECT r.id AS operations_request, r.status,
           AND (a.action_code = 'operations.pricing-review.submitted'
             OR (a.action_code = 'operations.pricing-review.requested' AND a.after_json ? 'changes'))
     ) THEN 'explicit'
-    WHEN EXISTS (
+    WHEN r.reason IN ('Cambios operativos verificados en el expediente.',
+        'Recotización integral requerida: Cambios operativos verificados en el expediente.')
+        OR r.reason LIKE 'Cambio de cliente/división: %'
+        OR EXISTS (
         SELECT 1 FROM operations.operations_case_audit_entries a
         WHERE a.case_id = r.case_id AND a.after_json->>'reviewId' = r.id::text
           AND a.action_code IN ('operations.pricing-review.exw-routed', 'operations.pricing-review.route-edit-requested')
