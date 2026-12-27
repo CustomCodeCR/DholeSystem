@@ -522,7 +522,7 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Distribución de rubros de QUO-00000-000660 pendiente de confirmación comercial y aceptación funcional en staging."
+    "Asignación confirmada para IDTRA12971. Recuperación y aceptación funcional pendientes en staging."
   ],
   "validationEvidence": {
     "web": {
@@ -552,7 +552,8 @@
   ],
   "changes": [
     "Restituye los controles de validación y la asignación autorizada por rubro en la tabla existente.",
-    "Sincroniza la validación mediante Outbox, Redis Streams, Inbox y SignalR. Conserva el envío comercial explícito."
+    "Sincroniza la validación mediante Outbox, Redis Streams, Inbox y SignalR. Conserva el envío comercial explícito.",
+    "Aplica en staging las asignaciones confirmadas para IDTRA12971 mediante una transacción idempotente."
   ],
   "stagingValidation": {
     "status": "pending",
