@@ -33,8 +33,8 @@ jobs:
           SELECT 'linked', count(*) FROM operations.operations_case_quote_links l JOIN operations.operations_cases c
           ON (l.quote_id=c.source_quote_id OR l.quote_option_id=c.source_quote_option_id) AND l.case_id<>c.id
           WHERE c.id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba';
-          SELECT 'stage',kind,status,version,team_id IS NOT NULL,assignee_id IS NOT NULL FROM operations.operations_routing_execution_stages
-          WHERE case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba' AND status<>'SUPERSEDED' ORDER BY sequence;
+          SELECT 'stage',department_code,status,version,team_id IS NOT NULL FROM operations.operations_case_stages
+          WHERE case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba' AND status<>'SUPERSEDED' ORDER BY department_code;
           SELECT 'operation',opening_data_json::jsonb->>'transportType',opening_data_json::jsonb->>'shipmentType', opening_data_json::jsonb->>'incoterm',
                  (SELECT count(*) FROM jsonb_array_elements(coalesce(opening_data_json::jsonb->'equipment','[]'::jsonb)))
           FROM operations.operations_cases WHERE id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba';
