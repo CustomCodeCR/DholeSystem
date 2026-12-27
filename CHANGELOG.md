@@ -1,3 +1,7 @@
+## [7.45.22] - 2026-12-27
+
+- Registra el hotfix coordinado de clasificación y validación de costos de la QUO para staging.
+
 ## [7.45.21] - 2026-12-27
 
 - Coordina el hotfix de persistencia y costos de Operations para staging.
