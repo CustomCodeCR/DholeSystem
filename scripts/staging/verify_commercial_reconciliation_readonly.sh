@@ -136,3 +136,25 @@ FROM archived a
 LEFT JOIN LATERAL (SELECT line AS old_line FROM jsonb_array_elements(a.snapshot_json::jsonb->'costLines') line WHERE line->>'rateDetailId'=a.line_id) old_line ON true
 LEFT JOIN LATERAL (SELECT line AS new_line FROM jsonb_array_elements(a.reconciled_snapshot_json->'costLines') line WHERE line->>'rateDetailId'=a.line_id) new_line ON true;
 SQL
+echo 'Freight currency catalog identity'
+query pricing <<'SQL'
+SELECT jsonb_build_object('currency',c->>'currencyCode','iso',c->>'currencyIso','catalogCode',c->>'currencyCatalogCode',
+    'catalogIdentitySupplied',c->>'currencyCatalogId' IS NOT NULL)
+FROM pricing.pricing_operations_review_requests r
+JOIN LATERAL (SELECT o.payload_json FROM pricing.outbox_messages o
+   WHERE o.event_name='pricing.operations-review.revision-saved.v1'
+     AND o.correlation_id LIKE 'pricing-review:'||r.operations_request_id::text||':%'
+   ORDER BY o.created_at DESC LIMIT 1) o ON true
+CROSS JOIN LATERAL jsonb_array_elements(o.payload_json->'costs') c
+WHERE '35450607-2922-4ab3-b490-ba362a8f8cc4'::uuid IN (r.id,r.operations_request_id)
+  AND (c->>'costAmount')::numeric=9250 AND c->>'costDetailType'='Freight';
+SQL
+query operations <<'SQL'
+SELECT jsonb_build_object('checkCurrency',c.currency_code,'requestedCurrency',f#>>'{CostValue,CurrencyCode}',
+    'acceptedCurrency',line->>'currencyCode')
+FROM operations.operations_quote_discrepancy_reviews r CROSS JOIN LATERAL jsonb_array_elements(r.differences_json) f
+JOIN operations.operations_cost_checks c ON 'cost:'||c.line_id=f->>'Field'
+CROSS JOIN LATERAL jsonb_array_elements(r.reconciled_snapshot_json->'costLines') line
+WHERE '35450607-2922-4ab3-b490-ba362a8f8cc4'::uuid IN (r.id,r.pricing_request_id) AND c.case_id=r.case_id
+  AND line->>'rateDetailId'=c.line_id;
+SQL
