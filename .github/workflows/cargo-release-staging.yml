@@ -33,3 +33,5 @@ jobs:
         run: bash scripts/staging/verify_entrepiso_readonly.sh
       - name: Verify reported commercial reconciliation in staging PostgreSQL (read only)
         run: bash scripts/staging/verify_commercial_reconciliation_readonly.sh
+      - name: Inspect recovery evidence for IDTRA12971 in staging PostgreSQL
+        run: bash scripts/staging/verify_commercial_draft_readonly.sh

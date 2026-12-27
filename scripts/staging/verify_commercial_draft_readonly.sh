@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ "${GITHUB_REF:-}" == refs/heads/develop ]]
+[[ "$(node -p "require('./release-manifest.json').releaseId")" == DH-20261227-OPERATIONS-COMMERCIAL-DRAFT-7460 ]] || exit 0
+
+mapfile -t containers < <(docker ps -q --filter 'label=com.docker.compose.project=dhole-staging-infra' --filter 'label=com.docker.compose.service=postgres')
+[[ "${#containers[@]}" == 1 && -n "${containers[0]}" ]]
+query() {
+  docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=10000' "${containers[0]}" sh -ec '
+    case "$1" in
+      pricing) database="${PRICING_DB:-dhole_pricing}";;
+      operations) database="${OPERATIONS_DB:-dhole_operations}";;
+      *) exit 1;;
+    esac
+    exec psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$database"
+  ' sh "$1"
+}
+
+query operations <<'SQL'
+WITH target AS (
+    SELECT c.id FROM operations.operations_cases c
+    JOIN operations.operations_case_quote_links q ON q.case_id = c.id AND q.is_primary
+    WHERE c.id = 'edb8ea1b-0833-45f0-9355-ff3bacca418b'
+      AND c.idtra = 'IDTRA12971' AND q.quote_number = 'QUO-00000-000660'
+)
+SELECT r.id AS operations_request, r.status,
+    CASE WHEN EXISTS (
+        SELECT 1 FROM operations.operations_case_audit_entries a
+        WHERE a.case_id = r.case_id AND a.after_json->>'reviewId' = r.id::text
+          AND (a.action_code = 'operations.pricing-review.submitted'
+            OR (a.action_code = 'operations.pricing-review.requested' AND a.after_json ? 'changes'))
+    ) THEN 'explicit'
+    WHEN EXISTS (
+        SELECT 1 FROM operations.operations_case_audit_entries a
+        WHERE a.case_id = r.case_id AND a.after_json->>'reviewId' = r.id::text
+          AND a.action_code IN ('operations.pricing-review.exw-routed', 'operations.pricing-review.route-edit-requested')
+    ) THEN 'automatic'
+    ELSE 'unverified' END AS source
+FROM operations.operations_quote_discrepancy_reviews r JOIN target c ON c.id = r.case_id
+UNION ALL
+SELECT r.id, r.status, CASE WHEN r.reason = 'Servicio de recolección requerido por cambio operativo a EXW.'
+    THEN 'automatic EXW' ELSE 'unverified' END
+FROM operations.operations_pricing_review_requests r JOIN target c ON c.id = r.case_id
+ORDER BY 1;
+SQL
+
+query pricing <<'SQL'
+SELECT r.operations_request_id, r.status, r.work_version, r.prepared_revision_number IS NOT NULL AS prepared_revision
+FROM pricing.pricing_operations_review_requests r
+JOIN pricing."RateHeaders" q ON q.id = r.accepted_option_id
+WHERE r.case_id = 'edb8ea1b-0833-45f0-9355-ff3bacca418b'
+  AND r.idtra = 'IDTRA12971' AND q.quo_number = 'QUO-00000-000660'
+ORDER BY r.operations_request_id;
+SQL
