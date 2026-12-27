@@ -103,3 +103,36 @@ SELECT jsonb_build_object('costFieldKind',CASE WHEN field->>'Field'='cost:pickup
     WHERE line->>'costDetailType'='Freight' AND ((line->>'commercialUnitCost')::numeric=9250 OR (line->>'commercialCostSubtotal')::numeric=9250)))
 FROM target r CROSS JOIN LATERAL jsonb_array_elements(r.differences_json) field;
 SQL
+echo 'Terminal status constraint'
+query pricing <<'SQL'
+SELECT jsonb_build_object('allowsResolvedModified',strpos(pg_get_constraintdef(oid),'RESOLVED_MODIFIED')>0)
+FROM pg_constraint WHERE conrelid='pricing.pricing_operations_review_requests'::regclass
+  AND conname='ck_pricing_operations_review_status';
+SQL
+echo 'Archived fare and current allocation'
+query operations <<'SQL'
+WITH b AS (
+ SELECT r.case_id, r.reconciled_snapshot_json, field->>'Field' AS field
+ FROM operations.operations_quote_discrepancy_reviews r CROSS JOIN LATERAL jsonb_array_elements(r.differences_json) field
+ WHERE '35450607-2922-4ab3-b490-ba362a8f8cc4'::uuid IN (r.id,r.pricing_request_id)
+), checks AS (
+ SELECT c.*, b.reconciled_snapshot_json FROM b JOIN operations.operations_cost_checks c ON c.case_id=b.case_id AND 'cost:'||c.line_id=b.field
+), archived AS (
+ SELECT c.*, history.after_json->>'SnapshotJson' AS snapshot_json
+ FROM checks c LEFT JOIN operations.operations_case_audit_entries history ON history.case_id=c.case_id
+  AND history.action_code='operations.pricing-review.reference-archived'
+  AND history.after_json->>'Revision'=c.commercial_revision::text
+)
+SELECT jsonb_build_object('archivedRevision',a.commercial_revision,'historyExists',a.snapshot_json IS NOT NULL,
+  'historicalLineExists',old_line IS NOT NULL,'newLineExists',new_line IS NOT NULL,
+  'historicalCurrencyMatches', lower(old_line->>'currencyCode')=lower(a.currency_code),
+  'acceptedCurrencyMatches', lower(new_line->>'currencyCode')=lower(a.currency_code),
+  'sameSource',old_line->'sourceCostId' IS NOT DISTINCT FROM new_line->'sourceCostId',
+  'sameService',old_line->'serviceId' IS NOT DISTINCT FROM new_line->'serviceId',
+  'sameBasis',old_line->>'chargeBasis'=new_line->>'chargeBasis',
+  'sameQuantity',(old_line->>'commercialQuantity')::numeric=(new_line->>'commercialQuantity')::numeric,
+  'sameEquipment',a.snapshot_json::jsonb->'equipment'=a.reconciled_snapshot_json->'equipment')
+FROM archived a
+LEFT JOIN LATERAL (SELECT line AS old_line FROM jsonb_array_elements(a.snapshot_json::jsonb->'costLines') line WHERE line->>'rateDetailId'=a.line_id) old_line ON true
+LEFT JOIN LATERAL (SELECT line AS new_line FROM jsonb_array_elements(a.reconciled_snapshot_json->'costLines') line WHERE line->>'rateDetailId'=a.line_id) new_line ON true;
+SQL
