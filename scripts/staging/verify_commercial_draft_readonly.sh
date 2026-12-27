@@ -2,7 +2,7 @@
 set -euo pipefail
 [[ "${GITHUB_REF:-}" == refs/heads/develop ]]
 case "$(node -p "require('./release-manifest.json').releaseId")" in
-  DH-20261227-OPERATIONS-COMMERCIAL-DRAFT-7460|DH-20261227-COMMERCIAL-REVIEW-7466) ;;
+  DH-20261227-OPERATIONS-COMMERCIAL-DRAFT-7460|DH-20261227-COMMERCIAL-REVIEW-7466|DH-20261227-DESTINATION-COMMERCIAL-7467) ;;
   *) exit 0 ;;
 esac
 
@@ -48,10 +48,33 @@ SELECT r.id, r.status, CASE WHEN r.reason = 'Servicio de recolección requerido 
     THEN 'automatic EXW' ELSE 'unverified' END
 FROM operations.operations_pricing_review_requests r JOIN target c ON c.id = r.case_id
 ORDER BY 1;
+SELECT s.sequence, s.kind, s.department_code, s.status
+FROM operations.operations_case_stages s
+WHERE s.case_id = 'edb8ea1b-0833-45f0-9355-ff3bacca418b'
+  AND s.is_routing_stage AND s.status NOT IN ('SUPERSEDED', 'SKIPPED')
+ORDER BY s.sequence;
+SELECT r.status, r.commercial_revision, r.reconciled_revision, k.status AS cost_status,
+    k.quoted_amount, k.actual_amount, k.currency_code
+FROM operations.operations_quote_discrepancy_reviews r
+LEFT JOIN operations.operations_cost_checks k ON k.case_id = r.case_id
+  AND k.commercial_revision = r.reconciled_revision
+  AND k.line_id IN (
+    SELECT item->>'rateDetailId'
+    FROM jsonb_array_elements(coalesce(r.reconciled_snapshot_json::jsonb->'costLines', '[]'::jsonb)) item
+    WHERE item->>'costDetailType' = 'Freight'
+  )
+WHERE r.pricing_request_id = '7d472092-5843-4a14-865a-134667645d8f';
 SQL
 
 query pricing <<'SQL'
 SELECT r.operations_request_id, r.status, r.work_status, r.work_version,
+    q.revision_number, q.status AS quote_status, q.pending_reapproval, q.required_approval,
+    q.accepted_at_utc IS NOT NULL AS has_acceptance_date, r.prepared_revision_number,
+    EXISTS (SELECT 1 FROM pricing.outbox_messages o
+      WHERE o.event_name = 'pricing.operations-review.revision-saved.v1'
+        AND o.correlation_id LIKE 'pricing-review:' || r.operations_request_id::text || ':%'
+        AND o.payload_json->>'savedRevision' = q.revision_number::text
+        AND o.payload_json->>'commerciallyAccepted' = 'true') AS acceptance_published,
     r.prepared_revision_number IS NOT NULL AS prepared_revision,
     coalesce(jsonb_array_length(r.evidence_json::jsonb->'rows'), 0) AS evidence_rows,
     coalesce(jsonb_array_length(r.evidence_json::jsonb->'pricingDecisions'), 0) AS decision_records,
