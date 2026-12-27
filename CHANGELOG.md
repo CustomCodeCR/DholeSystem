@@ -1,3 +1,7 @@
+## [7.45.25] - 2026-12-27
+
+- Coordina la validación y asignación auditable de costos por IDTRA en staging.
+
 ## [7.45.24] - 2026-12-27
 
 - Coordina la validación y conciliación de rubros asignados individualmente a un IDTRA.
