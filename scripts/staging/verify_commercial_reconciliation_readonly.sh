@@ -184,3 +184,24 @@ CROSS JOIN LATERAL jsonb_array_elements(r.differences_json) field
 WHERE r.case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba'::uuid AND r.status IN ('PENDING_PRICING','REVIEWING')
   AND q.commercial_revision=10;
 SQL
+echo 'B evidence behind the verification gate'
+query operations <<'SQL'
+WITH target AS (SELECT * FROM operations.operations_quote_discrepancy_reviews r
+  WHERE '35450607-2922-4ab3-b490-ba362a8f8cc4'::uuid IN (r.id,r.pricing_request_id))
+SELECT jsonb_build_object('status',r.status,'closed',r.resolved_at_utc IS NOT NULL,'revision',r.reconciled_revision,
+  'primaryRevision',l.snapshot_version,
+  'confirmedFreight',(SELECT count(*) FROM jsonb_array_elements(r.reconciled_snapshot_json->'costLines') line
+    JOIN operations.operations_cost_checks c ON c.line_id=line->>'rateDetailId' AND c.case_id=r.case_id
+    WHERE c.commercial_revision=7 AND c.status='MATCH' AND c.actual_amount=c.quoted_amount AND c.actual_amount=9250
+      AND line->>'costDetailType'='Freight'),
+  'verifiedUnitCost',(SELECT count(*) FROM jsonb_array_elements(r.reconciled_snapshot_json->'costLines') line
+    JOIN operations.operations_cost_checks c ON c.line_id=line->>'rateDetailId' AND c.case_id=r.case_id
+    WHERE c.commercial_revision=7 AND c.status='MATCH' AND c.actual_amount=c.quoted_amount AND c.actual_amount=9250
+      AND line->>'costDetailType'='Freight' AND (line->>'commercialUnitCost')::numeric=9250),
+  'authorizedFields',(SELECT coalesce(jsonb_agg(a.after_json#>>'{Row,Field}'),'[]')
+    FROM operations.operations_case_audit_entries a WHERE a.case_id=r.case_id
+      AND a.action_code='operations.pricing-review.difference-authorized' AND a.after_json->>'ReviewId'=r.id::text),
+  'pendingAlerts',(SELECT count(*) FROM operations.operations_commercial_alerts a WHERE a.case_id=r.case_id AND a.status <> 'RESOLVED'))
+FROM target r JOIN operations.operations_case_quote_links l ON l.case_id=r.case_id AND l.is_primary
+ AND l.quote_id=r.quote_id AND l.quote_option_id=r.accepted_option_id;
+SQL
