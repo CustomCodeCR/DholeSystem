@@ -2,7 +2,7 @@
 set -euo pipefail
 [[ "${GITHUB_REF:-}" == refs/heads/develop ]]
 case "$(node -p "require('./release-manifest.json').releaseId")" in
-  DH-20261227-OPERATIONS-COMMERCIAL-DRAFT-7460|DH-20261227-COMMERCIAL-REVIEW-7466) ;;
+  DH-20261227-OPERATIONS-COMMERCIAL-DRAFT-7460|DH-20261227-COMMERCIAL-REVIEW-7466|DH-20261227-DESTINATION-COMMERCIAL-7467) ;;
   *) exit 0 ;;
 esac
 
@@ -52,6 +52,13 @@ SQL
 
 query pricing <<'SQL'
 SELECT r.operations_request_id, r.status, r.work_status, r.work_version,
+    q.revision_number, q.status AS quote_status, q.pending_reapproval, q.required_approval,
+    q.accepted_at_utc IS NOT NULL AS has_acceptance_date, r.prepared_revision_number,
+    EXISTS (SELECT 1 FROM pricing.outbox_messages o
+      WHERE o.event_name = 'pricing.operations-review.revision-saved.v1'
+        AND o.correlation_id LIKE 'pricing-review:' || r.operations_request_id::text || ':%'
+        AND o.payload_json->>'savedRevision' = q.revision_number::text
+        AND o.payload_json->>'commerciallyAccepted' = 'true') AS acceptance_published,
     r.prepared_revision_number IS NOT NULL AS prepared_revision,
     coalesce(jsonb_array_length(r.evidence_json::jsonb->'rows'), 0) AS evidence_rows,
     coalesce(jsonb_array_length(r.evidence_json::jsonb->'pricingDecisions'), 0) AS decision_records,

@@ -1,3 +1,7 @@
+## [7.46.7] - 2026-12-27
+
+- Coordina el hotfix de Destino, cierre comercial y validación de costos en staging.
+
 ## [7.46.6] - 2026-12-27
 
 - Coordina el hotfix de decisiones comerciales de Pricing y Operations en staging.
