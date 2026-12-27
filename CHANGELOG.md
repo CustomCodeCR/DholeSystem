@@ -1,3 +1,7 @@
+## [7.46.0] - 2026-12-27
+
+- Coordina el borrador comercial consolidado, la validación de costos por IDTRA y la recuperación segura de solicitudes automáticas en staging.
+
 ## [7.45.25] - 2026-12-27
 
 - Coordina la validación y asignación auditable de costos por IDTRA en staging.
