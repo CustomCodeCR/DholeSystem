@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261227-OPERATIONS-IDTRA-COST-ALLOCATION-74524",
+  "releaseId": "DH-20261227-OPERATIONS-COST-VALIDATION-74525",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.45.24",
+  "ecosystemVersion": "7.45.25",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "develop",
     "master": null,
-    "candidate": "hotfix/7.45.24-costos-idtra"
+    "candidate": "hotfix/7.45.25-validacion-costos"
   },
-  "candidateBranch": "hotfix/7.45.24-costos-idtra",
+  "candidateBranch": "hotfix/7.45.25-validacion-costos",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.45.24",
-      "previousVersion": "7.45.23",
+      "version": "7.45.25",
+      "previousVersion": "7.45.24",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/7.45.24-costos-idtra",
-      "developCandidateBranch": "hotfix/7.45.24-costos-idtra",
+      "candidateBranch": "hotfix/7.45.25-validacion-costos",
+      "developCandidateBranch": "hotfix/7.45.25-validacion-costos",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.45.23",
+      "observedDevelopVersion": "7.45.24",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.45.3",
@@ -88,18 +88,18 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.45.24",
-      "previousVersion": "7.45.23",
+      "version": "7.45.25",
+      "previousVersion": "7.45.24",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/7.45.24-costos-idtra",
-      "developCandidateBranch": "hotfix/7.45.24-costos-idtra",
-      "candidateSha": "c0847fd18ee19789193a387ca9a10a4087106742",
+      "candidateBranch": "hotfix/7.45.25-validacion-costos",
+      "developCandidateBranch": "hotfix/7.45.25-validacion-costos",
+      "candidateSha": "5a6259694ba8415e169023f7341095e70b7deb28",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.45.23",
+      "observedDevelopVersion": "7.45.24",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.45.3",
@@ -107,7 +107,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": "c0847fd18ee19789193a387ca9a10a4087106742"
+      "developCandidateSha": "5a6259694ba8415e169023f7341095e70b7deb28"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,18 +400,18 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.43.23",
-      "previousVersion": "1.43.22",
+      "version": "1.43.24",
+      "previousVersion": "1.43.23",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/7.45.24-costos-idtra",
-      "developCandidateBranch": "hotfix/7.45.24-costos-idtra",
-      "candidateSha": "312884f6bcdf0c8f4012c2e678632106611f28ce",
+      "candidateBranch": "hotfix/7.45.25-validacion-costos",
+      "developCandidateBranch": "hotfix/7.45.25-validacion-costos",
+      "candidateSha": "89c37431dcc60c0f7ea2df78530a0af9d0823721",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-pending",
-      "observedDevelopVersion": "1.43.22",
+      "observedDevelopVersion": "1.43.23",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.43.3",
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": "312884f6bcdf0c8f4012c2e678632106611f28ce"
+      "developCandidateSha": "89c37431dcc60c0f7ea2df78530a0af9d0823721"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,8 +522,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Los rubros compartidos requieren una asignación comercial explícita a un IDTRA vinculado.",
-    "CI y despliegue de staging pendientes."
+    "CI y despliegue de staging pendientes.",
+    "El incidente requiere confirmar la distribución comercial entre los dos IDTRA vinculados."
   ],
   "validationEvidence": {
     "web": {
@@ -551,8 +551,8 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Valida y concilia rubros con asignación individual a un IDTRA vinculado.",
-    "Conserva la validación vigente al recibir una revisión aprobada que mantiene el rubro."
+    "Habilita la asignación auditable por rubro en Operations.",
+    "Recupera la validación de Destino dentro del alcance de los equipos asignados."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -603,7 +603,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261227-OPERATIONS-IDTRA-COST-ALLOCATION-74524",
+  "businessReleaseId": "DH-20261227-OPERATIONS-COST-VALIDATION-74525",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1028,7 +1028,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Habilita la validación de rubros asignados a cada IDTRA en una QUO compartida.",
+  "releaseSummary": "Restaura la validación de costos y permite asignar rubros de QUO compartidas a un IDTRA con evidencia.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1420,16 +1420,16 @@
   },
   "versionChanges": {
     "DholeSystem": {
-      "from": "7.45.23",
-      "to": "7.45.24"
+      "from": "7.45.24",
+      "to": "7.45.25"
     },
     "DholeWeb": {
-      "from": "7.45.23",
-      "to": "7.45.24"
+      "from": "7.45.24",
+      "to": "7.45.25"
     },
     "DholeOperationsService": {
-      "from": "1.43.22",
-      "to": "1.43.23"
+      "from": "1.43.23",
+      "to": "1.43.24"
     }
   },
   "pricingP7EditRelease": {
