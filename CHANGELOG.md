@@ -1,3 +1,7 @@
+## [7.45.21] - 2026-12-27
+
+- Coordina el hotfix de persistencia y costos de Operations para staging.
+
 ## [7.45.20] - 2026-12-27
 
 - Coordina las versiones candidatas del hotfix integral de Operations en staging.
