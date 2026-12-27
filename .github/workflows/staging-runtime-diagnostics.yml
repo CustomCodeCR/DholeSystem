@@ -31,9 +31,14 @@ jobs:
           FROM operations.operations_accepted_quote_snapshots s,jsonb_array_elements(s.snapshot_json::jsonb->'costLines') l WHERE s.case_id='edb8ea1b-0833-45f0-9355-ff3bacca418b';
           SELECT 'stage',department_code,status,team_id IS NOT NULL,to_jsonb(s)->>'is_routing_stage',to_jsonb(s)->>'assignee_id' IS NOT NULL
           FROM operations.operations_case_stages s WHERE case_id='edb8ea1b-0833-45f0-9355-ff3bacca418b' AND status<>'SUPERSEDED';
-          SELECT 'audit',action_code,count(*) FROM operations.operations_case_audit_entries WHERE case_id='edb8ea1b-0833-45f0-9355-ff3bacca418b' AND action_code LIKE 'operations.cost.%' GROUP BY action_code;
+          SELECT 'peer',c.idtra,c.status,c.aperture_type,c.destination_country_code,s.commercial_revision,s.snapshot_json::jsonb->>'historicalIdtras',md5((s.snapshot_json::jsonb->'costLines')::text)
+          FROM operations.operations_cases c JOIN operations.operations_accepted_quote_snapshots s ON s.case_id=c.id WHERE s.accepted_option_id='563dc8e1-e2a1-4357-8b8b-623b9216d840';
+          SELECT 'audit',c.idtra,a.action_code,count(*) FROM operations.operations_case_audit_entries a JOIN operations.operations_cases c ON c.id=a.case_id WHERE c.source_quote_option_id='563dc8e1-e2a1-4357-8b8b-623b9216d840' AND (a.action_code LIKE 'operations.cost.%' OR a.action_code LIKE 'operations.quote%') GROUP BY c.idtra,a.action_code;
+          SELECT 'plan',stage->>'Kind',stage->>'Country' FROM operations.operations_routing_executions e,jsonb_array_elements(e.plan_json::jsonb->'Stages') stage WHERE e.case_id='edb8ea1b-0833-45f0-9355-ff3bacca418b';
+          SELECT 'assigned',c.idtra,count(*) FROM operations.operations_cost_checks k JOIN operations.operations_cases c ON c.id=k.case_id WHERE c.source_quote_option_id='563dc8e1-e2a1-4357-8b8b-623b9216d840' GROUP BY c.idtra;
           SQL
           sql dhole_pricing <<'SQL'
+          SELECT 'pricing_binding',to_jsonb(r)->>'idtra_number',to_jsonb(r)->>'confirmed_operations_idtras',to_jsonb(r)->>'operational_idtra_override',to_jsonb(r)->>'operational_idtra_number' FROM pricing."RateHeaders" r WHERE r.quo_number='QUO-00000-000660';
           SELECT 'pricing',r.revision_number,r.status,d.cost_detail_type,count(*)
           FROM pricing."RateHeaders" r JOIN pricing."RateDetails" d ON d.rate_header_id=r.id
           WHERE r.quo_number='QUO-00000-000660' GROUP BY r.revision_number,r.status,d.cost_detail_type ORDER BY r.revision_number;
