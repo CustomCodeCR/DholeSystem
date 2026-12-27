@@ -26,20 +26,32 @@ jobs:
           SELECT 'reconciled',reconciled_revision,status,
              (SELECT count(*) FROM jsonb_array_elements(reconciled_snapshot_json::jsonb->'costLines') l WHERE upper(l->>'costDetailType')='AGENTCHARGE')
           FROM operations.operations_quote_discrepancy_reviews WHERE case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba' AND reconciled_snapshot_json IS NOT NULL ORDER BY reconciled_revision DESC LIMIT 5;
+          SELECT 'cost', l->>'costDetailType', count(*),count(*) FILTER (WHERE l->>'currencyCode' IS NULL OR l->>'chargeBasis' IS NULL OR coalesce((l->>'commercialQuantity')::numeric,(l->>'quantity')::numeric,0)<=0),
+                 count(*) FILTER (WHERE l->>'fromLocationId' IS NOT NULL), count(*) FILTER (WHERE l->>'locationId' IS NOT NULL)
+          FROM operations.operations_accepted_quote_snapshots s,jsonb_array_elements(s.snapshot_json::jsonb->'costLines') l
+          WHERE s.case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba' GROUP BY l->>'costDetailType';
+          SELECT 'linked', count(*) FROM operations.operations_case_quote_links l JOIN operations.operations_cases c
+          ON (l.quote_id=c.source_quote_id OR l.quote_option_id=c.source_quote_option_id) AND l.case_id<>c.id
+          WHERE c.id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba';
+          SELECT 'stage',kind,status,version,team_id IS NOT NULL,assignee_id IS NOT NULL FROM operations.operations_routing_execution_stages
+          WHERE case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba' AND status<>'SUPERSEDED' ORDER BY sequence;
+          SELECT 'operation',opening_data_json::jsonb->>'transportType',opening_data_json::jsonb->>'shipmentType', opening_data_json::jsonb->>'incoterm',
+                 (SELECT count(*) FROM jsonb_array_elements(coalesce(opening_data_json::jsonb->'equipment','[]'::jsonb)))
+          FROM operations.operations_cases WHERE id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba';
           SELECT action_code,count(*) FROM operations.operations_case_audit_entries WHERE case_id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba' AND occurred_at_utc > now()-interval '1 day' GROUP BY action_code ORDER BY action_code;
           SQL
           sql dhole_pricing <<'SQL'
           SELECT 'pricing',r.revision_number,r.status,count(*) FILTER (WHERE lower(d.cost_detail_type::text) IN ('agentcharge','7'))
-          FROM pricing."RateHeaders" r JOIN pricing."RateDetails" d ON d.rate_id=r.id
+          FROM pricing."RateHeaders" r JOIN pricing."RateDetails" d ON d.rate_header_id=r.id
           WHERE r.quo_number='QUO-00000-000755' GROUP BY r.revision_number,r.status ORDER BY r.revision_number;
           SQL
           for container in $(docker ps -q --filter label=com.docker.compose.project=dhole-staging); do
             name="$(docker inspect -f '{{index .Config.Labels "com.docker.compose.service"}}' "$container")"
             case "$name" in operations-api|api-gateway|gateway)
               printf '%s\n' "$name"
-              docker logs --since 12h --tail 30000 "$container" 2>&1 |
-                rg '89e649c3-c3bd-46e5-bfe8-f13c8b1315ba' |
-                rg -o '(HTTP (POST|PUT|PATCH)|origin/planning|origin/progress|cost-checks|HTTP.*/destination/common|409|OPERATIONS_[A-Z_]{7,}|ROUTING_[A-Z_]{7,}|DbUpdateConcurrencyException)' |
+              docker logs --since 24h --tail 40000 "$container" 2>&1 |
+                grep -iE '89e649c3-c3bd-46e5-bfe8-f13c8b1315ba|IDTRA999.12957' |
+                grep -oE '(HTTP (POST|PUT|PATCH)|origin/planning|origin/progress|cost-checks|409|OPERATIONS_[A-Z_]{7,}|ROUTING_[A-Z_]{7,}|DbUpdateConcurrencyException)' |
                 sort | uniq -c || true
             esac
           done
