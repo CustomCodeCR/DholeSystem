@@ -1,3 +1,7 @@
+## [7.46.5] - 2026-12-27
+
+- Coordina el ajuste de persistencia de pesos individuales sin alterar bultos declarados.
+
 ## [7.46.4] - 2026-12-27
 
 - Coordina la entrega en staging de la conciliación de pesos individuales FCL y FTL.
