@@ -90,18 +90,18 @@
       "component": "DholeWeb",
       "version": "7.46.0",
       "previousVersion": "7.45.25",
-      "mergeState": "candidate",
-      "versionVerified": false,
+      "mergeState": "develop",
+      "versionVerified": true,
       "candidateBranch": "fix/commercial-draft-staging",
       "developCandidateBranch": "fix/commercial-draft-staging",
       "candidateSha": "83ffeac57af503d4c4fbc2082dca882d7c8a0851",
-      "developMergeSha": null,
+      "developMergeSha": "497487e3ce9c2a8f8feb9c1d4204222b16fcce43",
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-pending",
-      "observedDevelopVersion": "7.45.25",
-      "stagingRunId": null,
-      "stagingWorkflowSeconds": null,
+      "validationStatus": "ci-and-staging-passed",
+      "observedDevelopVersion": "7.46.0",
+      "stagingRunId": 52157707877,
+      "stagingWorkflowSeconds": 153,
       "observedMasterVersion": "7.45.3",
       "observedVersion": "7.45.21",
       "masterCandidateSha": null,
@@ -186,18 +186,18 @@
       "component": "DholePricingService",
       "version": "4.11.0",
       "previousVersion": "4.10.20",
-      "mergeState": "candidate",
-      "versionVerified": false,
+      "mergeState": "develop",
+      "versionVerified": true,
       "candidateBranch": "fix/commercial-draft-staging",
       "developCandidateBranch": "fix/commercial-draft-staging",
       "candidateSha": "d3d0f5cfb02e5cb4b29615634667b15b6f4a3f71",
-      "developMergeSha": null,
+      "developMergeSha": "c55c16c7b6994065c5344caabff8a2f346c25fac",
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-pending",
-      "observedDevelopVersion": "4.10.20",
-      "stagingRunId": null,
-      "stagingWorkflowSeconds": null,
+      "validationStatus": "ci-and-staging-passed",
+      "observedDevelopVersion": "4.11.0",
+      "stagingRunId": 52155025095,
+      "stagingWorkflowSeconds": 236,
       "observedMasterVersion": "4.10.2",
       "observedVersion": "4.10.18",
       "masterCandidateSha": null,
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.44.0",
+      "version": "1.44.1",
       "previousVersion": "1.43.24",
-      "mergeState": "candidate",
-      "versionVerified": false,
-      "candidateBranch": "fix/commercial-draft-staging",
-      "developCandidateBranch": "fix/commercial-draft-staging",
-      "candidateSha": "96dc4cde3eb460b52822ebaeecec76d54657747c",
-      "developMergeSha": null,
+      "mergeState": "develop",
+      "versionVerified": true,
+      "candidateBranch": "fix/commercial-draft-staging-preflight",
+      "developCandidateBranch": "fix/commercial-draft-staging-preflight",
+      "candidateSha": "a8086bd0dfc4ea9264b581d1416a4b0816922642",
+      "developMergeSha": "cc38636f7de4bf3968951d677f8a50404c666952",
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-pending",
-      "observedDevelopVersion": "1.43.24",
-      "stagingRunId": null,
-      "stagingWorkflowSeconds": null,
+      "validationStatus": "ci-and-staging-passed",
+      "observedDevelopVersion": "1.44.1",
+      "stagingRunId": 52157118638,
+      "stagingWorkflowSeconds": 248,
       "observedMasterVersion": "1.43.3",
       "observedVersion": "1.43.20",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 515,
-      "developCandidateSha": "96dc4cde3eb460b52822ebaeecec76d54657747c"
+      "developPullRequest": 516,
+      "developCandidateSha": "a8086bd0dfc4ea9264b581d1416a4b0816922642"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,17 +522,23 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "CI, despliegue y aceptación funcional pendientes."
+    "Verificación de IDTRA12971 y aceptación funcional pendientes."
   ],
   "validationEvidence": {
     "web": {
-      "status": "pending"
+      "status": "passed",
+      "commit": "497487e3ce9c2a8f8feb9c1d4204222b16fcce43",
+      "deployRunId": 52157707877
     },
     "pricing": {
-      "status": "pending"
+      "status": "passed",
+      "commit": "c55c16c7b6994065c5344caabff8a2f346c25fac",
+      "deployRunId": 52155025095
     },
     "operations": {
-      "status": "pending"
+      "status": "passed",
+      "commit": "cc38636f7de4bf3968951d677f8a50404c666952",
+      "deployRunId": 52157118638
     },
     "system": {
       "status": "pending"
@@ -556,7 +562,7 @@
     "Muestra el borrador comercial y permite enviar todas las diferencias juntas a Pricing. Conserva la validación por rubro e IDTRA."
   ],
   "stagingValidation": {
-    "status": "pending",
+    "status": "component-deployments-passed",
     "functionalAcceptance": "pending",
     "historicalCasesVerification": "pending"
   },
