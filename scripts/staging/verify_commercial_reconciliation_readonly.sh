@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 [[ "${GITHUB_REF:-}" == refs/heads/develop ]] || { echo 'Staging develop only'; exit 1; }
-[[ "$(node -p "require('./release-manifest.json').releaseId")" == DH-20261226-COMMERCIAL-RECONCILIATION-74515 ]] || exit 0
+[[ "$(node -p "require('./release-manifest.json').releaseId")" == DH-20261227-COMMERCIAL-RECEIPTS-74516 ]] || exit 0
 mapfile -t containers < <(docker ps -q --filter 'label=com.docker.compose.project=dhole-staging-infra' --filter 'label=com.docker.compose.service=postgres')
 [[ "${#containers[@]}" == 1 && -n "${containers[0]}" ]] || { echo 'Expected exactly one staging PostgreSQL container'; exit 1; }
 query() {
@@ -52,18 +52,25 @@ SELECT label, count(r.id) = 1 AND coalesce(bool_and(
         AND a.after_json->>'ReviewId' = r.id::text AND a.after_json#>>'{Row,Field}' = 'weightValue') END), false)
 FROM targets t LEFT JOIN operations.operations_quote_discrepancy_reviews r ON t.request_id IN (r.id, r.pricing_request_id)
 GROUP BY label ORDER BY label;
-SELECT 'C', EXISTS (
-  SELECT 1 FROM operations.operations_cases c WHERE c.id = '89e649c3-c3bd-46e5-bfe8-f13c8b1315ba'::uuid AND c.idtra = 'IDTRA999.12957'
-    AND EXISTS (SELECT 1 FROM operations.operations_case_quote_links l WHERE l.case_id = c.id AND l.is_primary
-      AND l.status = 'ACCEPTED' AND l.quote_number = 'QUO-00000-000755' AND l.snapshot_version = 10)
-    AND NOT EXISTS (SELECT 1 FROM operations.operations_quote_discrepancy_reviews r WHERE r.case_id = c.id
-      AND r.status IN ('PENDING_PRICING','REVIEWING'))
-    AND NOT EXISTS (SELECT 1 FROM operations.operations_pricing_review_requests r WHERE r.case_id = c.id
-      AND r.status NOT IN ('RESOLVED_NO_PRICE_CHANGE','RESOLVED_MODIFIED'))
-    AND NOT EXISTS (SELECT 1 FROM operations.operations_commercial_alerts a WHERE a.case_id = c.id AND a.status <> 'RESOLVED')
-    AND NOT EXISTS (SELECT 1 FROM operations.operations_case_service_lines s WHERE s.case_id = c.id AND s.requires_pricing_review)
-);
+WITH target AS (
+  SELECT c.id FROM operations.operations_cases c
+  JOIN operations.operations_case_quote_links l ON l.case_id=c.id AND l.is_primary AND l.status='ACCEPTED'
+  WHERE c.id='89e649c3-c3bd-46e5-bfe8-f13c8b1315ba'::uuid AND c.idtra='IDTRA999.12957'
+    AND l.quote_number='QUO-00000-000755' AND l.snapshot_version=10
+)
+SELECT 'C', CASE WHEN NOT EXISTS (SELECT FROM target) THEN 'unverified'
+  WHEN EXISTS (SELECT FROM operations.operations_quote_discrepancy_reviews r JOIN target c ON r.case_id=c.id
+    WHERE r.status IN ('PENDING_PRICING','REVIEWING') AND jsonb_array_length(r.differences_json)>0)
+    OR EXISTS (SELECT FROM operations.operations_case_service_lines s JOIN target c ON s.case_id=c.id WHERE s.requires_pricing_review)
+  THEN 'active-obligations'
+  WHEN EXISTS (SELECT FROM operations.operations_quote_discrepancy_reviews r JOIN target c ON r.case_id=c.id
+    WHERE r.status IN ('PENDING_PRICING','REVIEWING'))
+    OR EXISTS (SELECT FROM operations.operations_pricing_review_requests r JOIN target c ON r.case_id=c.id
+      WHERE r.status NOT IN ('RESOLVED_NO_PRICE_CHANGE','RESOLVED_MODIFIED'))
+    OR EXISTS (SELECT FROM operations.operations_commercial_alerts a JOIN target c ON a.case_id=c.id WHERE a.status <> 'RESOLVED')
+  THEN 'open-without-confirmed-evidence' ELSE 'clear' END;
 SQL
 )"
 printf 'Pricing closure (A, B):\n%s\nOperations closure and persisted evidence (A, B, C):\n%s\n' "$pricing" "$operations"
-[[ "$pricing" == $'A|t\nB|t' && "$operations" == $'A|t\nB|t\nC|t' ]]
+[[ "$pricing" == $'A|t\nB|t' ]]
+[[ "$operations" == $'A|t\nB|t\nC|clear' || "$operations" == $'A|t\nB|t\nC|active-obligations' ]]

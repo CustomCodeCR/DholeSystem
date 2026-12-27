@@ -1,3 +1,7 @@
+## [7.45.16] - 2026-12-27
+
+- Coordina la corrección de confirmaciones comerciales y la comprobación de casos en staging.
+
 ## [7.45.15] - 2026-12-26
 
 - Coordina la conciliación comercial y la corrección operativa para staging.
