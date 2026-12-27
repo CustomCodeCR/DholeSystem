@@ -1,3 +1,7 @@
+## [7.46.2] - 2026-12-27
+
+- Coordina la corrección del envío consolidado a Pricing y la representación monetaria en staging.
+
 ## [7.46.1] - 2026-12-27
 
 - Coordina la corrección de validación por rubro y la recuperación de asignaciones históricas verificadas en staging.
