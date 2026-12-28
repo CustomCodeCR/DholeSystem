@@ -1,3 +1,7 @@
+## [7.47.3] - 2026-12-28
+
+- Coordina los PNG optimizados para descarga y portapapeles de firmas con un máximo de 250.000 bytes.
+
 ## [7.47.2] - 2026-12-28
 
 - Coordina el parche de recepción, cutoffs y checklist aéreo y la simplificación de consolidados en Operations y Web.
