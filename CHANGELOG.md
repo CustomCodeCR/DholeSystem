@@ -1,3 +1,7 @@
+## [7.47.6] - 2026-12-28
+
+- Coordina la recuperación, aprobación y transferencia de Aperturas con DholeOperationsService 1.45.6 y DholeWeb 7.47.6.
+
 ## [7.47.5] - 2026-12-28
 
 - Corrige la resolución del tramo posterior al POE para la apertura FOB FCL por Panamá y recupera planes operativos bloqueados antes de la revisión humana.
