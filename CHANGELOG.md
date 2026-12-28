@@ -1,3 +1,7 @@
+## [7.47.9] - 2026-12-28
+
+- Coordina la corrección del checklist de aprobación con DholeOperationsService 1.45.9 y DholeWeb 7.47.9.
+
 ## [7.47.8] - 2026-12-28
 
 - Coordina la aprobación y transferencia de Aperturas con Operations 1.45.8 y Web 7.47.8.
