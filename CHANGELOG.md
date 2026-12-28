@@ -2,6 +2,10 @@
 
 - Coordina los PNG optimizados para descarga y portapapeles de firmas con un máximo de 250.000 bytes.
 
+## [7.47.4] - 2026-12-28
+
+- Restaura la inicialización, el checklist y la transferencia de Aperturas manuales y automáticas. Coordina la recuperación de expedientes activos en Operations.
+
 ## [7.47.2] - 2026-12-28
 
 - Coordina el parche de recepción, cutoffs y checklist aéreo y la simplificación de consolidados en Operations y Web.
