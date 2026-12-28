@@ -1,3 +1,7 @@
+## [7.47.7] - 2026-12-28
+
+- Coordina los permisos efectivos, el checklist manual y la aprobación de Aperturas con Operations 1.45.7 y Web 7.47.7.
+
 ## [7.47.6] - 2026-12-28
 
 - Coordina la recuperación, aprobación y transferencia de Aperturas con DholeOperationsService 1.45.6 y DholeWeb 7.47.6.
