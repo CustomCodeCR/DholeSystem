@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 [[ "${GITHUB_REF:-}" == refs/heads/develop ]]
-case "$(node -p "require('./release-manifest.json').releaseId")" in
+release="$(node -p "require('./release-manifest.json').releaseId")"
+verify_hotfix=false
+case "$release" in
   DH-20261227-OPERATIONS-COMMERCIAL-DRAFT-7460|DH-20261227-COMMERCIAL-REVIEW-7466|DH-20261227-DESTINATION-COMMERCIAL-7467) ;;
+  DH-20261227-OPERATIONS-RECONCILIATION-7468) verify_hotfix=true ;;
   *) exit 0 ;;
 esac
 
@@ -15,8 +18,8 @@ query() {
       operations) database="${OPERATIONS_DB:-dhole_operations}";;
       *) exit 1;;
     esac
-    exec psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$database"
-  ' sh "$1"
+    exec psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$database" -v verify_hotfix="$2"
+  ' sh "$1" "$verify_hotfix"
 }
 
 query operations <<'SQL'
@@ -64,10 +67,29 @@ LEFT JOIN operations.operations_cost_checks k ON k.case_id = r.case_id
     WHERE item->>'costDetailType' = 'Freight'
   )
 WHERE r.pricing_request_id = '7d472092-5843-4a14-865a-134667645d8f';
+
+\if :verify_hotfix
+SELECT q.quote_id, q.quote_option_id, q.snapshot_version,
+    r.id AS operations_request, r.pricing_request_id, r.status, r.reconciled_revision
+FROM operations.operations_case_quote_links q
+JOIN operations.operations_quote_discrepancy_reviews r ON r.case_id = q.case_id
+WHERE q.is_primary AND q.quote_number = 'QUO-00000-000660'
+  AND q.case_id = 'edb8ea1b-0833-45f0-9355-ff3bacca418b'
+  AND r.pricing_request_id = '7d472092-5843-4a14-865a-134667645d8f';
+
+SELECT s.sequence, s.kind, s.department_code, t.name AS team, s.status,
+    s.plan_json->>'LocationRole' AS location_role, s.plan_json->>'LocationLabel' AS location,
+    jsonb_array_length(s.checklist_json) AS checklist_items
+FROM operations.operations_case_stages s
+LEFT JOIN operations.operations_teams t ON t.id = s.team_id
+WHERE s.case_id = 'edb8ea1b-0833-45f0-9355-ff3bacca418b'
+  AND s.is_routing_stage AND s.status NOT IN ('SUPERSEDED', 'SKIPPED')
+ORDER BY s.sequence;
+\endif
 SQL
 
 query pricing <<'SQL'
-SELECT r.operations_request_id, r.status, r.work_status, r.work_version,
+SELECT r.id AS pricing_request_id, r.quote_id, r.accepted_option_id, r.operations_request_id, r.status, r.work_status, r.work_version,
     q.revision_number, q.status AS quote_status, q.pending_reapproval, q.required_approval,
     q.accepted_at_utc IS NOT NULL AS has_acceptance_date, r.prepared_revision_number,
     EXISTS (SELECT 1 FROM pricing.outbox_messages o
