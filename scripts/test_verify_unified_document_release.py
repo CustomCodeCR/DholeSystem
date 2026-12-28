@@ -1,5 +1,5 @@
 import unittest
-from verify_unified_document_release import AUTHORIZATION, REQUIRED, RELEASE, verify
+from verify_unified_document_release import REQUIRED, RELEASE, verify
 
 
 class UnifiedDocumentReleaseTests(unittest.TestCase):
@@ -29,30 +29,6 @@ class UnifiedDocumentReleaseTests(unittest.TestCase):
         manifest = self.manifest()
         manifest["components"][0]["observedDevelopVersion"] = "7.19.3"
         with self.assertRaisesRegex(ValueError, "staging release identity"):
-            verify(manifest, promotion=True)
-
-    def test_explicit_live_deferral_preserves_nonpass_status(self):
-        manifest = self.manifest()
-        evidence = manifest["unifiedDocuments7200"]
-        name = "realtime_reconnect"
-        evidence["checks"][name] = {"status": "DEFERRED_BY_USER", "evidence": "CI passed; authenticated staging unavailable"}
-        with self.assertRaisesRegex(ValueError, "explicit live acceptance deferral"):
-            verify(manifest, promotion=True)
-        evidence["knownLimitations"] = ["Live reconnect not verified"]
-        evidence["liveAcceptanceDeferral"] = {"userMessage": AUTHORIZATION, "date": "2026-12-19", "checks": [name]}
-        verify(manifest, promotion=True)
-        evidence["checks"][name]["status"] = "FAILED"
-        with self.assertRaisesRegex(ValueError, name):
-            verify(manifest, promotion=True)
-
-    def test_core_release_evidence_cannot_be_deferred(self):
-        manifest = self.manifest()
-        evidence = manifest["unifiedDocuments7200"]
-        name = "staging_health_and_readiness"
-        evidence["checks"][name] = {"status": "DEFERRED_BY_USER", "evidence": "not verified"}
-        evidence["knownLimitations"] = ["No health"]
-        evidence["liveAcceptanceDeferral"] = {"userMessage": AUTHORIZATION, "date": "2026-12-19", "checks": [name]}
-        with self.assertRaisesRegex(ValueError, "explicit live acceptance deferral"):
             verify(manifest, promotion=True)
 
     def test_other_release_is_noop(self):

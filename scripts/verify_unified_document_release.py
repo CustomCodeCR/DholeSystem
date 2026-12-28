@@ -18,14 +18,6 @@ REQUIRED = {
     "staging_versions_and_rollback_readiness",
 }
 SHA = re.compile(r"[a-f0-9]{40}")
-# Scope the explicit 2026-12-19 operator authorization to this release and
-# recorded live acceptance gaps only. Failed/missing automated checks never qualify.
-DEFERABLE_LIVE_CHECKS = REQUIRED - {
-    "catalog_exact_match", "generation_approved_templates",
-    "staging_health_and_readiness", "staging_migration_and_api_workers_web",
-}
-AUTHORIZATION = "autorizado para subirlo a master"
-
 
 
 def verify(manifest, *, promotion):
@@ -41,19 +33,8 @@ def verify(manifest, *, promotion):
         missing.append("production authorization")
     if evidence.get("knownBlockingDefects") != []:
         missing.append("blocking defects")
-    authorization = evidence.get("liveAcceptanceDeferral") or {}
-    deferred = {name for name, result in evidence["checks"].items()
-                if result.get("status") == "DEFERRED_BY_USER"}
-    if deferred and (
-        authorization.get("userMessage") != AUTHORIZATION
-        or authorization.get("date") != "2026-12-19"
-        or set(authorization.get("checks") or []) != deferred
-        or not deferred <= DEFERABLE_LIVE_CHECKS
-        or not evidence.get("knownLimitations")
-    ):
-        missing.append("explicit live acceptance deferral")
     for name, result in evidence["checks"].items():
-        if result.get("status") not in {"PASSED", "DEFERRED_BY_USER"} or not isinstance(result.get("evidence"), str) or not result["evidence"].strip() or result["evidence"].strip().lower() in {"pending", "n/a", "none", "todo"}:
+        if result.get("status") != "PASSED" or not isinstance(result.get("evidence"), str) or not result["evidence"].strip() or result["evidence"].strip().lower() in {"pending", "n/a", "none", "todo"}:
             missing.append(name)
     by_name = {x["component"]: x for x in manifest["components"]}
     for name in manifest["releaseComponents"]:

@@ -4,7 +4,7 @@ on:
     branches: [develop, master]
   push:
     branches: [develop]
-    paths: [release-manifest.json, scripts/staging/verify_cargo_release.mjs, scripts/staging/verify_entrepiso_readonly.sh, .github/workflows/cargo-release-staging.yml]
+    paths: [release-manifest.json, scripts/staging/verify_cargo_release.mjs, scripts/staging/verify_entrepiso_readonly.sh, scripts/staging/verify_commercial_reconciliation_readonly.sh, .github/workflows/cargo-release-staging.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,3 +31,16 @@ jobs:
         run: node scripts/staging/verify_cargo_release.mjs
       - name: Verify reported cargo in existing staging PostgreSQL (read only)
         run: bash scripts/staging/verify_entrepiso_readonly.sh
+      - name: Verify reported commercial reconciliation in staging PostgreSQL (read only)
+        run: bash scripts/staging/verify_commercial_reconciliation_readonly.sh
+      - name: Inspect recovery evidence for IDTRA12971 in staging PostgreSQL
+        run: bash scripts/staging/verify_commercial_draft_readonly.sh
+      - name: Apply confirmed cost allocation for QUO-00000-000660
+        if: github.event_name == 'workflow_dispatch' && github.repository == 'CustomCodeCR/DholeSystem'
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(node -p "require('./release-manifest.json').releaseId")" == DH-20261227-OPERATIONS-COST-VALIDATION-7461 ]] || exit 0
+          mapfile -t db < <(docker ps -q --filter 'label=com.docker.compose.project=dhole-staging-infra' --filter 'label=com.docker.compose.service=postgres')
+          [[ "${#db[@]}" == 1 && -n "${db[0]}" ]]
+          docker exec -i "${db[0]}" sh -ec 'exec psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "${OPERATIONS_DB:-dhole_operations}"'             < scripts/staging/recover_cost_allocation_7461.sql

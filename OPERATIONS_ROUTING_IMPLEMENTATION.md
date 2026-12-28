@@ -146,8 +146,68 @@ Durante la validación, develop recibió 7.34.3 (reconciliación de Validación 
 - Candidato PATCH 7.38.1 (Web/System), Operations 1.36.1 y Pricing 4.5.0. Se detectó que el preflight de staging bloquearía la nueva migración aditiva 202612249901_OperationsRoutingExecution; se permite solamente esta migración adicional. Flag de preparación de rutas en staging explícito en Compose/workflow, deshabilitado por defecto y sin activación productiva. Verificación PostgreSQL read-only de migración, tablas, índices, flag, conteos de snapshots v1/legados y consistencia de responsables, sin reconstruir datos ni alterar expedientes históricos. Prueba PostgreSQL de rechazo explícito de ruta nueva sobre etapas históricas, conservando asignación y versión. Validaciones CI en curso.
 - Candidatos: Operations `0730520c4b78026330998ba219d92e8f6ae9a2ff`, Web `1a870b2e4dbe49cec4c76e53514fe3cf54ddfd74`, Pricing `a0b3f8c152dd31b1a02dedf0b5de90ec49c35c95`. La comprobación autenticada de flujo real es obligatoria antes de promover producción; sin evidencia no se declarará reparación ni activación productiva.
 
-### Promoción selectiva a producción — autorización posterior
+### Hotfix 7.38.3 — Alcance de Aperturas
 
-- Validaciones de CI de los candidatos originales y despliegues staging aprobados. El diagnóstico PostgreSQL del run 51689362962 encontró 109 casos sin ejecución dinámica, 0 snapshots v1, 97 snapshots legados, 0 rutas preparadas/activas y cero violaciones de invariantes; no es aceptación funcional real.
-- Maurice autorizó expresamente: «Sí, promover ambas versiones con el flag deshabilitado; dejar pendiente la aceptación real de rutas». El flag productivo permanece falso, no se reparan expedientes históricos, y no se declara resuelto el flujo CIF. Se verifica la migración aditiva y la salud del despliegue. No se incorpora el piloto relacional, Dynamics ni F10.
-- Primero 7.38.1; únicamente tras producción saludable, 7.38.2. Los checks sobre los backports exactos siguen siendo obligatorios.
+- Base de integración: FASE 5 en develop, con DholeWeb y DholeSystem 7.38.2. Candidato PATCH: DholeOperationsService 1.36.2, DholeWeb y DholeSystem 7.38.3.
+- El formulario consulta el plan de Operations. La apertura sin QUO proyecta los datos de ruta y los servicios registrados al contrato común. La automática incorpora los servicios y el alcance comercial de la QUO aceptada.
+- CIF/CFR separa seguimiento de tránsito de contratación de flete. El itinerario estándar verificado por Panamá permite planificar el HUB y el destino aplicable. Con información insuficiente queda pendiente de definición.
+- La creación manual y la aprobación materializan el plan y el checklist en la transacción de Aperturas bajo el flag de FASE 5. Una asignación anterior con actividad conserva su flujo.
+- CI, staging y validación autenticada pendientes. Promoción a master condicionada a FASE 5. El hotfix no añade migraciones.
+
+### Hotfix 7.38.4 — Autoridad de asignación operativa
+
+- Operations 1.36.3, Web y System 7.38.4. Pricing 4.5.0 conserva el contrato de alcance v1 y la evidencia de flete aceptado.
+- El motor de fases 1–5 vincula equipos por cada tramo verificado, distingue seguimiento de contratación y concentra la cobertura regional. El operador se elige entre miembros elegibles por carga relativa, considerando asignaciones legadas y dinámicas. El equipo queda persistido si el pool no tiene un operador elegible y el worker reintenta bajo el mismo control de concurrencia.
+- La aprobación recalcula un plan preparado obsoleto. Los comandos de asignación y traspaso legados respetan la propiedad de una ruta dinámica. Una revisión activa conserva el prefijo ejecutado y su checklist.
+- La recuperación usa POST /api/operations/cases/{id}/routing-plan/recover, con expectedCaseVersion y permisos de planificación, asignación y liderazgo de expediente. Usa los datos registrados y catálogo verificado. Una etapa con actividad, documentos, tareas manuales, avance o asignación válida queda para revisión. Una asignación incompatible requiere evidencia de asignación automática; se libera y audita sin borrar historial. El diagnóstico de staging cuenta expedientes activos sin ejecución dinámica, etapas pendientes de operador y recuperaciones auditadas.
+- Candidato a develop y staging. La validación autenticada y la promoción a master permanecen condicionadas a la FASE 5. No hay migración relacional nueva.
+
+### Hotfix 7.38.5 — Ciclo de vida de Aperturas
+
+- Candidato parcial en ramas fix/operations-routing-lifecycle-7385. Operations 1.36.4. Web y System 7.38.5. La creación, los cambios en Aperturas y la aprobación usan el motor operativo existente. Los planes incompletos conservan el motivo de revisión. La navegación muestra las instancias autorizadas y mantiene separadas las selecciones de HUB.
+- La prueba de integración usa una apertura CIF FCL de Shanghai a Balboa y San José. Comprueba Tránsito, HUB Panamá y Destino Costa Rica en PostgreSQL, el operador de Tránsito y la ausencia de Origen. Es un caso de prueba. La evidencia del despliegue 7.38.4 indicó 25 expedientes activos sin ejecución dinámica y cero rutas dinámicas activas.
+- Pendientes de aceptación: vincular los espacios operativos completos de cada instancia con sus recursos autorizados y reproducir el expediente real en staging. Quedan pendientes la verificación del equipo y operativo reales, la recarga, las transferencias y realtime en ese expediente. Las ramas candidatas quedan sin integrar ni desplegar.
+
+### Verificación adicional 2026-12-25 — contrato de espacios operativos por instancia
+
+- Se comprobó en código que `OperationsRoutingExecutionStage.Id` y `OperationsCaseStage.Id` son recursos distintos, aunque el departamento coincida. `OperationsCaseDetailView.vue` utiliza formularios legacy de origen/tránsito/destino cuyo backend selecciona `CaseStageId` por departamento; el contrato de ejecución dinámica expone `routingStageId` con CHECK/ASSIGN/ADVANCE, pero no un contrato de lectura/escritura especializado por instancia. No se debe asociar un HUB repetido con un `CaseStageId` arbitrario ni permitir que mutaciones legacy alteren otra instancia.
+- DholeWeb rama `fix/operations-routing-lifecycle-7385`: protección visual de límite `data-routing-workspace-boundary` para etapas dinámicas, conserva botones CHECK/ASSIGN/ADVANCE del recurso real y evita presentar editores legacy como si fueran autorizados para la instancia. Commit `e72d4940b23bb046422127797fd60944d91a2223`; CI de 5/5 checks aprobado. Este cambio **no implementa** los formularios especializados, ni corrige IDTRA12982 en staging.
+- Pendiente obligatorio para completar el alcance: diseñar y validar endpoints de datos operativos, bitácora, documentos e itinerarios por `routingStageId` con empresa, equipo, país, estado, scopes y concurrencia; reutilizar las pantallas/componentes DH sin duplicar reglas ni datos; validar HUB repetidos, permisos e idempotencia PostgreSQL y flujo autenticado real. No promover cambios mientras este enlace funcional esté incompleto.
+- PR Operations #464 y System #1738 sin merge ni despliegue. No se ha alterado ningún expediente real ni configurado acceso SSH. `develop` y `master` permanecen intactos respecto de este cambio.
+
+### Hotfix 7.38.6 — Espacios operativos por instancia
+
+- Operations 1.36.5, Web y System 7.38.6 en `fix/operations-routing-lifecycle-7385`. PR existentes #464, #1974 y #1738.
+- La migración `202612250100_OperationsRoutingStageIdentity` mueve las instancias a `operations_case_stages`. Conserva UUID, orden, equipo, operador, checklist, fechas y versión. El índice histórico por expediente y departamento se aplica a las etapas históricas. La ruta dinámica comparte la identidad y concurrencia de los recursos operativos.
+- Las pestañas se resuelven con las instancias autorizadas del servidor. El expediente reutiliza Origen, Tránsito y Destino, con documentos, seguimiento, checklist, gestión local, bitácora y asignación vinculados al UUID de etapa. El responsable local puede registrar el arribo y la ETA del tramo cuando no vienen de una etapa anterior del mismo tramo. La transferencia completa el paso y activa su sucesor en una transacción. Finanzas conserva el control documental.
+- La recuperación admite lotes de expedientes activos con la sesión autorizada y registra el bloqueo de los expedientes con actividad o asignación que ameritan revisión. El flujo existente de staging incluye una consulta PostgreSQL de solo lectura para IDTRA12982 que registra las etapas, los equipos y la presencia de asignación.
+- Validación local aprobada: 613 pruebas unitarias y 211 de integración de Operations, con PostgreSQL y Redis aislados. Web pasó TypeScript, las regresiones, la compilación y el navegador en dos tamaños.
+- La prueba PostgreSQL del itinerario Shanghai–Balboa–San José es sintética. La recuperación de expedientes reales, el resultado de IDTRA12982 con los operativos de staging y la aceptación autenticada siguen pendientes. La promoción a master requiere autorización expresa.
+
+### Hotfix 7.38.7 — Conciliación de asignaciones activas
+
+- Operations 1.36.6 y System/Web 7.38.7. Web sincroniza sus metadatos para cumplir el gate de la versión global.
+- La conciliación toma en cuenta los expedientes activos con y sin responsable, compara la ruta, el departamento, el equipo y la elegibilidad del operativo contra el motor y conserva el progreso. Reutiliza los bloqueos, el reparto de carga, la auditoría y el outbox de Operations. Una segunda ejecución verifica la persistencia y la idempotencia.
+- El despliegue en staging ejecuta la conciliación con la identidad existente del worker. Registra totales públicos y conserva la matriz de detalle en el runner. La exportación autorizada del informe se cifra con el certificado del destinatario.
+- IDTRA12982 pasa por un diagnóstico de solo lectura, con los campos y revisiones de Aperturas pendientes y el plan que calcule el motor. La conciliación excluye los borradores.
+- Validación local aprobada con PostgreSQL y Redis, 613 pruebas unitarias y 216 de integración. La promoción a master requiere autorización expresa.
+
+### Hotfix 7.38.8 — Recuperación histórica
+
+- Operations 1.36.7 y System/Web 7.38.8 en `fix/operations-routing-historical-7388`. La conciliación admite evidencia histórica de QUO o Aperturas verificadas y valida ubicaciones y equipos con los catálogos existentes.
+- La recuperación conserva el UUID operativo y los registros dependientes al adoptar una etapa histórica con identidad física inequívoca. Conserva las etapas completadas y los responsables vigentes que siguen siendo elegibles. Reporta incompatibilidades de etapa, servicio o tramo por expediente.
+- El workflow existente aplica el lote en PostgreSQL de staging, lo repite y verifica auditoría y outbox por versión. Para IDTRA12982 prepara la ruta sin activar operaciones. La aprobación requiere el flujo autenticado de Aperturas.
+- El rollback de código consiste en revertir el candidato. Para cualquier reversión de datos, usar el historial de conciliación por expediente y verificar versiones y actividad posterior antes de tocar la asignación.
+
+- Staging 7.38.8 recuperó cinco expedientes con la misma asignación válida y publicó cinco eventos con su auditoría. La segunda pasada efectuó cero cambios. IDTRA12982 quedó en DRAFT, con recepción en destino y las tres etapas persistidas en PREPARED. CI, despliegue y conciliación en [Operations](https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/51808358026) y [Web](https://github.com/CustomCodeCR/DholeWeb/actions/runs/51808122522). PRs [#466](https://github.com/CustomCodeCR/DholeOperationsService/pull/466), [#1976](https://github.com/CustomCodeCR/DholeWeb/pull/1976) y [#1740](https://github.com/CustomCodeCR/DholeSystem/pull/1740).
+
+### Hotfix 7.38.9 — Identidad de ubicaciones y etapas futuras
+
+- Operations 1.36.8 y System/Web 7.38.9. Recupera ubicaciones por identidad inequívoca de Config, respeta el destino local persistido cuando coincide con el POD contratado y conserva las referencias de etapas futuras verificadas. La prueba autenticada de IDTRA12982 requiere su aprobación legítima desde Aperturas.
+- La segunda pasada comprueba las asignaciones después de publicar los eventos del primer lote. La evidencia protegida identifica referencias y etapas pendientes por expediente.
+
+- Staging 7.38.9 recuperó un expediente adicional, conservó su asignación y publicó un evento con auditoría. Verificó seis de 25 casos como correctos y efectuó cero cambios en la segunda pasada. IDTRA12982 conservó sus tres etapas preparadas y su DRAFT. Despliegues [Operations](https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/51809842232) y [Web](https://github.com/CustomCodeCR/DholeWeb/actions/runs/51809877404).
+
+### Hotfix 7.38.10 — Relevos físicos e Incoterms históricos
+
+- Operations 1.36.9 y System/Web 7.38.10. Usa el propietario efectivo del itinerario existente para validar el relevo, preserva las referencias del tramo y consulta el catálogo de términos comerciales por identidad exacta. Mantiene el rollback por expediente y la aprobación auténtica de Aperturas.

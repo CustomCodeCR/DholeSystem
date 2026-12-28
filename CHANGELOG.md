@@ -1,3 +1,131 @@
+## [7.46.9] - 2026-12-27
+
+- Coordina la recuperación de solicitudes comerciales y la verificación de la bandeja en staging.
+
+## [7.46.8] - 2026-12-27
+
+- Coordina la recuperación de Destino y la comprobación comercial del expediente en staging.
+
+## [7.46.7] - 2026-12-27
+
+- Coordina el hotfix de Destino, cierre comercial y validación de costos en staging.
+
+## [7.46.6] - 2026-12-27
+
+- Coordina el hotfix de decisiones comerciales de Pricing y Operations en staging.
+
+## [7.46.5] - 2026-12-27
+
+- Coordina el ajuste de persistencia de pesos individuales sin alterar bultos declarados.
+
+## [7.46.4] - 2026-12-27
+
+- Coordina la entrega en staging de la conciliación de pesos individuales FCL y FTL.
+
+## [7.46.3] - 2026-12-27
+
+- Coordina el hotfix de sobrepeso por contenedor y envío de cambios adicionales a Pricing en staging.
+
+## [7.46.2] - 2026-12-27
+
+- Coordina la corrección del envío consolidado a Pricing y la representación monetaria en staging.
+
+## [7.46.1] - 2026-12-27
+
+- Coordina la corrección de validación por rubro y la recuperación de asignaciones históricas verificadas en staging.
+
+## [7.46.0] - 2026-12-27
+
+- Coordina el borrador comercial consolidado, la validación de costos por IDTRA y la recuperación segura de solicitudes automáticas en staging.
+
+## [7.45.25] - 2026-12-27
+
+- Coordina la validación y asignación auditable de costos por IDTRA en staging.
+
+## [7.45.24] - 2026-12-27
+
+- Coordina la validación y conciliación de rubros asignados individualmente a un IDTRA.
+
+## [7.45.23] - 2026-12-27
+
+- Coordina el hotfix de servicios adicionales y validación de costos para staging.
+
+## [7.45.22] - 2026-12-27
+
+- Registra el hotfix coordinado de clasificación y validación de costos de la QUO para staging.
+
+## [7.45.21] - 2026-12-27
+
+- Coordina el hotfix de persistencia y costos de Operations para staging.
+
+## [7.45.20] - 2026-12-27
+
+- Coordina las versiones candidatas del hotfix integral de Operations en staging.
+
+## [7.45.19] - 2026-12-27
+
+- Coordina las versiones de Web y Operations para el hotfix de expedientes en staging.
+
+## [7.45.18] - 2026-12-27
+
+- Coordina la restauración operativa y comercial en staging.
+
+## [7.45.17] - 2026-12-27
+
+- Coordina la restauración visual de Operations y la recuperación de acciones comerciales en staging.
+
+## [7.45.16] - 2026-12-27
+
+- Coordina la corrección de confirmaciones comerciales y la comprobación de casos en staging.
+
+## [7.45.15] - 2026-12-26
+
+- Coordina la conciliación comercial y la corrección operativa para staging.
+
+## [7.45.14] - 2026-12-26
+
+- Coordina la conciliación comercial, el guardado de recolecta EXW y la restauración de la interfaz operativa para staging.
+
+## [7.45.13] - 2026-12-26
+
+- Coordina el hotfix P0 de DholeWeb, DholePricingService y DholeOperationsService.
+
+## [7.45.12] - 2026-12-26
+
+- Coordina el hotfix de solicitudes comerciales y cargos históricos para staging.
+
+## [7.45.10] - 2026-12-26
+
+## [7.45.11] - 2026-12-26
+
+- Coordina el hotfix P0 de conciliación comercial, nuevas solicitudes y carga estructurada.
+
+- Coordina el cierre comercial y el guardado FCL para staging.
+
+## [7.45.9] - 2026-12-26
+
+- Coordina el candidato web con las versiones de Pricing y Operations integradas para staging.
+
+## [7.45.8] - 2026-12-26
+
+- Coordina el hotfix de conciliación comercial y flete manual para staging.
+
+## [7.45.7] - 2026-12-26
+
+- Coordina el PATCH de cotización manual FCL, decisiones comerciales y aplicación de EXW.
+
+## [7.45.6] - 2026-12-26
+
+- Coordina el hotfix de cotización manual FCL, decisiones comerciales, EXW y sincronización de la revisión aceptada con Operations.
+
+## [7.45.5] - 2026-12-26
+
+- Coordina la recuperación de revisiones comerciales aceptadas y la actualización del borrador de Pricing.
+
+## [7.45.4] - 2026-12-26
+
+- Coordina la corrección de solicitudes comerciales, decisiones por diferencia y recálculo de costos.
+
 ## [7.45.3] - 2026-12-26
 
 - Consolida el hotfix de conciliación comercial de Pricing y Operations.
@@ -5,10 +133,6 @@
 ## [7.45.2] - 2026-12-25
 
 - Coordina el hotfix de Pricing, Operations y costos por tramos.
-
-## [7.45.1] - 2026-12-25
-
-- Revierte la Fase 7 en producción y restaura el comportamiento comercial y operativo de la versión anterior.
 
 ## [7.45.0] - 2026-12-25
 
@@ -38,6 +162,58 @@
 
 - Coordina la entrega de resolución comercial por campo entre Operations, Pricing y Web.
 
+## [7.38.16] - 2026-12-25
+
+- Registra la ejecución de recuperación en staging y coordina la comprobación del responsable efectivo de Panamá.
+
+## [7.38.15] - 2026-12-25
+
+- Coordina la recuperación operativa de staging, la verificación funcional y el bloqueo de promoción pendiente de aceptación.
+
+## [7.38.14] - 2026-12-25
+
+- Coordina el candidato Web y el contrato de lectura de Operaciones.
+
+## [7.38.13] - 2026-12-25
+
+- Coordina los candidatos del ciclo operativo, transferencias y recuperación de realtime.
+
+## [7.38.12] - 2026-12-25
+
+- Coordina los candidatos del motor de rutas y asignaciones de Operations.
+
+## [7.38.10] - 2026-12-25
+
+- Coordina Operations 1.36.9 para recuperar relevos históricos con itinerario y responsables verificados.
+
+## [7.38.9] - 2026-12-25
+
+- Coordina Operations 1.36.8 para ampliar la recuperación respaldada por Config y conservar etapas futuras.
+
+## [7.38.8] - 2026-12-25
+
+- Coordina la recuperación histórica de Operations 1.36.7 y la validación de rutas en staging.
+
+## [7.38.7] - 2026-12-25
+
+- Coordina el despliegue de la conciliación de rutas y la publicación de la matriz de staging.
+
+## [7.38.6] - 2026-12-25
+
+- Coordina la migración de identidad de etapas y su validación en PostgreSQL y staging. La autorización de producción se gestiona por separado.
+
+## [7.38.5] - 2026-12-24
+
+- Registra el candidato de integración del motor operativo con Aperturas y el expediente. Aceptación de staging pendiente.
+
+## [7.38.4] - 2026-12-24
+
+- Coordina la corrección P0 de asignación operativa, validación de FASE 5 y promoción condicionada.
+
+## [7.38.3] - 2026-12-24
+
+- Coordina el hotfix P0 de alcance operativo en Aperturas sobre la FASE 5 y la versión concurrente 7.38.2.
+
 ## [7.38.2] - 2026-12-24 (PATCH)
 
 - Coordina únicamente el PATCH visual de filtros avanzados de Trámites en DholeWeb. Conserva los componentes y la evidencia del candidato de rutas anterior; promoción condicionada a CI y staging. Sin cambios de infraestructura ni backend.
@@ -64,7 +240,7 @@
 
 ## [7.34.3] - 2026-12-24
 
-- Coordina el PATCH de DholeWeb para reconciliar la Validación de gerencia confirmada mientras hay borradores operativos abiertos. Conserva Operations 1.33.0, sin cambios de permisos o esquema; CI y staging aprobados; producción autorizada, pendiente CI de master y despliegue; expediente autenticado pendiente.
+- Coordina el PATCH de DholeWeb para reconciliar la Validación de gerencia confirmada mientras hay borradores operativos abiertos. Conserva Operations 1.33.0, sin cambios de permisos o esquema; CI y staging pendientes.
 
 ## [7.34.2] - 2026-12-24
 
@@ -85,19 +261,19 @@
 
 ## [7.33.4] - 2026-12-24
 
-- Recuperación por regla única de origen comodín autorizada para históricos validados; verificación PostgreSQL de los cuatro IDTRA.
+- DHOLE 7.33.4: usa exclusivamente la regla activa de origen comodín única para históricos automáticos validados con país de origen ausente y destino conocido, sin inventar geografía ni usuarios.
 
 ## [7.33.3] - 2026-12-24
 
-- Recuperación de Origen histórico validado; promoción selectiva con verificación obligatoria de cuatro expedientes en PostgreSQL.
+- DHOLE 7.33.3: recupera Origen validado histórico con evidencia persistida, respeta reglas específicas, diagnostica bloqueos de elegibilidad y exige comprobar los cuatro IDTRA en producción.
 
 ## [7.33.2] - 2026-12-24
 
-- Recuperación de responsabilidad operativa histórica; promoción selectiva con evidencia PostgreSQL antes/después.
+- DHOLE 7.33.2: recuperación de responsabilidad operativa histórica, conservación de responsables válidos y evidencia PostgreSQL antes/después.
 
 ## [7.33.1] - 2026-12-24
 
-- Coordina Operations 1.32.1 y Web 7.33.1 para recuperar asignaciones de Origen validadas sin reemplazar responsables vigentes. Staging validado; promoción a master y producción autorizada, condicionada al CI completo.
+- Coordina Operations 1.32.1 y Web 7.33.1 para recuperar asignaciones de Origen validadas sin reemplazar responsables vigentes. CI y staging pendientes; producción no autorizada.
 
 ## [7.33.0] - 2026-12-24
 
@@ -115,9 +291,9 @@
 
 - Coordina las versiones de Operations, Auth y Web. La autorización utiliza los roles existentes de Auth y conserva el acceso empresarial al expediente.
 
-## [7.31.1] - 2026-12-24 (PATCH; candidato master)
+## [7.31.1] - 2026-12-24 (PATCH; candidato)
 
-- Promoción selectiva de la arquitectura operativa 7.31.0 y corrección visual de Destino, HUB y Finanzas. Mantiene exclusiones y datos históricos. CI y staging pendientes.
+- Corrección visual de Destino, HUB y Finanzas en DholeWeb. El despliegue requiere CI completo y verificación del ambiente; revisión autenticada pendiente.
 
 ## [7.31.0] - 2026-12-24 (MINOR; candidato WIP)
 
@@ -126,26 +302,29 @@
 - Incluye Auth 3.60.0 para bitácoras de los equipos Documentación, Finanzas e Inventarios sin acceso general.
 - Mantiene las versiones de componentes excluidos y exige autorización independiente para producción.
 
+## [7.30.3] - 2026-12-24 (PATCH; candidato)
 
-## [7.30.3] - 2026-12-24 (PATCH; candidato master)
+- Elimina el requisito de credenciales QA de aplicación introducido en el gate de mercancías. Verifica versiones, CI PostgreSQL exacto, denegación anónima y expediente ENTREPISO mediante consulta estrictamente de solo lectura en staging. No cambia permisos ni persiste datos.
 
-- Retira la dependencia de credenciales QA de aplicación. Conserva comprobación de CI y PostgreSQL, versiones y rechazo anónimo; consulta de solo lectura del expediente en staging. Sin cambios de permisos ni de datos.
+## [7.30.2] - 2026-12-23 (PATCH P0; candidato)
 
-## [7.30.2] - 2026-12-24 (PATCH P0; candidato master)
+- Corrige la regresión de promoción 7.29.9/7.30.0 que exigía dimensiones en master, elimina la condición del checklist aéreo, conserva volumen manual con dimensiones ausentes o parciales y separa el formulario de mercancías de la tabla DH. Caso ENTREPISO: 2 bultos, 2368 KG, 10.35 CBM. CI y reproducción autenticada pendientes; sin Pricing, Dynamics, F10 ni migración relacional.
 
-- Backport selectivo coordinado Web #1939, Operations #438 y System #1704. Conserva JSONB, excluye Pricing, Dynamics, F10 y migración relacional. Develop integrado; CI del candidato master y gate QA autenticado obligatorios antes de producción.
+## [7.30.1] - 2026-12-23 (PATCH; candidato)
 
-## [7.30.1] - 2026-12-23 (PATCH)
+- Separa ETD · Salida y ETA · Llegada en columnas DH ordenables, con fecha DD/MM/YYYY, «Por definir» y fechas administrativas en un grupo independiente. Conserva filtros, permisos, REST, realtime y los componentes compartidos. Sin cambios de backend, Pricing, Dynamics, F10 ni migración relacional.
 
-- Separa ETD · Salida y ETA · Llegada en columnas DH ordenables, fecha DD/MM/YYYY, «Por definir» y fechas administrativas separadas. CI y staging aprobados; comprobación visual autenticada pendiente y expresamente dispensada para producción. Sin cambios de backend, Pricing, Dynamics, F10 ni migración relacional.
+## [7.30.0] - 2026-12-23 (MINOR; candidato)
 
-## [7.30.0] - 2026-12-23 (MINOR)
+- Incorpora ETD inicial y ETA final al listado de trámites, con filtros inclusivos combinables, ordenamiento servidor y paginación PostgreSQL. Reutiliza componentes DH y la actualización realtime existente. Sin cambios de permisos, Pricing, Dynamics, F10 ni migración relacional.
 
-- Incorpora ETD inicial y ETA final al listado de trámites, filtros inclusivos combinables, ordenamiento y paginación PostgreSQL, componentes DH y realtime. CI y staging aprobados; comprobación autenticada en pantalla pendiente y expresamente dispensada para producción. Excluye Pricing, Dynamics, F10 y migración relacional fallida.
+## [7.29.9] - 2026-12-23 (PATCH P0; candidato)
 
-## [7.29.9] - 2026-12-23 (PATCH P0)
+- Confirma la reserva QUO ↔ IDTRA en ambos servicios, reintentos idempotentes y diagnóstico específico de conflictos. Caso real QUO-00000-001025 / IDTRA13107 pendiente de validación autenticada. Sin Dynamics, F10 ni migración relacional.
 
-- Promoción selectiva del hotfix de reserva y aceptación QUO ↔ IDTRA; confirmación durable en ambos servicios, reintentos idempotentes y motivo de rechazo. CI y staging aprobados; prueba autenticada del caso FERHER pendiente. Excluye cambios independientes de dimensiones, Dynamics, F10 y migración relacional.
+## [7.29.8] - 2026-12-23 (PATCH P0; candidato)
+
+- Dimensiones de mercancías opcionales e independientes del volumen manual; cálculo automático solo con medidas y unidad completas. Conserva permisos, auditoría y realtime. CI y staging pendientes; sin Dynamics, F10 ni migración relacional.
 
 ## [7.29.7] - 2026-12-23 (PATCH P0; candidato)
 
@@ -153,8 +332,7 @@
 
 ## [7.29.6] - 2026-12-23 (PATCH P0; candidato)
 
-- Coordina PricingService 4.4.11 y Web 7.29.6 para eliminar validación marítima de carrier en AIR/AirConsol, normalizar el snapshot y preservar costos históricos. CI y staging aprobados; reproducción autenticada de IDTRA999.13066 pendiente. Excluye Operations, Dynamics, F10 y migración relacional; producción autorizada tras CI de master.
-
+- Coordina PricingService 4.4.11 y Web 7.29.6 para eliminar validación marítima de carrier en AIR/AirConsol, normalizar el snapshot y preservar costos históricos. CI, staging y reproducción autenticada de IDTRA999.13066 pendientes. Excluye Operations, Dynamics, F10 y migración relacional; producción no autorizada.
 
 ## [7.29.5] - 2026-12-23 (PATCH P0; candidato)
 
@@ -168,13 +346,13 @@
 
 - Aviso de arribo opcional y no bloqueante; revisión de Origen y checklist comparten confirmación persistida. Pruebas de transferencia sin aviso y diagnóstico de solo lectura en staging. La versión 7.29.2 está reservada por un hotfix independiente Air-LCL. Producción pendiente de autorización.
 
-## [7.29.2] - 2026-12-23 (PATCH P0; CI y staging aprobados, promoción condicionada al CI de master)
+## [7.29.2] - 2026-12-23 (candidato P0, CI/staging pendientes)
 
 - Coordina Pricing, Operations y Web para corregir Air-LCL, preservar snapshot y detectar discrepancias. Diagnóstico y reparación individual pendientes de evidencia real y autorización de producción. Excluye Dynamics, F10 y piloto relacional.
 
-## [7.29.1] - 2026-12-23 (CI y staging aprobados; producción autorizada)
+## [7.29.1] - 2026-12-23 (candidato a validación CI/staging)
 
-- PATCH de seguimiento manual, ejecución por propietario y transferencia sin dependencia circular. CI de Operations y Web y prueba PostgreSQL aprobados; Web 7.29.1, imágenes de Operations y esquema de staging verificados. Prueba autenticada diferida por el usuario. Promoción selectiva sin Dynamics, F10 ni piloto relacional general.
+- Coordina Operations y Web para seguimiento manual, responsabilidad de ejecución por Destino/HUB y transferencia sin dependencia circular. Incluye prueba PostgreSQL de revisión de Origen, aviso de arribo, entrega local y reintento idempotente. CI completo y salud/versiones de staging requeridos; prueba autenticada diferida por autorización del usuario. Producción no autorizada; excluye Dynamics, F10 y piloto relacional.
 
 ## [7.29.0] - 2026-12-23 (candidato a validación CI/staging)
 
@@ -192,9 +370,9 @@
 
 - Coordina el PATCH 7.28.3 de Booking listo; sin migraciones ni cambios de Dynamics, transferencias o F10. Producción requiere autorización y validación.
 
-## [7.28.2] - 2026-12-23 (candidato de producción)
+## [7.28.2] - 2026-12-23 (borrador parcial, no integrar)
 
-- Coordina la corrección de Tránsito, planificación HUB compartida, permisos por etapa, reconciliación automática y guardado progresivo; CI de candidatos develop 16/16 aprobado, PR de producción aislados; despliegue sujeto a staging y CI de master. Sin migración relacional general, Dynamics ni F10.
+- Coordina los candidatos Web y Operations para la corrección de Tránsito, ruta HUB compartida, autorizaciones de planificación por etapa, reconciliación de estimaciones del checklist y conservación de borradores. Sin cambios de despliegue. La autorización de promoción fue recibida; se mantiene bloqueada hasta completar criterios, CI y staging, incluyendo comprobación autenticada pendiente.
 
 ## [7.28.1] - 2026-12-22 (candidato)
 
@@ -205,14 +383,13 @@
 - Candidato Tránsito y Hubs con rectificación auditada de POL, generación de tramos y transferencias regionales Panamá–CRC–destino. Operations CI verde (488 unitarias, 172 integración); Web CI final y staging pendientes. No alterar datos históricos sin diagnóstico. No promover migración anterior a producción.
 - Coordina la relación de consolidados por tramo y la visualización del MBL FCL regional. Nueva migración aditiva aislada en candidato; requiere verificar que no arrastre la migración relacional anterior. Autorización de producción recibida, condicionada a release completo y staging.
 
-## [7.27.5] - 2026-12-22 (candidato master, hotfix QUO exclusivamente)
+## [7.27.5] - 2026-12-22 (candidato)
 
 - Corrige la presencia de QUO confirmadas (ACCEPTED y LINKED), múltiples asociaciones vigentes, búsqueda y reconciliación realtime del listado. Sin migraciones, cambios comerciales, permisos, Dynamics ni F10. CI y staging pendientes.
 
+## [7.27.4] - 2026-12-22 (candidato)
 
-## [7.27.4] - 2026-12-22 (candidato master, filtros exclusivamente)
-
-- Promoción selectiva de los filtros de trámites desde master, sin adoptar migraciones ni cambios de arquitectura de develop. CI y verificaciones de producción pendientes.
+- Coordina filtros de trámites operativos de Web y Operations; CI y staging pendientes, master y producción no autorizados.
 
 ## [7.26.2] - 2026-12-22 (candidato)
 
