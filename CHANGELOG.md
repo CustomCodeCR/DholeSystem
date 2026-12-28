@@ -1,3 +1,7 @@
+## [7.47.2] - 2026-12-28
+
+- Coordina el parche de recepción, cutoffs y checklist aéreo y la simplificación de consolidados en Operations y Web.
+
 ## [7.47.1] - 2026-12-28
 
 - Coordina el parche de conciliación de volumen cobrable LCL en Operations, Pricing y Web.
