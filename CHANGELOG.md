@@ -1,3 +1,7 @@
+## [7.47.8] - 2026-12-28
+
+- Coordina la aprobación y transferencia de Aperturas con Operations 1.45.8 y Web 7.47.8.
+
 ## [7.47.7] - 2026-12-28
 
 - Coordina los permisos efectivos, el checklist manual y la aprobación de Aperturas con Operations 1.45.7 y Web 7.47.7.
