@@ -1,3 +1,11 @@
+## [7.46.12] - 2026-12-28
+
+- Coordina la corrección de la versión publicada del ensamblado de Operations.
+
+## [7.46.11] - 2026-12-28
+
+- Coordina el recálculo de carga y la proyección de rutas operativas en staging.
+
 ## [7.46.10] - 2026-12-28
 
 - Coordina la comprobación de la transición de esquema en producción.
