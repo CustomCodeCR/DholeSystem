@@ -1,3 +1,7 @@
+## [7.47.10] - 2026-12-28
+
+- Coordina DholeOperationsService 1.45.10 y DholeWeb 7.47.10 para la transferencia inicial con advertencias de ruta.
+
 ## [7.47.9] - 2026-12-28
 
 - Coordina la corrección del checklist de aprobación con DholeOperationsService 1.45.9 y DholeWeb 7.47.9.
