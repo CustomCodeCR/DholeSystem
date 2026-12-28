@@ -4,7 +4,7 @@ on:
     branches: [develop, master]
   push:
     branches: [develop]
-    paths: [release-manifest.json, scripts/staging/verify_cargo_release.mjs, scripts/staging/verify_entrepiso_readonly.sh, scripts/staging/verify_commercial_reconciliation_readonly.sh, .github/workflows/cargo-release-staging.yml]
+    paths: [release-manifest.json, scripts/staging/verify_cargo_release.mjs, scripts/staging/verify_entrepiso_readonly.sh, scripts/staging/verify_commercial_reconciliation_readonly.sh, scripts/staging/verify_lcl_review_volume_readonly.sh, .github/workflows/cargo-release-staging.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,6 +33,8 @@ jobs:
         run: bash scripts/staging/verify_entrepiso_readonly.sh
       - name: Verify reported commercial reconciliation in staging PostgreSQL (read only)
         run: bash scripts/staging/verify_commercial_reconciliation_readonly.sh
+      - name: Verify persisted LCL review evidence and cost quantities
+        run: bash scripts/staging/verify_lcl_review_volume_readonly.sh
       - name: Inspect recovery evidence for IDTRA12971 in staging PostgreSQL
         run: bash scripts/staging/verify_commercial_draft_readonly.sh
       - name: Apply confirmed cost allocation for QUO-00000-000660
