@@ -6,6 +6,7 @@ verify_hotfix=false
 case "$release" in
   DH-20261227-OPERATIONS-COMMERCIAL-DRAFT-7460|DH-20261227-COMMERCIAL-REVIEW-7466|DH-20261227-DESTINATION-COMMERCIAL-7467) ;;
   DH-20261227-OPERATIONS-RECONCILIATION-7468) verify_hotfix=true ;;
+  DH-20261227-PRICING-DASHBOARD-7469) ;;
   *) exit 0 ;;
 esac
 
@@ -106,4 +107,26 @@ JOIN pricing."RateHeaders" q ON q.id = r.accepted_option_id
 WHERE r.case_id = 'edb8ea1b-0833-45f0-9355-ff3bacca418b'
   AND r.idtra = 'IDTRA12971' AND q.quo_number = 'QUO-00000-000660'
 ORDER BY r.operations_request_id;
+
+SELECT r.id, q.revision_number, r.status,
+    r.status IN ('PENDING_REVIEW', 'REVISION_REQUIRED')
+        AND r.work_status IS DISTINCT FROM 'CorrectionRequested'
+        AND r.work_status IS DISTINCT FROM 'AwaitingOperations' AS dashboard_pending,
+    r.evidence_json::jsonb->>'resolvedRevisionNumber' AS resolved_revision,
+    EXISTS (SELECT 1 FROM pricing.outbox_messages o
+        WHERE o.event_name = 'audit.event.registered'
+          AND o.payload_json->>'entityId' = q.id::text
+          AND o.payload_json->>'eventType' = 'pricing.rate-header.approval-changed'
+          AND (o.payload_json->>'afterJson')::jsonb->>'revisionNumber' = q.revision_number::text
+          AND (o.payload_json->>'afterJson')::jsonb->>'requiredApproval' = 'false'
+          AND (o.payload_json->>'payloadJson')::jsonb->>'marginApproved' = 'true') AS approved_revision_audit,
+    EXISTS (SELECT 1 FROM pricing.outbox_messages o
+        WHERE o.event_name = 'pricing.opening.notification.prepare.v1'
+          AND o.correlation_id = 'opening-prepare:' || replace(q.id::text, '-', '') || ':r' || q.revision_number::text)
+        AS accepted_revision_intent
+FROM pricing.pricing_operations_review_requests r
+JOIN pricing."RateHeaders" q ON q.id = r.accepted_option_id
+WHERE r.id = '7d472092-5843-4a14-865a-134667645d8f'
+  AND r.case_id = 'edb8ea1b-0833-45f0-9355-ff3bacca418b'
+  AND q.quo_number = 'QUO-00000-000660';
 SQL

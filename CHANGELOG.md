@@ -1,3 +1,7 @@
+## [7.46.9] - 2026-12-27
+
+- Coordina la recuperación de solicitudes comerciales y la verificación de la bandeja en staging.
+
 ## [7.46.8] - 2026-12-27
 
 - Coordina la recuperación de Destino y la comprobación comercial del expediente en staging.
