@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261228-OPERATIONS-CHECKLIST-7472",
+  "releaseId": "DH-20261228-SIGNATURE-PNG-SIZE-7473",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.47.2",
+  "ecosystemVersion": "7.47.3",
   "status": "candidate-ci-production-pending",
   "branches": {
     "develop": "develop",
     "master": "master",
-    "candidate": "release/7.47.2-master"
+    "candidate": "release/7.47.3-master"
   },
-  "candidateBranch": "release/7.47.2-master",
+  "candidateBranch": "release/7.47.3-master",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.47.2",
-      "previousVersion": "7.47.1",
+      "version": "7.47.3",
+      "previousVersion": "7.47.2",
       "mergeState": "develop-integrated",
       "versionVerified": true,
-      "candidateBranch": "hotfix/operations-checklist-7472",
-      "developCandidateBranch": "hotfix/operations-checklist-7472",
+      "candidateBranch": "fix/signature-png-size",
+      "developCandidateBranch": "fix/signature-png-size",
       "candidateSha": null,
-      "developMergeSha": "e44558994dcba23f37c10032dea3434dbb5d6914",
-      "masterCandidateBranch": "release/7.47.2-master",
+      "developMergeSha": "db5bf1dbee26c83e3b5a6ddac5c5136c7e142e27",
+      "masterCandidateBranch": "release/7.47.3-master",
       "masterMergeSha": null,
       "validationStatus": "staging-checks-passed",
-      "observedDevelopVersion": "7.47.2",
-      "stagingRunId": 52333054161,
+      "observedDevelopVersion": "7.47.3",
+      "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.47.1",
-      "observedVersion": "7.47.2",
+      "observedMasterVersion": "7.47.2",
+      "observedVersion": "7.47.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1809,
       "developCandidateSha": null
     },
     {
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.47.2",
-      "previousVersion": "7.47.1",
+      "version": "7.47.3",
+      "previousVersion": "7.47.2",
       "mergeState": "develop-integrated",
       "versionVerified": true,
-      "candidateBranch": "hotfix/operations-checklist-7472",
-      "developCandidateBranch": "hotfix/operations-checklist-7472",
-      "candidateSha": "f22603a6ccbb6ca0dac07253aee2606ceb4c7383",
-      "developMergeSha": "20a38677d1bb455942cf22d2e7189710cc5953f7",
-      "masterCandidateBranch": "release/7.47.2-master",
+      "candidateBranch": "fix/signature-png-size",
+      "developCandidateBranch": "fix/signature-png-size",
+      "candidateSha": "bc95163796eae0731deb010fd1c4db4d7bf2250d",
+      "developMergeSha": "2eb5b1f3637719a168997c49fe3a33a76ed80880",
+      "masterCandidateBranch": "release/7.47.3-master",
       "masterMergeSha": null,
       "validationStatus": "staging-checks-passed",
-      "observedDevelopVersion": "7.47.2",
-      "stagingRunId": 52333318824,
+      "observedDevelopVersion": "7.47.3",
+      "stagingRunId": 52345468476,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.47.1",
-      "observedVersion": "7.47.2",
-      "masterCandidateSha": "4234fa811039c54eea4da2b38daf769b4788b05b",
-      "masterPullRequest": 2044,
-      "developPullRequest": 2043,
-      "developCandidateSha": "f22603a6ccbb6ca0dac07253aee2606ceb4c7383"
+      "observedMasterVersion": "7.47.2",
+      "observedVersion": "7.47.3",
+      "masterCandidateSha": "07fdb6406729b5c71e48e9c1ea4d051201784002",
+      "masterPullRequest": null,
+      "developPullRequest": 2045,
+      "developCandidateSha": "bc95163796eae0731deb010fd1c4db4d7bf2250d"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -519,7 +519,7 @@
     }
   ],
   "policyCheck": "pending",
-  "mergeState": "intermediate-only",
+  "mergeState": "intermediate-master-backport",
   "productionDeploymentAuthorized": false,
   "blockers": [
     "El caso informado sigue pendiente de verificación en datos reales.",
@@ -528,37 +528,30 @@
   "validationEvidence": {
     "system": {
       "status": "passed",
-      "stagingRunId": 52333054161
+      "developPolicyRunId": 52345193045
     },
     "web": {
       "status": "passed",
-      "stagingRunId": 52333318824
-    },
-    "operations": {
-      "status": "passed",
-      "stagingRunId": 52331770662
+      "stagingRunId": 52345468476
     },
     "staging": {
-      "status": "passed"
+      "status": "passed",
+      "maxTestedPngBytes": 232945
     },
     "production": {
-      "status": "automatic-workflows-pending"
+      "status": "automatic-workflow-pending"
     }
   },
   "releaseComponents": [
-    "DholeOperationsService",
     "DholeWeb",
     "DholeSystem"
   ],
   "changes": [
-    "Reevalúa recepción, reserva y cutoffs aéreos con hechos operativos. Simplifica la verificación documental y retira el peso cobrable del checklist.",
-    "Unifica Preparación y reserva, retira dimensiones de consolidados y peso cobrable aéreo, y permite verificar guías aéreas directamente.",
-    "Coordina el parche de recepción, cutoffs y checklist aéreo y la simplificación de consolidados en Operations y Web."
+    "Coordina los PNG optimizados para descarga y portapapeles de firmas con un máximo de 250.000 bytes."
   ],
   "stagingValidation": {
     "status": "passed",
-    "functionalAcceptance": "pending",
-    "reconciledRequestsObserved": 0
+    "functionalAcceptance": "published-exporter-passed"
   },
   "f6F7F8": {
     "status": "partial"
@@ -604,7 +597,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261228-OPERATIONS-CHECKLIST-7472",
+  "businessReleaseId": "DH-20261228-SIGNATURE-PNG-SIZE-7473",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1029,7 +1022,7 @@
     "productionDeploymentAuthorized": false,
     "staging": "pending"
   },
-  "releaseSummary": "Coordina el parche de recepción, cutoffs y checklist aéreo y la simplificación de consolidados en Operations y Web.",
+  "releaseSummary": "Coordina los PNG optimizados para descarga y portapapeles de firmas con un máximo de 250.000 bytes.",
   "crmFollowupHistoryRelease": {
     "releaseId": "DH-20261114-CRM-RECORD-FOLLOWUPS-142",
     "webVersion": "1.53.0",
@@ -1042,7 +1035,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "Explicit user authorization conditional on successful validation; runtime promotion not yet approved by evidence",
+  "productionDeploymentAuthorization": "User approved master integration after the automatic DholeWeb deployment was disclosed.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -1302,7 +1295,7 @@
     "productionDeploymentAuthorized": false
   },
   "releaseNotes": [
-    "Motor operativo compartido y despacho según cobertura, contratos, elegibilidad y carga."
+    "Coordina los PNG optimizados para descarga y portapapeles de firmas con un máximo de 250.000 bytes."
   ],
   "expiredRateAuthorizationRelease": {
     "releaseId": "DH-20261120-EXPIRED-RATE-APPROVAL-301",
@@ -1384,7 +1377,7 @@
   "businessReleaseMasterPromotionRequested": false,
   "productionAuthorizationScope": "Promoción de 7.38.10 pendiente de autorización expresa.",
   "releaseMasterIntegrationRequested": true,
-  "releaseProductionDeploymentPolicy": "Promote only after CI and authenticated staging validation.",
+  "releaseProductionDeploymentPolicy": "DholeWeb production deploys automatically after master integration.",
   "inlandStep67Release": {
     "releaseId": "DH-20261120-PRICING-INLAND-STEP67-357",
     "from": {
@@ -1420,17 +1413,13 @@
     "productionDeploymentAuthorized": false
   },
   "versionChanges": {
-    "DholeOperationsService": {
-      "from": "1.45.2",
-      "to": "1.45.3"
-    },
     "DholeWeb": {
-      "from": "7.47.1",
-      "to": "7.47.2"
+      "from": "7.47.2",
+      "to": "7.47.3"
     },
     "DholeSystem": {
-      "from": "7.47.1",
-      "to": "7.47.2"
+      "from": "7.47.2",
+      "to": "7.47.3"
     }
   },
   "pricingP7EditRelease": {
