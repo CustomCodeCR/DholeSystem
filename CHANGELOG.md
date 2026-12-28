@@ -1,3 +1,7 @@
+## [7.46.11] - 2026-12-28
+
+- Coordina el recálculo de carga y la proyección de rutas operativas en staging.
+
 ## [7.46.9] - 2026-12-27
 
 - Coordina la recuperación de solicitudes comerciales y la verificación de la bandeja en staging.
