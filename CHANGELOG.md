@@ -1,3 +1,7 @@
+## [7.47.4] - 2026-12-28
+
+- Restaura la inicialización, el checklist y la transferencia de Aperturas manuales y automáticas. Coordina la recuperación de expedientes activos en Operations.
+
 ## [7.47.3] - 2026-12-28
 
 - Coordina los PNG optimizados para descarga y portapapeles de firmas con un máximo de 250.000 bytes.
