@@ -1,3 +1,7 @@
+## [7.47.5] - 2026-12-28
+
+- Corrige la resolución del tramo posterior al POE para la apertura FOB FCL por Panamá y recupera planes operativos bloqueados antes de la revisión humana.
+
 ## [7.47.3] - 2026-12-28
 
 - Coordina los PNG optimizados para descarga y portapapeles de firmas con un máximo de 250.000 bytes.
