@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261228-SIGNATURE-PNG-SIZE-7473",
+  "releaseId": "DH-20261228-OPENING-RECOVERY-7474",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.47.3",
+  "ecosystemVersion": "7.47.4",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "develop",
     "master": null,
-    "candidate": "fix/signature-png-size"
+    "candidate": "hotfix/opening-recovery-7474"
   },
-  "candidateBranch": "fix/signature-png-size",
+  "candidateBranch": "hotfix/opening-recovery-7474",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.47.3",
-      "previousVersion": "7.47.2",
+      "version": "7.47.4",
+      "previousVersion": "7.47.3",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/signature-png-size",
-      "developCandidateBranch": "fix/signature-png-size",
+      "candidateBranch": "hotfix/opening-recovery-7474",
+      "developCandidateBranch": "hotfix/opening-recovery-7474",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "7.47.2",
+      "observedDevelopVersion": "7.47.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.47.0",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.47.3",
-      "previousVersion": "7.47.2",
+      "version": "7.47.4",
+      "previousVersion": "7.47.3",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/signature-png-size",
-      "developCandidateBranch": "fix/signature-png-size",
-      "candidateSha": "bc95163796eae0731deb010fd1c4db4d7bf2250d",
+      "candidateBranch": "hotfix/opening-recovery-7474",
+      "developCandidateBranch": "hotfix/opening-recovery-7474",
+      "candidateSha": "1246bb6bcd8271cae62afc62055e164f6ebf557a",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "7.47.2",
+      "observedDevelopVersion": "7.47.3",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.47.0",
       "observedVersion": "7.47.0",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "bc95163796eae0731deb010fd1c4db4d7bf2250d"
+      "developPullRequest": 2047,
+      "developCandidateSha": "1246bb6bcd8271cae62afc62055e164f6ebf557a"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.45.3",
-      "previousVersion": "1.45.2",
-      "mergeState": "develop-integrated-staging-passed",
-      "versionVerified": true,
-      "candidateBranch": "hotfix/operations-checklist-7472",
-      "developCandidateBranch": "hotfix/operations-checklist-7472",
-      "candidateSha": "9803b28a306f8d47a9a58abedf02e326a9d08dd8",
-      "developMergeSha": "76758920e85bcdfc0ee73770d859a3b5d1c0f2cd",
+      "version": "1.45.4",
+      "previousVersion": "1.45.3",
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "hotfix/opening-recovery-7474",
+      "developCandidateBranch": "hotfix/opening-recovery-7474",
+      "candidateSha": "4ad58652ce2eb8d3a6b38c2e7b76508587a6d14e",
+      "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "staging-passed",
+      "validationStatus": "ci-staging-pending",
       "observedDevelopVersion": "1.45.3",
-      "stagingRunId": 52331770662,
+      "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.45.1",
       "observedVersion": "1.45.3",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 535,
-      "developCandidateSha": "9803b28a306f8d47a9a58abedf02e326a9d08dd8"
+      "developPullRequest": 537,
+      "developCandidateSha": "4ad58652ce2eb8d3a6b38c2e7b76508587a6d14e"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,6 +523,9 @@
   "productionDeploymentAuthorized": false,
   "blockers": [],
   "validationEvidence": {
+    "operations": {
+      "status": "ci-pending"
+    },
     "web": {
       "status": "ci-pending"
     },
@@ -537,11 +540,12 @@
     }
   },
   "releaseComponents": [
+    "DholeSystem",
     "DholeWeb",
-    "DholeSystem"
+    "DholeOperationsService"
   ],
   "changes": [
-    "Coordina los PNG optimizados para descarga y portapapeles de firmas con un máximo de 250.000 bytes."
+    "Restaura la inicialización, el checklist y la transferencia de Aperturas manuales y automáticas. Coordina la recuperación de expedientes activos en Operations."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -591,7 +595,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261228-SIGNATURE-PNG-SIZE-7473",
+  "businessReleaseId": "DH-20261228-OPENING-RECOVERY-7474",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
