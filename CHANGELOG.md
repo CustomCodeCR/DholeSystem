@@ -1,3 +1,7 @@
+## [7.46.8] - 2026-12-27
+
+- Coordina la recuperación de Destino y la comprobación comercial del expediente en staging.
+
 ## [7.46.7] - 2026-12-27
 
 - Coordina el hotfix de Destino, cierre comercial y validación de costos en staging.
