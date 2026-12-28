@@ -1,3 +1,7 @@
+## [7.47.5] - 2026-12-28
+
+- Corrige la resolución del tramo posterior al POE para la apertura FOB FCL por Panamá y recupera planes operativos bloqueados antes de la revisión humana.
+
 ## [7.47.4] - 2026-12-28
 
 - Restaura la inicialización, el checklist y la transferencia de Aperturas manuales y automáticas. Coordina la recuperación de expedientes activos en Operations.
