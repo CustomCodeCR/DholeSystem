@@ -1,3 +1,7 @@
+## [7.46.10] - 2026-12-28
+
+- Coordina la comprobación de la transición de esquema en producción.
+
 ## [7.46.9] - 2026-12-27
 
 - Coordina la recuperación de solicitudes comerciales y la verificación de la bandeja en staging.
