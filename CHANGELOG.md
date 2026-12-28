@@ -1,3 +1,7 @@
+## [7.47.0] - 2026-12-28
+
+- Coordina la entrega de identificación de solicitantes de modificaciones comerciales de Operations a Pricing.
+
 ## [7.46.12] - 2026-12-28
 
 - Coordina la corrección de la versión publicada del ensamblado de Operations.
