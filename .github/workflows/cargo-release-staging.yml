@@ -4,8 +4,13 @@ on:
     branches: [develop, master]
   push:
     branches: [develop]
-    paths: [release-manifest.json, scripts/staging/verify_cargo_release.mjs, scripts/staging/verify_entrepiso_readonly.sh, scripts/staging/verify_commercial_reconciliation_readonly.sh, .github/workflows/cargo-release-staging.yml]
+    paths: [release-manifest.json, scripts/staging/verify_cargo_release.mjs, scripts/staging/verify_entrepiso_readonly.sh, scripts/staging/verify_commercial_reconciliation_readonly.sh, scripts/staging/verify_lcl_review_volume_readonly.sh, .github/workflows/cargo-release-staging.yml]
   workflow_dispatch:
+    inputs:
+      verify_production_lcl:
+        description: Verify persisted LCL reconciliation in production (read only)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -33,6 +38,8 @@ jobs:
         run: bash scripts/staging/verify_entrepiso_readonly.sh
       - name: Verify reported commercial reconciliation in staging PostgreSQL (read only)
         run: bash scripts/staging/verify_commercial_reconciliation_readonly.sh
+      - name: Verify persisted LCL review evidence and cost quantities
+        run: bash scripts/staging/verify_lcl_review_volume_readonly.sh
       - name: Inspect recovery evidence for IDTRA12971 in staging PostgreSQL
         run: bash scripts/staging/verify_commercial_draft_readonly.sh
       - name: Apply confirmed cost allocation for QUO-00000-000660
@@ -44,3 +51,15 @@ jobs:
           mapfile -t db < <(docker ps -q --filter 'label=com.docker.compose.project=dhole-staging-infra' --filter 'label=com.docker.compose.service=postgres')
           [[ "${#db[@]}" == 1 && -n "${db[0]}" ]]
           docker exec -i "${db[0]}" sh -ec 'exec psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "${OPERATIONS_DB:-dhole_operations}"'             < scripts/staging/recover_cost_allocation_7461.sql
+  production-lcl:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && inputs.verify_production_lcl
+    needs: contract
+    runs-on: dhole-production
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify persisted LCL evidence and cost quantities in production
+        run: bash scripts/staging/verify_lcl_review_volume_readonly.sh production
