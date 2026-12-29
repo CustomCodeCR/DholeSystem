@@ -38,8 +38,32 @@ jobs:
           done < <(printf 'SELECT datname FROM pg_database WHERE datallowconn AND NOT datistemplate;' | psql_ro postgres)
           echo "Internal HTTP resolver route (no bearer expected HTTP 401)"
           curl -sS -o /dev/null -w 'Resolver HTTP %{http_code}\n' --max-time 5 -H 'Content-Type: application/json' --data '{"ids":["2aeff30d-6df8-4b6a-82fc-132e0cede608"]}' "http://$cfg_ip:8080/api/config/operations/route-locations/resolve"
-          echo "Internal gRPC resolver"
-          if curl -V | grep -q HTTP2; then
-            printf '\x00\x00\x00\x00\x26\x0a\x24%s' '2aeff30d-6df8-4b6a-82fc-132e0cede608' |
-              curl -sS --http2-prior-knowledge --max-time 8 -D - -o /dev/null -H 'Content-Type: application/grpc' -H 'TE: trailers' --data-binary @- "http://$cfg_ip:8081/config.ConfigCatalogGrpc/ResolveRouteLocation" | grep -iE '^HTTP|^grpc-status:|^grpc-message:' | cut -c1-130
-          fi
+          echo "Operations Config upstream HTTP statuses, last 45m"
+          docker logs --since 45m "$ops" 2>&1 | awk '/HttpClient.config-operations-opening.ClientHandler\[101\]/{getline; print $NF}' | grep -E '^[0-9]{3}$' | sort | uniq -c || true
+          echo "Internal gRPC for stored case references"
+          python3 - "$cfg_ip" <<'PYCODE'
+          import struct, subprocess, sys, tempfile
+          cases = [
+            ('POL','2aeff30d-6df8-4b6a-82fc-132e0cede608','Ho Chi Minh, Vietnam','VN','POL-2026-029','CY'),
+            ('POE','b91db444-86d5-4a30-b202-483c7ccc2fbb','Puerto Caldera, Costa Rica','CR','POE-2026-001','CY'),
+            ('POD','7bca5d96-127f-4c90-9453-22f5057380b6','San Jose, Costa Rica','CR','POD-2026-012','SD'),
+          ]
+          for role, ident, label, country, code, terminal in cases:
+            fields = [ident, role.lower(), label, country, code, terminal]
+            fields = [s.encode() for s in fields]
+            payload = b''.join(bytes((8*i+2,len(value)))+value for i,value in enumerate(fields,1))
+            with tempfile.TemporaryFile() as body:
+              reply=subprocess.run(['curl','-sS','--http2-prior-knowledge','--max-time','12','-D','-','-o',f'/proc/self/fd/{body.fileno()}',
+                '-H','Content-Type: application/grpc','-H','TE: trailers','--data-binary','@-',
+                f'http://{sys.argv[1]}:8081/dhole.config.ConfigCatalogGrpc/ResolveRouteLocation'],
+                input=struct.pack('>BI',0,len(payload))+payload,capture_output=True,pass_fds=(body.fileno(),))
+              body.seek(5)
+              record=body.read()
+            status=[l for l in reply.stdout.decode().splitlines() if l.lower().startswith('grpc-status:')]
+            parts={}
+            while record and record[1]<128:
+              key,size=record[:2]
+              parts[key>>3]=record[2:2+size].decode('utf-8',errors='replace')
+              record=record[2+size:]
+            print(role, status, parts)
+          PYCODE
