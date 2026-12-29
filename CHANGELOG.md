@@ -1,3 +1,7 @@
+## [7.47.22] - 2026-12-29
+
+- Promueve a producción el hotfix de etapas, planificación y equipos verificado en staging.
+
 ## [7.47.21] - 2026-12-29
 
 - Coordina el ajuste de verificación del despliegue de Tránsito transversal.
