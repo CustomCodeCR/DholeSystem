@@ -1,3 +1,7 @@
+## [7.47.14] - 2026-12-29
+
+- Coordina la recuperación puntual del operativo Regional y su verificación en producción.
+
 ## [7.47.13] - 2026-12-29
 
 - Coordina el hotfix de asignación Regional, la recuperación terrestre durante el despliegue y la actualización de responsables en Trámites.
