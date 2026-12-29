@@ -64,7 +64,8 @@ export async function verifyAnonymousDenial(request=json) {
 async function main() {
   const manifest=JSON.parse(await readFile(new URL('../../release-manifest.json',import.meta.url),'utf8'))
   const confirmationPatch=['DH-20261223-OPERATIONS-CARGO-CONFIRM-7302','DH-20261224-CARGO-QA-NO-TOKEN-7303'].includes(manifest.releaseId)
-  const optionalDimensions=confirmationPatch || manifest.releaseId==='DH-20261223-OPERATIONS-OPTIONAL-DIMENSIONS-7298'
+  const optionalDimensions=confirmationPatch || ['DH-20261223-OPERATIONS-OPTIONAL-DIMENSIONS-7298',
+    'DH-20261229-OPERATIONS-EQUIPMENT-CARGO-74725'].includes(manifest.releaseId)
   if(!optionalDimensions && !['DH-20261220-CARGO-DETAIL-7220','DH-20261220-CARGO-DETAIL-7221','DH-20261220-CARGO-UX-7222','DH-20261220-OPERATIONAL-EDIT-7223','DH-20261220-OPERATIONAL-REGRESSIONS-7224','DH-20261220-CARGO-PLANNING-7225'].includes(manifest.releaseId)) return
   const versions=Object.fromEntries(manifest.components.map(c=>[c.component,c.version]))
   let last
