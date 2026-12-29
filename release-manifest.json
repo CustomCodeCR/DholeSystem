@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261229-OPERATIONS-REGIONAL-RECOVERY-74724",
+  "releaseId": "DH-20261229-OPERATIONS-EQUIPMENT-CARGO-74725",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.47.24",
+  "ecosystemVersion": "7.47.25",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "develop",
     "master": null,
-    "candidate": "hotfix/operations-independent-stage-navigation-recovery"
+    "candidate": "hotfix/operations-equipment-cargo-deduplication"
   },
-  "candidateBranch": "hotfix/operations-independent-stage-navigation-recovery",
+  "candidateBranch": "hotfix/operations-equipment-cargo-deduplication",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.47.24",
-      "previousVersion": "7.47.23",
+      "version": "7.47.25",
+      "previousVersion": "7.47.24",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/operations-independent-stage-navigation-recovery",
-      "developCandidateBranch": "hotfix/operations-independent-stage-navigation-recovery",
+      "candidateBranch": "hotfix/operations-equipment-cargo-deduplication",
+      "developCandidateBranch": "hotfix/operations-equipment-cargo-deduplication",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "7.47.23",
+      "observedDevelopVersion": "7.47.24",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.47.23",
+      "observedMasterVersion": "7.47.24",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.47.24",
-      "previousVersion": "7.47.23",
+      "version": "7.47.25",
+      "previousVersion": "7.47.24",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/operations-independent-stage-navigation-recovery",
-      "developCandidateBranch": "hotfix/operations-independent-stage-navigation-recovery",
-      "candidateSha": "3c5eb4eb89ca7edc514f37f5bd1f42f5a43f2872",
+      "candidateBranch": "hotfix/operations-equipment-cargo-deduplication",
+      "developCandidateBranch": "hotfix/operations-equipment-cargo-deduplication",
+      "candidateSha": "01644c31df198bad02fe3868f22a2052bdfff4fb",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "7.47.23",
+      "observedDevelopVersion": "7.47.24",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.47.23",
+      "observedMasterVersion": "7.47.24",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": "3c5eb4eb89ca7edc514f37f5bd1f42f5a43f2872"
+      "developCandidateSha": "01644c31df198bad02fe3868f22a2052bdfff4fb"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.45.23",
-      "previousVersion": "1.45.22",
+      "version": "1.45.24",
+      "previousVersion": "1.45.23",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/operations-independent-stage-navigation-recovery",
-      "developCandidateBranch": "hotfix/operations-independent-stage-navigation-recovery",
-      "candidateSha": "c36c1986687bc805edef6d261ecc7975c35acbf7",
+      "candidateBranch": "hotfix/operations-equipment-cargo-deduplication",
+      "developCandidateBranch": "hotfix/operations-equipment-cargo-deduplication",
+      "candidateSha": "08dc00d1b20187b257bbc7b4a5647d4c023b4d1b",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "1.45.22",
+      "observedDevelopVersion": "1.45.23",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.45.22",
+      "observedMasterVersion": "1.45.23",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": "c36c1986687bc805edef6d261ecc7975c35acbf7"
+      "developCandidateSha": "08dc00d1b20187b257bbc7b4a5647d4c023b4d1b"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -547,8 +547,8 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Permite ejecutar la recuperación de IDTRA13121 con el motor global desactivado.",
-    "Sincroniza la versión de DholeWeb y conserva el código de las etapas independientes ya desplegado."
+    "Calcula peso, volumen y bultos FTL/FCL por mercancía y equipo, con conversiones normalizadas.",
+    "Conserva los datos históricos para conciliación y reutiliza la carga operativa en checklist y documentos."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -598,7 +598,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261229-OPERATIONS-REGIONAL-RECOVERY-74724",
+  "businessReleaseId": "DH-20261229-OPERATIONS-EQUIPMENT-CARGO-74725",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26643,7 +26643,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261229-OPERATIONS-INDEPENDENT-STAGES-74723",
+  "previousReleaseId": "DH-20261229-OPERATIONS-REGIONAL-RECOVERY-74724",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -74142,5 +74142,15 @@
     "productionDataRecoveryAuthorized": false,
     "targetedRecoveryCase": "IDTRA13121",
     "webVersion": "7.47.24"
+  },
+  "operationsEquipmentCargo74725": {
+    "rollback": {
+      "DholeSystem": "42d5e0a2f9f2af65d2dc0da44552a82f007f81ca",
+      "DholeWeb": "652715306bd301de83a171a42ec93ced5de09981",
+      "DholeOperationsService": "0320ea6bfa750639f06c87235a0ced426228f374"
+    },
+    "schemaMigration": false,
+    "productionDeploymentAuthorized": false,
+    "productionDataRecoveryAuthorized": false
   }
 }

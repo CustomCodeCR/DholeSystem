@@ -1,3 +1,7 @@
+## [7.47.25] - 2026-12-29
+
+- Coordina Operations 1.45.24 y DholeWeb 7.47.25 para centralizar los datos físicos de mercancías FTL/FCL.
+
 ## [7.47.24] - 2026-12-29
 
 - Coordina la corrección de la recuperación puntual regional con Operations 1.45.23 y DholeWeb 7.47.24.
