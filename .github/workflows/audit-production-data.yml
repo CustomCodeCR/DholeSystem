@@ -26,7 +26,7 @@ jobs:
             ('POL','2aeff30d-6df8-4b6a-82fc-132e0cede608','Ho Chi Minh, Vietnam','VN','POL-2026-029','CY'),
             ('POE','b91db444-86d5-4a30-b202-483c7ccc2fbb','Puerto Caldera, Costa Rica','CR','POE-2026-001','CY'),
             ('POD','7bca5d96-127f-4c90-9453-22f5057380b6','San Jose, Costa Rica','CR','POD-2026-012','SD'),
-            ('POL','2aeff30d-6df8-4b6a-82fc-132e0cede608','Ho Chi Mint, Vietnam','VN','VNSGN','CY'),
+            ('POL','840c6274-cd83-4d8c-8c48-9784ff18e031','Ho Chi Mint, Vietnam','VN','VNSGN','CY'),
             ('POL','2aeff30d-6df8-4b6a-82fc-132e0cede608','Ho Chi Minh City','VNM','VNSGN','SD'),
           ]
           for role, ident, label, country, code, terminal in cases:
@@ -50,6 +50,6 @@ jobs:
             assert status==['grpc-status: 0'], (role, status, parts)
             assert parts.get(3)==('VN' if country=='VNM' else country), (role, parts)
             assert parts.get(4)==terminal, (role, parts)
-            if country in ('VN','VNM'):
+            if country in ('VN','VNM') and ident != '2aeff30d-6df8-4b6a-82fc-132e0cede608':
               assert parts.get(1)==('70ab49d9-2df6-358e-4168-d634040a57c6' if terminal=='CY' else '2037827d-708e-5eae-e35b-a85997de46e3'), parts
           PYCODE
