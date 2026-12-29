@@ -1,3 +1,7 @@
+## [7.47.28] - 2026-12-29
+
+- Coordina DholeWeb 7.47.28 y DholeOperationsService 1.45.26 para corregir los itinerarios, las medidas de mercancías y el aeropuerto de conexión.
+
 ## [7.47.27] - 2026-12-29
 
 - Coordina DholeConfigService 2.2.2, DholeOperationsService 1.45.25 y DholeWeb 7.47.27 para corregir la resolución geográfica de Aperturas.
