@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261229-PRICING-WIZARD-74716",
+  "releaseId": "DH-20261229-PLAN-OPERATIVO-74717",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.47.16",
+  "ecosystemVersion": "7.47.17",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "develop",
     "master": null,
-    "candidate": "hotfix/pricing-wizard-undefined-lcl-volume"
+    "candidate": "hotfix/plan-operativo-74717"
   },
-  "candidateBranch": "hotfix/pricing-wizard-undefined-lcl-volume",
+  "candidateBranch": "hotfix/plan-operativo-74717",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.47.16",
-      "previousVersion": "7.47.15",
+      "version": "7.47.17",
+      "previousVersion": "7.47.16",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/pricing-wizard-undefined-lcl-volume",
-      "developCandidateBranch": "hotfix/pricing-wizard-undefined-lcl-volume",
+      "candidateBranch": "hotfix/plan-operativo-74717",
+      "developCandidateBranch": "hotfix/plan-operativo-74717",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "7.47.15",
+      "observedDevelopVersion": "7.47.16",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.47.15",
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.47.16",
-      "previousVersion": "7.47.15",
+      "version": "7.47.17",
+      "previousVersion": "7.47.16",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/pricing-wizard-undefined-lcl-volume",
-      "developCandidateBranch": "hotfix/pricing-wizard-undefined-lcl-volume",
-      "candidateSha": "a3d56905d35b35c1fce18dff85a0bc63d1077025",
+      "candidateBranch": "hotfix/plan-operativo-74717",
+      "developCandidateBranch": "hotfix/plan-operativo-74717",
+      "candidateSha": "a13f77b2578618a600043acaa532e9932591d700",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "7.47.15",
+      "observedDevelopVersion": "7.47.16",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.47.15",
       "observedVersion": "7.47.15",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "a3d56905d35b35c1fce18dff85a0bc63d1077025"
+      "developPullRequest": 2072,
+      "developCandidateSha": "a13f77b2578618a600043acaa532e9932591d700"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.45.15",
-      "previousVersion": "1.45.14",
+      "version": "1.45.16",
+      "previousVersion": "1.45.15",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/organigrama-identidad-74715",
-      "developCandidateBranch": "hotfix/organigrama-identidad-74715",
-      "candidateSha": "30fdbda29ff253b7982e6006f4ed1e5f301659ab",
+      "candidateBranch": "hotfix/plan-operativo-74717",
+      "developCandidateBranch": "hotfix/plan-operativo-74717",
+      "candidateSha": "215499bc2b1c8d1c735b5911a4aff0ec0c02918c",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "1.45.14",
+      "observedDevelopVersion": "1.45.15",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.45.14",
       "observedVersion": "1.45.14",
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 557,
-      "developCandidateSha": "30fdbda29ff253b7982e6006f4ed1e5f301659ab"
+      "developPullRequest": 559,
+      "developCandidateSha": "215499bc2b1c8d1c735b5911a4aff0ec0c02918c"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -540,10 +540,12 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeOperationsService"
   ],
   "changes": [
-    "Restablece el montaje del asistente de tarifas y conserva el volumen operativo LCL."
+    "Conserva el plan operativo verificado al aprobar y recupera instancias faltantes con auditoría y Outbox.",
+    "Muestra las etapas autorizadas y el seguimiento transversal de los corredores de Panamá."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -561,7 +563,7 @@
   },
   "realtimeReleaseComponents": [
     "DholeOperationsService",
-    "DholePricingService"
+    "DholeWeb"
   ],
   "stagingCatalogPilot": {
     "enabledOnlyInStaging": true,
@@ -593,7 +595,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261229-PRICING-WIZARD-74716",
+  "businessReleaseId": "DH-20261229-PLAN-OPERATIVO-74717",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
