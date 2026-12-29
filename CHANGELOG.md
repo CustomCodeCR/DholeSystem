@@ -1,3 +1,7 @@
+## [7.47.29] - 2026-12-29
+
+- Coordina DholeConfigService 2.2.3 para corregir la caída de la API provocada por GeographicSync.
+
 ## [7.47.28] - 2026-12-29
 
 - Coordina DholeWeb 7.47.28 y DholeOperationsService 1.45.26 para corregir los itinerarios, las medidas de mercancías y el aeropuerto de conexión.
