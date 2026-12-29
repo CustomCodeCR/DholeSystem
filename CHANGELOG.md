@@ -1,3 +1,7 @@
+## [7.47.31] - 2026-12-29
+
+- Coordina Operations 1.45.28 y DholeWeb 7.47.31 para corregir la persistencia y recuperación del checklist operativo en staging.
+
 ## [7.47.30] - 2026-12-29
 
 - Coordina Config 2.2.4, Operations 1.45.27 y DholeWeb 7.47.30 para recuperar la resolución de ubicaciones en Aperturas.
