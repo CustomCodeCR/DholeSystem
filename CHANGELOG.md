@@ -1,3 +1,7 @@
+## [7.47.16] - 2026-12-29
+
+- Coordina el hotfix del asistente de tarifas de DholeWeb 7.47.16.
+
 ## [7.47.15] - 2026-12-29
 
 - Coordina la comprobación de identidad del operativo con el equipo Regional vigente.
