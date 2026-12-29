@@ -1,3 +1,7 @@
+## [7.47.26] - 2026-12-29
+
+- Promueve la duplicación de tarifas a producción con DholePricingService 4.12.2 y DholeWeb 7.47.26.
+
 ## [7.47.25] - 2026-12-29
 
 - Promueve la corrección FTL/FCL validada en staging con Operations 1.45.24 y DholeWeb 7.47.25.
