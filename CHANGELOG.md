@@ -1,3 +1,7 @@
+## [7.47.13] - 2026-12-29
+
+- Coordina el hotfix de asignación Regional, la recuperación terrestre durante el despliegue y la actualización de responsables en Trámites.
+
 ## [7.47.12] - 2026-12-28
 
 - Coordina la asignación por etapa, la recuperación de expedientes activos y la sincronización de permisos con Operations 1.45.12 y Web 7.47.12.
