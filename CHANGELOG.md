@@ -1,3 +1,7 @@
+## [7.47.23] - 2026-12-29
+
+- Promueve el hotfix con sus referencias de staging y registra la recuperación puntual de IDTRA13121.
+
 ## [7.47.22] - 2026-12-29
 
 - Promueve a producción el hotfix de etapas, planificación y equipos verificado en staging.
