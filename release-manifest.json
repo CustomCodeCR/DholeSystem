@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261229-CUSTOMER-STATUS-74719",
+  "releaseId": "DH-20261229-OPERATIONS-STAGE-FLOW-74720",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.47.19",
+  "ecosystemVersion": "7.47.20",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "develop",
     "master": null,
-    "candidate": "hotfix/customer-status-operational-access"
+    "candidate": "hotfix/operations-stage-flow"
   },
-  "candidateBranch": "hotfix/customer-status-operational-access",
+  "candidateBranch": "hotfix/operations-stage-flow",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.47.19",
-      "previousVersion": "7.47.18",
+      "version": "7.47.20",
+      "previousVersion": "7.47.19",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/customer-status-operational-access",
-      "developCandidateBranch": "hotfix/customer-status-operational-access",
+      "candidateBranch": "hotfix/operations-stage-flow",
+      "developCandidateBranch": "hotfix/operations-stage-flow",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "7.47.18",
+      "observedDevelopVersion": "7.47.19",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.47.18",
+      "observedMasterVersion": "7.47.19",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.47.19",
-      "previousVersion": "7.47.18",
+      "version": "7.47.20",
+      "previousVersion": "7.47.19",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/customer-status-operational-access",
-      "developCandidateBranch": "hotfix/customer-status-operational-access",
-      "candidateSha": "5d5b00db279ff3d3ae58382fcde98f02d2b2f8c4",
+      "candidateBranch": "hotfix/operations-stage-flow",
+      "developCandidateBranch": "hotfix/operations-stage-flow",
+      "candidateSha": "d7cddc56455bbca06e527b728b4e7cff222ec80d",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "7.47.18",
+      "observedDevelopVersion": "7.47.19",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.47.18",
+      "observedMasterVersion": "7.47.19",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 2076,
-      "developCandidateSha": "5d5b00db279ff3d3ae58382fcde98f02d2b2f8c4"
+      "developPullRequest": null,
+      "developCandidateSha": "d7cddc56455bbca06e527b728b4e7cff222ec80d"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.45.18",
-      "previousVersion": "1.45.17",
+      "version": "1.45.19",
+      "previousVersion": "1.45.18",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/customer-status-operational-access",
-      "developCandidateBranch": "hotfix/customer-status-operational-access",
-      "candidateSha": "917191eca52b21077f143b2cad41df8d0e91a010",
+      "candidateBranch": "hotfix/operations-stage-flow",
+      "developCandidateBranch": "hotfix/operations-stage-flow",
+      "candidateSha": "3356cd5272b7e45ccc5be2e7dd65f8c270ec7e6e",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "1.45.17",
+      "observedDevelopVersion": "1.45.18",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "1.45.17",
+      "observedMasterVersion": "1.45.18",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 563,
-      "developCandidateSha": "917191eca52b21077f143b2cad41df8d0e91a010"
+      "developPullRequest": null,
+      "developCandidateSha": "3356cd5272b7e45ccc5be2e7dd65f8c270ec7e6e"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -547,8 +547,9 @@
     "DholeOperationsService"
   ],
   "changes": [
-    "Habilita la edición de Status Cliente con el acceso operativo del expediente.",
-    "Conserva el guardado versionado, la auditoría y la sincronización del historial por el canal realtime."
+    "Separa Origen, Tránsito transversal y Destino en rutas internacionales FTL y LTL regionales directas.",
+    "Mantiene el timeline horizontal y el checklist lateral, y retira el resumen por etapas y tramos de Resumen.",
+    "Permite recuperar por trámite los planes regionales compatibles conservando la identidad de Origen."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -598,7 +599,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261229-EQUIPMENT-CHECKLIST-74718",
+  "businessReleaseId": "DH-20261229-OPERATIONS-STAGE-FLOW-74720",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -74093,6 +74094,14 @@
       "DholeWeb": "5a53a0c8f857af3946ee38544aa5dda1d3d8964c",
       "DholeOperationsService": "58f64dcc105d5ca1628b75a4f6b8a41f8c54593a",
       "DholeSystem": "04b49be19e3b0f4081156ffa96ee8d2c9c43b98f"
+    },
+    "schemaMigration": false
+  },
+  "operationsStageFlow74720": {
+    "rollback": {
+      "DholeSystem": "7081c88cba81ae11ac95e2bc42632de2c4d7c865",
+      "DholeWeb": "8eacf3723c797df46e8c8e9ccc1bdbd53f6a9c62",
+      "DholeOperationsService": "66aa3d309aff37617f543bd32a54f957837b5cc9"
     },
     "schemaMigration": false
   }
