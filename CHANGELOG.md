@@ -1,3 +1,7 @@
+## [7.47.19] - 2026-12-29
+
+- Coordina Operations 1.45.18 y Web 7.47.19 para la edición transversal de Status Cliente.
+
 ## [7.47.18] - 2026-12-29
 
 - Coordina Operations 1.45.17 y Web 7.47.18 para unificar mercancías y equipos, guardar progresivamente y recuperar el checklist terrestre.
