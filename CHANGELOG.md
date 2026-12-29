@@ -1,3 +1,7 @@
+## [7.47.23] - 2026-12-29
+
+- Coordina el hotfix de navegación y recuperación de etapas operativas regionales.
+
 ## [7.47.22] - 2026-12-29
 
 - Coordina el hotfix de resolución de etapas, planificación y equipos con diagnóstico y recuperación regional en staging.
