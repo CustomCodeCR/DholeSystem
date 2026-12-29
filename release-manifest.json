@@ -115,7 +115,7 @@
       "version": "2.2.4",
       "previousVersion": "2.2.4",
       "mergeState": "unchanged",
-      "versionVerified": false,
+      "versionVerified": true,
       "candidateBranch": null,
       "developCandidateBranch": null,
       "candidateSha": null,
@@ -126,7 +126,7 @@
       "observedDevelopVersion": "2.2.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": null,
+      "observedMasterVersion": "2.2.4",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -1028,7 +1028,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "Pending explicit authorization.",
+  "productionDeploymentAuthorization": "Autorizada la promoción de Dhole 7.47.31 a master.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
@@ -1367,10 +1367,10 @@
     "pricingAutomaticIntegration": "pending",
     "legacyDynamicsBackfill": "pending"
   },
-  "businessReleaseMasterPromotionRequested": false,
-  "productionAuthorizationScope": "Promoción y recuperación puntual de IDTRA13121 solicitadas. Recuperación masiva fuera de alcance.",
-  "releaseMasterIntegrationRequested": false,
-  "releaseProductionDeploymentPolicy": "Production deployment requires explicit authorization.",
+  "businessReleaseMasterPromotionRequested": true,
+  "productionAuthorizationScope": "DholeOperationsService 1.45.28 y DholeWeb 7.47.31 mediante sus workflows vigentes.",
+  "releaseMasterIntegrationRequested": true,
+  "releaseProductionDeploymentPolicy": "DholeWeb production deploys automatically after master integration.",
   "inlandStep67Release": {
     "releaseId": "DH-20261120-PRICING-INLAND-STEP67-357",
     "from": {
@@ -2540,7 +2540,7 @@
       "Expose commercial metadata and capture pickup data with shared DH components"
     ]
   },
-  "productionPromotionRequested": false,
+  "productionPromotionRequested": true,
   "previousApprovedReferenceBaseline": {
     "releaseId": "DH-20261125-OWN-LCL-MAERSK-BALBOA",
     "ecosystemVersion": "1.126.1",
@@ -69009,7 +69009,7 @@
     "generationPolicy": "Prepare all catalog system-generation types; keep official issuance unavailable when approved templates are absent. User explicitly deferred missing templates until supplied.",
     "branchProtectionAdministration": "GitHub API 403; user expressly authorized develop/master integration with existing protections on 2026-12-19. Manual CI and staging gates remain mandatory."
   },
-  "businessProductionRequestedByUser": false,
+  "businessProductionRequestedByUser": true,
   "destinationPlanning7210": {
     "referenceCaseId": "5b84aa23-ff35-43b5-9f86-de1a264302a7",
     "status": "candidate",
@@ -69970,8 +69970,8 @@
     "status": "candidate-ready-for-ci-and-staging-validation"
   },
   "productionPromotion": {
-    "status": "not authorized",
-    "strategy": "Require functional acceptance and explicit authorization"
+    "status": "authorized-pending",
+    "strategy": "Promover el candidato operativo de develop a master"
   },
   "previousTransitHandoff7291Baseline": {
     "releaseId": "DH-20261223-CONSOLIDATION-TRANSPORT-7290",
@@ -74078,15 +74078,17 @@
       "DholeWeb": "f60cf8128be4772e0de71e1c22f30e600184391e",
       "DholeOperationsService": "e5212d5595fb6df0dfa97af5611a4c5ea6b86a30"
     },
-    "schemaMigration": false
+    "schemaMigration": false,
+    "productionDeploymentAuthorized": true
   },
   "operationsCustomerStatus74719": {
     "rollback": {
-      "DholeWeb": "5a53a0c8f857af3946ee38544aa5dda1d3d8964c",
-      "DholeOperationsService": "58f64dcc105d5ca1628b75a4f6b8a41f8c54593a",
-      "DholeSystem": "04b49be19e3b0f4081156ffa96ee8d2c9c43b98f"
+      "DholeSystem": "647c64b4bdf7bdadc181cd87be40aae857a97fe3",
+      "DholeWeb": "7cd9879e1b054779f75f4eae8a9466b8256cb55f",
+      "DholeOperationsService": "8693792da782682d8d1d76a2e240bbf63068ce07"
     },
-    "schemaMigration": false
+    "schemaMigration": false,
+    "productionDeploymentAuthorized": true
   },
   "operationsStageFlow74720": {
     "rollback": {
@@ -74106,12 +74108,12 @@
   },
   "operationsStageResolution74722": {
     "rollback": {
-      "DholeSystem": "1a4ac6e975581a740c8a73fb576eb9370d292377",
-      "DholeWeb": "ce3bacef70951e45ca780f3424df62a10908bf55",
-      "DholeOperationsService": "b38ddfd462d63d0335b5d1e3ea15eb5bceff9805"
+      "DholeSystem": "76cc5b9ebb7eb7a903d16043a7671d9b11310844",
+      "DholeWeb": "8fbdc5c9f3dd6a963cb6922b5a9dc1a5f9a2f799",
+      "DholeOperationsService": "12bcb528317972749485c7e5890f503e5a36c4d0"
     },
     "schemaMigration": false,
-    "productionDeploymentAuthorized": false,
+    "productionDeploymentAuthorized": true,
     "productionDataRecoveryAuthorized": false
   },
   "operationsIndependentStages74723": {
@@ -74121,37 +74123,40 @@
       "DholeOperationsService": "f4650a631e8e4513083f48ab3e6e3ae3750eab17"
     },
     "schemaMigration": false,
-    "productionDeploymentAuthorized": false,
-    "productionDataRecoveryAuthorized": false
+    "productionDeploymentAuthorized": true,
+    "productionDataRecoveryAuthorized": false,
+    "targetedRecoveryCase": "IDTRA13121"
   },
   "operationsRegionalRecovery74724": {
     "rollback": {
       "DholeSystem": "a926eda197b64a91921c983dce90f0c2dfb60ae7",
-      "DholeOperationsService": "0701b7c37e341d0bfc0880b44e6884628bfa640f"
+      "DholeOperationsService": "0701b7c37e341d0bfc0880b44e6884628bfa640f",
+      "DholeWeb": "159ac2c77275f9cecb4f3ccc2c0daea2da815f51"
     },
     "schemaMigration": false,
-    "productionDeploymentAuthorized": false,
+    "productionDeploymentAuthorized": true,
     "productionDataRecoveryAuthorized": false,
     "targetedRecoveryCase": "IDTRA13121",
-    "webVersion": "7.47.24"
+    "webVersion": "7.47.24",
+    "previousWebProductionRunId": 52567032549
   },
   "operationsEquipmentCargo74725": {
     "rollback": {
       "DholeSystem": "42d5e0a2f9f2af65d2dc0da44552a82f007f81ca",
-      "DholeWeb": "652715306bd301de83a171a42ec93ced5de09981",
-      "DholeOperationsService": "0320ea6bfa750639f06c87235a0ced426228f374"
+      "DholeOperationsService": "0320ea6bfa750639f06c87235a0ced426228f374",
+      "DholeWeb": "652715306bd301de83a171a42ec93ced5de09981"
     },
     "schemaMigration": false,
-    "productionDeploymentAuthorized": false,
+    "productionDeploymentAuthorized": true,
     "productionDataRecoveryAuthorized": false
   },
   "pricingRateDuplication74726": {
     "rollback": {
-      "DholeSystem": "91fde7186c3fa3049d10f399192ae509a6ed93f8",
-      "DholeWeb": "aa38d2a2069940cf9d9e34c51b73387c27a31cb1",
-      "DholePricingService": "04259980c29b640511c699d9698d0599095b3331"
+      "DholeSystem": "d7958735f1fb6e34dee245acec9c1eb8ec2d639e",
+      "DholeWeb": "db1ba0e462405423313b0c895565bdb0d12fd918",
+      "DholePricingService": "25ff6c0c04323ac3c74055d63373bb7e4c66c5df"
     },
     "schemaMigration": false,
-    "productionDeploymentAuthorized": false
+    "productionDeploymentAuthorized": true
   }
 }
