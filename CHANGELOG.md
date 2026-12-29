@@ -1,3 +1,7 @@
+## [7.47.27] - 2026-12-29
+
+- Coordina DholeConfigService 2.2.2, DholeOperationsService 1.45.25 y DholeWeb 7.47.27 para corregir la resolución geográfica de Aperturas.
+
 ## [7.47.26] - 2026-12-29
 
 - Coordina DholePricingService 4.12.2 y DholeWeb 7.47.26 para corregir la duplicación de tarifas.
