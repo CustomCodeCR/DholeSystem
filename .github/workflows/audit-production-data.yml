@@ -1,0 +1,61 @@
+name: Inspect production location catalog read-only
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geography:
+    if: github.ref == 'refs/heads/diagnostic/location-catalog-production'
+    runs-on: dhole-production
+    timeout-minutes: 4
+    steps:
+      - name: Read catalog counts, route references and service connectivity
+        shell: bash
+        run: |
+          set -euo pipefail
+          for service in config-api operations-api gateway postgres redis; do
+            docker ps --filter network=dhole --filter "label=com.docker.compose.service=$service" --format '{{.Names}} {{.Image}} {{.Status}}'
+          done
+          postgres=$(docker ps --filter network=dhole --filter label=com.docker.compose.service=postgres --format '{{.ID}}')
+          pguser=$(docker exec "$postgres" sh -c 'printf %s "$POSTGRES_USER"')
+          psql_ro() { docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=12000' "$postgres" psql -X -qAt -v ON_ERROR_STOP=1 -U "$pguser" -d "$1"; }
+          while IFS= read -r database; do
+            is_config=$(printf "SELECT to_regclass('config.global_locations') IS NOT NULL;" | psql_ro "$database")
+            if [[ $is_config == t ]]; then
+              psql_ro "$database" <<'SQL'
+          SELECT 'geo_count',kind,count(*) FROM config.global_locations GROUP BY kind ORDER BY kind;
+          SELECT 'sync',feed,succeeded_at FROM config.global_location_sync WHERE length(feed)<>2 OR feed='VN' ORDER BY feed;
+          SELECT 'geo_invalid',count(*) FROM config.global_locations WHERE country !~ '^[A-Z]{2}$' OR NOT (data ? 'Source') OR NOT (data ? 'Name');
+          SELECT 'geo_duplicate_source',count(*) FROM (SELECT data->>'Source' FROM config.global_locations GROUP BY 1 HAVING count(*)>1) d;
+          SELECT 'Vietnam',id,kind,data->>'Name',array_to_string(codes,','),array_to_string(names,',')
+          FROM config.global_locations WHERE country='VN' AND (kind='COUNTRY' OR codes @> ARRAY['VNSGN']);
+          SELECT 'select_count',g.slug,count(i.id) FROM config."CatalogGroups" g LEFT JOIN config."CatalogItems" i
+             ON i.catalog_group_id=g.id AND i.is_active AND NOT i.is_deleted
+          WHERE g.slug IN ('countries','pol','poe','pod','land-pol','land-poe','land-pod') AND g.is_active AND NOT g.is_deleted GROUP BY g.slug ORDER BY g.slug;
+          SQL
+            fi
+            is_ops=$(printf "SELECT to_regclass('operations.operations_cases') IS NOT NULL;" | psql_ro "$database")
+            if [[ $is_ops == t ]]; then
+              psql_ro "$database" <<'SQL'
+          SELECT 'case_route',version,status,aperture_type,origin_country_code,destination_country_code,
+            opening_data_json->>'pol',opening_data_json->>'polCatalogId',opening_data_json->>'polCatalogCode',
+            opening_data_json->>'poe',opening_data_json->>'poeCatalogId',opening_data_json->>'poeCatalogCode',
+            opening_data_json->>'pod',opening_data_json->>'podCatalogId',opening_data_json->>'podCatalogCode'
+          FROM operations.operations_cases WHERE id='d5ba4665-a0e9-4e99-a238-49eecf6787ae';
+          SQL
+            fi
+          done < <(printf 'SELECT datname FROM pg_database WHERE datallowconn AND NOT datistemplate;' | psql_ro postgres)
+          for service in config-api operations-api; do
+            id=$(docker ps --filter network=dhole --filter "label=com.docker.compose.service=$service" --format '{{.ID}}')
+            if [[ -z "$id" ]]; then continue; fi
+            echo "Service diagnostics: $service"
+            docker exec "$id" sh -c 'test ! -e /app/version.json || cat /app/version.json'
+            docker exec "$id" getent hosts config-api || true
+            docker logs --since 3h "$id" 2>&1 | grep -Eo '([[:alnum:]_]+\.)+(RedisConnectionException|RedisTimeoutException|PostgresException|FormatException|JsonException|HttpRequestException|TaskCanceledException|InvalidOperationException)(: [0-9A-Z]{5}:)?|StatusCode="(Unavailable|DeadlineExceeded|Unauthenticated|PermissionDenied|Unimplemented|Unknown)"' | sort | uniq -c || true
+          done
+          cfg=$(docker ps --filter network=dhole --filter label=com.docker.compose.service=config-api --format '{{.ID}}')
+          cfg_ip=$(docker inspect -f '{{with index .NetworkSettings.Networks "dhole"}}{{.IPAddress}}{{end}}' "$cfg")
+          curl -fsS --max-time 5 "http://$cfg_ip:8080/health" | jq '{status,geographicSync}'
+          for p in 'catalog-items/select?catalogGroupSlug=pol' 'operations/route-locations/resolve'; do
+            curl -sS --max-time 5 -o /dev/null -w "Config $p HTTP %{http_code}\n" "http://$cfg_ip:8080/api/config/$p" | head -1
+          done
