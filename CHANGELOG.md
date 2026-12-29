@@ -1,3 +1,7 @@
+## [7.47.24] - 2026-12-29
+
+- Completa la promoción de la recuperación puntual de IDTRA13121 con el motor global desactivado.
+
 ## [7.47.23] - 2026-12-29
 
 - Promueve el hotfix con sus referencias de staging y registra la recuperación puntual de IDTRA13121.
