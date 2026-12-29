@@ -1,3 +1,7 @@
+## [7.47.17] - 2026-12-29
+
+- Coordina Operations 1.45.16 y Web 7.47.17 para persistir, recuperar y mostrar las etapas operativas del trámite.
+
 ## [7.47.16] - 2026-12-29
 
 - Coordina el hotfix del asistente de tarifas de DholeWeb 7.47.16.
