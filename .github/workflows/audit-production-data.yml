@@ -9,18 +9,47 @@ jobs:
     runs-on: dhole-production
     timeout-minutes: 4
     steps:
-      - name: Read catalog counts, route references and service connectivity
+      - name: Resolve route references against production Config
         shell: bash
         run: |
           set -euo pipefail
-          for service in config-api operations-api api-gateway web; do
-            id=$(docker ps --filter network=dhole --filter "label=com.docker.compose.service=$service" --format '{{.ID}}')
-            if [[ -z "$id" ]]; then continue; fi
-            container_state=$(docker inspect "$id" --format '{{.Name}} running={{.State.Running}} restarts={{.RestartCount}}')
-            image=$(docker inspect "$id" --format '{{.Image}}')
-            tags=$(docker image inspect "$image" --format '{{json .RepoTags}}')
-            echo "$container_state $tags"
-          done
-          pguser=$(docker exec postgres sh -c 'printf %s "$POSTGRES_USER"')
-          docker exec -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=4000' postgres psql -X -qAt -v ON_ERROR_STOP=1 -U "$pguser" -d postgres -c "SELECT current_setting('server_version'),current_setting('max_connections'),count(*) FROM pg_stat_activity WHERE backend_type='client backend';"
-          docker exec redis redis-cli PING | grep -E '^PONG$|NOAUTH' || true
+          cfg=dhole-config-api-1
+          docker inspect "$cfg" --format '{{.Name}} {{.State.Running}} restarts={{.RestartCount}}'
+          image=$(docker inspect "$cfg" --format '{{.Image}}')
+          docker image inspect "$image" --format '{{json .RepoTags}}'
+          cfg_ip=$(docker inspect -f '{{with index .NetworkSettings.Networks "dhole"}}{{.IPAddress}}{{end}}' "$cfg")
+          curl -fsS --max-time 5 "http://$cfg_ip:8080/health" | jq '{status,geographicSync}'
+          echo "Internal gRPC for stored case references"
+          python3 - "$cfg_ip" <<'PYCODE'
+          import struct, subprocess, sys, tempfile
+          cases = [
+            ('POL','2aeff30d-6df8-4b6a-82fc-132e0cede608','Ho Chi Minh, Vietnam','VN','POL-2026-029','CY'),
+            ('POE','b91db444-86d5-4a30-b202-483c7ccc2fbb','Puerto Caldera, Costa Rica','CR','POE-2026-001','CY'),
+            ('POD','7bca5d96-127f-4c90-9453-22f5057380b6','San Jose, Costa Rica','CR','POD-2026-012','SD'),
+            ('POL','840c6274-cd83-4d8c-8c48-9784ff18e031','Ho Chi Mint, Vietnam','VN','VNSGN','CY'),
+            ('POL','2aeff30d-6df8-4b6a-82fc-132e0cede608','Ho Chi Minh City','VNM','VNSGN','SD'),
+          ]
+          for role, ident, label, country, code, terminal in cases:
+            fields = [ident, role.lower(), label, country, code, terminal]
+            fields = [s.encode() for s in fields]
+            payload = b''.join(bytes((8*i+2,len(value)))+value for i,value in enumerate(fields,1))
+            with tempfile.TemporaryFile() as body:
+              reply=subprocess.run(['curl','-sS','--http2-prior-knowledge','--max-time','12','-D','-','-o',f'/proc/self/fd/{body.fileno()}',
+                '-H','Content-Type: application/grpc','-H','TE: trailers','--data-binary','@-',
+                f'http://{sys.argv[1]}:8081/dhole.config.ConfigCatalogGrpc/ResolveRouteLocation'],
+                input=struct.pack('>BI',0,len(payload))+payload,capture_output=True,pass_fds=(body.fileno(),))
+              body.seek(5)
+              record=body.read()
+            status=[l for l in reply.stdout.decode().splitlines() if l.lower().startswith('grpc-status:')]
+            parts={}
+            while record and record[1]<128:
+              key,size=record[:2]
+              parts[key>>3]=record[2:2+size].decode('utf-8',errors='replace')
+              record=record[2+size:]
+            print(role, label, status, parts)
+            assert status==['grpc-status: 0'], (role, status, parts)
+            assert parts.get(3)==('VN' if country=='VNM' else country), (role, parts)
+            assert parts.get(4)==terminal, (role, parts)
+            if country in ('VN','VNM') and ident != '2aeff30d-6df8-4b6a-82fc-132e0cede608':
+              assert parts.get(1)==('70ab49d9-2df6-358e-4168-d634040a57c6' if terminal=='CY' else '2037827d-708e-5eae-e35b-a85997de46e3'), parts
+          PYCODE
