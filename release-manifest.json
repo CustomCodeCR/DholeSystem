@@ -88,17 +88,17 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.47.28",
+      "version": "7.47.29",
       "previousVersion": "7.47.28",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "hotfix/geographic-sync-crash",
+      "developCandidateBranch": "hotfix/geographic-sync-crash",
+      "candidateSha": "b8a89fdfd19a02f79fa229f723bf0b4f66f864c4",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "metadata-only-pending",
       "observedDevelopVersion": "7.47.28",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -106,8 +106,8 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 2095,
+      "developCandidateSha": "b8a89fdfd19a02f79fa229f723bf0b4f66f864c4"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -522,7 +522,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "La validación funcional en staging está pendiente. La promoción a producción requiere autorización."
+    "DholeWeb 7.47.29 es un candidato de metadatos. El despliegue del hotfix se limita a DholeConfigService.",
+    "La validación funcional en staging está pendiente."
   ],
   "validationEvidence": {
     "config": {
@@ -540,7 +541,8 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeConfigService"
+    "DholeConfigService",
+    "DholeWeb"
   ],
   "changes": [
     "Parametriza el patrón de países que causaba la excepción de formato en Config.",
