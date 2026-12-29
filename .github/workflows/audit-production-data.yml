@@ -1,45 +1,24 @@
-name: Inspect production location catalog read-only
+name: Inspect staging location catalog read-only
 on:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   geography:
-    if: github.ref == 'refs/heads/diagnostic/location-catalog-production'
-    runs-on: dhole-production
+    if: github.ref == 'refs/heads/diagnostic/location-catalog-staging'
+    runs-on: dhole-staging
     timeout-minutes: 4
     steps:
-      - name: Read catalog counts, route references and service connectivity
+      - name: Resolve route references against staged Config
         shell: bash
         run: |
           set -euo pipefail
-          ops=dhole-operations-api-1
-          cfg=dhole-config-api-1
-          docker inspect "$ops" "$cfg" | python3 -c 'import json,sys; from urllib.parse import urlsplit; data=json.load(sys.stdin); keys=("Config__ApiBaseUrl","Grpc__Clients__Config__Address"); print([(x["Name"], x["RestartCount"], [(k, urlsplit(v).hostname, urlsplit(v).port) for e in x["Config"]["Env"] for k, _, v in (e.partition("="),) if k in keys], [t for t in x["Config"]["Labels"].items() if t[0]=="org.opencontainers.image.revision"]) for x in data])'
-          cfg_ip=$(docker inspect -f '{{with index .NetworkSettings.Networks "dhole"}}{{.IPAddress}}{{end}}' "$cfg")
-          for svc in "$ops" "$cfg" dhole-api-gateway-1; do
-            echo "Runtime evidence: $svc"
-            docker logs --since 45m "$svc" 2>&1 | grep -E 'config/operations/route-locations/resolve|[0-9][0-9][A-Z0-9]{3}:|config/catalog-items/select|^Grpc.Core.RpcException' | grep -oE 'HTTP "[A-Z]+" "/api/[^"? ]+" responded [0-9]{3}|(Sending HTTP request|Received HTTP response headers after [0-9.]+ms -) (POST https?://[^? ]+/api/config/operations/route-locations/resolve|[0-9]{3})|[0-9][0-9][A-Z0-9]{3}: [A-Za-z ]{4,65}|StatusCode="[A-Za-z]+"' | sort | uniq -c | tail -25 || true
-          done
-          postgres=postgres
-          pguser=$(docker exec "$postgres" sh -c 'printf %s "$POSTGRES_USER"')
-          psql_ro() { docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=8000' "$postgres" psql -X -qAt -v ON_ERROR_STOP=1 -U "$pguser" -d "$1"; }
-          while IFS= read -r database; do
-            if [[ $(printf "SELECT to_regclass('config.global_locations') IS NOT NULL;" | psql_ro "$database") == t ]]; then
-              psql_ro "$database" <<'SQL'
-          SELECT 'registry',i.id,g.slug,i.code,i.name,i.is_active,i.is_deleted,i.metadata_json->>'countryCode',i.metadata_json->>'terminalType'
-          FROM config."CatalogItems" i JOIN config."CatalogGroups" g ON g.id=i.catalog_group_id
-          WHERE i.id IN ('2aeff30d-6df8-4b6a-82fc-132e0cede608','b91db444-86d5-4a30-b202-483c7ccc2fbb','7bca5d96-127f-4c90-9453-22f5057380b6')
-          ORDER BY g.slug;
-          SELECT 'terminal',g.slug,i.metadata_json->>'terminalType',count(*) FROM config."CatalogItems" i JOIN config."CatalogGroups" g ON g.id=i.catalog_group_id
-          WHERE g.slug IN ('pol','poe','pod') AND i.is_active AND NOT i.is_deleted GROUP BY 2,3 ORDER BY 2,3;
-          SQL
-            fi
-          done < <(printf 'SELECT datname FROM pg_database WHERE datallowconn AND NOT datistemplate;' | psql_ro postgres)
-          echo "Internal HTTP resolver route (no bearer expected HTTP 401)"
-          curl -sS -o /dev/null -w 'Resolver HTTP %{http_code}\n' --max-time 5 -H 'Content-Type: application/json' --data '{"ids":["2aeff30d-6df8-4b6a-82fc-132e0cede608"]}' "http://$cfg_ip:8080/api/config/operations/route-locations/resolve"
-          echo "Operations Config upstream HTTP statuses, last 45m"
-          docker logs --since 45m "$ops" 2>&1 | awk '/HttpClient.config-operations-opening.ClientHandler\[101\]/{getline; print $NF}' | grep -E '^[0-9]{3}$' | sort | uniq -c || true
+          cfg=dhole-staging-config-api-1
+          docker inspect "$cfg" --format '{{.Name}} {{.State.Running}} restarts={{.RestartCount}}'
+          image=$(docker inspect "$cfg" --format '{{.Image}}')
+          docker image inspect "$image" --format '{{json .RepoTags}}'
+          cfg_ip=$(docker inspect -f '{{with index .NetworkSettings.Networks "dhole-staging"}}{{.IPAddress}}{{end}}' "$cfg")
+          curl -fsS --max-time 5 "http://$cfg_ip:8080/health" | jq '{status,geographicSync}'
           echo "Internal gRPC for stored case references"
           python3 - "$cfg_ip" <<'PYCODE'
           import struct, subprocess, sys, tempfile
@@ -47,6 +26,8 @@ jobs:
             ('POL','2aeff30d-6df8-4b6a-82fc-132e0cede608','Ho Chi Minh, Vietnam','VN','POL-2026-029','CY'),
             ('POE','b91db444-86d5-4a30-b202-483c7ccc2fbb','Puerto Caldera, Costa Rica','CR','POE-2026-001','CY'),
             ('POD','7bca5d96-127f-4c90-9453-22f5057380b6','San Jose, Costa Rica','CR','POD-2026-012','SD'),
+            ('POL','2aeff30d-6df8-4b6a-82fc-132e0cede608','Ho Chi Mint, Vietnam','VN','VNSGN','CY'),
+            ('POL','2aeff30d-6df8-4b6a-82fc-132e0cede608','Ho Chi Minh City','VNM','VNSGN','SD'),
           ]
           for role, ident, label, country, code, terminal in cases:
             fields = [ident, role.lower(), label, country, code, terminal]
@@ -65,5 +46,10 @@ jobs:
               key,size=record[:2]
               parts[key>>3]=record[2:2+size].decode('utf-8',errors='replace')
               record=record[2+size:]
-            print(role, status, parts)
+            print(role, label, status, parts)
+            assert status==['grpc-status: 0'], (role, status, parts)
+            assert parts.get(3)==('VN' if country=='VNM' else country), (role, parts)
+            assert parts.get(4)==terminal, (role, parts)
+            if country in ('VN','VNM'):
+              assert parts.get(1)==('70ab49d9-2df6-358e-4168-d634040a57c6' if terminal=='CY' else '2037827d-708e-5eae-e35b-a85997de46e3'), parts
           PYCODE
