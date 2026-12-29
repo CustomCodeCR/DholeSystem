@@ -1,3 +1,7 @@
+## [7.47.32] - 2026-12-29
+
+- Coordina la corrección QUO–IDTRA y la conciliación de referencias legacy en modo dry-run.
+
 ## [7.47.31] - 2026-12-29
 
 - Coordina Operations 1.45.28 y DholeWeb 7.47.31 para corregir la persistencia y recuperación del checklist operativo en staging.
