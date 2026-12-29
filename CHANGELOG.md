@@ -1,3 +1,7 @@
+## [7.47.15] - 2026-12-29
+
+- Coordina la comprobación de identidad del operativo con el equipo Regional vigente.
+
 ## [7.47.14] - 2026-12-29
 
 - Coordina la recuperación puntual del operativo Regional y su verificación en producción.
