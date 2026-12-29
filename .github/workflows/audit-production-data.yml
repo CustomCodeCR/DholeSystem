@@ -13,10 +13,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for service in config-api operations-api gateway postgres redis; do
+          for service in config-api operations-api api-gateway postgres redis; do
             docker ps --filter network=dhole --filter "label=com.docker.compose.service=$service" --format '{{.Names}} {{.Image}} {{.Status}}'
           done
-          postgres=$(docker ps --filter network=dhole --filter label=com.docker.compose.service=postgres --format '{{.ID}}')
+          docker ps --format '{{.Names}} {{.Image}}' | awk 'tolower($1) ~ /postgres/ {print}'
+          postgres=$(docker ps --format '{{.Names}}' | awk '$0=="postgres" || $0=="dhole-postgres-1" || $0=="dhole-postgres"')
+          test -n "$postgres"
           pguser=$(docker exec "$postgres" sh -c 'printf %s "$POSTGRES_USER"')
           psql_ro() { docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=12000' "$postgres" psql -X -qAt -v ON_ERROR_STOP=1 -U "$pguser" -d "$1"; }
           while IFS= read -r database; do
