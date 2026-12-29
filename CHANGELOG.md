@@ -1,3 +1,11 @@
+## [7.47.12] - 2026-12-28
+
+- Coordina la asignación por etapa, la recuperación de expedientes activos y la sincronización de permisos con Operations 1.45.12 y Web 7.47.12.
+
+## [7.47.11] - 2026-12-28
+
+- Coordina el parche de asignación operativa con DholeOperationsService 1.45.11 y DholeWeb 7.47.11.
+
 ## [7.47.10] - 2026-12-28
 
 - Coordina DholeOperationsService 1.45.10 y DholeWeb 7.47.10 para la transferencia inicial con advertencias de ruta.
