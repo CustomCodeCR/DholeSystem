@@ -1,3 +1,7 @@
+## [7.47.24] - 2026-12-29
+
+- Coordina la corrección de la recuperación puntual regional con Operations 1.45.23 y DholeWeb 7.47.23.
+
 ## [7.47.23] - 2026-12-29
 
 - Coordina el hotfix de navegación y recuperación de etapas operativas regionales.
