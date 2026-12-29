@@ -1,3 +1,11 @@
+## [7.47.21] - 2026-12-29
+
+- Coordina el ajuste de verificación del despliegue de Tránsito transversal.
+
+## [7.47.20] - 2026-12-29
+
+- Coordina el hotfix de flujo operativo regional y la limpieza de Resumen.
+
 ## [7.47.19] - 2026-12-29
 
 - Coordina Operations 1.45.18 y Web 7.47.19 para la edición transversal de Status Cliente.
