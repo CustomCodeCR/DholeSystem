@@ -1,3 +1,7 @@
+## [7.47.30] - 2026-12-29
+
+- Coordina Config 2.2.4, Operations 1.45.27 y DholeWeb 7.47.30 para recuperar la resolución de ubicaciones en Aperturas.
+
 ## [7.47.29] - 2026-12-29
 
 - Coordina DholeConfigService 2.2.3 para corregir la caída de la API provocada por GeographicSync.
