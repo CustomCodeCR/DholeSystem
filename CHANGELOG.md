@@ -1,3 +1,7 @@
+## [7.47.18] - 2026-12-29
+
+- Coordina Operations 1.45.17 y Web 7.47.18 para unificar mercancías y equipos, guardar progresivamente y recuperar el checklist terrestre.
+
 ## [7.47.17] - 2026-12-29
 
 - Coordina Operations 1.45.16 y Web 7.47.17 para persistir, recuperar y mostrar las etapas operativas del trámite.
