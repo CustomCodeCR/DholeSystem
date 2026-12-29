@@ -1,3 +1,7 @@
+## [7.47.26] - 2026-12-29
+
+- Coordina DholePricingService 4.12.2 y DholeWeb 7.47.26 para corregir la duplicación de tarifas.
+
 ## [7.47.25] - 2026-12-29
 
 - Coordina Operations 1.45.24 y DholeWeb 7.47.25 para centralizar los datos físicos de mercancías FTL/FCL.
