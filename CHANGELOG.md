@@ -1,3 +1,7 @@
+## [7.47.22] - 2026-12-29
+
+- Coordina el hotfix de resolución de etapas, planificación y equipos con diagnóstico y recuperación regional en staging.
+
 ## [7.47.21] - 2026-12-29
 
 - Coordina el ajuste de verificación del despliegue de Tránsito transversal.
