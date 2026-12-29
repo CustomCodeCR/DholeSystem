@@ -1,3 +1,7 @@
+## [7.47.25] - 2026-12-29
+
+- Promueve la corrección FTL/FCL validada en staging con Operations 1.45.24 y DholeWeb 7.47.25.
+
 ## [7.47.24] - 2026-12-29
 
 - Completa la promoción de la recuperación puntual de IDTRA13121 con el motor global desactivado.
