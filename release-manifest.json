@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261229-OPERATIONS-EQUIPMENT-CARGO-74725",
+  "releaseId": "DH-20261229-PRICING-RATE-DUPLICATION-74726",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.47.25",
+  "ecosystemVersion": "7.47.26",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "develop",
     "master": null,
-    "candidate": "hotfix/operations-equipment-cargo-deduplication"
+    "candidate": "hotfix/pricing-rate-duplication"
   },
-  "candidateBranch": "hotfix/operations-equipment-cargo-deduplication",
+  "candidateBranch": "hotfix/pricing-rate-duplication",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.47.25",
-      "previousVersion": "7.47.24",
+      "version": "7.47.26",
+      "previousVersion": "7.47.25",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/operations-equipment-cargo-deduplication",
-      "developCandidateBranch": "hotfix/operations-equipment-cargo-deduplication",
+      "candidateBranch": "hotfix/pricing-rate-duplication",
+      "developCandidateBranch": "hotfix/pricing-rate-duplication",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "7.47.24",
+      "observedDevelopVersion": "7.47.25",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.47.24",
+      "observedMasterVersion": "7.47.25",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
@@ -88,26 +88,26 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.47.25",
-      "previousVersion": "7.47.24",
+      "version": "7.47.26",
+      "previousVersion": "7.47.25",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "hotfix/operations-equipment-cargo-deduplication",
-      "developCandidateBranch": "hotfix/operations-equipment-cargo-deduplication",
-      "candidateSha": "20f7db377987b44283b856d6d7d7ce47b4284244",
+      "candidateBranch": "hotfix/pricing-rate-duplication",
+      "developCandidateBranch": "hotfix/pricing-rate-duplication",
+      "candidateSha": "78110d176fadbea612fbf3282d0e41d66de357f1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "7.47.24",
+      "observedDevelopVersion": "7.47.25",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.47.24",
+      "observedMasterVersion": "7.47.25",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": "20f7db377987b44283b856d6d7d7ce47b4284244"
+      "developPullRequest": 2089,
+      "developCandidateSha": "78110d176fadbea612fbf3282d0e41d66de357f1"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,26 +184,26 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "4.12.1",
+      "version": "4.12.2",
       "previousVersion": "4.12.1",
-      "mergeState": "unchanged",
+      "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "hotfix/pricing-rate-duplication",
+      "developCandidateBranch": "hotfix/pricing-rate-duplication",
+      "candidateSha": "4342e192e77858ab9155ec13c23a4312a877e310",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "ci-staging-pending",
       "observedDevelopVersion": "4.12.1",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "4.12.0",
-      "observedVersion": "4.12.0",
+      "observedMasterVersion": "4.12.1",
+      "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 623,
+      "developCandidateSha": "4342e192e77858ab9155ec13c23a4312a877e310"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -525,7 +525,7 @@
     "Validación funcional en staging pendiente. La promoción que activa producción requiere autorización."
   ],
   "validationEvidence": {
-    "operations": {
+    "pricing": {
       "status": "ci-pending"
     },
     "web": {
@@ -544,11 +544,11 @@
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
-    "DholeOperationsService"
+    "DholePricingService"
   ],
   "changes": [
-    "Calcula peso, volumen y bultos FTL/FCL por mercancía y equipo, con conversiones normalizadas.",
-    "Conserva los datos históricos para conciliación y reutiliza la carga operativa en checklist y documentos."
+    "Duplica tarifas comerciales y sus alternativas como borradores con nuevos consecutivos.",
+    "Conserva el snapshot comercial y valida independientemente la vigencia de la copia."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -598,7 +598,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261229-OPERATIONS-EQUIPMENT-CARGO-74725",
+  "businessReleaseId": "DH-20261229-PRICING-RATE-DUPLICATION-74726",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -26643,7 +26643,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261229-OPERATIONS-REGIONAL-RECOVERY-74724",
+  "previousReleaseId": "DH-20261229-OPERATIONS-EQUIPMENT-CARGO-74725",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -74152,5 +74152,14 @@
     "schemaMigration": false,
     "productionDeploymentAuthorized": false,
     "productionDataRecoveryAuthorized": false
+  },
+  "pricingRateDuplication74726": {
+    "rollback": {
+      "DholeSystem": "91fde7186c3fa3049d10f399192ae509a6ed93f8",
+      "DholeWeb": "aa38d2a2069940cf9d9e34c51b73387c27a31cb1",
+      "DholePricingService": "04259980c29b640511c699d9698d0599095b3331"
+    },
+    "schemaMigration": false,
+    "productionDeploymentAuthorized": false
   }
 }
