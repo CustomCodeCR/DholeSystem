@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 [[ "${GITHUB_REF:-}" == refs/heads/develop ]]
-[[ "$(node -p "require('./release-manifest.json').releaseId")" == DH-20261228-LCL-COMMERCIAL-VOLUME-7471 ]] || exit 0
+case "$(node -p "require('./release-manifest.json').releaseId")" in
+  DH-20261228-LCL-COMMERCIAL-VOLUME-7471) target_only=false ;;
+  DH-20261230-LCL-CHARGEABLE-VOLUME-74739) target_only=true ;;
+  *) exit 0 ;;
+esac
 
 mapfile -t containers < <(docker ps -q --filter 'label=com.docker.compose.project=dhole-staging-infra' --filter 'label=com.docker.compose.service=postgres')
 [[ "${#containers[@]}" == 1 && -n "${containers[0]}" ]]
@@ -12,8 +16,8 @@ query() {
       pricing) database="${PRICING_DB:-dhole_pricing}";;
       *) exit 1;;
     esac
-    exec psql -X -A -t -q -v ON_ERROR_STOP=1 -v recovered="$2" -U "$POSTGRES_USER" -d "$database"
-  ' sh "$1" "${2:-[]}"
+    exec psql -X -A -t -q -v ON_ERROR_STOP=1 -v recovered="$2" -v target_only="$3" -U "$POSTGRES_USER" -d "$database"
+  ' sh "$1" "${2:-[]}" "$target_only"
 }
 
 recovered="$(query operations <<'SQL'
@@ -22,14 +26,19 @@ SELECT coalesce(jsonb_agg(jsonb_build_object(
     'amendment', r.amendment_version)), '[]'::jsonb)
 FROM operations.operations_quote_discrepancy_reviews r
 CROSS JOIN LATERAL (
-    SELECT row->'CargoVolumes' v FROM jsonb_array_elements(r.differences_json) row
+    SELECT row->'CargoVolumes' v, row FROM jsonb_array_elements(r.differences_json) row
     WHERE row->>'Field' = 'volumeValue' AND row->>'Status' = 'CHANGED'
-    AND row->'CargoVolumes'->'ReservedExtraCbm' IS NOT NULL
 ) measurement
-WHERE r.status IN ('PENDING_PRICING', 'REVIEWING') AND EXISTS (
+WHERE r.status IN ('PENDING_PRICING', 'REVIEWING') AND (
+  (:'target_only'::boolean AND coalesce(v->>'PhysicalCbm', row->>'MeasurementValue',
+      replace(split_part(row->>'Current', ' ', 1), ',', '.')) IN ('1.35', '1.350', '1.3500', '1.350000')
+    AND replace(split_part(row->>'Quoted', ' ', 1), ',', '.') IN ('1.28', '1.280', '1.2800', '1.280000')
+    AND (v->>'PhysicalWeightKg')::numeric = 560)
+  OR (NOT :'target_only'::boolean AND v->'ReservedExtraCbm' IS NOT NULL AND EXISTS (
     SELECT 1 FROM operations.operations_case_audit_entries a
     WHERE a.case_id = r.case_id AND a.action_code = 'operations.pricing-review.lcl-volume-reconciled'
     AND a.after_json->>'reviewId' = r.id::text
+  ))
 );
 SQL
 )"
@@ -70,4 +79,4 @@ SELECT json_build_object('operations', (SELECT count(*) FROM expected),
 SQL
 )"
 printf 'Staging LCL reconciliation: %s\n' "$receipt"
-node -e 'const r=JSON.parse(process.argv[1]); if(r.operations !== r.pricing) process.exit(1)' "$receipt"
+node -e 'const r=JSON.parse(process.argv[1]); if(r.operations !== r.pricing || process.argv[2] === "true" && r.preparedDrafts !== r.case1350) process.exit(1)' "$receipt" "$target_only"
