@@ -8,6 +8,7 @@ import re
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+from uuid import UUID
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -32,7 +33,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reported', action='store_true', help='Assess the three reported references')
     parser.add_argument('--apply-staging', action='store_true', help='Submit recoverable links through Operations')
+    parser.add_argument('--incident', nargs=2, type=UUID, metavar=('RATE_ID', 'CASE_ID'),
+                        help='Verify QUO 727 REV 10 against the supplied RateId and CaseId')
     args = parser.parse_args()
+    if args.incident and args.apply_staging:
+        parser.error('El caso reportado solo admite dry-run.')
     base = os.environ.get('DHOLE_QUOTE_API', '').rstrip('/')
     token = os.environ.get('DHOLE_QUOTE_BEARER')
     origin = urlsplit(base)
@@ -56,9 +61,12 @@ def main():
             payload = json.load(response)
             return payload.get('data', payload) if isinstance(payload, dict) else payload
 
+    incident_rate, incident_case = map(str, args.incident or ('', ''))
     reported = {'QUO-00000-001023': 'IDTRA13076',
                 'QUO-00000-000727': 'IDTRA999.12964',
                 'QUO-00000-000822': 'IDTRA999.12992'} if args.reported else {}
+    if args.incident:
+        reported = {'QUO-00000-000727': 'IDTRA999.12964'}
     report = []
 
     def add(quote, reference, result):
@@ -88,13 +96,16 @@ def main():
 
     by_idtra = defaultdict(set)
     for rate in rates:
-        for reference in records(rate.get('idtraNumber')) + records(rate.get('operationalIdtraNumber')):
+        for reference in (*records(rate.get('idtraNumber')), *records(rate.get('operationalIdtraNumber')),
+                          *records(rate.get('confirmedOperationsIdtras'))):
             number = identity(reference)
             if number and rate.get('quoNumber'):
                 by_idtra[number].add(commercial_number(rate['quoNumber']))
 
     seen = set()
     for rate in rates:
+        if args.incident and rate['id'] != incident_rate:
+            continue
         quote = rate.get('quoNumber')
         if not quote:
             continue
@@ -102,10 +113,9 @@ def main():
         if reported and commercial not in reported:
             continue
         references = records(rate.get('operationalIdtraNumber') if rate.get('operationalIdtraOverride')
-                             else rate.get('idtraNumber'))
+                             else rate.get('idtraNumber')) + records(rate.get('confirmedOperationsIdtras'))
         if reported:
-            if not any(identity(ref) == identity(reported[commercial]) for ref in references +
-                       records(rate.get('confirmedOperationsIdtras'))):
+            if not any(identity(ref) == identity(reported[commercial]) for ref in references):
                 continue
             references = [reported[commercial]]
         confirmed = {identity(ref) for ref in records(rate.get('confirmedOperationsIdtras'))}
@@ -124,13 +134,21 @@ def main():
             try:
                 # Pricing verifies selection and computes the mode from the same evidence used by its link worker.
                 eligible = request('pricing/operations-quotes', search=rate['id'], accountId=rate['clientAccountId'])
-                if len(eligible['items']) != 1:
+                if len(eligible['items']) != 1 or eligible['items'][0]['id'] != rate['id']:
                     add(quote, reference, 'QUOTE_NOT_ELIGIBLE')
                     continue
-                mode = eligible['items'][0]['operationalModality']
+                option = eligible['items'][0]
+                mode = option['operationalModality']
+                if args.incident and (option['revisionNumber'] != 10 or mode != 'FCL'):
+                    add(quote, reference, 'QUOTE_REVISION_OR_MODALITY_MISMATCH')
+                    continue
                 result = request('operations/pricing/idtra-candidates', accountId=rate['clientAccountId'],
                                  modality=mode, rateId=rate['id'], q=reference, verify='true')
                 state = result['state']
+                case = result.get('candidate')
+                if args.incident and case and case['id'] != incident_case:
+                    add(quote, reference, 'CASE_ID_MISMATCH')
+                    continue
                 if state == 'ACCEPTED' and number in confirmed:
                     add(quote, reference, 'CONFIRMED')
                     continue
@@ -138,7 +156,6 @@ def main():
                     add(quote, reference, state)
                     continue
                 if args.apply_staging:
-                    case = result['candidate']
                     request(f"operations/cases/{case['id']}/quote-links",
                             dict(rateId=rate['id'], expectedVersion=case['version'], individual=True, reconcile=True))
                     add(quote, reference, 'SUBMITTED')
