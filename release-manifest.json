@@ -3,7 +3,7 @@
   "releaseId": "DH-20261230-OPERATIONS-ROUTE-CORRECTION-74743",
   "ecosystem": "Dhole",
   "ecosystemVersion": "7.47.43",
-  "status": "candidate-ci-staging-pending",
+  "status": "develop-integrated-staging-deployed",
   "branches": {
     "develop": "develop",
     "master": null,
@@ -90,24 +90,24 @@
       "component": "DholeWeb",
       "version": "7.47.43",
       "previousVersion": "7.47.42",
-      "mergeState": "candidate",
-      "versionVerified": false,
+      "mergeState": "develop-merged",
+      "versionVerified": true,
       "candidateBranch": "fix/confirmed-route-correction",
       "developCandidateBranch": "fix/confirmed-route-correction",
-      "candidateSha": null,
-      "developMergeSha": null,
+      "candidateSha": "d6a482aad2f6446231bde80e8175ee66eea034b6",
+      "developMergeSha": "191211143bc2b518ccb126d4d8a936b964d69e90",
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "7.47.42",
-      "stagingRunId": null,
-      "stagingWorkflowSeconds": null,
+      "validationStatus": "ci-and-deploy-workflow-passed",
+      "observedDevelopVersion": "7.47.43",
+      "stagingRunId": 52826028272,
+      "stagingWorkflowSeconds": 151,
       "observedMasterVersion": "7.47.42",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 2122,
+      "developCandidateSha": "d6a482aad2f6446231bde80e8175ee66eea034b6"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -402,24 +402,24 @@
       "component": "DholeOperationsService",
       "version": "1.45.37",
       "previousVersion": "1.45.36",
-      "mergeState": "candidate",
-      "versionVerified": false,
+      "mergeState": "develop-merged",
+      "versionVerified": true,
       "candidateBranch": "fix/confirmed-route-correction",
       "developCandidateBranch": "fix/confirmed-route-correction",
-      "candidateSha": null,
-      "developMergeSha": null,
+      "candidateSha": "38634f0f099063b621e84eda5862ed4750c6a32a",
+      "developMergeSha": "ff791bf38451bf1d37d28b089bb9f208de97d6f1",
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "1.45.36",
-      "stagingRunId": null,
-      "stagingWorkflowSeconds": null,
+      "validationStatus": "ci-and-deploy-workflow-passed",
+      "observedDevelopVersion": "1.45.37",
+      "stagingRunId": 52827988945,
+      "stagingWorkflowSeconds": 251,
       "observedMasterVersion": "1.45.36",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": 600,
+      "developCandidateSha": "38634f0f099063b621e84eda5862ed4750c6a32a"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -541,8 +541,15 @@
     "Rectifica el POL después del zarpe y recupera la secuencia multi-HUB con el itinerario verificado."
   ],
   "stagingValidation": {
-    "status": "pending",
-    "functionalAcceptance": "pending"
+    "status": "deployment-passed",
+    "functionalAcceptance": "pending",
+    "routingDiagnosis": {
+      "status": "read-only-completed",
+      "casesReviewed": 112,
+      "incompleteRoutes": 5,
+      "bulkRecoveryApplied": false
+    },
+    "rollback": "Revertir el candidato de ambos componentes mediante otro cambio versionado. Conservar los datos operativos."
   },
   "f6F7F8": {
     "status": "partial"
