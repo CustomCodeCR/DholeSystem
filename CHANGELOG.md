@@ -1,3 +1,7 @@
+## [7.47.38] - 2026-12-30
+
+- Coordina la confirmación QUO–IDTRA y prepara el dry-run dirigido por tarifa y expediente.
+
 ## [7.47.37] - 2026-12-29
 
 - Coordina la publicación en staging de la resolución CRM y la vinculación QUO–IDTRA.
