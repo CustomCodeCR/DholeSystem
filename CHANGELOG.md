@@ -1,3 +1,7 @@
+## [7.47.39] - 2026-12-30
+
+- Coordina la corrección de volumen cobrable LCL y la verificación de solicitudes existentes en staging.
+
 ## [7.47.38] - 2026-12-30
 
 - Coordina la confirmación QUO–IDTRA y prepara el dry-run dirigido por tarifa y expediente.
