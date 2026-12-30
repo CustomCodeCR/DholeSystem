@@ -1,3 +1,7 @@
+## [7.47.40] - 2026-12-30
+
+- Coordina la recuperación de cotizaciones duplicadas en borrador en staging.
+
 ## [7.47.39] - 2026-12-30
 
 - Coordina la corrección de volumen cobrable LCL y la verificación de solicitudes existentes en staging.
