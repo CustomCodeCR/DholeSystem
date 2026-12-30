@@ -21,6 +21,9 @@ services:
 
   pricing-api:
     environment:
+      Crm__Client__BaseAddress: ${CRM_HTTP_URL:-http://crm-api:8080}
+      Crm__OperationsAcceptance__ProjectionKey: ${OPERATIONS_CRM_ACCEPTANCE_KEY:-}
+      Crm__OperationsAcceptance__InternalServiceKey: ${INTERNAL_SERVICE_KEY}
       Pricing__OperationsScheduleKey: "${DHOLE_OPERATIONS_PRICING_SCHEDULE_KEY:-}"
       Operations__PricingDynamicsBinding__InternalServiceKey: "${DHOLE_PRICING_OPERATIONS_BINDING_KEY:-}"
       Reports__Client__InternalKeys__Template: "${DHOLE_REPORTS_TEMPLATE_KEY:-}"
@@ -33,6 +36,9 @@ services:
 
   pricing-workers:
     environment:
+      Crm__Client__BaseAddress: ${CRM_HTTP_URL:-http://crm-api:8080}
+      Crm__OperationsAcceptance__ProjectionKey: ${OPERATIONS_CRM_ACCEPTANCE_KEY:-}
+      Crm__OperationsAcceptance__InternalServiceKey: ${INTERNAL_SERVICE_KEY}
       Reports__Client__InternalKeys__Template: "${DHOLE_REPORTS_TEMPLATE_KEY:-}"
       Reports__Client__InternalKeys__QuoteGroup: "${DHOLE_REPORTS_QUOTE_GROUP_KEY:-}"
       Reports__Client__InternalKeys__Tabular: "${DHOLE_REPORTS_TABULAR_KEY:-}"
