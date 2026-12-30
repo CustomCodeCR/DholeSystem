@@ -1,3 +1,7 @@
+## [7.47.33] - 2026-12-29
+
+- Promueve a master el hotfix de carga urgente validado por los workflows de staging.
+
 ## [7.47.32] - 2026-12-29
 
 - Coordina la corrección QUO–IDTRA y la conciliación de referencias legacy en modo dry-run.
