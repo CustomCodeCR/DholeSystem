@@ -79,4 +79,4 @@ SELECT json_build_object('operations', (SELECT count(*) FROM expected),
 SQL
 )"
 printf 'Staging LCL reconciliation: %s\n' "$receipt"
-node -e 'const r=JSON.parse(process.argv[1]); if(r.operations !== r.pricing || process.argv[2] === "true" && r.preparedDrafts !== r.case1350) process.exit(1)' "$receipt" "$target_only"
+node -e 'const r=JSON.parse(process.argv[1]); if(r.operations !== r.pricing || process.argv[2] === "true" && r.preparedDrafts !== r.verifiedDrafts) process.exit(1)' "$receipt" "$target_only"
