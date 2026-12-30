@@ -1,3 +1,7 @@
+## [7.47.44] - 2026-12-30
+
+- Coordina la entrega del detalle financiero de QUO en Operaciones.
+
 ## [7.47.43] - 2026-12-30
 
 - Coordina la rectificación de POL, la ruta multi-HUB y la restauración de notificaciones en staging.
