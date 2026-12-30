@@ -1,3 +1,7 @@
+## [7.47.34] - 2026-12-29
+
+- Promueve a master el hotfix de prioridad urgente y autorización por roles probado en staging.
+
 ## [7.47.33] - 2026-12-29
 
 - Promueve a master el hotfix de carga urgente validado por los workflows de staging.
