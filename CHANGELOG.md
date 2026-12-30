@@ -1,3 +1,7 @@
+## [7.47.37] - 2026-12-29
+
+- Coordina la publicación en staging de la resolución CRM y la vinculación QUO–IDTRA.
+
 ## [7.47.36] - 2026-12-29
 
 - Restaura la paginación de firmas de correo en staging.
