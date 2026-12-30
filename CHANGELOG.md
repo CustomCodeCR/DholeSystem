@@ -1,3 +1,7 @@
+## [7.47.36] - 2026-12-29
+
+- Restaura la paginación de firmas de correo en staging.
+
 ## [7.47.35] - 2026-12-29
 
 - Coordina la corrección de búsqueda y vinculación QUO–IDTRA en staging.
