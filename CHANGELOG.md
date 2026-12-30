@@ -1,3 +1,7 @@
+## [7.47.34] - 2026-12-29
+
+- Coordina la autorización por roles y la prioridad urgente de Auth, Operations y Web en staging.
+
 ## [7.47.33] - 2026-12-29
 
 - Coordina DholeWeb 7.47.33 y DholeOperationsService 1.45.30 para restaurar la carga urgente en staging.
