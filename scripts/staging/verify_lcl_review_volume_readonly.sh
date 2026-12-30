@@ -12,7 +12,11 @@ case "$target" in
     ;;
   *) exit 1;;
 esac
-[[ "$(node -p "require('./release-manifest.json').releaseId")" == DH-20261228-LCL-COMMERCIAL-VOLUME-7471 ]] || exit 0
+case "$(node -p "require('./release-manifest.json').releaseId")" in
+  DH-20261228-LCL-COMMERCIAL-VOLUME-7471) target_only=false ;;
+  DH-20261230-LCL-CHARGEABLE-VOLUME-74739) target_only=true ;;
+  *) exit 0 ;;
+esac
 [[ "${#containers[@]}" == 1 && -n "${containers[0]}" ]]
 query() {
   docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=10000' "${containers[0]}" sh -ec '
@@ -21,8 +25,8 @@ query() {
       pricing) database="${PRICING_DB:-dhole_pricing}";;
       *) exit 1;;
     esac
-    exec psql -X -A -t -q -v ON_ERROR_STOP=1 -v recovered="$2" -U "$POSTGRES_USER" -d "$database"
-  ' sh "$1" "${2:-[]}"
+    exec psql -X -A -t -q -v ON_ERROR_STOP=1 -v recovered="$2" -v target_only="$3" -U "$POSTGRES_USER" -d "$database"
+  ' sh "$1" "${2:-[]}" "$target_only"
 }
 
 recovered="$(query operations <<'SQL'
@@ -31,14 +35,19 @@ SELECT coalesce(jsonb_agg(jsonb_build_object(
     'amendment', r.amendment_version)), '[]'::jsonb)
 FROM operations.operations_quote_discrepancy_reviews r
 CROSS JOIN LATERAL (
-    SELECT row->'CargoVolumes' v FROM jsonb_array_elements(r.differences_json) row
+    SELECT row->'CargoVolumes' v, row FROM jsonb_array_elements(r.differences_json) row
     WHERE row->>'Field' = 'volumeValue' AND row->>'Status' = 'CHANGED'
-    AND row->'CargoVolumes'->'ReservedExtraCbm' IS NOT NULL
 ) measurement
-WHERE r.status IN ('PENDING_PRICING', 'REVIEWING') AND EXISTS (
+WHERE r.status IN ('PENDING_PRICING', 'REVIEWING') AND (
+  (:'target_only'::boolean AND coalesce(v->>'PhysicalCbm', row->>'MeasurementValue',
+      replace(split_part(row->>'Current', ' ', 1), ',', '.')) IN ('1.35', '1.350', '1.3500', '1.350000')
+    AND replace(split_part(row->>'Quoted', ' ', 1), ',', '.') IN ('1.28', '1.280', '1.2800', '1.280000')
+    AND (v->>'PhysicalWeightKg')::numeric = 560)
+  OR (NOT :'target_only'::boolean AND v->'ReservedExtraCbm' IS NOT NULL AND EXISTS (
     SELECT 1 FROM operations.operations_case_audit_entries a
     WHERE a.case_id = r.case_id AND a.action_code = 'operations.pricing-review.lcl-volume-reconciled'
     AND a.after_json->>'reviewId' = r.id::text
+  ))
 );
 SQL
 )"
@@ -46,7 +55,10 @@ if [[ "$target" == production ]]; then
   reported="$(query pricing <<'SQL'
 WITH matching AS (
     SELECT r.id, r.prepared_revision_number = q.revision_number AND q.pending_reapproval AS prepared,
+        q.total_volume_cbm AS physical_cbm,
         q.cargo_lines_json#>>'{measurements,ChargeableVolumeCbm}' AS saved_billable,
+        EXISTS (SELECT 1 FROM pricing."RateDetails" d WHERE d.rate_header_id = q.id
+            AND d.charge_basis = 'PerChargeableCbm' AND d.quantity = 1.350) AS corrected_cost_basis,
         (SELECT (item->'CargoVolumes'->>'ChargeableCbm')::numeric
          FROM jsonb_array_elements(r.evidence_json::jsonb->'rows') item
          WHERE (item->'CargoVolumes'->>'PhysicalCbm')::numeric = 1.350
@@ -62,8 +74,10 @@ SELECT json_build_object('activeMatchingReviews', count(*),
     'correctedRequestEvidence', count(*) FILTER (WHERE requested_billable = 1.350),
     'obsoleteRequestEvidence', count(*) FILTER (WHERE requested_billable = 1.280),
     'preparedMatchingReviews', count(*) FILTER (WHERE prepared),
-    'correctedPreparedReviews', count(*) FILTER (WHERE prepared AND saved_billable::numeric = 1.350))
-FROM matching;
+    'correctedPreparedReviews', count(*) FILTER (WHERE prepared AND physical_cbm = 1.350 AND saved_billable::numeric = 1.350),
+    'verifiedCostBases', count(*) FILTER (WHERE prepared AND physical_cbm = 1.350 AND saved_billable::numeric = 1.350 AND corrected_cost_basis))
+FROM matching
+WHERE requested_billable IS NOT NULL;
 SQL
 )"
   printf 'Reported LCL case in production: %s\n' "$reported"
