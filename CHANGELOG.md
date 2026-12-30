@@ -1,3 +1,7 @@
+## [7.47.41] - 2026-12-30
+
+- Coordina la validación de Categoría y Ejecutivo de ventas por relación comercial Cliente en CRM.
+
 ## [7.47.40] - 2026-12-30
 
 - Coordina la recuperación de cotizaciones duplicadas en borrador en staging.
