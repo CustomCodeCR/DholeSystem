@@ -1,3 +1,7 @@
+## [7.47.42] - 2026-12-30
+
+- Coordina la validación en staging del guardado de Origen, la ruta regional y las notificaciones de Operations.
+
 ## [7.47.41] - 2026-12-30
 
 - Coordina la validación de Categoría y Ejecutivo de ventas por relación comercial Cliente en CRM.
