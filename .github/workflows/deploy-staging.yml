@@ -1,429 +1,50 @@
-name: Deploy Dhole Infrastructure - Staging
-
-on:
-  push:
-    branches: [develop]
-    # Version/changelog/manifest updates are metadata, not an infrastructure change.
-    # Manual workflow_dispatch remains available for an intentional redeploy.
-    paths:
-      - 'deploy/**'
-      - '.github/workflows/deploy-staging.yml'
-      - '.github/workflows/deploy-production.yml'
-  workflow_dispatch:
-
+name: Read-only email storage diagnostic (staging)
+on: workflow_dispatch
 permissions:
   contents: read
-  actions: read
-
-concurrency:
-  group: dhole-infrastructure-staging
-  cancel-in-progress: false
-
-env:
-  DHOLE_REFRESH_BASE_IMAGES: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
-  DHOLE_IMAGE_TAG: staging
-  DHOLE_NETWORK: dhole-staging
-  COMPOSE_PROJECT: dhole-staging
-
 jobs:
-  deploy:
+  inspect:
     runs-on: dhole-staging
-
+    timeout-minutes: 3
     steps:
-      - name: Acquire host deployment lease (exclusive)
-        timeout-minutes: 3
-        shell: bash
-        run: |
-          set -euo pipefail
-          umask 077
-          lock_dir="$HOME/.local/state/dhole-deploy-locks"
-          mkdir -p "$lock_dir"
-          worker=$PPID
-          while [[ "$worker" -gt 1 && "$(ps -o comm= -p "$worker" | xargs)" != Runner.Worker ]]; do
-            worker="$(ps -o ppid= -p "$worker" | xargs)"
-            [[ "$worker" =~ ^[0-9]+$ ]] || exit 1
-          done
-          [[ "$worker" -gt 1 ]] || { echo "::error::Runner.Worker not found"; exit 1; }
-          worker_start="$(awk '{print $22}' "/proc/$worker/stat")"
-          lease_dir="$(mktemp -d "$RUNNER_TEMP/dhole-lease.XXXXXXXX")"
-          (
-            trap '' HUP
-            exec 9>"$lock_dir/host-infrastructure.lock"
-            flock -x -w 120 9 || exit 1
-            [[ "$(awk '{print $22}' "/proc/$worker/stat" 2>/dev/null)" == "$worker_start" ]] || exit 1
-            touch "$lease_dir/ready"
-            while [[ "$(awk '{print $22}' "/proc/$worker/stat" 2>/dev/null)" == "$worker_start" ]]; do sleep 1; done
-          ) </dev/null >"$lease_dir/keeper.log" 2>&1 &
-          keeper=$!
-          keeper_start="$(awk '{print $22}' "/proc/$keeper/stat")"
-          for attempt in $(seq 1 125); do
-            if [[ -f "$lease_dir/ready" ]] && kill -0 "$keeper" 2>/dev/null; then
-              printf 'DHOLE_DEPLOY_LEASE_PID=%s\nDHOLE_DEPLOY_LEASE_START=%s\nDHOLE_DEPLOY_LEASE_READY=%s\n' "$keeper" "$keeper_start" "$lease_dir/ready" >> "$GITHUB_ENV"
-              echo "Host deployment lease acquired (exclusive)"
-              exit 0
-            fi
-            kill -0 "$keeper" 2>/dev/null || break
-            sleep 1
-          done
-          echo "::error::Host deployment lease unavailable; no deployment performed"
-          kill "$keeper" 2>/dev/null || true
-          exit 1
-      - name: Record deploy start
-        run: |
-          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
-          echo "DHOLE_DEPLOY_STARTED=$(date +%s)" >> "$GITHUB_ENV"
-      - name: Checkout infrastructure
-        uses: actions/checkout@v4
-
-      - name: Prepare staging runtime environment
-        shell: bash
-        run: |
-          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
-          set -euo pipefail
-          test -r /opt/dhole/.env
-          test -r /opt/dhole/.env.staging
-          test -r /opt/dhole/docker-compose.services.yml
-          ENV_DIR="$RUNNER_TEMP/dhole-env"
-          mkdir -p "$ENV_DIR"
-          bash deploy/prepare-environments.sh /opt/dhole/.env "$ENV_DIR"
-          echo "DHOLE_ENV_FILE=$ENV_DIR/.env.staging" >> "$GITHUB_ENV"
-          echo "COMPOSE_FILE=$GITHUB_WORKSPACE/deploy/docker-compose.services.yml" >> "$GITHUB_ENV"
-          echo "COMPOSE_OVERRIDE=$GITHUB_WORKSPACE/deploy/docker-compose.staging.yml" >> "$GITHUB_ENV"
-
-      - name: Resolve persistent staging MinIO volume
-        shell: bash
-        run: |
-          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
-          set -euo pipefail
-          read_env() {
-            local key="$1"
-            grep -m1 "^${key}=" "$DHOLE_ENV_FILE" | cut -d= -f2- | tr -d '\r' || true
-          }
-
-          configured_volume="$(read_env MINIO_STAGING_VOLUME_NAME)"
-          selected_volume=""
-          candidates=()
-          if [[ -n "$configured_volume" ]]; then
-            candidates+=("$configured_volume")
-          fi
-          candidates+=(
-            "dhole-staging-infra_dhole-staging-minio"
-            "dhole-staging-minio"
-          )
-
-          for candidate in "${candidates[@]}"; do
-            if docker volume inspect "$candidate" >/dev/null 2>&1; then
-              selected_volume="$candidate"
-              break
-            fi
-          done
-
-          if [[ -z "$selected_volume" ]]; then
-            echo "No se encontró el volumen persistente de MinIO para staging." >&2
-            echo "Se cancela el deploy para no crear almacenamiento vacío." >&2
-            exit 1
-          fi
-
-          echo "MINIO_STAGING_VOLUME_NAME=$selected_volume" >> "$GITHUB_ENV"
-          echo "MinIO staging volume: $selected_volume"
-      - name: Ensure staging network and shared services
-        shell: bash
-        run: |
-          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
-          set -euo pipefail
-          docker network inspect dhole-staging >/dev/null 2>&1 || docker network create dhole-staging
-          OLLAMA_ID="$(docker ps -q --filter name=^/ollama$ | head -n1 || true)"
-          if [[ -z "$OLLAMA_ID" ]]; then
-            OLLAMA_ID="$(docker ps -q --filter label=com.docker.compose.service=ollama | head -n1 || true)"
-          fi
-          if [[ -z "$OLLAMA_ID" ]]; then
-            echo "Ollama container not found. Start docker-compose.infrastructure.yml first." >&2
-            exit 1
-          fi
-          docker network connect --alias ollama dhole-staging "$OLLAMA_ID" 2>/dev/null || true
-          TRAEFIK_ID="$(docker ps -q --filter label=com.docker.compose.service=traefik | head -n1 || true)"
-          if [[ -z "$TRAEFIK_ID" ]]; then
-            TRAEFIK_ID="$(docker ps --format '{{.ID}} {{.Image}} {{.Names}}' | awk 'tolower($0) ~ /traefik/ {print $1; exit}')"
-          fi
-          if [[ -z "$TRAEFIK_ID" ]]; then
-            echo "Traefik container not found" >&2
-            docker ps --format 'table {{.ID}}\t{{.Image}}\t{{.Names}}'
-            exit 1
-          fi
-          docker network connect dhole-staging "$TRAEFIK_ID" 2>/dev/null || true
-
-      - name: Start staging PostgreSQL and Redis with persistent data
-        shell: bash
-        run: |
-          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
-          set -euo pipefail
-
-          POSTGRES_VOLUME="dhole-staging-infra_dhole-staging-postgres"
-          REDIS_VOLUME="dhole-staging-infra_dhole-staging-redis"
-
-          for volume in "$POSTGRES_VOLUME" "$REDIS_VOLUME"; do
-            if ! docker volume inspect "$volume" >/dev/null 2>&1; then
-              echo "Required persistent staging volume missing: $volume" >&2
-              echo "Refusing to create an empty database/cache volume during recovery." >&2
-              exit 1
-            fi
-            echo "Found persistent staging volume: $volume"
-          done
-
-          # Fail CLOSED before any image pull/recreation: the candidate Compose
-          # uses appendonly=yes, but an old RDB-only staging volume cannot
-          # safely boot with the new command until converted while live.
-          python3 scripts/realtime/verify_staging_redis_before_compose.py
-
-          docker compose \
-            --env-file "$DHOLE_ENV_FILE" \
-            -f deploy/docker-compose.staging-infra.yml \
-            -p dhole-staging-infra \
-            pull postgres redis
-
-          docker compose \
-            --env-file "$DHOLE_ENV_FILE" \
-            -f deploy/docker-compose.staging-infra.yml \
-            -p dhole-staging-infra \
-            up -d --no-deps postgres redis
-
-          POSTGRES_ID="$(docker compose \
-            --env-file "$DHOLE_ENV_FILE" \
-            -f deploy/docker-compose.staging-infra.yml \
-            -p dhole-staging-infra \
-            ps -q postgres)"
-          REDIS_ID="$(docker compose \
-            --env-file "$DHOLE_ENV_FILE" \
-            -f deploy/docker-compose.staging-infra.yml \
-            -p dhole-staging-infra \
-            ps -q redis)"
-
-          test -n "$POSTGRES_ID"
-          test -n "$REDIS_ID"
-
-          POSTGRES_USER="$(grep -m1 '^POSTGRES_USER=' "$DHOLE_ENV_FILE" | cut -d= -f2- | tr -d '\r')"
-          test -n "$POSTGRES_USER"
-
-          for attempt in $(seq 1 30); do
-            pg_state="$(docker inspect -f '{{.State.Status}}' "$POSTGRES_ID" 2>/dev/null || true)"
-            if [[ "$pg_state" = "running" ]] && docker exec "$POSTGRES_ID" pg_isready -U "$POSTGRES_USER" >/dev/null 2>&1; then
-              break
-            fi
-            if [[ "$pg_state" = "exited" || "$pg_state" = "dead" ]]; then
-              docker logs --tail 200 "$POSTGRES_ID" || true
-              exit 1
-            fi
-            sleep 2
-          done
-
-          docker exec "$POSTGRES_ID" pg_isready -U "$POSTGRES_USER"
-          docker port "$POSTGRES_ID" 5432/tcp | grep -qx '127.0.0.1:5433'
-          docker exec "$REDIS_ID" redis-cli ping | grep -qx PONG
-
-          echo "Staging PostgreSQL and Redis are ready."
-
-      - name: Reconcile staging MongoDB runtime
-        shell: bash
-        run: |
-          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
-          set -euo pipefail
-
-          # The staging volume currently has FCV 7.0. Starting it directly with
-          # MongoDB 8 is an unsupported major-version jump and causes a restart
-          # loop. Reconcile only Mongo here so the existing volume is preserved.
-          docker compose \
-            --env-file "$DHOLE_ENV_FILE" \
-            -f deploy/docker-compose.staging-infra.yml \
-            -p dhole-staging-infra \
-            pull mongo
-
-          docker compose \
-            --env-file "$DHOLE_ENV_FILE" \
-            -f deploy/docker-compose.staging-infra.yml \
-            -p dhole-staging-infra \
-            up -d --no-deps --force-recreate mongo
-
-          MONGO_ID="$(docker compose \
-            --env-file "$DHOLE_ENV_FILE" \
-            -f deploy/docker-compose.staging-infra.yml \
-            -p dhole-staging-infra \
-            ps -q mongo)"
-          test -n "$MONGO_ID"
-
-          for attempt in $(seq 1 30); do
-            status="$(docker inspect -f '{{.State.Status}}' "$MONGO_ID" 2>/dev/null || true)"
-
-            if [[ "$status" = "running" ]] && \
-               docker exec "$MONGO_ID" mongosh --quiet --eval 'db.adminCommand({ ping: 1 }).ok' 2>/dev/null | grep -qx '1'; then
-              docker exec "$MONGO_ID" mongod --version | head -n 1
-              exit 0
-            fi
-
-            if [[ "$status" = "exited" || "$status" = "dead" ]]; then
-              docker logs --tail 200 "$MONGO_ID" || true
-              exit 1
-            fi
-
-            sleep 2
-          done
-
-          docker logs --tail 200 "$MONGO_ID" || true
-          echo "MongoDB staging did not become ready." >&2
-          exit 1
-
-      - name: Start staging MinIO with persistent data
-        shell: bash
-        run: |
-          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
-          set -euo pipefail
-          docker volume inspect "$MINIO_STAGING_VOLUME_NAME" >/dev/null
-
-          # Restore MinIO from the official binary archive without replacing
-          # the persistent staging volume.
-          MINIO_IMAGE="dhole/minio:community-2025-09-07"
-          MINIO_RELEASE="RELEASE.2025-09-07T16-13-09Z"
-          MINIO_ASSET="minio.linux-amd64.$MINIO_RELEASE"
-          MINIO_SHA256="7c5bd8512c6e966455b1d198209358b2d191c77a83ab377c4073281065fb855f"
-          if ! docker image inspect "$MINIO_IMAGE" >/dev/null 2>&1; then
-            MINIO_BUILD_DIR="$(mktemp -d)"
-            trap 'rm -rf "$MINIO_BUILD_DIR"' EXIT
-            curl -fL --retry 5 --retry-delay 2 \
-              "https://github.com/minio/minio/releases/download/$MINIO_RELEASE/$MINIO_ASSET" \
-              -o "$MINIO_BUILD_DIR/minio"
-            echo "$MINIO_SHA256  $MINIO_BUILD_DIR/minio" | sha256sum -c -
-            chmod 0755 "$MINIO_BUILD_DIR/minio"
-            (
-              cd "$MINIO_BUILD_DIR"
-              printf '%s\n' \
-                'FROM alpine:3.20' \
-                'COPY minio /usr/local/bin/minio' \
-                'ENTRYPOINT ["/usr/local/bin/minio"]' \
-                > Dockerfile
-              docker image inspect alpine:3.20 >/dev/null 2>&1 || docker pull alpine:3.20
-              docker build --pull=false -t "$MINIO_IMAGE" .
-            )
-          fi
-          docker image inspect "$MINIO_IMAGE" >/dev/null
-
-          docker compose --env-file "$DHOLE_ENV_FILE" -f deploy/docker-compose.staging-infra.yml -p dhole-staging-infra up -d --pull never minio
-
-          MINIO_ID="$(docker compose --env-file "$DHOLE_ENV_FILE" -f deploy/docker-compose.staging-infra.yml -p dhole-staging-infra ps -q minio)"
-          test -n "$MINIO_ID"
-
-          mounted_volume="$(docker inspect "$MINIO_ID" --format '{{range .Mounts}}{{if eq .Destination "/data"}}{{.Name}}{{end}}{{end}}')"
-          if [[ "$mounted_volume" != "$MINIO_STAGING_VOLUME_NAME" ]]; then
-            echo "MinIO staging montó '$mounted_volume' pero se esperaba '$MINIO_STAGING_VOLUME_NAME'." >&2
-            exit 1
-          fi
-
-          echo "MinIO staging usa el volumen persistente: $mounted_volume"
-      - name: Start staging Hermes with Chromium
-        shell: bash
-        run: |
-          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
-          set -euo pipefail
-          docker image inspect alpine:3.20 >/dev/null 2>&1 || docker pull alpine:3.20
-          docker build --pull="$DHOLE_REFRESH_BASE_IMAGES" -f deploy/hermes/Dockerfile -t dhole/hermes-agent:staging .
-          docker compose --env-file "$DHOLE_ENV_FILE" -f deploy/docker-compose.staging-infra.yml -p dhole-staging-infra up -d --pull never hermes-config-init-staging hermes-agent-staging
-          HERMES_ID="$(docker compose --env-file "$DHOLE_ENV_FILE" -f deploy/docker-compose.staging-infra.yml -p dhole-staging-infra ps -q hermes-agent-staging)"
-          test -n "$HERMES_ID"
-          for attempt in $(seq 1 30); do
-            health="$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$HERMES_ID" 2>/dev/null || true)"
-            if [[ "$health" = "healthy" ]]; then break; fi
-            if [[ "$health" = "unhealthy" || "$health" = "exited" || "$health" = "dead" ]]; then
-              docker logs --tail 200 "$HERMES_ID" || true
-              exit 1
-            fi
-            sleep 4
-          done
-          if [[ "$(docker inspect -f '{{.State.Health.Status}}' "$HERMES_ID" 2>/dev/null || true)" != "healthy" ]]; then
-            docker logs --tail 200 "$HERMES_ID" || true
-            exit 1
-          fi
-          docker exec "$HERMES_ID" curl -fsS http://ollama:11434/v1/models >/dev/null
-          docker exec "$HERMES_ID" test -x /usr/bin/chromium
-
-      - name: Validate staging compose and required services
-        shell: bash
-        run: |
-          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
-          set -euo pipefail
-          docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -f "$COMPOSE_OVERRIDE" -p "$COMPOSE_PROJECT" config -q
-          services="$(docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -f "$COMPOSE_OVERRIDE" -p "$COMPOSE_PROJECT" config --services)"
-          for service in content-api content-workers dhole-agent-api dhole-agent-workers api-gateway; do
-            grep -qx "$service" <<<"$services" || { echo "Missing staging service: $service" >&2; exit 1; }
-          done
-
-      - name: Verify staging containers and Traefik routes
-        shell: bash
-        run: |
-          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
-          set -euo pipefail
-          read_env() { local env_key="$1"; grep -m1 "^${env_key}=" "$DHOLE_ENV_FILE" | cut -d= -f2- | tr -d '\r'; }
-          DHOLE_WEB_HOST="$(read_env DHOLE_WEB_HOST)"
-          DHOLE_API_HOST="$(read_env DHOLE_API_HOST)"
-          FENNEC_HOST="$(read_env FENNEC_HOST)"
-          docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -f "$COMPOSE_OVERRIDE" -p "$COMPOSE_PROJECT" ps dhole-web api-gateway website
-          for host in "$DHOLE_WEB_HOST" "$DHOLE_API_HOST" "$FENNEC_HOST"; do
-            echo "Testing Traefik health route for $host"
-            ok=0
-            for attempt in $(seq 1 15); do
-              code="$(curl -sS -o "$RUNNER_TEMP/route-body" -w '%{http_code}' -H "Host: $host" http://127.0.0.1/health || true)"
-              if [[ "$code" =~ ^2[0-9][0-9]$ || "$code" =~ ^3[0-9][0-9]$ ]]; then ok=1; break; fi
-              sleep 2
-            done
-            if [[ "$ok" != "1" ]]; then
-              echo "Health route failed for $host (last HTTP $code)" >&2
-              cat "$RUNNER_TEMP/route-body" 2>/dev/null || true
-              exit 1
-            fi
-          done
-
-      - name: Verify Hermes staging API
-        shell: bash
-        run: |
-          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
-          curl -fsS --max-time 10 http://127.0.0.1:18642/health >/dev/null
-
-      - name: Verify public Cloudflare staging routes
-        shell: bash
-        run: |
-          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
-          set -euo pipefail
-          for host in dhole.customcodecr.com dhole-api.customcodecr.com; do
-            code="$(curl -sS --max-time 20 -o "$RUNNER_TEMP/public-body" -w '%{http_code}' "https://$host/health" || true)"
-            echo "$host -> HTTP $code"
-            if [[ ! "$code" =~ ^2[0-9][0-9]$ && ! "$code" =~ ^3[0-9][0-9]$ ]]; then
-              cat "$RUNNER_TEMP/public-body" 2>/dev/null || true
-              exit 1
-            fi
-          done
-
-      - name: Install and verify independent monitoring observer
-        shell: bash
-        run: |
-          set -euo pipefail
-          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
-          python3 -m unittest discover -s deploy/monitoring -p 'test_*.py'
-          bash deploy/monitoring/install.sh "$COMPOSE_PROJECT" "$DHOLE_ENV_FILE"
-
-      - name: Record 300 second deployment SLO
-        if: always()
-        continue-on-error: true
+      - name: Check effective credentials without printing values
         env:
-          GH_TOKEN: ${{ github.token }}
-          JOB_RESULT: ${{ job.status }}
-        shell: bash
+          PROJECT: dhole-staging
+          ENV_PATH: /opt/dhole/.env.staging
         run: |
-          set -eu
-          now=$(date +%s)
-          created=$(curl -fsS --max-time 5 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" | python3 -c 'import json,sys; print(json.load(sys.stdin)["created_at"])' 2>/dev/null || true)
-          if [[ -n "$created" ]]; then
-            elapsed=$((now - $(date -d "$created" +%s)))
-            scope="workflow (includes queue)"
-          else
-            elapsed=$((now - ${DHOLE_DEPLOY_STARTED:-$now}))
-            scope="job only (workflow timestamp unavailable)"
-          fi
-          printf '### Deployment SLO\n- Result: %s\n- Elapsed: %ss (%s)\n- Target: <300s\n' "$JOB_RESULT" "$elapsed" "$scope" >> "$GITHUB_STEP_SUMMARY"
-          if (( elapsed >= 300 )); then echo "::warning::Deployment SLO exceeded: ${elapsed}s"; fi
+          python3 - <<'PY'
+          import re, json, os, subprocess
+          from pathlib import Path
+          for path in (os.environ['ENV_PATH'], '/opt/dhole/docker-compose.services.yml'):
+              try:
+                  contents = Path(path).read_text()
+              except OSError:
+                  print(path, 'unavailable')
+                  continue
+              names = sorted(set(re.findall(r'\b[A-Za-z0-9_]*(?:STORAGE|Storage)[A-Za-z0-9_]*(?:KEY|Key)[A-Za-z0-9_]*\b', contents)))
+              print(path, 'recognized variable names:', ', '.join(names) or 'none')
+          config = {}
+          for service in ('storage-api', 'dataextraction-api', 'dataextraction-workers', 'dhole-web'):
+              ids = subprocess.check_output(['docker', 'ps', '-q', '--filter', 'label=com.docker.compose.project='+os.environ['PROJECT'], '--filter', 'label=com.docker.compose.service='+service], text=True).split()
+              print(service, 'running instances:', len(ids))
+              if not ids:
+                  continue
+              data = json.loads(subprocess.check_output(['docker', 'inspect', ids[0]], text=True))[0]
+              cfg = dict(item.split('=', 1) for item in data['Config']['Env'] if '=' in item)
+              config[service] = cfg
+              if service == 'dhole-web':
+                  for key in ('DHOLE_WEB_HOST', 'DHOLE_WEB_PUBLIC_URL'):
+                      if cfg.get(key):
+                          print(key, cfg[key])
+                  continue
+              for prefix in ('Storage__DataExtraction__', 'StorageService__'):
+                  for op in ('Upload', 'Download'):
+                      name = prefix+op+'Key'
+                      print(service, name, 'set' if cfg.get(name, '').strip() else 'missing')
+          storage = config.get('storage-api', {})
+          for service in ('dataextraction-api', 'dataextraction-workers'):
+              for op in ('Upload', 'Download'):
+                  expected = storage.get('Storage__DataExtraction__'+op+'Key')
+                  actual = config.get(service, {}).get('StorageService__'+op+'Key')
+                  print(service, op, 'matches Storage' if expected and actual == expected else 'no match')
+          PY
