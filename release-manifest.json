@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261231-PERSONAL-APPEARANCE-7480",
+  "releaseId": "DH-20261231-DOCUMENT-IDENTITY-VERSIONING-7481",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.48.0",
+  "ecosystemVersion": "7.48.1",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "develop",
     "master": null,
-    "candidate": "feature/personal-appearance"
+    "candidate": "fix/document-identity-versioning-7481"
   },
-  "candidateBranch": "feature/personal-appearance",
+  "candidateBranch": "fix/document-identity-versioning-7481",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.48.0",
-      "previousVersion": "7.47.51",
+      "version": "7.48.1",
+      "previousVersion": "7.48.0",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "feature/personal-appearance",
-      "developCandidateBranch": "feature/personal-appearance",
+      "candidateBranch": "fix/document-identity-versioning-7481",
+      "developCandidateBranch": "fix/document-identity-versioning-7481",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -65,16 +65,16 @@
       "repository": "CustomCodeCR/DholeAuthService",
       "component": "DholeAuthService",
       "version": "3.62.0",
-      "previousVersion": "3.61.2",
-      "mergeState": "candidate",
+      "previousVersion": "3.62.0",
+      "mergeState": "unchanged",
       "versionVerified": false,
-      "candidateBranch": "feature/personal-appearance",
-      "developCandidateBranch": "feature/personal-appearance",
+      "candidateBranch": null,
+      "developCandidateBranch": null,
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-staging-pending",
+      "validationStatus": "unchanged",
       "observedDevelopVersion": null,
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.48.0",
-      "previousVersion": "7.47.51",
+      "version": "7.48.1",
+      "previousVersion": "7.48.0",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "feature/personal-appearance",
-      "developCandidateBranch": "feature/personal-appearance",
-      "candidateSha": null,
+      "candidateBranch": "fix/document-identity-versioning-7481",
+      "developCandidateBranch": "fix/document-identity-versioning-7481",
+      "candidateSha": "9ce3bbafe1fa5c3e495ef2ae71ee7c0e6f1c1fec",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -106,8 +106,8 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": "https://github.com/CustomCodeCR/DholeWeb/pull/2140",
+      "developCandidateSha": "9ce3bbafe1fa5c3e495ef2ae71ee7c0e6f1c1fec"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,17 +400,17 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.45.43",
+      "version": "1.45.44",
       "previousVersion": "1.45.43",
-      "mergeState": "unchanged",
+      "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
-      "candidateSha": null,
+      "candidateBranch": "fix/document-identity-versioning-7481",
+      "developCandidateBranch": "fix/document-identity-versioning-7481",
+      "candidateSha": "38b234c415bb509b6c69d607b042bf8c25fbcad1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "ci-staging-pending",
       "observedDevelopVersion": null,
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -418,8 +418,8 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
-      "developCandidateSha": null
+      "developPullRequest": "https://github.com/CustomCodeCR/DholeOperationsService/pull/612",
+      "developCandidateSha": "38b234c415bb509b6c69d607b042bf8c25fbcad1"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -523,20 +523,20 @@
   "productionDeploymentAuthorized": false,
   "blockers": [],
   "validationEvidence": {
-    "local": "Pruebas de Auth con PostgreSQL y validación de tipos del cliente.",
+    "local": "Backend con PostgreSQL y Redis, TypeScript, build web y regresiones documentales.",
     "staging": {
       "status": "pending"
     }
   },
   "releaseComponents": [
-    "DholeWeb",
     "DholeSystem",
-    "DholeAuthService"
+    "DholeOperationsService",
+    "DholeWeb"
   ],
   "changes": [
-    "Agrega la biblioteca Mis temas, el editor, el selector rápido y la aplicación del perfil visual en sesiones impersonadas.",
-    "Agrega persistencia privada, migración y permisos de solo lectura para la apariencia en sesiones impersonadas.",
-    "Coordina el candidato de temas personales y su despliegue a staging."
+    "Resuelve la identidad de carga documental con DholeAuth y aplica el catálogo al versionado.",
+    "Agrupa sólo los documentos versionados y muestra cada archivo ilimitado como un documento independiente.",
+    "Incluye recuperación histórica de ejecución explícita con dry-run y auditoría."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -553,7 +553,7 @@
     "validation": "pending"
   },
   "realtimeReleaseComponents": [
-    "DholeAuthService",
+    "DholeOperationsService",
     "DholeWeb"
   ],
   "stagingCatalogPilot": {
@@ -586,7 +586,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261231-PERSONAL-APPEARANCE-7480",
+  "businessReleaseId": "DH-20261231-DOCUMENT-IDENTITY-VERSIONING-7481",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -74380,5 +74380,16 @@
     ],
     "productionDeploymentAuthorized": false,
     "rollback": "Revertir los binarios por PR y conservar las tablas y datos de apariencia."
+  },
+  "documentIdentityVersioning7481": {
+    "schemaMigration": "202612312355_OperationsDocumentStageSequence",
+    "stagingOrder": [
+      "DholeOperationsService",
+      "DholeSystem",
+      "DholeWeb"
+    ],
+    "historicalRecovery": "Ejecución explícita. El dry-run es el modo predeterminado.",
+    "productionDeploymentAuthorized": false,
+    "rollback": "Revertir los candidatos por PR y conservar la auditoría y las referencias a Storage."
   }
 }
