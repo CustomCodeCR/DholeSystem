@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261231-DOCUMENT-VERSION-BY-TYPE-74749",
+  "releaseId": "DH-20261231-DOCUMENT-VERSION-BY-TYPE-74750",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.47.49",
+  "ecosystemVersion": "7.47.50",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "develop",
     "master": null,
-    "candidate": "fix/document-version-by-type"
+    "candidate": "fix/document-version-staging-74750"
   },
-  "candidateBranch": "fix/document-version-by-type",
+  "candidateBranch": "fix/document-version-staging-74750",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.47.49",
-      "previousVersion": "7.47.48",
+      "version": "7.47.50",
+      "previousVersion": "7.47.49",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/document-version-by-type",
-      "developCandidateBranch": "fix/document-version-by-type",
+      "candidateBranch": "fix/document-version-staging-74750",
+      "developCandidateBranch": "fix/document-version-staging-74750",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.47.49",
-      "previousVersion": "7.47.48",
+      "version": "7.47.50",
+      "previousVersion": "7.47.49",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/document-version-by-type",
-      "developCandidateBranch": "fix/document-version-by-type",
-      "candidateSha": "b6a926e06b4e05efb43d360fbbcda0316d07cabd",
+      "candidateBranch": "fix/document-version-staging-74750",
+      "developCandidateBranch": "fix/document-version-staging-74750",
+      "candidateSha": "902bb262732b642217650f9a80468121bece82a9",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -106,8 +106,8 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 2133,
-      "developCandidateSha": "b6a926e06b4e05efb43d360fbbcda0316d07cabd"
+      "developPullRequest": null,
+      "developCandidateSha": "902bb262732b642217650f9a80468121bece82a9"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,13 +400,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.45.41",
-      "previousVersion": "1.45.40",
+      "version": "1.45.42",
+      "previousVersion": "1.45.41",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/document-version-by-type",
-      "developCandidateBranch": "fix/document-version-by-type",
-      "candidateSha": "268da2faaecb00d35507f0ff1bc0c9be1aeb99cb",
+      "candidateBranch": "fix/document-version-staging-74750",
+      "developCandidateBranch": "fix/document-version-staging-74750",
+      "candidateSha": "f7b6aa0468b5ecd2785ea01f461c7a1a1db18bb9",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -418,8 +418,8 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 607,
-      "developCandidateSha": "268da2faaecb00d35507f0ff1bc0c9be1aeb99cb"
+      "developPullRequest": null,
+      "developCandidateSha": "f7b6aa0468b5ecd2785ea01f461c7a1a1db18bb9"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,8 +522,8 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Validación en staging pendiente.",
-    "La reparación masiva en producción requiere autorización."
+    "Validación de la migración aditiva en staging pendiente.",
+    "La reparación masiva en producción requiere autorización separada."
   ],
   "validationEvidence": {
     "local": "Integración documental en PostgreSQL y verificación de Web en Chromium con datos simulados. Se verificó el dry-run, la aplicación, la repetición y la reversión en un clon local.",
@@ -538,7 +538,8 @@
   "changes": [
     "Versionado documental automático por trámite, tipo y área operativa.",
     "Proyección histórica sin alterar los identificadores ni los estados de eliminación.",
-    "Reparación opcional con diagnóstico, respaldo y reversión."
+    "Reparación opcional con diagnóstico, respaldo y reversión.",
+    "El preflight de staging reconoce la migración aditiva de la secuencia documental."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -585,7 +586,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261231-DOCUMENT-VERSION-BY-TYPE-74749",
+  "businessReleaseId": "DH-20261231-DOCUMENT-VERSION-BY-TYPE-74750",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
