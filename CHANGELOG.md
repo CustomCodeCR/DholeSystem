@@ -1,3 +1,7 @@
+## [7.47.47] - 2026-12-31
+
+- Coordina la corrección de familias, versiones, eliminación y reintentos documentales de Operations y Web.
+
 ## [7.47.46] - 2026-12-31
 
 - Coordina la validación en staging del contrato de apertura y de la ruta operativa CIF.
