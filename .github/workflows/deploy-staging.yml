@@ -1,4 +1,4 @@
-name: Read-only email storage diagnostic (staging)
+name: Read-only email Storage candidate preflight (staging)
 on: workflow_dispatch
 permissions:
   contents: read
@@ -7,44 +7,12 @@ jobs:
     runs-on: dhole-staging
     timeout-minutes: 3
     steps:
-      - name: Check effective credentials without printing values
+      - uses: actions/checkout@v4
+        with:
+          ref: 5a4e3ee46dbf76b99ea037780ca3a533a847c695
+      - name: Verify candidate Compose and running Storage
         env:
-          PROJECT: dhole-staging
-          ENV_PATH: /opt/dhole/.env.staging
+          DHOLE_IMAGE_TAG: staging
+          DHOLE_NETWORK: dhole-staging
         run: |
-          python3 - <<'PY'
-          import re, json, os, subprocess
-          from pathlib import Path
-          for path in (os.environ['ENV_PATH'], '/opt/dhole/docker-compose.services.yml'):
-              try:
-                  contents = Path(path).read_text()
-              except OSError:
-                  print(path, 'unavailable')
-                  continue
-              names = sorted(set(re.findall(r'\b[A-Za-z0-9_]*(?:STORAGE|Storage)[A-Za-z0-9_]*(?:KEY|Key)[A-Za-z0-9_]*\b', contents)))
-              print(path, 'recognized variable names:', ', '.join(names) or 'none')
-          config = {}
-          for service in ('storage-api', 'dataextraction-api', 'dataextraction-workers', 'dhole-web'):
-              ids = subprocess.check_output(['docker', 'ps', '-q', '--filter', 'label=com.docker.compose.project='+os.environ['PROJECT'], '--filter', 'label=com.docker.compose.service='+service], text=True).split()
-              print(service, 'running instances:', len(ids))
-              if not ids:
-                  continue
-              data = json.loads(subprocess.check_output(['docker', 'inspect', ids[0]], text=True))[0]
-              cfg = dict(item.split('=', 1) for item in data['Config']['Env'] if '=' in item)
-              config[service] = cfg
-              if service == 'dhole-web':
-                  for key in ('DHOLE_WEB_HOST', 'DHOLE_WEB_PUBLIC_URL'):
-                      if cfg.get(key):
-                          print(key, cfg[key])
-                  continue
-              for prefix in ('Storage__DataExtraction__', 'StorageService__'):
-                  for op in ('Upload', 'Download'):
-                      name = prefix+op+'Key'
-                      print(service, name, 'set' if cfg.get(name, '').strip() else 'missing')
-          storage = config.get('storage-api', {})
-          for service in ('dataextraction-api', 'dataextraction-workers'):
-              for op in ('Upload', 'Download'):
-                  expected = storage.get('Storage__DataExtraction__'+op+'Key')
-                  actual = config.get(service, {}).get('StorageService__'+op+'Key')
-                  print(service, op, 'matches Storage' if expected and actual == expected else 'no match')
-          PY
+          python3 scripts/deployment/verify-extraction-storage.py --env-file /opt/dhole/.env.staging -f deploy/docker-compose.services.yml -f deploy/docker-compose.staging.yml -p dhole-staging
