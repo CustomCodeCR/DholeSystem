@@ -23,18 +23,18 @@
       "candidateBranch": "release/p0-document-management-74747",
       "developCandidateBranch": "fix/p0-document-management",
       "candidateSha": null,
-      "developMergeSha": null,
+      "developMergeSha": "f524ec64d2aaa3f2d86513c37c92d13377b1d708",
       "masterCandidateBranch": "release/p0-document-management-74747",
       "masterMergeSha": null,
-      "validationStatus": "ci-production-pending",
-      "observedDevelopVersion": null,
+      "validationStatus": "develop-metadata-integrated",
+      "observedDevelopVersion": "7.47.47",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": null,
+      "developPullRequest": 1896,
       "developCandidateSha": null
     },
     {
@@ -95,12 +95,12 @@
       "candidateBranch": "release/p0-document-management-74747",
       "developCandidateBranch": "fix/p0-document-management",
       "candidateSha": "f9bc16f124e8dbcd0d2e7896bd0bbeaf14611c72",
-      "developMergeSha": null,
+      "developMergeSha": "89b0ba5bdb4fee4a5bdcbe6f1b3e45736df69ad7",
       "masterCandidateBranch": "release/p0-document-management-74747",
       "masterMergeSha": null,
-      "validationStatus": "ci-production-pending",
-      "observedDevelopVersion": null,
-      "stagingRunId": null,
+      "validationStatus": "staging-deploy-verified",
+      "observedDevelopVersion": "7.47.47",
+      "stagingRunId": 52984808150,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": null,
@@ -407,12 +407,12 @@
       "candidateBranch": "release/p0-document-management-74747",
       "developCandidateBranch": "fix/p0-document-management",
       "candidateSha": "c6a49548607fb7f23ed0434c01917a1bad6044c8",
-      "developMergeSha": null,
+      "developMergeSha": "623d58221e04489f2a94ed4b1536d91c47aab83f",
       "masterCandidateBranch": "release/p0-document-management-74747",
       "masterMergeSha": null,
-      "validationStatus": "ci-production-pending",
-      "observedDevelopVersion": null,
-      "stagingRunId": null,
+      "validationStatus": "staging-deploy-verified",
+      "observedDevelopVersion": "1.45.40",
+      "stagingRunId": 52984658734,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": null,
       "observedVersion": null,
@@ -520,13 +520,13 @@
   ],
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
-  "productionDeploymentAuthorized": false,
+  "productionDeploymentAuthorized": true,
   "blockers": [
-    "Completar los checks y la validación funcional del candidato en staging."
+    "Completar los checks de los PR hacia master y verificar los despliegues de producción."
   ],
   "validationEvidence": {
     "local": "6 integraciones PostgreSQL, 105 pruebas unitarias de Operations, Web focalizado y Chromium sintético.",
-    "staging": "pending",
+    "staging": "Despliegues de Operations y Web completos y versión de Web confirmada en el endpoint público de staging.",
     "production": "pending"
   },
   "releaseComponents": [
@@ -540,8 +540,11 @@
     "Navegación y estado documental del expediente."
   ],
   "stagingValidation": {
-    "status": "pending",
-    "evidence": null
+    "status": "deployment-verified",
+    "operationsRun": "https://github.com/CustomCodeCR/DholeOperationsService/actions/runs/52984658734",
+    "webRun": "https://github.com/CustomCodeCR/DholeWeb/actions/runs/52984808150",
+    "webPublicVersion": "7.47.47",
+    "webPublicCommit": "89b0ba5bdb4f"
   },
   "f6F7F8": {
     "status": "partial"
@@ -1024,7 +1027,7 @@
     "staging": "pending",
     "productionDeploymentAuthorized": false
   },
-  "productionDeploymentAuthorization": "Promoción a master de Dhole 7.47.43 solicitada por el usuario.",
+  "productionDeploymentAuthorization": "Promoción a master autorizada explícitamente por el usuario.",
   "crmFollowupCreationRelease": {
     "releaseId": "DH-20261116-CRM-FOLLOWUPS-CREATE-171",
     "webFrom": "1.62.3",
