@@ -1,3 +1,7 @@
+## [7.48.1] - 2026-12-31
+
+- Coordina la corrección de identidad y versionado documental de DholeOperations y DholeWeb.
+
 ## [7.48.0] - 2026-12-31
 
 - Coordina el candidato de temas personales y su despliegue a staging.
