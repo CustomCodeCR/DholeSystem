@@ -1,3 +1,7 @@
+## [7.47.46] - 2026-12-31
+
+- Coordina la validación en staging del contrato de apertura y de la ruta operativa CIF.
+
 ## [7.47.45] - 2026-12-31
 
 - Coordina la entrega del proveedor global de Toast de DholeWeb.
