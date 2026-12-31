@@ -1,3 +1,7 @@
+## [7.47.49] - 2026-12-31
+
+- Coordina el versionado documental automático en Operations y Web.
+
 ## [7.47.48] - 2026-12-31
 
 - Coordina la corrección del cotizador aéreo en Web y Pricing.

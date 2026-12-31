@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261231-PRICING-AIR-P0-74748",
+  "releaseId": "DH-20261231-DOCUMENT-VERSION-BY-TYPE-74749",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.47.48",
+  "ecosystemVersion": "7.47.49",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "develop",
     "master": null,
-    "candidate": "fix/p0-pricing-air-modality"
+    "candidate": "fix/document-version-by-type"
   },
-  "candidateBranch": "fix/p0-pricing-air-modality",
+  "candidateBranch": "fix/document-version-by-type",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.47.48",
-      "previousVersion": "7.47.47",
+      "version": "7.47.49",
+      "previousVersion": "7.47.48",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/p0-pricing-air-modality",
-      "developCandidateBranch": "fix/p0-pricing-air-modality",
+      "candidateBranch": "fix/document-version-by-type",
+      "developCandidateBranch": "fix/document-version-by-type",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.47.48",
-      "previousVersion": "7.47.47",
+      "version": "7.47.49",
+      "previousVersion": "7.47.48",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/p0-pricing-air-modality",
-      "developCandidateBranch": "fix/p0-pricing-air-modality",
-      "candidateSha": "e496c568e978d0f8e58be06da892f09199e3a495",
+      "candidateBranch": "fix/document-version-by-type",
+      "developCandidateBranch": "fix/document-version-by-type",
+      "candidateSha": "b6a926e06b4e05efb43d360fbbcda0316d07cabd",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -106,8 +106,8 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 2131,
-      "developCandidateSha": "e496c568e978d0f8e58be06da892f09199e3a495"
+      "developPullRequest": 2133,
+      "developCandidateSha": "b6a926e06b4e05efb43d360fbbcda0316d07cabd"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,13 +400,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.45.40",
-      "previousVersion": "1.45.39",
+      "version": "1.45.41",
+      "previousVersion": "1.45.40",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/p0-document-management",
-      "developCandidateBranch": "fix/p0-document-management",
-      "candidateSha": "c6a49548607fb7f23ed0434c01917a1bad6044c8",
+      "candidateBranch": "fix/document-version-by-type",
+      "developCandidateBranch": "fix/document-version-by-type",
+      "candidateSha": "268da2faaecb00d35507f0ff1bc0c9be1aeb99cb",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -418,8 +418,8 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 605,
-      "developCandidateSha": "c6a49548607fb7f23ed0434c01917a1bad6044c8"
+      "developPullRequest": 607,
+      "developCandidateSha": "268da2faaecb00d35507f0ff1bc0c9be1aeb99cb"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -522,20 +522,23 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Verificación de CI y despliegue de la entrega pendiente."
+    "Validación en staging pendiente.",
+    "La reparación masiva en producción requiere autorización."
   ],
   "validationEvidence": {
-    "local": "543 unitarias y 403 integraciones de Pricing con PostgreSQL limpio. Web compilado y probado en Chromium con respuestas de API simuladas.",
+    "local": "Integración documental en PostgreSQL y verificación de Web en Chromium con datos simulados. Se verificó el dry-run, la aplicación, la repetición y la reversión en un clon local.",
     "staging": "pending",
-    "production": "authorized-pending"
+    "production": "not-authorized"
   },
   "releaseComponents": [
     "DholeSystem",
     "DholeWeb",
-    "DholePricingService"
+    "DholeOperationsService"
   ],
   "changes": [
-    "Equipo aéreo opcional y exclusión de controles y costos marítimos de tarifas aéreas."
+    "Versionado documental automático por trámite, tipo y área operativa.",
+    "Proyección histórica sin alterar los identificadores ni los estados de eliminación.",
+    "Reparación opcional con diagnóstico, respaldo y reversión."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -582,7 +585,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261231-PRICING-AIR-P0-74748",
+  "businessReleaseId": "DH-20261231-DOCUMENT-VERSION-BY-TYPE-74749",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
