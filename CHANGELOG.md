@@ -1,3 +1,7 @@
+## [7.48.2] - 2026-12-31
+
+- Inyecta las credenciales oficiales de Storage en DataExtraction y valida su correspondencia antes del despliegue.
+
 ## [7.48.1] - 2026-12-31
 
 - Coordina la corrección de identidad y versionado documental de DholeOperations y DholeWeb.
