@@ -1,3 +1,7 @@
+## [7.47.47] - 2026-12-31
+
+- Coordina la corrección de familias, versiones, eliminación y reintentos documentales de Operations y Web.
+
 ## [7.47.45] - 2026-12-31
 
 - Coordina la entrega del proveedor global de Toast de DholeWeb.
