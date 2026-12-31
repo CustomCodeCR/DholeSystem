@@ -1,3 +1,7 @@
+## [7.48.0] - 2026-12-31
+
+- Coordina el candidato de temas personales y su despliegue a staging.
+
 ## [7.47.51] - 2026-12-31
 
 - Coordina la entrega a staging del permiso de lectura financiera de QUO.
