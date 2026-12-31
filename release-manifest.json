@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261231-DOCUMENT-IDENTITY-VERSIONING-7481",
+  "releaseId": "DH-20261231-PRICING-EMAIL-STORAGE-7482",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.48.1",
+  "ecosystemVersion": "7.48.2",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "develop",
     "master": null,
-    "candidate": "fix/document-identity-versioning-7481"
+    "candidate": "fix/pricing-email-storage-7482"
   },
-  "candidateBranch": "fix/document-identity-versioning-7481",
+  "candidateBranch": "fix/pricing-email-storage-7482",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.48.1",
-      "previousVersion": "7.48.0",
+      "version": "7.48.2",
+      "previousVersion": "7.48.1",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/document-identity-versioning-7481",
-      "developCandidateBranch": "fix/document-identity-versioning-7481",
+      "candidateBranch": "fix/pricing-email-storage-7482",
+      "developCandidateBranch": "fix/pricing-email-storage-7482",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -88,12 +88,12 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.48.1",
-      "previousVersion": "7.48.0",
+      "version": "7.48.2",
+      "previousVersion": "7.48.1",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/document-identity-versioning-7481",
-      "developCandidateBranch": "fix/document-identity-versioning-7481",
+      "candidateBranch": "fix/pricing-email-storage-7482",
+      "developCandidateBranch": "fix/pricing-email-storage-7482",
       "candidateSha": "9ce3bbafe1fa5c3e495ef2ae71ee7c0e6f1c1fec",
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -160,17 +160,17 @@
     {
       "repository": "CustomCodeCR/DholeDataExtractionService",
       "component": "DholeDataExtractionService",
-      "version": "5.0.4",
+      "version": "5.0.5",
       "previousVersion": "5.0.4",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": null,
-      "developCandidateBranch": null,
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "fix/pricing-email-storage-7482",
+      "developCandidateBranch": "fix/pricing-email-storage-7482",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "unchanged",
+      "validationStatus": "ci-staging-pending",
       "observedDevelopVersion": "5.0.4",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -401,16 +401,16 @@
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
       "version": "1.45.44",
-      "previousVersion": "1.45.43",
-      "mergeState": "candidate",
+      "previousVersion": "1.45.44",
+      "mergeState": "unchanged",
       "versionVerified": false,
-      "candidateBranch": "fix/document-identity-versioning-7481",
-      "developCandidateBranch": "fix/document-identity-versioning-7481",
+      "candidateBranch": null,
+      "developCandidateBranch": null,
       "candidateSha": "38b234c415bb509b6c69d607b042bf8c25fbcad1",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
-      "validationStatus": "ci-staging-pending",
+      "validationStatus": "unchanged",
       "observedDevelopVersion": null,
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
@@ -521,22 +521,24 @@
   "policyCheck": "pending",
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
-  "blockers": [],
+  "blockers": [
+    "Provisionar las credenciales oficiales de carga y descarga de Storage por entorno.",
+    "Validar la recuperación en staging y obtener autorización antes del despliegue de producción."
+  ],
   "validationEvidence": {
-    "local": "Backend con PostgreSQL y Redis, TypeScript, build web y regresiones documentales.",
+    "local": "Mapeo y prevalidación de Compose con credenciales de prueba.",
     "staging": {
-      "status": "pending"
+      "status": "blocked"
     }
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeOperationsService",
+    "DholeDataExtractionService",
     "DholeWeb"
   ],
   "changes": [
-    "Resuelve la identidad de carga documental con DholeAuth y aplica el catálogo al versionado.",
-    "Agrupa sólo los documentos versionados y muestra cada archivo ilimitado como un documento independiente.",
-    "Incluye recuperación histórica de ejecución explícita con dry-run y auditoría."
+    "Mapea las credenciales de Storage a los contenedores de DataExtraction.",
+    "Valida la configuración efectiva y permite recuperar trabajos de adjuntos afectados."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -586,7 +588,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261231-DOCUMENT-IDENTITY-VERSIONING-7481",
+  "businessReleaseId": "DH-20261231-PRICING-EMAIL-STORAGE-7482",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",

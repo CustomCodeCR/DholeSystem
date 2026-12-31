@@ -1,0 +1,11 @@
+services:
+  storage-api:
+    environment:
+      Storage__DataExtraction__UploadKey: "${Storage__DataExtraction__UploadKey:-}"
+      Storage__DataExtraction__DownloadKey: "${Storage__DataExtraction__DownloadKey:-}"
+  dataextraction-api:
+    environment: &extraction-storage
+      StorageService__UploadKey: "${Storage__DataExtraction__UploadKey:-}"
+      StorageService__DownloadKey: "${Storage__DataExtraction__DownloadKey:-}"
+  dataextraction-workers:
+    environment: *extraction-storage
