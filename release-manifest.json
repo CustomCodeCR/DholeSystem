@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261230-QUO-FINANCIAL-DETAIL-74744",
+  "releaseId": "DH-20261230-GLOBAL-TOAST-FEEDBACK-74745",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.47.44",
-  "status": "candidate-ci-production-pending",
+  "ecosystemVersion": "7.47.45",
+  "status": "candidate-production-waiting-staging",
   "branches": {
     "develop": "develop",
     "master": "master",
-    "candidate": "release/quo-financial-74744-master"
+    "candidate": "release/global-toast-feedback-74745-master"
   },
-  "candidateBranch": "release/quo-financial-74744-master",
+  "candidateBranch": "release/global-toast-feedback-74745-master",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.47.44",
-      "previousVersion": "7.47.43",
-      "mergeState": "master-candidate",
-      "versionVerified": true,
-      "candidateBranch": "release/quo-financial-74744-master",
-      "developCandidateBranch": "feature/quo-financial-detail",
-      "candidateSha": "541eb1a8bcc03837860255a6905dd1903222abad",
-      "developMergeSha": "d7538043de50b37f56122f3d08c30c5097157664",
-      "masterCandidateBranch": "release/quo-financial-74744-master",
+      "version": "7.47.45",
+      "previousVersion": "7.47.44",
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "release/global-toast-feedback-74745-master",
+      "developCandidateBranch": "feature/global-toast-feedback",
+      "candidateSha": null,
+      "developMergeSha": null,
+      "masterCandidateBranch": "release/global-toast-feedback-74745-master",
       "masterMergeSha": null,
-      "validationStatus": "ci-production-pending",
+      "validationStatus": "pending-staging",
       "observedDevelopVersion": "7.47.44",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.47.43",
+      "observedMasterVersion": "7.47.44",
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 1891,
+      "developPullRequest": null,
       "developCandidateSha": "541eb1a8bcc03837860255a6905dd1903222abad"
     },
     {
@@ -88,25 +88,25 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.47.44",
-      "previousVersion": "7.47.43",
-      "mergeState": "master-candidate",
-      "versionVerified": true,
-      "candidateBranch": "release/quo-financial-74744-master",
-      "developCandidateBranch": "feature/quo-financial-detail",
-      "candidateSha": "61491151810984f5482797cc1fcc343aa8b348ae",
-      "developMergeSha": "dcf033480c4eaf704e64709283f2aeccae4ba8b0",
-      "masterCandidateBranch": "release/quo-financial-74744-master",
+      "version": "7.47.45",
+      "previousVersion": "7.47.44",
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "release/global-toast-feedback-74745-master",
+      "developCandidateBranch": "feature/global-toast-feedback",
+      "candidateSha": null,
+      "developMergeSha": null,
+      "masterCandidateBranch": "release/global-toast-feedback-74745-master",
       "masterMergeSha": null,
-      "validationStatus": "ci-production-pending",
+      "validationStatus": "pending-staging",
       "observedDevelopVersion": "7.47.44",
-      "stagingRunId": 52849098675,
+      "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "7.47.43",
+      "observedMasterVersion": "7.47.44",
       "observedVersion": null,
-      "masterCandidateSha": "249ea76f9557d2e78b1bf2ba375b4a15d721c5c5",
-      "masterPullRequest": 2125,
-      "developPullRequest": 2124,
+      "masterCandidateSha": null,
+      "masterPullRequest": null,
+      "developPullRequest": null,
       "developCandidateSha": "61491151810984f5482797cc1fcc343aa8b348ae"
     },
     {
@@ -521,33 +521,27 @@
   "policyCheck": "pending",
   "mergeState": "intermediate-master-backport",
   "productionDeploymentAuthorized": false,
-  "blockers": [],
+  "blockers": [
+    "La verificación funcional de staging debe completarse antes de publicar."
+  ],
   "validationEvidence": {
     "staging": {
-      "status": "deployed",
-      "runIds": {
-        "DholeWeb": 52849098675,
-        "DholePricingService": 52848281571,
-        "DholeOperationsService": 52849085970
-      }
+      "status": "pending"
     },
     "production": {
-      "status": "authorized-pending"
+      "status": "pending-staging"
     }
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb",
-    "DholeOperationsService",
-    "DholePricingService"
+    "DholeWeb"
   ],
   "changes": [
-    "Muestra los rubros, subtotales y totales de Pricing para la revisión y alternativa vinculadas al IDTRA."
+    "Coordina el proveedor global de Toast y el feedback de acciones de DholeWeb."
   ],
   "stagingValidation": {
-    "status": "deployment-passed",
-    "functionalAcceptance": "pending",
-    "rollback": "Revertir la entrega por PR con una nueva versión. No requiere migraciones."
+    "status": "pending",
+    "functionalAcceptance": "pending"
   },
   "f6F7F8": {
     "status": "partial"
@@ -592,7 +586,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261230-QUO-FINANCIAL-DETAIL-74744",
+  "businessReleaseId": "DH-20261230-GLOBAL-TOAST-FEEDBACK-74745",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -1089,7 +1083,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "Promoción limitada al lote de Operations y Web. La validación manual del expediente real sigue pendiente.",
+  "productionAuthorizationNote": "Publicación autorizada después de validar staging.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -26637,7 +26631,7 @@
     "userProductionAuthorization": "explicit request to deploy after staging",
     "productionGate": "not released; staging still required"
   },
-  "previousReleaseId": "DH-20261229-QUO-IDTRA-CRM-74737",
+  "previousReleaseId": "DH-20261230-QUO-FINANCIAL-DETAIL-74744",
   "previousReleaseManifest": "docs/releases/DH-20261204-SESSION-LOCALSTORAGE-1901-pre-appearance-1902.json",
   "courierGateway404Release": {
     "previous": {
@@ -37253,7 +37247,7 @@
     },
     "validationObservation": "Previous Web, Operations and System CI passed. Manual LTL reference replaces Pricing LCL-only catalog by user instruction; new heads require CI."
   },
-  "rollbackPlan": "Revertir los PR de los componentes afectados según el estado del despliegue.",
+  "rollbackPlan": "Revertir los PR de DholeWeb y DholeSystem según la rama afectada y verificar la versión publicada.",
   "previousDocumentationBentoBaseline": {
     "releaseId": "DH-20261208-ORIGIN-AIR-BENTO-3240",
     "ecosystemVersion": "3.24.0",
@@ -69972,8 +69966,8 @@
     "status": "candidate-ready-for-ci-and-staging-validation"
   },
   "productionPromotion": {
-    "status": "authorized-pending",
-    "strategy": "Promover a master el lote 7.47.43 desplegado en staging."
+    "status": "pending-staging",
+    "strategy": "Promoción dirigida desde master después de validar staging"
   },
   "previousTransitHandoff7291Baseline": {
     "releaseId": "DH-20261223-CONSOLIDATION-TRANSPORT-7290",
@@ -74176,6 +74170,39 @@
       "DholeWeb": "39248379beba37f1f006b3143b3a2958b42de39f",
       "DholePricingService": "ee154e02a4865c43979265dd3c6ab55c14835906",
       "DholeOperationsService": "6920c20827002bada146433dccfa6f15fdc74d75"
+    }
+  },
+  "globalToastPreviousRelease": {
+    "releaseId": "DH-20261230-QUO-FINANCIAL-DETAIL-74744",
+    "ecosystemVersion": "7.47.44",
+    "status": "candidate-ci-production-pending",
+    "changes": [
+      "Muestra los rubros, subtotales y totales de Pricing para la revisión y alternativa vinculadas al IDTRA."
+    ],
+    "blockers": [],
+    "branches": {
+      "develop": "develop",
+      "master": "master",
+      "candidate": "release/quo-financial-74744-master"
+    },
+    "releaseComponents": [
+      "DholeSystem",
+      "DholeWeb",
+      "DholeOperationsService",
+      "DholePricingService"
+    ],
+    "validationEvidence": {
+      "staging": {
+        "status": "deployed",
+        "runIds": {
+          "DholeWeb": 52849098675,
+          "DholePricingService": 52848281571,
+          "DholeOperationsService": 52849085970
+        }
+      },
+      "production": {
+        "status": "authorized-pending"
+      }
     }
   }
 }

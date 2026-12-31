@@ -1,3 +1,7 @@
+## [7.47.45] - 2026-12-31
+
+- Coordina la entrega del proveedor global de Toast de DholeWeb.
+
 ## [7.47.44] - 2026-12-30
 
 - Coordina la entrega del detalle financiero de QUO en Operaciones.
