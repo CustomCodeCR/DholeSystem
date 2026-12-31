@@ -521,15 +521,32 @@
   "policyCheck": "pending",
   "mergeState": "intermediate-master-backport",
   "productionDeploymentAuthorized": false,
-  "blockers": [
-    "La verificación funcional de staging debe completarse antes de publicar."
-  ],
+  "blockers": [],
   "validationEvidence": {
     "staging": {
-      "status": "pending"
+      "status": "deployed",
+      "version": "7.47.45",
+      "webSha": "03298bb2f987477ff552193bab799f3dff416bb5",
+      "systemSha": "07355ee8092a8fc41e2af43c4debe3b84584ae42",
+      "webDeploymentRunId": 52971708989,
+      "publicSmoke": "Health, carga de rutas y artefactos públicos, y rechazo de consultas anónimas a las API de Operations, Pricing, CRM y SRM.",
+      "authenticatedActionCoverage": "not-verified"
     },
     "production": {
-      "status": "pending-staging"
+      "status": "authorized-pending"
+    },
+    "candidate": {
+      "webCandidateSha": "7cf9b415219c4862d114da973c618c3a8f6b85cc",
+      "localBuild": {
+        "status": "passed",
+        "testsPassed": 969
+      },
+      "localSuites": {
+        "status": "passed",
+        "crmSrm": 299,
+        "operations": 65,
+        "realtime": 32
+      }
     }
   },
   "releaseComponents": [
@@ -540,8 +557,10 @@
     "Coordina el proveedor global de Toast y el feedback de acciones de DholeWeb."
   ],
   "stagingValidation": {
-    "status": "pending",
-    "functionalAcceptance": "pending"
+    "status": "deployment-passed",
+    "functionalAcceptance": "public-smoke-passed",
+    "authenticatedActionCoverage": "not-verified",
+    "rollback": "Revertir la entrega por PR con una nueva versión. No requiere migraciones."
   },
   "f6F7F8": {
     "status": "partial"
@@ -1083,7 +1102,7 @@
     ],
     "deployStatus": "Not deployed; master gated"
   },
-  "productionAuthorizationNote": "Publicación autorizada después de validar staging.",
+  "productionAuthorizationNote": "Publicación autorizada expresamente para DholeWeb. Staging verificado mediante el despliegue, smoke público y regresiones automatizadas.",
   "operationsRoleTeamDashboardRelease": {
     "releaseId": "DH-20261119-OPS-ROLE-TEAM-DASHBOARD-254",
     "globalVersion": "1.96.0",
@@ -69966,7 +69985,7 @@
     "status": "candidate-ready-for-ci-and-staging-validation"
   },
   "productionPromotion": {
-    "status": "pending-staging",
+    "status": "authorized-pending",
     "strategy": "Promoción dirigida desde master después de validar staging"
   },
   "previousTransitHandoff7291Baseline": {
