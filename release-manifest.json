@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20261231-DOCUMENT-MANAGEMENT-P0-74747",
+  "releaseId": "DH-20261231-PRICING-AIR-P0-74748",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.47.47",
+  "ecosystemVersion": "7.47.48",
   "status": "candidate-ci-staging-pending",
   "branches": {
     "develop": "develop",
     "master": null,
-    "candidate": "fix/p0-document-management"
+    "candidate": "fix/p0-pricing-air-modality"
   },
-  "candidateBranch": "fix/p0-document-management",
+  "candidateBranch": "fix/p0-pricing-air-modality",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.47.47",
-      "previousVersion": "7.47.46",
+      "version": "7.47.48",
+      "previousVersion": "7.47.47",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/p0-document-management",
-      "developCandidateBranch": "fix/p0-document-management",
+      "candidateBranch": "fix/p0-pricing-air-modality",
+      "developCandidateBranch": "fix/p0-pricing-air-modality",
       "candidateSha": null,
       "developMergeSha": null,
       "masterCandidateBranch": null,
@@ -88,13 +88,13 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.47.47",
-      "previousVersion": "7.47.46",
+      "version": "7.47.48",
+      "previousVersion": "7.47.47",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/p0-document-management",
-      "developCandidateBranch": "fix/p0-document-management",
-      "candidateSha": "f9bc16f124e8dbcd0d2e7896bd0bbeaf14611c72",
+      "candidateBranch": "fix/p0-pricing-air-modality",
+      "developCandidateBranch": "fix/p0-pricing-air-modality",
+      "candidateSha": "e496c568e978d0f8e58be06da892f09199e3a495",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -106,8 +106,8 @@
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 2129,
-      "developCandidateSha": "f9bc16f124e8dbcd0d2e7896bd0bbeaf14611c72"
+      "developPullRequest": 2131,
+      "developCandidateSha": "e496c568e978d0f8e58be06da892f09199e3a495"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -184,26 +184,26 @@
     {
       "repository": "CustomCodeCR/DholePricingService",
       "component": "DholePricingService",
-      "version": "4.12.10",
-      "previousVersion": "4.12.9",
+      "version": "4.12.11",
+      "previousVersion": "4.12.10",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/operational-opening-p0",
-      "developCandidateBranch": "fix/operational-opening-p0",
-      "candidateSha": "dd5e10af8bae0c30c70a557b47d484b6a90b3da8",
+      "candidateBranch": "fix/p0-pricing-air-modality",
+      "developCandidateBranch": "fix/p0-pricing-air-modality",
+      "candidateSha": "7a85bdbac2f3c9902d949dcabced49b62f1f5bdb",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
       "validationStatus": "ci-staging-pending",
-      "observedDevelopVersion": "4.12.9",
+      "observedDevelopVersion": null,
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
-      "observedMasterVersion": "4.12.8",
+      "observedMasterVersion": null,
       "observedVersion": null,
       "masterCandidateSha": null,
       "masterPullRequest": null,
-      "developPullRequest": 639,
-      "developCandidateSha": "dd5e10af8bae0c30c70a557b47d484b6a90b3da8"
+      "developPullRequest": 640,
+      "developCandidateSha": "7a85bdbac2f3c9902d949dcabced49b62f1f5bdb"
     },
     {
       "repository": "CustomCodeCR/DholeAIService",
@@ -522,22 +522,20 @@
   "mergeState": "intermediate-only",
   "productionDeploymentAuthorized": false,
   "blockers": [
-    "Validación coordinada de CI y staging pendiente."
+    "Verificación de CI y despliegue de la entrega pendiente."
   ],
   "validationEvidence": {
-    "local": "6 integraciones PostgreSQL, 105 pruebas unitarias de Operations, Web focalizado y Chromium sintético.",
+    "local": "543 unitarias y 403 integraciones de Pricing con PostgreSQL limpio. Web compilado y probado en Chromium con respuestas de API simuladas.",
     "staging": "pending",
-    "production": "pending"
+    "production": "authorized-pending"
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeOperationsService",
-    "DholeWeb"
+    "DholeWeb",
+    "DholePricingService"
   ],
   "changes": [
-    "Registro explícito de familias y versiones.",
-    "Eliminación lógica y reintentos idempotentes.",
-    "Navegación y estado documental del expediente."
+    "Equipo aéreo opcional y exclusión de controles y costos marítimos de tarifas aéreas."
   ],
   "stagingValidation": {
     "status": "pending",
@@ -553,9 +551,7 @@
     "productionDeploymentAuthorized": false,
     "validation": "pending"
   },
-  "realtimeReleaseComponents": [
-    "DholeWeb"
-  ],
+  "realtimeReleaseComponents": [],
   "stagingCatalogPilot": {
     "enabledOnlyInStaging": true,
     "scope": "config.catalog-list,pricing.cost-list,pricing.rate-list,crm.accountlist,crm.leadlist",
@@ -586,7 +582,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20261231-DOCUMENT-MANAGEMENT-P0-74747",
+  "businessReleaseId": "DH-20261231-PRICING-AIR-P0-74748",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -74194,6 +74190,19 @@
       "production": {
         "status": "not-authorized"
       }
+    }
+  },
+  "pricingAir74748": {
+    "schemaMigration": false,
+    "productionDeploymentAuthorized": true,
+    "productionComponents": [
+      "DholePricingService",
+      "DholeWeb"
+    ],
+    "rollback": {
+      "DholeSystem": "90fab859bc80951dc9569cec1c21a861b41fa2e9",
+      "DholeWeb": "a6056e5664565fbb65c3efae90b9cb2089b010f0",
+      "DholePricingService": "9bb10ba609a555666fc4f160d6350072d36bf5da"
     }
   }
 }

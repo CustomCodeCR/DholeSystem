@@ -1,3 +1,7 @@
+## [7.47.48] - 2026-12-31
+
+- Coordina la corrección del cotizador aéreo en Web y Pricing.
+
 ## [7.47.47] - 2026-12-31
 
 - Coordina la corrección de familias, versiones, eliminación y reintentos documentales de Operations y Web.
