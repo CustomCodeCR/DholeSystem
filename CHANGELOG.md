@@ -1,3 +1,7 @@
+## [7.48.3] - 2026-12-31
+
+- Registra el candidato de rutas operativas de Operations y Web.
+
 ## [7.48.1] - 2026-12-31
 
 - Coordina la corrección de identidad y versionado documental de DholeOperations y DholeWeb.
