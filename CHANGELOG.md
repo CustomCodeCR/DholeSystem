@@ -1,3 +1,7 @@
+## [7.47.50] - 2026-12-31
+
+- Coordina el candidato documental con la migración aditiva revisada para staging.
+
 ## [7.47.49] - 2026-12-31
 
 - Coordina el versionado documental automático en Operations y Web.
