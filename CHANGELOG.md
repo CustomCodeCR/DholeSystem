@@ -1,3 +1,7 @@
+## [7.47.51] - 2026-12-31
+
+- Coordina la entrega a staging del permiso de lectura financiera de QUO.
+
 ## [7.47.50] - 2026-12-31
 
 - Coordina el candidato documental con la migración aditiva revisada para staging.
