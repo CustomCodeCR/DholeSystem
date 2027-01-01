@@ -6,9 +6,16 @@ mode="${1:?restore or diagnose}"
 work="${2:?private evidence directory}"
 sha="${DHOLE_ROUTING_WORKER_SHA:?}"
 [[ "$sha" =~ ^[0-9a-f]{40}$ && "$GITHUB_RUN_ID" =~ ^[0-9]+$ ]]
-[[ "$GITHUB_REPOSITORY" == CustomCodeCR/DholeSystem &&
-   "$GITHUB_REF" == refs/heads/fix/operational-routing-13153 &&
-   "$GITHUB_EVENT_NAME" == workflow_dispatch ]]
+image_tag=ci
+if [[ "$GITHUB_REPOSITORY" == CustomCodeCR/DholeOperationsService ]]; then
+    [[ "$mode" == diagnose && "$GITHUB_REF" == refs/heads/master && "$sha" == "$GITHUB_SHA" &&
+       "$GITHUB_EVENT_NAME" =~ ^(push|workflow_dispatch)$ ]]
+    image_tag=latest
+else
+    [[ "$GITHUB_REPOSITORY" == CustomCodeCR/DholeSystem &&
+       "$GITHUB_REF" == refs/heads/fix/operational-routing-13153 &&
+       "$GITHUB_EVENT_NAME" == workflow_dispatch ]]
+fi
 mapfile -t workers < <(docker ps -q --filter label=com.docker.compose.project=dhole --filter label=com.docker.compose.service=operations-workers)
 [[ "${#workers[@]}" == 1 ]]
 worker="${workers[0]}"
@@ -57,7 +64,7 @@ SQL
         printf 'Restauración aislada completada. Respaldo %s, SHA256 %s.\n' "$DHOLE_ROUTING_RUN" "$archive_sha"
         ;;
     diagnose)
-        image="dhole/operations-workers:ci-${sha::12}"
+        image="dhole/operations-workers:$image_tag-${sha::12}"
         docker image inspect --format '{{.Id}}' "$image"
         env_file="$work/worker.env"
         # Use the deployed worker's own credentials without exposing or saving them in evidence.
@@ -82,7 +89,8 @@ SQL
         done
         LC_ALL=C sort -o "$work/inspected.ids" "$work/inspected.ids"
         "${live_sql[@]}" -c 'SELECT id FROM operations.operations_cases ORDER BY id' > "$work/current.ids"
-        jq -s '[.[].rows[]]' "$work/pages.jsonl"
+        jq -s '[.[].rows[]]' "$work/pages.jsonl" > "$work/candidate.json"
+        cat "$work/candidate.json"
         cmp -s "$work/inspected.ids" "$work/current.ids"
         jq -se 'all(.[].rows[]; .result != "ERROR")' "$work/pages.jsonl" >/dev/null
         ;;
