@@ -1,3 +1,7 @@
+## [7.48.9] - 2027-01-01
+
+- Verifica los costos de cada expediente a través del vínculo de la QUO antes y después de reconciliar las rutas.
+
 ## [7.48.8] - 2027-01-01
 
 - Coordina el respaldo, diagnóstico y reconciliación productiva de rutas para todas las modalidades con evidencia cifrada.
