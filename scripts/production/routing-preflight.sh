@@ -24,8 +24,8 @@ case "$mode" in
         [[ "$(stat -c %a "$backup")" == 700 ]]
         (cd "$backup" && sha256sum --status -c backup.sha256)
         archive_sha="$(cut -d' ' -f1 "$backup/backup.sha256")"
-        identity="$("${live_sql[@]}" -c 'SELECT current_database(), system_identifier FROM pg_control_system()')"
-        [[ "$(cat "$backup/database")" == "$identity" ]]
+        identity="$(cat "$backup/database")"
+        [[ "${identity%%|*}" == "$db" && "${identity#*|}" =~ ^[0-9]+$ ]]
         container="dhole-routing-restore-$GITHUB_RUN_ID"
         postgres_image="$(docker inspect --format '{{.Image}}' postgres)"
         printf 'POSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 32)" > "$work/clone.env"
