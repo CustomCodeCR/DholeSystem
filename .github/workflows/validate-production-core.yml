@@ -265,7 +265,7 @@ jobs:
           release="$(jq -r .releaseId version.json)"
           case "$release" in
             DH-20261231-OPERATIONAL-ROUTING-7483) approval=.operationalRouting7483.productionDeploymentAuthorized ;;
-            DH-20261231-OPERATIONAL-ROUTING-MODE-7485) approval=.operationalRoutingByMode.productionDeploymentAuthorized ;;
+            DH-20261231-OPERATIONAL-ROUTING-MODE-748[56]) approval=.operationalRoutingByMode.productionDeploymentAuthorized ;;
             *) exit 1 ;;
           esac
           [[ "$(jq -r "$approval" release-manifest.json)" == true ]]
@@ -295,7 +295,7 @@ jobs:
           [[ "$DHOLE_ROUTING_RUN" =~ ^[0-9]{8}-[0-9]{6}$ ]]
           root="${XDG_STATE_HOME:-$HOME/.local/state}/dhole-operations-routing/production/$DHOLE_ROUTING_WORKER_SHA-$DHOLE_ROUTING_RUN"
           export DHOLE_ROUTING_INPUTS_FILE="$work/itineraries.json"
-          if [[ "$(jq -r .releaseId version.json)" == DH-20261231-OPERATIONAL-ROUTING-MODE-7485 ]]; then
+          if [[ "$(jq -r .releaseId version.json)" == DH-20261231-OPERATIONAL-ROUTING-MODE-748[56] ]]; then
             export DHOLE_ROUTING_BY_MODE=1
             for service in operations-api operations-workers; do
               container="$(docker ps -q --filter label=com.docker.compose.project=dhole --filter "label=com.docker.compose.service=$service")"

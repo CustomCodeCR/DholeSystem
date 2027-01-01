@@ -1,3 +1,7 @@
+## [7.48.6] - 2027-01-01
+
+- Coordina la versión que reconcilia en una sola transacción las etapas directas y sus checklist.
+
 ## [7.48.5] - 2026-12-31
 
 - Coordina el inventario, el diagnóstico y la reconciliación de rutas terrestres y aéreas con el motor dinámico activo.
