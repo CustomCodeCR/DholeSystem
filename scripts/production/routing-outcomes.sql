@@ -12,7 +12,8 @@ SELECT coalesce(jsonb_agg(jsonb_build_object(
     'documents', (SELECT count(*) FROM operations.operations_documents d WHERE d.case_id = c.id),
     'tasks', (SELECT count(*) FROM operations.operations_case_tasks t WHERE t.case_id = c.id),
     'quoteLinks', (SELECT count(*) FROM operations.operations_case_quote_links q WHERE q.case_id = c.id),
-    'quoteCosts', (SELECT count(*) FROM operations.operations_case_quote_costs q WHERE q.case_id = c.id),
+    'quoteCosts', (SELECT count(*) FROM operations.operations_case_quote_costs q
+        JOIN operations.operations_case_quote_links l ON l.id = q.quote_link_id WHERE l.case_id = c.id),
     'costChecks', (SELECT count(*) FROM operations.operations_cost_checks q WHERE q.case_id = c.id),
     'confirmedDepartures', coalesce((SELECT jsonb_object_agg(l.id, l.actual_departure_at_utc)
         FROM operations.operations_itinerary_legs l WHERE l.case_id = c.id AND l.actual_departure_at_utc IS NOT NULL), '{}'::jsonb),
