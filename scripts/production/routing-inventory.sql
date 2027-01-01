@@ -1,7 +1,7 @@
 BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
 
 WITH facts AS (
-    SELECT c.id, c.aperture_type, c.status, c.modality_code,
+    SELECT c.id, c.idtra, c.aperture_type, c.status, c.modality_code,
            c.opening_data_json || coalesce(c.opening_data_json->'originDetails', '{}'::jsonb) AS opening,
            q.snapshot_json AS quote, q.commercial_revision, q.accepted_option_id, r.plan_json AS plan,
            EXISTS (SELECT FROM operations.operations_itinerary_legs i
@@ -13,38 +13,44 @@ WITH facts AS (
         WHERE s.case_id = c.id AND s.quote_id = c.source_quote_id AND s.accepted_option_id = c.source_quote_option_id
         ORDER BY s.commercial_revision DESC LIMIT 1
     ) q ON true
+), evidence AS (
+    SELECT facts.*,
+           nullif(upper(btrim(quote->>'incoterm')), '') AS quoted_term,
+           nullif(upper(btrim(opening->>'incoterm')), '') AS opening_term,
+           substring(upper(concat_ws(' ', quote->'commercialRoutingScope'->>'incoterm', quote->>'incotermName', quote->>'incoterm'))
+               FROM '\m(EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP)\M') AS quote_term_code,
+           substring(upper(concat_ws(' ', opening->>'incotermName', opening->>'incoterm'))
+               FROM '\m(EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP)\M') AS opening_term_code,
+           nullif(btrim(quote#>>'{route,polName}'), '') AS quoted_pol
+    FROM facts
 )
 SELECT jsonb_build_object(
     'total', count(*),
     'aperture_type', (SELECT jsonb_object_agg(key, total) FROM
         (SELECT coalesce(aperture_type, '(null)') AS key, count(*) AS total FROM facts GROUP BY 1) s),
     'without_live_routing_stage', count(*) FILTER (WHERE NOT EXISTS (
-        SELECT FROM operations.operations_case_stages s WHERE s.case_id = facts.id
+        SELECT FROM operations.operations_case_stages s WHERE s.case_id = evidence.id
             AND s.is_routing_stage AND s.status NOT IN ('SUPERSEDED', 'SKIPPED'))),
     'automatic_basic_opening_gaps', count(*) FILTER (WHERE aperture_type = 'AUTOMATIC' AND EXISTS (
         SELECT FROM unnest(ARRAY['pol', 'poe', 'incoterm', 'shipmentType']) field
         WHERE nullif(btrim(opening->>field), '') IS NULL)),
     'automatic_without_accepted_revision_link', count(*) FILTER (WHERE aperture_type = 'AUTOMATIC' AND NOT EXISTS (
-        SELECT FROM operations.operations_case_quote_links l WHERE l.case_id = facts.id
+        SELECT FROM operations.operations_case_quote_links l WHERE l.case_id = evidence.id
             AND l.status = 'ACCEPTED' AND l.is_primary AND l.quote_option_id = facts.accepted_option_id
             AND l.snapshot_version = facts.commercial_revision)),
     'fcl_without_persisted_equipment_lines', count(*) FILTER (WHERE modality_code = 'FCL' AND NOT EXISTS (
-        SELECT FROM operations.operations_case_equipment_lines equipment WHERE equipment.case_id = facts.id)),
+        SELECT FROM operations.operations_case_equipment_lines equipment WHERE equipment.case_id = evidence.id)),
     'quoted_equipment_without_matching_code', count(*) FILTER (WHERE EXISTS (
         SELECT FROM jsonb_array_elements(CASE WHEN jsonb_typeof(quote->'equipment') = 'array'
             THEN quote->'equipment' ELSE '[]'::jsonb END) item
         WHERE nullif(btrim(item->>'equipmentCode'), '') IS NOT NULL AND NOT EXISTS (
-            SELECT FROM operations.operations_case_equipment_lines equipment WHERE equipment.case_id = facts.id
+            SELECT FROM operations.operations_case_equipment_lines equipment WHERE equipment.case_id = evidence.id
                 AND upper(btrim(equipment.equipment_code)) = upper(btrim(item->>'equipmentCode'))))),
-    'incoterm_recognized_code_difference', count(*) FILTER (WHERE
-        substring(upper(concat_ws(' ', quote->'commercialRoutingScope'->>'incoterm', quote->>'incotermName', quote->>'incoterm'))
-            FROM '\m(EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP)\M') <>
-        substring(upper(concat_ws(' ', opening->>'incotermName', opening->>'incoterm'))
-            FROM '\m(EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP)\M')),
+    'incoterm_recognized_code_difference', count(*) FILTER (WHERE quote_term_code <> opening_term_code),
     'commercial_pol_difference_with_audit', count(*) FILTER (WHERE nullif(btrim(quote#>>'{route,polName}'), '') IS NOT NULL
         AND lower(btrim(quote#>>'{route,polName}')) IS DISTINCT FROM lower(btrim(opening->>'pol'))
         AND EXISTS (SELECT FROM operations.operations_case_audit_entries a
-                    WHERE a.case_id = facts.id AND a.action_code = 'operations.origin.pol.corrected')),
+                    WHERE a.case_id = evidence.id AND a.action_code = 'operations.origin.pol.corrected')),
     'status', (SELECT jsonb_object_agg(key, total) FROM
         (SELECT coalesce(status, '(null)') AS key, count(*) AS total FROM facts GROUP BY 1) s),
     'without_execution_plan', count(*) FILTER (WHERE plan IS NULL),
@@ -67,13 +73,40 @@ SELECT jsonb_build_object(
         SELECT FROM jsonb_array_elements(CASE WHEN jsonb_typeof(quote->'services') = 'array'
             THEN quote->'services' ELSE '[]'::jsonb END) s
         WHERE NOT EXISTS (SELECT FROM operations.operations_case_service_lines l
-            WHERE l.case_id = facts.id AND l.pricing_service_id::text = s->>'serviceId'))),
+            WHERE l.case_id = evidence.id AND l.pricing_service_id::text = s->>'serviceId'))),
     'commercial_scope_unversioned', count(*) FILTER (WHERE quote IS NOT NULL AND
         nullif(quote->'commercialRoutingScope'->>'schemaVersion', '') IS NULL),
     'without_physical_legs', count(*) FILTER (WHERE NOT physical_route),
     'automatic_pending_validation', count(*) FILTER (WHERE aperture_type = 'AUTOMATIC' AND status = 'PENDING_VALIDATION'),
     'automatic_missing_snapshot', count(*) FILTER (WHERE aperture_type = 'AUTOMATIC' AND quote IS NULL)
-) FROM facts;
+) FROM evidence
+UNION ALL
+SELECT jsonb_build_object('commercial_comparison', jsonb_agg(jsonb_build_object(
+    'idtra', idtra, 'case_status', status, 'aperture_type', aperture_type, 'quote_revision', commercial_revision,
+    'commercial_scope_version', quote->'commercialRoutingScope'->>'schemaVersion',
+    'incoterm_quo', quoted_term, 'incoterm_operations', opening_term,
+    'incoterm_comparison', CASE
+        WHEN quote_term_code <> opening_term_code THEN 'DISTINCT_RECOGNIZED_CODES'
+        WHEN quoted_term IS NOT DISTINCT FROM opening_term THEN 'SAME_REFERENCE'
+        WHEN quote_term_code = opening_term_code THEN 'EQUIVALENT_RECOGNIZED_CODE'
+        ELSE 'CATALOG_OR_HISTORY_REVIEW_REQUIRED' END,
+    'pol_quo', quoted_pol, 'pol_operations', opening->>'pol',
+    'pol_comparison', CASE
+        WHEN quoted_pol IS NULL THEN 'QUOTED_POL_MISSING'
+        WHEN lower(quoted_pol) = lower(btrim(opening->>'pol')) THEN 'SAME_LABEL'
+        WHEN EXISTS (SELECT FROM operations.operations_case_audit_entries a
+                     WHERE a.case_id = evidence.id AND a.action_code = 'operations.origin.pol.corrected'
+                     AND lower(btrim(a.after_json->>'label')) = lower(btrim(opening->>'pol')))
+            THEN 'AUDITED_OPERATIONAL_CORRECTION'
+        ELSE 'CATALOG_OR_HISTORY_REVIEW_REQUIRED' END,
+    'missing_accepted_services', (
+        SELECT coalesce(jsonb_agg(service->>'serviceCode'), '[]'::jsonb)
+        FROM jsonb_array_elements(CASE WHEN jsonb_typeof(quote->'services') = 'array'
+            THEN quote->'services' ELSE '[]'::jsonb END) service
+        WHERE NOT EXISTS (SELECT FROM operations.operations_case_service_lines l
+            WHERE l.case_id = evidence.id AND l.pricing_service_id::text = service->>'serviceId')),
+    'has_physical_route', physical_route) ORDER BY idtra))
+FROM evidence WHERE quote IS NOT NULL;
 
 SELECT jsonb_build_object('idtra', c.idtra, 'status', c.status, 'case_version', c.version,
     'aperture_type', c.aperture_type,
