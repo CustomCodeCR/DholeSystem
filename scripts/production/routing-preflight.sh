@@ -15,7 +15,9 @@ worker="${workers[0]}"
 db_env="$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$worker" | awk '/^ConnectionStrings__Postgres=Host=postgres;/')"
 db="$(awk -F';' '{for(i=2;i<=NF;i++) if ($i ~ /^Database=/) print substr($i,10)}' <<< "$db_env")"
 [[ "$db" =~ ^[a-z][a-z0-9_]{0,62}$ ]]
-live_sql=(docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on' postgres sh -ec 'exec psql -wXqAt -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1"' sh "$db")
+db_user="$(docker exec postgres sh -ec 'printf "%s" "$POSTGRES_USER"')"
+[[ -n "$db_user" ]]
+live_sql=(docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on' postgres psql -wXqAt -v ON_ERROR_STOP=1 -U "$db_user" -d "$db")
 trap 'printf "Preflight %s falló en la línea %s.\n" "$mode" "$LINENO" >&2' ERR
 case "$mode" in
     restore)
@@ -25,7 +27,7 @@ case "$mode" in
         (cd "$backup" && sha256sum --status -c backup.sha256)
         archive_sha="$(cut -d' ' -f1 "$backup/backup.sha256")"
         identity="$(cat "$backup/database")"
-        [[ "${identity%%|*}" == "$db" && "${identity#*|}" =~ ^[0-9]+$ ]]
+        [[ "$identity" == "$("${live_sql[@]}" -c 'SELECT current_database(), system_identifier FROM pg_control_system()')" ]]
         container="dhole-routing-restore-$GITHUB_RUN_ID"
         postgres_image="$(docker inspect --format '{{.Image}}' postgres)"
         printf 'POSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 32)" > "$work/clone.env"
