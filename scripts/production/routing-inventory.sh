@@ -44,7 +44,7 @@ if [[ "$GITHUB_REF" == refs/heads/master ]]; then
     [[ "$(docker inspect --format '{{.Image}}' "${workers[0]}")" == \
        "$(docker image inspect --format '{{.Id}}' "dhole/operations-workers:latest-${OPERATIONS_RUNTIME_SHA::12}")" ]]
     by_mode=0
-    if [[ "$(jq -r .releaseId version.json)" == DH-20261231-OPERATIONAL-ROUTING-MODE-748[56] ]]; then by_mode=1; fi
+    if [[ "$(jq -r .releaseId version.json)" == DH-20261231-OPERATIONAL-ROUTING-MODE-748[567] ]]; then by_mode=1; fi
     docker exec -i -e DHOLE_ROUTING_RECONCILIATION_PRODUCTION=1 -e "DHOLE_ROUTING_BY_MODE=$by_mode" "${workers[0]}" \
         dotnet /app/Dhole.Operations.Workers.dll --reconcile-routing-production diagnose <<< '{}'
 fi
