@@ -8,6 +8,16 @@ on:
       - '.github/workflows/validate-production-core.yml'
   workflow_dispatch:
     inputs:
+      apply_routing_release:
+        description: Activate Operations routing and apply the approved release after production deployment
+        default: false
+        type: boolean
+      operations_master_sha:
+        description: Verified master revision already deployed for Operations
+        type: string
+      routing_batch_run:
+        description: Resume an existing production reconciliation run
+        type: string
       rehearse_restore:
         description: Back up production and restore to a temporary isolated PostgreSQL container on the same runner
         default: false
@@ -229,5 +239,81 @@ jobs:
         with:
           name: production-routing-inventory-encrypted
           path: ${{ runner.temp }}/routing-inventory-${{ github.run_id }}.cms
+          retention-days: 3
+          if-no-files-found: error
+
+  routing-release:
+    if: github.repository == 'CustomCodeCR/DholeSystem' && github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch' && github.actor == 'MauLang18' && github.triggering_actor == 'MauLang18' && inputs.apply_routing_release && inputs.evidence_recipient != ''
+    runs-on: dhole-production
+    timeout-minutes: 60
+    concurrency:
+      group: dhole-routing-production-7483
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify authorized release and published Operations revision
+        env:
+          RELEASE_SHA: ${{ inputs.operations_master_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$(jq -r .releaseId version.json)" == DH-20261231-OPERATIONAL-ROUTING-7483 ]]
+          [[ "$(jq -r .operationalRouting7483.productionDeploymentAuthorized release-manifest.json)" == true ]]
+          git ls-remote --exit-code https://github.com/CustomCodeCR/DholeOperationsService.git refs/heads/master |
+            awk -v expected="$RELEASE_SHA" '$1 == expected {found=1} END {exit !found}'
+      - uses: actions/checkout@v4
+        with:
+          repository: CustomCodeCR/DholeOperationsService
+          ref: ${{ inputs.operations_master_sha }}
+          path: operations-release
+          persist-credentials: false
+      - name: Back up, activate, reconcile and encrypt evidence
+        env:
+          EVIDENCE_RECIPIENT: ${{ inputs.evidence_recipient }}
+          DHOLE_ROUTING_WORKER_SHA: ${{ inputs.operations_master_sha }}
+          RESUME_BATCH: ${{ inputs.routing_batch_run }}
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$(mktemp -d "$RUNNER_TEMP/dhole-routing-apply.XXXXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          printf '%s\n' "$EVIDENCE_RECIPIENT" > "$work/recipient.pem"
+          openssl x509 -in "$work/recipient.pem" -noout -checkend 0
+          fingerprint="$(openssl x509 -in "$work/recipient.pem" -outform DER | sha256sum | cut -d' ' -f1)"
+          [[ "$fingerprint" == "eb7bef46ec20df72afb40c3682730bef98ee7741e0e7ea0745b3e76c5a3ee0d2" ]]
+          export DHOLE_ROUTING_RUN="${RESUME_BATCH:-$(date -u +%Y%m%d-%H%M%S)}"
+          [[ "$DHOLE_ROUTING_RUN" =~ ^[0-9]{8}-[0-9]{6}$ ]]
+          root="${XDG_STATE_HOME:-$HOME/.local/state}/dhole-operations-routing/production/$DHOLE_ROUTING_WORKER_SHA-$DHOLE_ROUTING_RUN"
+          export DHOLE_ROUTING_INPUTS_FILE="$work/itineraries.json"
+          if [[ -z "$RESUME_BATCH" ]]; then
+            docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on' postgres sh -ec \
+              'exec psql -wXqAt -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1"' sh \
+              "$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' \
+                "$(docker ps -q --filter label=com.docker.compose.project=dhole --filter label=com.docker.compose.service=operations-workers)" |
+                awk -F';' '/^ConnectionStrings__Postgres=Host=postgres;/ {
+                  for (i=2; i<=NF; i++) if ($i ~ /^Database=/) print substr($i,10)
+                }')" < scripts/production/routing-critical-itineraries.sql > "$DHOLE_ROUTING_INPUTS_FILE"
+            (cd operations-release && bash scripts/reconcile_routing_batches.sh backup production &&
+              bash scripts/reconcile_routing_batches.sh diagnose production)
+          else
+            (cd "$root" && sha256sum --status -c backup.sha256 && sha256sum --status -c diagnosis.sha256)
+          fi
+          bash scripts/production/enable-routing.sh operations-release "$work"
+          export DHOLE_ROUTING_APPROVED_RUN="$DHOLE_ROUTING_RUN"
+          status=0
+          (cd operations-release && bash scripts/reconcile_routing_batches.sh apply production) || status=$?
+          if [[ -s "$root/summary.md" ]]; then cat "$root/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
+          tar -C "$root" --exclude=operations.dump -czf "$work/report.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -outform DER \
+            -in "$work/report.tar.gz" -out "$RUNNER_TEMP/routing-result-$GITHUB_RUN_ID.cms" \
+            -recip "$work/recipient.pem" -keyopt rsa_padding_mode:oaep -keyopt rsa_oaep_md:sha256
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-routing-result-encrypted
+          path: ${{ runner.temp }}/routing-result-${{ github.run_id }}.cms
           retention-days: 3
           if-no-files-found: error
