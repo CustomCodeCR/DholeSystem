@@ -351,6 +351,31 @@ jobs:
           (cd operations-release && bash scripts/reconcile_routing_batches.sh apply production) || status=$?
           if [[ -s "$root/summary.md" ]]; then cat "$root/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
           read_production scripts/production/routing-outcomes.sql > "$root/outcomes-after.json"
+          if [[ "$release" == DH-20270101-OPERATIONAL-ROUTING-7488 && "$status" == 0 ]]; then
+            jq -s '[.[].applied[] | select(.changed) | {caseId, version, historical: (.result == "HISTORICO_CONSERVADO")}]' \
+              "$root/before-applied/"*.json "$root/after-applied/"*.json > "$root/changed.json"
+            jq -e --slurpfile before "$root/outcomes-before.json" --slurpfile changed "$root/changed.json" '
+              INDEX(.[]; .caseId) as $after | INDEX($before[0][]; .caseId) as $initial |
+              all($changed[0][]; .caseId as $id | $initial[$id] as $old | $after[$id] as $new |
+                $old.status == $new.status and
+                all(["equipmentLines","serviceLines","documents","tasks","quoteLinks","quoteCosts","costChecks"][];
+                    $old[.] <= $new[.]) and ($new.confirmedDepartures | contains($old.confirmedDepartures)))
+            ' "$root/outcomes-after.json" > "$root/integrity.json" || status=1
+            if [[ "$status" == 0 ]]; then
+              for attempt in {1..6}; do
+                if jq -e --slurpfile changed "$root/changed.json" '
+                  INDEX(.[]; .caseId) as $rows |
+                  all($changed[0][] | select(.historical | not); ($rows[.caseId].publishedVersion // 0) >= .version)
+                ' "$root/outcomes-after.json" > "$root/projection-publication.json"; then break; fi
+                [[ "$attempt" != 6 ]] || { status=1; break; }
+                sleep 5
+                read_production scripts/production/routing-outcomes.sql > "$root/outcomes-after.json"
+              done
+            fi
+            if [[ "$status" == 0 ]]; then
+              echo 'Integridad de los expedientes cambiados y publicación de eventos de proyección verificadas.' >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
           tar -C "$root" --exclude=operations.dump -czf "$work/report.tar.gz" .
           openssl cms -encrypt -binary -aes-256-gcm -outform DER \
             -in "$work/report.tar.gz" -out "$RUNNER_TEMP/routing-result-$GITHUB_RUN_ID.cms" \
