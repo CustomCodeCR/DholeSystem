@@ -1,3 +1,7 @@
+## [7.48.7] - 2027-01-01
+
+- Sincroniza los identificadores de versión de la corrección idempotente de rutas.
+
 ## [7.48.6] - 2027-01-01
 
 - Coordina la versión que reconcilia en una sola transacción las etapas directas y sus checklist.
