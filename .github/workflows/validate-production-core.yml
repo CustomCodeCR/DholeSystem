@@ -176,7 +176,7 @@ jobs:
           if-no-files-found: error
 
   routing-inventory:
-    if: github.repository == 'CustomCodeCR/DholeSystem' && github.ref == 'refs/heads/fix/operational-routing-13153' && github.event_name == 'workflow_dispatch' && inputs.evidence_recipient != '' && !inputs.diagnose_candidate
+    if: github.repository == 'CustomCodeCR/DholeSystem' && (github.ref == 'refs/heads/fix/operational-routing-13153' || (github.ref == 'refs/heads/master' && github.actor == 'MauLang18')) && github.event_name == 'workflow_dispatch' && inputs.evidence_recipient != '' && !inputs.diagnose_candidate && !inputs.apply_routing_release
     runs-on: dhole-production
     timeout-minutes: 15
     steps:
@@ -204,6 +204,7 @@ jobs:
         env:
           EVIDENCE_RECIPIENT: ${{ inputs.evidence_recipient }}
           VERIFY_BACKUP: ${{ inputs.verify_backup }}
+          OPERATIONS_RUNTIME_SHA: ${{ inputs.operations_master_sha }}
           DHOLE_ROUTING_WORKER_SHA: ${{ steps.candidate.outputs.sha }}
         run: |
           set -euo pipefail
