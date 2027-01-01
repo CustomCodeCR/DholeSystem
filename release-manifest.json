@@ -400,13 +400,13 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.45.45",
+      "version": "1.45.46",
       "previousVersion": "1.45.44",
       "mergeState": "candidate",
       "versionVerified": false,
       "candidateBranch": "fix/operational-routing-13153",
       "developCandidateBranch": "fix/operational-routing-13153",
-      "candidateSha": "c70213e4becdade28f2f2a159a9353a73d34d9a0",
+      "candidateSha": "a52d5b444325506a9a813da964833e106ae3c3d0",
       "developMergeSha": null,
       "masterCandidateBranch": null,
       "masterMergeSha": null,
@@ -419,7 +419,7 @@
       "masterCandidateSha": null,
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": "c70213e4becdade28f2f2a159a9353a73d34d9a0"
+      "developCandidateSha": "a52d5b444325506a9a813da964833e106ae3c3d0"
     },
     {
       "repository": "CustomCodeCR/DholeAnalyticsService",
@@ -74398,17 +74398,18 @@
       "DholeSystem",
       "DholeWeb"
     ],
-    "productionDeploymentAuthorized": false,
-    "reconciliation": "production-readonly-baseline-captured-apply-not-authorized",
+    "productionDeploymentAuthorized": true,
+    "reconciliation": "production-authorized-subject-to-go-controls",
     "productionEvidence": {
-      "inventoryRunId": 53062355869,
-      "backupVerificationRunId": 53066291329,
-      "data": "Encrypted evidence from the production runner. The dry-run used the deployed worker, with routing enabled only for that process.",
-      "applyAuthorized": false
+      "inventoryRunId": 53074721829,
+      "backupVerificationRunId": 53075304416,
+      "isolatedRestoreRunId": 53075304416,
+      "data": "Encrypted inventory from the production runner and isolated restoration of the verified Operations archive.",
+      "applyAuthorized": true
     },
     "productionRecovery": {
       "entryPoint": "DholeOperationsService/scripts/reconcile_routing_batches.sh <backup|diagnose|apply> production",
-      "preconditions": "Pin the release image and checkout to DHOLE_ROUTING_WORKER_SHA. Allocate a DHOLE_ROUTING_RUN, retain the checked dump securely, and capture the candidate diagnosis and any catalog-verified itinerary before distinct authorization to apply that run.",
+      "preconditions": "Pin the release image and checkout to DHOLE_ROUTING_WORKER_SHA. Allocate a DHOLE_ROUTING_RUN, retain the checked dump securely, and capture the candidate diagnosis and any catalog-verified itinerary before applying the approved run after the GO controls pass.",
       "resume": "Reuse the same checkout, worker image, run ID and database for interrupted batches. Review case-version conflicts against a fresh diagnosis and verify audit and published outbox events before accepting results.",
       "rollback": "Stop apply and retain the dump, batch evidence and audit. Restore the dump in an isolated database and compare touched cases with current versions. Prepare compensating changes through Operations with version checks, preserving later edits, original history and published events. For service rollback, use the verified previous images and flag configuration through the authorized deployment workflows. A full production restore requires separate incident authorization and an approved recovery window."
     },
