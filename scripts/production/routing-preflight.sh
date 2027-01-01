@@ -15,6 +15,8 @@ else
     [[ "$GITHUB_REPOSITORY" == CustomCodeCR/DholeSystem &&
        "$GITHUB_EVENT_NAME" == workflow_dispatch ]]
     [[ "$GITHUB_REF" =~ ^refs/heads/fix/operational-routing-(13153|by-mode)$ ||
+       ( "$mode" == diagnose && "$GITHUB_REF" == refs/heads/fix/universal-legacy-routing-20270101 &&
+         "$GITHUB_ACTOR" == MauLang18 ) ||
        ( "$mode" == diagnose && "$GITHUB_REF" =~ ^refs/heads/release/operational-routing-(7483|by-mode-748[56])-master$ &&
          "$GITHUB_ACTOR" == MauLang18 ) ]]
 fi

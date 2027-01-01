@@ -4,6 +4,7 @@ set -euo pipefail
 [[ "${GITHUB_REPOSITORY:-}" == CustomCodeCR/DholeSystem &&
    "${GITHUB_EVENT_NAME:-}" == workflow_dispatch ]]
 [[ "$GITHUB_REF" =~ ^refs/heads/fix/operational-routing-(13153|by-mode)$ ||
+   ( "$GITHUB_REF" == refs/heads/fix/universal-legacy-routing-20270101 && "$GITHUB_ACTOR" == MauLang18 ) ||
    ( "$GITHUB_REF" == refs/heads/master && "$GITHUB_ACTOR" == MauLang18 ) ]]
 
 date -u +'%FT%TZ'
