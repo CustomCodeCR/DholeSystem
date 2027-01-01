@@ -1,3 +1,7 @@
+## [7.48.5] - 2026-12-31
+
+- Coordina el inventario, el diagnóstico y la reconciliación de rutas terrestres y aéreas con el motor dinámico activo.
+
 ## [7.48.4] - 2026-12-31
 
 - Persiste el motor operativo en el archivo autorizado sin recrearlo ni modificar sus permisos.
