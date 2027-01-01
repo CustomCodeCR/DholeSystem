@@ -36,8 +36,8 @@ SELECT jsonb_build_object(
         WHERE nullif(btrim(opening->>field), '') IS NULL)),
     'automatic_without_accepted_revision_link', count(*) FILTER (WHERE aperture_type = 'AUTOMATIC' AND NOT EXISTS (
         SELECT FROM operations.operations_case_quote_links l WHERE l.case_id = evidence.id
-            AND l.status = 'ACCEPTED' AND l.is_primary AND l.quote_option_id = facts.accepted_option_id
-            AND l.snapshot_version = facts.commercial_revision)),
+            AND l.status = 'ACCEPTED' AND l.is_primary AND l.quote_option_id = evidence.accepted_option_id
+            AND l.snapshot_version = evidence.commercial_revision)),
     'fcl_without_persisted_equipment_lines', count(*) FILTER (WHERE modality_code = 'FCL' AND NOT EXISTS (
         SELECT FROM operations.operations_case_equipment_lines equipment WHERE equipment.case_id = evidence.id)),
     'quoted_equipment_without_matching_code', count(*) FILTER (WHERE EXISTS (
