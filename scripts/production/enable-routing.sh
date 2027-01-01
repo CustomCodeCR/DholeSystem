@@ -5,9 +5,10 @@ umask 077
 ops="${1:?Operations release checkout}"
 work="${2:?private work directory}"
 sha="${DHOLE_ROUTING_WORKER_SHA:?}"
-[[ "$GITHUB_REPOSITORY" == CustomCodeCR/DholeSystem && "$GITHUB_REF" == refs/heads/master &&
+[[ "$GITHUB_REPOSITORY" == CustomCodeCR/DholeSystem &&
    "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_ACTOR" == MauLang18 &&
    "$GITHUB_TRIGGERING_ACTOR" == MauLang18 && "$sha" =~ ^[0-9a-f]{40}$ ]]
+[[ "$GITHUB_REF" == refs/heads/master ]]
 [[ "$(git -C "$ops" rev-parse HEAD)" == "$sha" ]]
 [[ "$(jq -r .releaseId "$ops/version.json")" == DH-20261231-OPERATIONAL-ROUTING-7483 ]]
 [[ "$(jq -r .operationalRouting7483.productionDeploymentAuthorized release-manifest.json)" == true ]]
@@ -79,38 +80,51 @@ import os
 from pathlib import Path
 import re
 import stat
-import tempfile
-
 path = Path("/opt/dhole/.env")
 key = b"OPERATIONS_ROUTING_EXECUTION_ENABLED"
-with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as src:
-    fcntl.flock(src.fileno(), fcntl.LOCK_EX)
-    info = os.fstat(src.fileno())
+with os.fdopen(os.open(path, os.O_RDWR | os.O_NOFOLLOW), "r+b", buffering=0) as env:
+    fcntl.flock(env.fileno(), fcntl.LOCK_EX)
+    info = os.fstat(env.fileno())
     if info.st_uid != os.geteuid() or not stat.S_ISREG(info.st_mode) or info.st_mode & 0o077:
         raise SystemExit("Invalid canonical environment ownership")
-    data = src.read()
-    pattern = rb"(?m)^[ \t]*(?:export[ \t]+)?" + key + rb"[ \t]*=[^\r\n]*"
-    updated, matches = re.subn(pattern, key + b"=true", data)
-    if matches > 1:
+    data = env.read()
+    prefix = rb"(?m)^[ \t]*(?:export[ \t]+)?" + key + rb"[ \t]*=[ \t]*"
+    matches = list(re.finditer(prefix + rb"([^\r\n]*)", data))
+    if len(matches) > 1:
         raise SystemExit("Duplicate routing feature flag")
-    if matches == 0:
-        updated = data + (b"" if not data or data.endswith(b"\n") else b"\n") + key + b"=true\n"
-    if updated != data:
-        fd, name = tempfile.mkstemp(prefix=".dhole-routing-env-", dir=path.parent)
+    if path.is_symlink() or path.stat().st_ino != info.st_ino:
+        raise SystemExit("Canonical environment changed concurrently")
+    if matches:
+        field = matches[0]
+        setting = re.fullmatch(rb"""(?P<q>['"]?)(?P<value>true|false)(?P=q)(?:[ \t]*(?:#.*)?)""", field[1])
+        if setting is None:
+            raise SystemExit("Unsupported routing feature flag value")
+        if setting["value"] == b"false":
+            quote = setting["q"]
+            offset = field.start(1)
+            previous = quote + b"false" + quote
+            updated = quote + b"true" + quote + b" "
+            try:
+                env.seek(offset)
+                if env.write(updated) != len(updated):
+                    raise OSError("Short routing feature flag write")
+                os.fsync(env.fileno())
+            except OSError:
+                env.seek(offset)
+                env.write(previous)
+                os.fsync(env.fileno())
+                raise
+    else:
+        suffix = (b"" if not data or data.endswith(b"\n") else b"\n") + key + b"=true\n"
         try:
-            with os.fdopen(fd, "wb") as dest:
-                replacement = os.fstat(dest.fileno())
-                if (replacement.st_uid, replacement.st_gid) != (info.st_uid, info.st_gid):
-                    os.fchown(dest.fileno(), info.st_uid, info.st_gid)
-                os.fchmod(dest.fileno(), stat.S_IMODE(info.st_mode))
-                dest.write(updated)
-                dest.flush()
-                os.fsync(dest.fileno())
-            if path.lstat().st_ino != info.st_ino:
-                raise SystemExit("Canonical environment changed concurrently")
-            os.replace(name, path)
-        finally:
-            Path(name).unlink(missing_ok=True)
+            env.seek(0, os.SEEK_END)
+            if env.write(suffix) != len(suffix):
+                raise OSError("Short routing feature flag append")
+            os.fsync(env.fileno())
+        except OSError:
+            os.ftruncate(env.fileno(), len(data))
+            os.fsync(env.fileno())
+            raise
 PY
 trap - EXIT
 for id in "$api" "$worker"; do

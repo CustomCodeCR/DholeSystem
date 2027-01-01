@@ -159,4 +159,22 @@ WHERE EXISTS (SELECT FROM operations.operations_cases c
     WHERE c.company_id = t.company_id AND c.idtra = 'IDTRA999.12877')
   AND (t.name ~* 'regional|centroam[eé]rica' OR t.department_code IN ('PANAMA', 'COSTA_RICA', 'DESTINO_HN'));
 
+WITH release_audit AS (
+    SELECT DISTINCT a.case_id, coalesce(a.after_json->>'Version', a.after_json->>'version') AS case_version
+    FROM operations.operations_case_audit_entries a
+    WHERE a.action_code = 'operations.routing.reconciled'
+      AND a.occurred_at_utc BETWEEN '2027-01-01 03:03:57+00'::timestamptz AND '2027-01-01 03:06:10+00'::timestamptz
+), message_counts AS (
+    SELECT a.case_id, a.case_version, count(o.id) AS messages, count(o.processed_at) AS published
+    FROM release_audit a
+    LEFT JOIN operations.outbox_messages o ON o.event_name = 'operations.case.updated.v1'
+        AND o.payload_json->>'caseId' = a.case_id::text AND o.payload_json->>'version' = a.case_version
+    GROUP BY a.case_id, a.case_version
+)
+SELECT jsonb_build_object('routing_projection_outbox', jsonb_build_object(
+    'audited', count(*), 'single_message', count(*) FILTER (WHERE messages = 1),
+    'published', count(*) FILTER (WHERE messages = 1 AND published = 1),
+    'missing', count(*) FILTER (WHERE messages = 0), 'duplicates', count(*) FILTER (WHERE messages > 1)))
+FROM message_counts;
+
 COMMIT;

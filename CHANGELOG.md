@@ -1,3 +1,7 @@
+## [7.48.4] - 2026-12-31
+
+- Persiste el motor operativo en el archivo autorizado sin recrearlo ni modificar sus permisos.
+
 ## [7.48.3] - 2026-12-31
 
 - Coordina la activación del motor y la reconciliación productiva con comprobación de las imágenes y los servicios.
