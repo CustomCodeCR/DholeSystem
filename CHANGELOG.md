@@ -1,3 +1,7 @@
+## [7.48.11] - 2027-01-01
+
+- Coordina la corrección persistente de datos legacy de Operations con respaldo, inventario y verificación de PostgreSQL.
+
 ## [7.48.10] - 2027-01-01
 
 - Coordina la conservación de etapas legacy vinculadas a ubicaciones canónicas y tramos únicos comprobados.

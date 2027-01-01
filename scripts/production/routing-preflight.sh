@@ -15,6 +15,7 @@ else
     [[ "$GITHUB_REPOSITORY" == CustomCodeCR/DholeSystem &&
        "$GITHUB_EVENT_NAME" == workflow_dispatch ]]
     [[ "$GITHUB_REF" =~ ^refs/heads/fix/operational-routing-(13153|by-mode)$ ||
+       ( "$GITHUB_REF" == refs/heads/fix/persistent-legacy-correction-20270101 && "$GITHUB_ACTOR" == MauLang18 ) ||
        ( "$mode" == diagnose && "$GITHUB_REF" == refs/heads/fix/universal-legacy-routing-20270101 &&
          "$GITHUB_ACTOR" == MauLang18 ) ||
        ( "$mode" == diagnose && "$GITHUB_REF" =~ ^refs/heads/release/operational-routing-(7483|by-mode-748[56])-master$ &&
@@ -84,6 +85,7 @@ SQL
         while true; do
             docker run --rm -i --network "container:$worker" --env-file "$env_file" \
                 -e DHOLE_ROUTING_RECONCILIATION_PRODUCTION=1 -e DHOLE_ROUTING_BATCHED=1 \
+                -e "DHOLE_ROUTING_DATA_CORRECTION=${DHOLE_ROUTING_DATA_CORRECTION:-0}" \
                 -e "DHOLE_ROUTING_BY_MODE=${DHOLE_ROUTING_BY_MODE:-0}" -e "DHOLE_ROUTING_AFTER_CASE=$cursor" --entrypoint dotnet "$image" \
                 /app/Dhole.Operations.Workers.dll --reconcile-routing-production diagnose < "$work/itineraries.json" > "$work/page.json"
             jq -e -c 'select((.rows | type) == "array" and (.total | type) == "number")' "$work/page.json" >> "$work/pages.jsonl"
@@ -94,6 +96,9 @@ SQL
         LC_ALL=C sort -o "$work/inspected.ids" "$work/inspected.ids"
         "${live_sql[@]}" -c 'SELECT id FROM operations.operations_cases ORDER BY id' > "$work/current.ids"
         jq -s '[.[].rows[]]' "$work/pages.jsonl" > "$work/candidate.json"
+        if [[ "${DHOLE_ROUTING_DATA_CORRECTION:-0}" == 1 ]]; then
+            "${live_sql[@]}" < scripts/production/routing-schema.sql
+        fi
         cat "$work/candidate.json"
         cmp -s "$work/inspected.ids" "$work/current.ids"
         jq -se 'all(.[].rows[]; .result != "ERROR")' "$work/pages.jsonl" >/dev/null
