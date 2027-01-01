@@ -53,7 +53,7 @@ worker = sys.argv[1]
 state = json.loads(subprocess.check_output(["docker", "inspect", "--format", "{{json .State}}", worker], text=True))
 check = monitor.read_worker_snapshot(worker, "operations-workers", state)
 print(json.dumps({"worker_readiness": check}))
-assert check and check["status"] == "online" and check["version"] == "1.45.50"
+assert check and check["status"] == "online" and check["version"] == "1.45.51"
 PYTHON
     docker exec -i -e DHOLE_ROUTING_RECONCILIATION_PRODUCTION=1 "${workers[0]}" \
         dotnet /app/Dhole.Operations.Workers.dll --reconcile-routing-production diagnose <<< '{}'
