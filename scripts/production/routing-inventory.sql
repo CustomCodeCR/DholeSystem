@@ -159,6 +159,19 @@ WHERE EXISTS (SELECT FROM operations.operations_cases c
     WHERE c.company_id = t.company_id AND c.idtra = 'IDTRA999.12877')
   AND (t.name ~* 'regional|centroam[eé]rica' OR t.department_code IN ('PANAMA', 'COSTA_RICA', 'DESTINO_HN'));
 
+SELECT jsonb_build_object('destination_at_poe_review', coalesce(jsonb_agg(
+    jsonb_build_object('idtra', c.idtra, 'status', c.status, 'poe', opening.data->>'poe',
+        'pod', opening.data->>'pod') ORDER BY c.idtra), '[]'::jsonb))
+FROM operations.operations_cases c
+JOIN operations.operations_routing_executions r ON r.case_id = c.id
+CROSS JOIN LATERAL (
+    SELECT c.opening_data_json || coalesce(c.opening_data_json->'originDetails', '{}'::jsonb) AS data
+) opening
+WHERE jsonb_path_exists(r.plan_json, '$.Stages[*] ? (@.Kind == "DESTINATION" && @.LocationRole == "POE")')
+  AND nullif(coalesce(opening.data->>'podCatalogId', opening.data->>'pod'), '') IS NOT NULL
+  AND coalesce(opening.data->>'podCatalogId', opening.data->>'pod')
+      IS DISTINCT FROM coalesce(opening.data->>'poeCatalogId', opening.data->>'poe');
+
 WITH release_audit AS (
     SELECT DISTINCT a.case_id, coalesce(a.after_json->>'Version', a.after_json->>'version') AS case_version
     FROM operations.operations_case_audit_entries a
