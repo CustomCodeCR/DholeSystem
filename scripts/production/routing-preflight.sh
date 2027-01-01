@@ -13,7 +13,7 @@ if [[ "$GITHUB_REPOSITORY" == CustomCodeCR/DholeOperationsService ]]; then
     image_tag=latest
 else
     [[ "$GITHUB_REPOSITORY" == CustomCodeCR/DholeSystem &&
-       "$GITHUB_REF" == refs/heads/fix/operational-routing-13153 &&
+       "$GITHUB_REF" =~ ^refs/heads/fix/operational-routing-(13153|by-mode)$ &&
        "$GITHUB_EVENT_NAME" == workflow_dispatch ]]
 fi
 mapfile -t workers < <(docker ps -q --filter label=com.docker.compose.project=dhole --filter label=com.docker.compose.service=operations-workers)
@@ -80,7 +80,7 @@ SQL
         while true; do
             docker run --rm -i --network "container:$worker" --env-file "$env_file" \
                 -e DHOLE_ROUTING_RECONCILIATION_PRODUCTION=1 -e DHOLE_ROUTING_BATCHED=1 \
-                -e "DHOLE_ROUTING_AFTER_CASE=$cursor" --entrypoint dotnet "$image" \
+                -e "DHOLE_ROUTING_BY_MODE=${DHOLE_ROUTING_BY_MODE:-0}" -e "DHOLE_ROUTING_AFTER_CASE=$cursor" --entrypoint dotnet "$image" \
                 /app/Dhole.Operations.Workers.dll --reconcile-routing-production diagnose < "$work/itineraries.json" > "$work/page.json"
             jq -e -c 'select((.rows | type) == "array" and (.total | type) == "number")' "$work/page.json" >> "$work/pages.jsonl"
             jq -r '.rows[].caseId' "$work/page.json" >> "$work/inspected.ids"

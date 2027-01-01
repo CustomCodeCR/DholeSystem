@@ -2,7 +2,7 @@
 set -euo pipefail
 
 [[ "${GITHUB_REPOSITORY:-}" == CustomCodeCR/DholeSystem &&
-   "${GITHUB_REF:-}" == refs/heads/fix/operational-routing-13153 &&
+   "${GITHUB_REF:-}" =~ ^refs/heads/fix/operational-routing-(13153|by-mode)$ &&
    "${GITHUB_EVENT_NAME:-}" == workflow_dispatch ]]
 
 date -u +'%FT%TZ'
@@ -36,13 +36,3 @@ db="$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "${wor
 docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=60000' postgres \
     sh -ec 'exec psql -wXqAt -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1"' sh "$db" \
     < scripts/production/routing-inventory.sql
-
-# This deployed revision was checked to use read-only transactions for diagnose.
-if [[ "$(docker inspect --format '{{.Image}}' "${workers[0]}")" == \
-      "$(docker image inspect --format '{{.Id}}' dhole/operations-workers:latest-472f48d2dad3)" ]]; then
-    docker exec -i -e DHOLE_ROUTING_RECONCILIATION_STAGING=1 -e OperationsRoutingExecution__Enabled=true \
-        "${workers[0]}" dotnet /app/Dhole.Operations.Workers.dll --reconcile-routing-staging diagnose </dev/null
-else
-    echo 'Worker image changed; current binary was not used for diagnosis.' >&2
-    exit 1
-fi

@@ -141,7 +141,7 @@ LEFT JOIN LATERAL (
     WHERE s.case_id = c.id
     ORDER BY (s.accepted_option_id = c.source_quote_option_id) DESC NULLS LAST, s.commercial_revision DESC LIMIT 1
 ) q ON true
-WHERE regexp_replace(upper(c.idtra), '[^A-Z0-9]', '', 'g') IN ('IDTRA13153', 'IDTRA99912877')
+WHERE regexp_replace(upper(c.idtra), '[^A-Z0-9]', '', 'g') IN ('IDTRA13153', 'IDTRA99912877', 'IDTRA13088')
    OR (c.modality_code = 'FCL'
        AND concat_ws(' ', q.snapshot_json#>>'{route,polName}', c.opening_data_json->>'pol',
            c.opening_data_json#>>'{originDetails,pol}') ILIKE '%ningbo%'
