@@ -8,6 +8,10 @@ on:
       - '.github/workflows/validate-production-core.yml'
   workflow_dispatch:
     inputs:
+      reactivate_verified_routing:
+        description: Reactivate routing on the deployed revision after a completed production reconciliation
+        default: false
+        type: boolean
       verify_critical_history:
         description: Compare critical case evidence with the exact isolated pre-reconciliation archive
         default: false
@@ -406,3 +410,39 @@ jobs:
           evidence="$(mktemp -d "$RUNNER_TEMP/dhole-history.XXXXXXXX")"
           trap 'rm -rf -- "$evidence"' EXIT
           bash scripts/production/routing-preflight.sh restore "$evidence" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  reactivate-verified-routing:
+    if: github.repository == 'CustomCodeCR/DholeSystem' && github.ref == 'refs/heads/release/operational-routing-7483-master' && github.event_name == 'workflow_dispatch' && github.actor == 'MauLang18' && github.triggering_actor == 'MauLang18' && inputs.reactivate_verified_routing
+    runs-on: dhole-production
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the deployed release and completed reconciliation
+        env:
+          RELEASE_SHA: ${{ inputs.operations_master_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git ls-remote --exit-code https://github.com/CustomCodeCR/DholeOperationsService.git refs/heads/master |
+            awk -v expected="$RELEASE_SHA" '$1 == expected {found=1} END {exit !found}'
+          root="${XDG_STATE_HOME:-$HOME/.local/state}/dhole-operations-routing/production/b139b784096c90da5528fc939d8d1b2505c055d7-20270101-025830"
+          [[ -s "$root/diagnosis.sha256" && -s "$root/outcomes-after.json" && -s "$root/requested-plans.json" ]]
+          grep -Fx -- '- Cambios en segunda ejecución: 0' "$root/summary.md" >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          repository: CustomCodeCR/DholeOperationsService
+          ref: ${{ inputs.operations_master_sha }}
+          path: operations-release
+          persist-credentials: false
+      - name: Reactivate API and worker without replaying reconciliation
+        env:
+          DHOLE_ROUTING_WORKER_SHA: ${{ inputs.operations_master_sha }}
+          DHOLE_ROUTING_RUN: '20270101-025830'
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$(mktemp -d "$RUNNER_TEMP/dhole-reactivate.XXXXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          bash scripts/production/enable-routing.sh operations-release "$work"
