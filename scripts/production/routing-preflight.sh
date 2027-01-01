@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
 umask 077
 
 mode="${1:?restore or diagnose}"
@@ -16,10 +16,11 @@ db_env="$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$
 db="$(awk -F';' '{for(i=2;i<=NF;i++) if ($i ~ /^Database=/) print substr($i,10)}' <<< "$db_env")"
 [[ "$db" =~ ^[a-z][a-z0-9_]{0,62}$ ]]
 live_sql=(docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on' postgres sh -ec 'exec psql -wXqAt -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1"' sh "$db")
+trap 'printf "Preflight %s falló en la línea %s.\n" "$mode" "$LINENO" >&2' ERR
 case "$mode" in
     restore)
-        [[ "${ROUTING_BACKUP_RUN:-}" =~ ^[0-9]{8}-[0-9]{6}$ ]]
-        backup="${XDG_STATE_HOME:-$HOME/.local/state}/dhole-operations-routing/production/$sha-$ROUTING_BACKUP_RUN"
+        [[ "${DHOLE_ROUTING_RUN:-}" =~ ^[0-9]{8}-[0-9]{6}$ ]]
+        backup="${XDG_STATE_HOME:-$HOME/.local/state}/dhole-operations-routing/production/$sha-$DHOLE_ROUTING_RUN"
         [[ "$(stat -c %a "$backup")" == 700 ]]
         (cd "$backup" && sha256sum --status -c backup.sha256)
         archive_sha="$(cut -d' ' -f1 "$backup/backup.sha256")"
@@ -51,7 +52,7 @@ SELECT jsonb_build_object(
     'auditEntries', (SELECT count(*) FROM operations.operations_case_audit_entries),
     'schemaConstraints', (SELECT count(*) FROM pg_constraint WHERE connamespace = 'operations'::regnamespace));
 SQL
-        printf 'Restauración aislada completada. Respaldo %s, SHA256 %s.\n' "$ROUTING_BACKUP_RUN" "$archive_sha"
+        printf 'Restauración aislada completada. Respaldo %s, SHA256 %s.\n' "$DHOLE_ROUTING_RUN" "$archive_sha"
         ;;
     diagnose)
         image="dhole/operations-workers:ci-${sha::12}"

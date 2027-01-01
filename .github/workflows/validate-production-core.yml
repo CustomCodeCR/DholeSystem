@@ -8,9 +8,10 @@ on:
       - '.github/workflows/validate-production-core.yml'
   workflow_dispatch:
     inputs:
-      restore_backup_run:
-        description: Verified backup run to restore to a temporary isolated PostgreSQL container
-        type: string
+      rehearse_restore:
+        description: Back up production and restore to a temporary isolated PostgreSQL container on the same runner
+        default: false
+        type: boolean
       diagnose_candidate:
         description: Build the pinned candidate and diagnose all production cases read-only
         default: false
@@ -92,22 +93,36 @@ jobs:
           retention-days: 1
 
   routing-restore:
-    if: github.repository == 'CustomCodeCR/DholeSystem' && github.ref == 'refs/heads/fix/operational-routing-13153' && github.event_name == 'workflow_dispatch' && inputs.restore_backup_run != ''
+    if: github.repository == 'CustomCodeCR/DholeSystem' && github.ref == 'refs/heads/fix/operational-routing-13153' && github.event_name == 'workflow_dispatch' && inputs.rehearse_restore
     runs-on: dhole-production
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Restore on an isolated PostgreSQL instance
-        env:
-          ROUTING_BACKUP_RUN: ${{ inputs.restore_backup_run }}
+      - name: Pin Operations candidate
+        id: candidate
         run: |
           set -euo pipefail
-          export DHOLE_ROUTING_WORKER_SHA="$(jq -r '.components[] | select(.component == "DholeOperationsService") | .candidateSha' release-manifest.json)"
+          sha="$(jq -r '.components[] | select(.component == "DholeOperationsService") | .candidateSha' release-manifest.json)"
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: CustomCodeCR/DholeOperationsService
+          ref: ${{ steps.candidate.outputs.sha }}
+          path: operations-candidate
+          persist-credentials: false
+      - name: Back up and restore on an isolated PostgreSQL instance
+        env:
+          DHOLE_ROUTING_WORKER_SHA: ${{ steps.candidate.outputs.sha }}
+        run: |
+          set -euo pipefail
           umask 077
           evidence="$(mktemp -d "$RUNNER_TEMP/dhole-restore.XXXXXXXX")"
           trap 'rm -rf -- "$evidence"' EXIT
+          export DHOLE_ROUTING_RUN="$(date -u +%Y%m%d-%H%M%S)"
+          (cd operations-candidate && bash scripts/reconcile_routing_batches.sh backup production)
           bash scripts/production/routing-preflight.sh restore "$evidence" | tee -a "$GITHUB_STEP_SUMMARY"
 
   routing-candidate-diagnosis:
