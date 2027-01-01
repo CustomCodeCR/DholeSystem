@@ -50,13 +50,22 @@ SELECT jsonb_build_object(
 SELECT jsonb_build_object('idtra', c.idtra, 'status', c.status, 'case_version', c.version,
     'aperture_type', c.aperture_type,
     'opening_route', (SELECT jsonb_object_agg(key, value) FROM jsonb_each(c.opening_data_json)
-        WHERE key ~* '^(pol|poe|pod|incoterm|shipmentType)(id|name|label)?$'),
+        WHERE key ~* '^(pol|poe|pod|hub|incoterm|shipmentType)(catalog)?(id|name|label|code)?$'),
     'accepted_quote_route', q.snapshot_json->'route', 'accepted_incoterm', q.snapshot_json->>'incoterm',
     'accepted_scope', q.snapshot_json->'commercialRoutingScope',
     'commercial_revision', q.commercial_revision,
     'physical_legs', (SELECT count(*) FROM operations.operations_itinerary_legs i
         WHERE i.case_id = c.id AND i.status <> 'CANCELLED'),
-    'audit_entries', (SELECT count(*) FROM operations.operations_case_audit_entries a WHERE a.case_id = c.id),
+    'stages', (SELECT jsonb_agg(jsonb_build_object(
+        'department', s.department_code, 'status', s.status, 'sequence', s.sequence, 'kind', s.kind,
+        'stage', s.id, 'team', s.team_id, 'start', s.started_at_utc,
+        'departure', o.actual_departure_at_utc, 'departureEvent', o.departure_event_id) ORDER BY s.sequence NULLS LAST)
+        FROM operations.operations_case_stages s LEFT JOIN operations.operations_origin_progress o ON o.case_stage_id = s.id
+        WHERE s.case_id = c.id AND s.status NOT IN ('SUPERSEDED', 'SKIPPED')),
+    'audit_actions', (SELECT jsonb_agg(jsonb_build_object('action', a.action_code, 'at', a.occurred_at_utc,
+        'beforePol', coalesce(a.before_json#>>'{Opening,pol}', a.before_json->>'pol'),
+        'afterPol', coalesce(a.after_json#>>'{Opening,pol}', a.after_json->>'pol'))
+        ORDER BY a.occurred_at_utc) FROM operations.operations_case_audit_entries a WHERE a.case_id = c.id),
     'routing_state', r.state, 'persisted_plan', r.plan_json)
 FROM operations.operations_cases c
 LEFT JOIN operations.operations_routing_executions r ON r.case_id = c.id
