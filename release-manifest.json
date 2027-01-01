@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
-  "releaseId": "DH-20270101-OPERATIONAL-ROUTING-7489",
+  "releaseId": "DH-20270101-OPERATIONAL-ROUTING-74810",
   "ecosystem": "Dhole",
-  "ecosystemVersion": "7.48.9",
+  "ecosystemVersion": "7.48.10",
   "status": "candidate-ci-production-pending",
   "branches": {
     "develop": "develop",
     "master": "master",
-    "candidate": "fix/universal-legacy-routing-integrity-20270101"
+    "candidate": "fix/universal-legacy-stage-identity-20270101"
   },
-  "candidateBranch": "fix/universal-legacy-routing-integrity-20270101",
+  "candidateBranch": "fix/universal-legacy-stage-identity-20270101",
   "expectedRepositories": 21,
   "frameworkRepositoryExcluded": "CustomCodeCR/CustomCodeFramework",
   "components": [
     {
       "repository": "CustomCodeCR/DholeSystem",
       "component": "DholeSystem",
-      "version": "7.48.9",
-      "previousVersion": "7.48.8",
+      "version": "7.48.10",
+      "previousVersion": "7.48.9",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/universal-legacy-routing-integrity-20270101",
-      "developCandidateBranch": "fix/universal-legacy-routing-integrity-20270101",
+      "candidateBranch": "fix/universal-legacy-stage-identity-20270101",
+      "developCandidateBranch": "fix/universal-legacy-stage-identity-20270101",
       "candidateSha": null,
       "developMergeSha": null,
-      "masterCandidateBranch": "release/operational-routing-7489-master",
+      "masterCandidateBranch": "release/operational-routing-74810-master",
       "masterMergeSha": null,
       "validationStatus": "pending",
       "observedDevelopVersion": "7.48.7",
@@ -88,15 +88,15 @@
     {
       "repository": "CustomCodeCR/DholeWeb",
       "component": "DholeWeb",
-      "version": "7.48.9",
-      "previousVersion": "7.48.8",
+      "version": "7.48.10",
+      "previousVersion": "7.48.9",
       "mergeState": "candidate",
       "versionVerified": false,
-      "candidateBranch": "fix/universal-legacy-routing-integrity-20270101",
-      "developCandidateBranch": "fix/universal-legacy-routing-integrity-20270101",
-      "candidateSha": null,
+      "candidateBranch": "fix/universal-legacy-stage-identity-20270101",
+      "developCandidateBranch": "fix/universal-legacy-stage-identity-20270101",
+      "candidateSha": "a5432252b47f3ead18ec4106a4ffb153e78d276b",
       "developMergeSha": null,
-      "masterCandidateBranch": "release/operational-routing-7489-master",
+      "masterCandidateBranch": "release/operational-routing-74810-master",
       "masterMergeSha": null,
       "validationStatus": "pending",
       "observedDevelopVersion": "7.48.7",
@@ -104,10 +104,10 @@
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "7.48.5",
       "observedVersion": null,
-      "masterCandidateSha": null,
+      "masterCandidateSha": "3b2ab6a08fd8fa3e73f803ec73f80a3dbdf3996d",
       "masterPullRequest": null,
       "developPullRequest": null,
-      "developCandidateSha": null
+      "developCandidateSha": "a5432252b47f3ead18ec4106a4ffb153e78d276b"
     },
     {
       "repository": "CustomCodeCR/DholeConfigService",
@@ -400,26 +400,26 @@
     {
       "repository": "CustomCodeCR/DholeOperationsService",
       "component": "DholeOperationsService",
-      "version": "1.45.55",
+      "version": "1.45.56",
       "previousVersion": "1.45.55",
-      "mergeState": "unchanged",
-      "versionVerified": true,
-      "candidateBranch": "fix/universal-legacy-routing-20270101",
-      "developCandidateBranch": "fix/universal-legacy-routing-20270101",
-      "candidateSha": "4c8aa45e76980ab9f0f0252281d1e0effd69f414",
-      "developMergeSha": "f13e310a29c9d1444dda851402d057a159a6300d",
-      "masterCandidateBranch": "release/operational-routing-7488-master",
-      "masterMergeSha": "782d25180ccd273222269bffd4f37a49abeae737",
-      "validationStatus": "production-deploy-passed",
+      "mergeState": "candidate",
+      "versionVerified": false,
+      "candidateBranch": "fix/universal-legacy-stage-identity-20270101",
+      "developCandidateBranch": "fix/universal-legacy-stage-identity-20270101",
+      "candidateSha": "645aa26edb203870c70edaa7d3c92423f84326fb",
+      "developMergeSha": null,
+      "masterCandidateBranch": "release/operational-routing-74810-master",
+      "masterMergeSha": null,
+      "validationStatus": "pending",
       "observedDevelopVersion": "1.45.55",
       "stagingRunId": null,
       "stagingWorkflowSeconds": null,
       "observedMasterVersion": "1.45.55",
       "observedVersion": null,
-      "masterCandidateSha": "96583956d18ae3bd08362c878021b740c0efa044",
-      "masterPullRequest": 625,
-      "developPullRequest": 624,
-      "developCandidateSha": "4c8aa45e76980ab9f0f0252281d1e0effd69f414",
+      "masterCandidateSha": "a18882b22d32ba266c7450499e02f532428f9eea",
+      "masterPullRequest": null,
+      "developPullRequest": null,
+      "developCandidateSha": "645aa26edb203870c70edaa7d3c92423f84326fb",
       "deployRunId": 53137290903
     },
     {
@@ -534,7 +534,8 @@
   },
   "releaseComponents": [
     "DholeSystem",
-    "DholeWeb"
+    "DholeWeb",
+    "DholeOperationsService"
   ],
   "changes": [
     "Resuelve la identidad de carga documental con DholeAuth y aplica el catálogo al versionado.",
@@ -589,7 +590,7 @@
     },
     "status": "candidate-develop-staging-pending"
   },
-  "businessReleaseId": "DH-20270101-OPERATIONAL-ROUTING-7489",
+  "businessReleaseId": "DH-20270101-OPERATIONAL-ROUTING-74810",
   "stagingCollectionRealtime": {
     "scope": "crm account/lead and pricing rate/cost",
     "hub": "/api/notifications/hub",
@@ -74503,6 +74504,16 @@
       "evaluated": 321,
       "operationsProductionRunId": 53137290903,
       "operationsMasterSha": "782d25180ccd273222269bffd4f37a49abeae737"
+    },
+    "previousProductionPass": {
+      "runId": 53138419435,
+      "evaluated": 321,
+      "changed": 16,
+      "omitted": 0,
+      "secondPassChanges": 0,
+      "integrityVerified": true,
+      "projectionPublicationVerified": true,
+      "pending": 101
     }
   }
 }
