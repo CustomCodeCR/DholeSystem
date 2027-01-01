@@ -69,11 +69,13 @@ SQL
             jq -ne --slurpfile before "$work/historical.json" --slurpfile after "$work/current.json" '
               ["IDTRA13153","IDTRA999.12877","IDTRA13151"] | map(. as $id |
                 ($before[0][$id]) as $b | ($after[0][$id]) as $a |
-                {case:$id, documents:(($b.documents - $a.documents) | length == 0),
+                {case:$id, documents:((($b.documents|map(.[0:2])) - ($a.documents|map(.[0:2]))) | length == 0),
+                 versionHistory:(($b.documentVersions - $a.documentVersions) | length == 0),
                  audit:(($b.auditEntries - $a.auditEntries) | length == 0),
                  departure:(($b.origin - $a.origin) | length == 0),
-                 documentCountBefore:($b.documents|length), documentCountAfter:($a.documents|length)})
-              | select(all(.[]; .documents and .audit and .departure))'
+                 documentCountBefore:($b.documents|length), documentCountAfter:($a.documents|length)})' |
+              tee "$work/history-check.json"
+            jq -e 'all(.[]; .documents and .versionHistory and .audit and .departure)' "$work/history-check.json" >/dev/null
         fi
         printf 'Restauración aislada completada. Respaldo %s, SHA256 %s.\n' "$DHOLE_ROUTING_RUN" "$archive_sha"
         ;;

@@ -1,6 +1,10 @@
 SELECT jsonb_object_agg(c.idtra, jsonb_build_object(
     'documents', coalesce((SELECT jsonb_agg(jsonb_build_array(d.id, d.owner_stage_id, d.current_version_id) ORDER BY d.id)
         FROM operations.operations_documents d WHERE d.case_id = c.id), '[]'::jsonb),
+    'documentVersions', coalesce((SELECT jsonb_agg(v.id ORDER BY v.id)
+        FROM operations.operations_document_versions v
+        JOIN operations.operations_documents d ON d.id = v.document_id
+        WHERE d.case_id = c.id), '[]'::jsonb),
     'auditEntries', coalesce((SELECT jsonb_agg(a.id ORDER BY a.id)
         FROM operations.operations_case_audit_entries a WHERE a.case_id = c.id), '[]'::jsonb),
     'origin', coalesce((SELECT jsonb_agg(jsonb_build_array(s.id, s.status, o.actual_departure_at_utc, o.departure_event_id)
