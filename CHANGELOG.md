@@ -1,3 +1,7 @@
+## [7.48.10] - 2027-01-01
+
+- Coordina la conservación de etapas legacy vinculadas a ubicaciones canónicas y tramos únicos comprobados.
+
 ## [7.48.9] - 2027-01-01
 
 - Verifica los costos de cada expediente a través del vínculo de la QUO antes y después de reconciliar las rutas.
