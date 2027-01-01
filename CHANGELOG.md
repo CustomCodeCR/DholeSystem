@@ -1,5 +1,7 @@
 ## [7.48.3] - 2026-12-31
 
+- Verifica la restauración aislada y el diagnóstico productivo con la imagen del candidato.
+
 - Registra el candidato de rutas operativas de Operations y Web.
 - Incorpora inventario y diagnóstico de rutas de solo lectura en producción con evidencia cifrada.
 
