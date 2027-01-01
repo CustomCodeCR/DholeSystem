@@ -28,8 +28,19 @@ SELECT jsonb_build_object(
         SELECT FROM operations.operations_case_quote_links l WHERE l.case_id = facts.id
             AND l.status = 'ACCEPTED' AND l.is_primary AND l.quote_option_id = facts.accepted_option_id
             AND l.snapshot_version = facts.commercial_revision)),
-    'fcl_without_opening_equipment_evidence', count(*) FILTER (WHERE modality_code = 'FCL' AND
-        NOT (opening ?| array['equipmentUnits', 'containers', 'containerType', 'containerCount'])),
+    'fcl_without_persisted_equipment_lines', count(*) FILTER (WHERE modality_code = 'FCL' AND NOT EXISTS (
+        SELECT FROM operations.operations_case_equipment_lines equipment WHERE equipment.case_id = facts.id)),
+    'quoted_equipment_without_matching_code', count(*) FILTER (WHERE EXISTS (
+        SELECT FROM jsonb_array_elements(CASE WHEN jsonb_typeof(quote->'equipment') = 'array'
+            THEN quote->'equipment' ELSE '[]'::jsonb END) item
+        WHERE nullif(btrim(item->>'equipmentCode'), '') IS NOT NULL AND NOT EXISTS (
+            SELECT FROM operations.operations_case_equipment_lines equipment WHERE equipment.case_id = facts.id
+                AND upper(btrim(equipment.equipment_code)) = upper(btrim(item->>'equipmentCode'))))),
+    'incoterm_recognized_code_difference', count(*) FILTER (WHERE
+        substring(upper(concat_ws(' ', quote->'commercialRoutingScope'->>'incoterm', quote->>'incotermName', quote->>'incoterm'))
+            FROM '\m(EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP)\M') <>
+        substring(upper(concat_ws(' ', opening->>'incotermName', opening->>'incoterm'))
+            FROM '\m(EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP)\M')),
     'commercial_pol_difference_with_audit', count(*) FILTER (WHERE nullif(btrim(quote#>>'{route,polName}'), '') IS NOT NULL
         AND lower(btrim(quote#>>'{route,polName}')) IS DISTINCT FROM lower(btrim(opening->>'pol'))
         AND EXISTS (SELECT FROM operations.operations_case_audit_entries a
