@@ -8,6 +8,10 @@ on:
       - '.github/workflows/validate-production-core.yml'
   workflow_dispatch:
     inputs:
+      verify_critical_history:
+        description: Compare critical case evidence with the exact isolated pre-reconciliation archive
+        default: false
+        type: boolean
       repair_routing_checkpoint:
         description: Repair an interrupted read-only production diagnosis before activation
         default: false
@@ -382,3 +386,23 @@ jobs:
           (cd operations-release && bash scripts/reconcile_routing_batches.sh diagnose production)
           read_production scripts/production/routing-outcomes.sql > "$root/outcomes-before.json"
           cat "$root/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+  verify-critical-history:
+    if: github.repository == 'CustomCodeCR/DholeSystem' && github.ref == 'refs/heads/release/operational-routing-7483-master' && github.event_name == 'workflow_dispatch' && github.actor == 'MauLang18' && inputs.verify_critical_history
+    runs-on: dhole-production
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare historical evidence with the isolated Operations backup
+        env:
+          DHOLE_ROUTING_WORKER_SHA: ${{ inputs.operations_master_sha }}
+          DHOLE_ROUTING_RUN: ${{ inputs.routing_batch_run }}
+          VERIFY_CRITICAL_HISTORY: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          evidence="$(mktemp -d "$RUNNER_TEMP/dhole-history.XXXXXXXX")"
+          trap 'rm -rf -- "$evidence"' EXIT
+          bash scripts/production/routing-preflight.sh restore "$evidence" | tee -a "$GITHUB_STEP_SUMMARY"

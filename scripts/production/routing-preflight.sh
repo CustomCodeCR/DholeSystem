@@ -15,7 +15,7 @@ else
     [[ "$GITHUB_REPOSITORY" == CustomCodeCR/DholeSystem &&
        "$GITHUB_EVENT_NAME" == workflow_dispatch ]]
     [[ "$GITHUB_REF" == refs/heads/fix/operational-routing-13153 ||
-       ( "$mode" == diagnose && "$GITHUB_REF" == refs/heads/release/operational-routing-7483-master &&
+       ( "$mode" =~ ^(diagnose|restore)$ && "$GITHUB_REF" == refs/heads/release/operational-routing-7483-master &&
          "$GITHUB_ACTOR" == MauLang18 ) ]]
 fi
 mapfile -t workers < <(docker ps -q --filter label=com.docker.compose.project=dhole --filter label=com.docker.compose.service=operations-workers)
@@ -63,6 +63,18 @@ SELECT jsonb_build_object(
     'auditEntries', (SELECT count(*) FROM operations.operations_case_audit_entries),
     'schemaConstraints', (SELECT count(*) FROM pg_constraint WHERE connamespace = 'operations'::regnamespace));
 SQL
+        if [[ "${VERIFY_CRITICAL_HISTORY:-}" == 1 ]]; then
+            "${clone_sql[@]}" < scripts/production/routing-critical-history.sql > "$work/historical.json"
+            "${live_sql[@]}" < scripts/production/routing-critical-history.sql > "$work/current.json"
+            jq -ne --slurpfile before "$work/historical.json" --slurpfile after "$work/current.json" '
+              ["IDTRA13153","IDTRA999.12877","IDTRA13151"] | map(. as $id |
+                ($before[0][$id]) as $b | ($after[0][$id]) as $a |
+                {case:$id, documents:(($b.documents - $a.documents) | length == 0),
+                 audit:(($b.auditEntries - $a.auditEntries) | length == 0),
+                 departure:(($b.origin - $a.origin) | length == 0),
+                 documentCountBefore:($b.documents|length), documentCountAfter:($a.documents|length)})
+              | select(all(.[]; .documents and .audit and .departure))'
+        fi
         printf 'Restauración aislada completada. Respaldo %s, SHA256 %s.\n' "$DHOLE_ROUTING_RUN" "$archive_sha"
         ;;
     diagnose)
