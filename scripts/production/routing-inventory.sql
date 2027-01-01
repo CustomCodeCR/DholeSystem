@@ -151,4 +151,12 @@ WHERE regexp_replace(upper(c.idtra), '[^A-Z0-9]', '', 'g') IN ('IDTRA13153', 'ID
            c.opening_data_json#>>'{originDetails,pod}') ~* 'san jos[eé]')
 ORDER BY c.idtra;
 
+SELECT jsonb_build_object('regional_team_catalog', coalesce(jsonb_agg(
+    jsonb_build_object('department', t.department_code, 'name', t.name, 'active', t.is_active)
+    ORDER BY t.name), '[]'::jsonb))
+FROM operations.operations_teams t
+WHERE EXISTS (SELECT FROM operations.operations_cases c
+    WHERE c.company_id = t.company_id AND c.idtra = 'IDTRA999.12877')
+  AND (t.name ~* 'regional|centroam[eé]rica' OR t.department_code IN ('PANAMA', 'COSTA_RICA', 'DESTINO_HN'));
+
 COMMIT;
