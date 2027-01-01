@@ -113,6 +113,10 @@ SELECT jsonb_build_object('idtra', c.idtra, 'status', c.status, 'case_version', 
     'opening_route', (SELECT jsonb_object_agg(key, value) FROM jsonb_each(c.opening_data_json)
         WHERE key ~* '^(pol|poe|pod|hub|incoterm|shipmentType)(catalog)?(id|name|label|code)?$'),
     'accepted_quote_route', q.snapshot_json->'route', 'accepted_incoterm', q.snapshot_json->>'incoterm',
+    'accepted_operation_type', q.snapshot_json->>'operationType',
+    'opening_direction', coalesce(c.opening_data_json#>>'{originDetails,operationDirection}',
+        c.opening_data_json->>'operationDirection', c.opening_data_json->>'operationType'),
+    'opening_transport', coalesce(c.opening_data_json#>>'{originDetails,transportType}', c.opening_data_json->>'transportType'),
     'accepted_scope', q.snapshot_json->'commercialRoutingScope',
     'commercial_revision', q.commercial_revision,
     'physical_legs', (SELECT count(*) FROM operations.operations_itinerary_legs i
