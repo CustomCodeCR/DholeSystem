@@ -65,14 +65,16 @@ SQL
             awk '!/^ConnectionStrings__Postgres=/' > "$env_file"
         [[ "$db_env" != *$'\n'* && "${db_env,,}" != *';options='* ]]
         printf '%s;Options=-c default_transaction_read_only=on\n' "${db_env%;}" >> "$env_file"
+        "${live_sql[@]}" < scripts/production/routing-critical-itineraries.sql > "$work/itineraries.json"
+        jq -e 'type == "object"' "$work/itineraries.json" >/dev/null
         cursor=''
         : > "$work/inspected.ids"
         : > "$work/pages.jsonl"
         while true; do
-            printf '{}\n' | docker run --rm -i --network "container:$worker" --env-file "$env_file" \
+            docker run --rm -i --network "container:$worker" --env-file "$env_file" \
                 -e DHOLE_ROUTING_RECONCILIATION_PRODUCTION=1 -e DHOLE_ROUTING_BATCHED=1 \
                 -e "DHOLE_ROUTING_AFTER_CASE=$cursor" --entrypoint dotnet "$image" \
-                /app/Dhole.Operations.Workers.dll --reconcile-routing-production diagnose > "$work/page.json"
+                /app/Dhole.Operations.Workers.dll --reconcile-routing-production diagnose < "$work/itineraries.json" > "$work/page.json"
             jq -e -c 'select((.rows | type) == "array" and (.total | type) == "number")' "$work/page.json" >> "$work/pages.jsonl"
             jq -r '.rows[].caseId' "$work/page.json" >> "$work/inspected.ids"
             cursor="$(jq -r '.rows[-1].caseId // empty' "$work/page.json")"
