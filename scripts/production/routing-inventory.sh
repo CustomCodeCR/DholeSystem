@@ -3,7 +3,7 @@ set -euo pipefail
 
 [[ "${GITHUB_REPOSITORY:-}" == CustomCodeCR/DholeSystem &&
    "${GITHUB_EVENT_NAME:-}" == workflow_dispatch ]]
-[[ "$GITHUB_REF" == refs/heads/fix/operational-routing-13153 ||
+[[ "$GITHUB_REF" =~ ^refs/heads/fix/operational-routing-(13153|by-mode)$ ||
    ( "$GITHUB_REF" == refs/heads/master && "$GITHUB_ACTOR" == MauLang18 ) ]]
 
 date -u +'%FT%TZ'
@@ -43,13 +43,8 @@ if [[ "$GITHUB_REF" == refs/heads/master ]]; then
     [[ "${OPERATIONS_RUNTIME_SHA:-}" =~ ^[0-9a-f]{40}$ ]]
     [[ "$(docker inspect --format '{{.Image}}' "${workers[0]}")" == \
        "$(docker image inspect --format '{{.Id}}' "dhole/operations-workers:latest-${OPERATIONS_RUNTIME_SHA::12}")" ]]
-    docker exec -i -e DHOLE_ROUTING_RECONCILIATION_PRODUCTION=1 "${workers[0]}" \
+    by_mode=0
+    if [[ "$(jq -r .releaseId version.json)" == DH-20261231-OPERATIONAL-ROUTING-MODE-7485 ]]; then by_mode=1; fi
+    docker exec -i -e DHOLE_ROUTING_RECONCILIATION_PRODUCTION=1 -e "DHOLE_ROUTING_BY_MODE=$by_mode" "${workers[0]}" \
         dotnet /app/Dhole.Operations.Workers.dll --reconcile-routing-production diagnose <<< '{}'
-elif [[ "$(docker inspect --format '{{.Image}}' "${workers[0]}")" == \
-      "$(docker image inspect --format '{{.Id}}' dhole/operations-workers:latest-472f48d2dad3)" ]]; then
-    docker exec -i -e DHOLE_ROUTING_RECONCILIATION_STAGING=1 -e OperationsRoutingExecution__Enabled=true \
-        "${workers[0]}" dotnet /app/Dhole.Operations.Workers.dll --reconcile-routing-staging diagnose </dev/null
-else
-    echo 'Worker image changed; current binary was not used for diagnosis.' >&2
-    exit 1
 fi
