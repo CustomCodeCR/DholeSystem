@@ -22,6 +22,15 @@ SELECT jsonb_build_object(
     'without_execution_plan', count(*) FILTER (WHERE plan IS NULL),
     'plans_without_destination', count(*) FILTER (WHERE plan IS NOT NULL AND
         NOT jsonb_path_exists(plan, '$.Stages[*] ? (@.Kind == "DESTINATION")')),
+    'plans_with_destination_at_entry_role_and_distinct_pod', count(*) FILTER (WHERE
+        jsonb_path_exists(plan, '$.Stages[*] ? (@.Kind == "DESTINATION" && @.LocationRole == "POE")') AND
+        nullif(coalesce(opening->>'podCatalogId', opening->>'pod'), '') IS NOT NULL AND
+        coalesce(opening->>'podCatalogId', opening->>'pod') IS DISTINCT FROM coalesce(opening->>'poeCatalogId', opening->>'poe')),
+    'plans_with_hub_review_reason', count(*) FILTER (WHERE EXISTS (
+        SELECT FROM jsonb_array_elements_text(coalesce(plan->'ReviewReasons', '[]'::jsonb)) reason
+        WHERE reason LIKE '%HUB%')),
+    'commercial_pol_text_difference', count(*) FILTER (WHERE nullif(btrim(quote#>>'{route,polName}'), '') IS NOT NULL
+        AND lower(btrim(quote#>>'{route,polName}')) IS DISTINCT FROM lower(btrim(opening->>'pol'))),
     'plans_marked_for_review', count(*) FILTER (WHERE jsonb_path_exists(plan, '$.ReviewReasons[0]')),
     'plans_with_unassigned_stage', count(*) FILTER (WHERE jsonb_path_exists(plan, '$.Stages[*] ? (@.TeamId == null)')),
     'incoterm_text_difference', count(*) FILTER (WHERE quote IS NOT NULL AND
@@ -58,9 +67,9 @@ LEFT JOIN LATERAL (
 ) q ON true
 WHERE regexp_replace(upper(c.idtra), '[^A-Z0-9]', '', 'g') IN ('IDTRA13153', 'IDTRA99912877')
    OR (upper(coalesce(q.snapshot_json->>'incoterm', c.opening_data_json->>'incoterm')) = 'CIF'
-       AND q.snapshot_json#>>'{route,polName}' ILIKE '%ningbo%'
-       AND q.snapshot_json#>>'{route,poeName}' ~* 'col[oó]n'
-       AND q.snapshot_json#>>'{route,podName}' ~* 'san jos[eé]')
+       AND coalesce(q.snapshot_json#>>'{route,polName}', c.opening_data_json->>'pol') ILIKE '%ningbo%'
+       AND coalesce(q.snapshot_json#>>'{route,poeName}', c.opening_data_json->>'poe') ~* 'col[oó]n'
+       AND coalesce(q.snapshot_json#>>'{route,podName}', c.opening_data_json->>'pod') ~* 'san jos[eé]')
 ORDER BY c.idtra;
 
 COMMIT;
