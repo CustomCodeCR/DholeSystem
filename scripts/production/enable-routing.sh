@@ -99,6 +99,9 @@ with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as src:
         fd, name = tempfile.mkstemp(prefix=".dhole-routing-env-", dir=path.parent)
         try:
             with os.fdopen(fd, "wb") as dest:
+                replacement = os.fstat(dest.fileno())
+                if (replacement.st_uid, replacement.st_gid) != (info.st_uid, info.st_gid):
+                    os.fchown(dest.fileno(), info.st_uid, info.st_gid)
                 os.fchmod(dest.fileno(), stat.S_IMODE(info.st_mode))
                 dest.write(updated)
                 dest.flush()
