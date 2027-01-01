@@ -342,6 +342,9 @@ jobs:
             read_production scripts/production/routing-outcomes.sql > "$root/outcomes-before.json"
           else
             (cd "$root" && sha256sum --status -c backup.sha256 && sha256sum --status -c diagnosis.sha256)
+            if [[ "$release" == DH-20270101-OPERATIONAL-ROUTING-748[89] ]]; then
+              jq -e 'type == "array"' "$root/outcomes-before.json" >/dev/null
+            fi
           fi
           if [[ "$release" == DH-20261231-OPERATIONAL-ROUTING-7483 ]]; then
             bash scripts/production/enable-routing.sh operations-release "$work"
@@ -350,7 +353,7 @@ jobs:
           status=0
           (cd operations-release && bash scripts/reconcile_routing_batches.sh apply production) || status=$?
           if [[ -s "$root/summary.md" ]]; then cat "$root/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
-          read_production scripts/production/routing-outcomes.sql > "$root/outcomes-after.json"
+          read_production scripts/production/routing-outcomes.sql > "$root/outcomes-after.json" || status=1
           if [[ "$release" == DH-20270101-OPERATIONAL-ROUTING-748[89] && "$status" == 0 ]]; then
             jq -s '[.[].applied[] | select(.changed) | {caseId, version, historical: (.result == "HISTORICO_CONSERVADO")}]' \
               "$root/before-applied/"*.json "$root/after-applied/"*.json > "$root/changed.json"
@@ -369,7 +372,7 @@ jobs:
                 ' "$root/outcomes-after.json" > "$root/projection-publication.json"; then break; fi
                 [[ "$attempt" != 6 ]] || { status=1; break; }
                 sleep 5
-                read_production scripts/production/routing-outcomes.sql > "$root/outcomes-after.json"
+                read_production scripts/production/routing-outcomes.sql > "$root/outcomes-after.json" || { status=1; break; }
               done
             fi
             if [[ "$status" == 0 ]]; then
