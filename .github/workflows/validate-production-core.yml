@@ -12,6 +12,10 @@ on:
         description: Public X.509 certificate for encrypted routing evidence
         required: false
         type: string
+      verify_backup:
+        description: Verify a read-only Operations logical backup on the production host
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -43,10 +47,28 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Resolve Operations candidate from the release manifest
+        if: inputs.verify_backup
+        id: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha="$(jq -r '.components[] | select(.component == "DholeOperationsService") | .candidateSha' release-manifest.json)"
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: inputs.verify_backup
+        with:
+          repository: CustomCodeCR/DholeOperationsService
+          ref: ${{ steps.candidate.outputs.sha }}
+          path: operations-candidate
+          persist-credentials: false
       - name: Collect and encrypt read-only production evidence
         shell: bash
         env:
           EVIDENCE_RECIPIENT: ${{ inputs.evidence_recipient }}
+          VERIFY_BACKUP: ${{ inputs.verify_backup }}
+          DHOLE_ROUTING_WORKER_SHA: ${{ steps.candidate.outputs.sha }}
         run: |
           set -euo pipefail
           umask 077
@@ -54,7 +76,17 @@ jobs:
           trap 'rm -rf -- "$evidence"' EXIT
           printf '%s\n' "$EVIDENCE_RECIPIENT" > "$evidence/recipient.pem"
           openssl x509 -in "$evidence/recipient.pem" -noout -checkend 0
-          if bash scripts/production/routing-inventory.sh > "$evidence/report" 2>&1; then
+          if [[ "$VERIFY_BACKUP" == true ]]; then
+            if ! (set -e
+              cd operations-candidate
+              export DHOLE_ROUTING_RUN="$(date -u +%Y%m%d-%H%M%S)"
+              bash scripts/reconcile_routing_batches.sh backup production
+            ) > "$evidence/report" 2>&1; then
+              echo "::error::Production backup verification failed. See encrypted evidence."
+              failed=1
+            fi
+          fi
+          if bash scripts/production/routing-inventory.sh >> "$evidence/report" 2>&1; then
             echo "Production inventory collected."
           else
             echo "::error::Production inventory incomplete. See encrypted evidence."
