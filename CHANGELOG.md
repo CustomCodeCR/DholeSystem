@@ -1,6 +1,7 @@
 ## [7.48.3] - 2026-12-31
 
 - Registra el candidato de rutas operativas de Operations y Web.
+- Incorpora inventario y diagnóstico de rutas de solo lectura en producción con evidencia cifrada.
 
 ## [7.48.1] - 2026-12-31
 

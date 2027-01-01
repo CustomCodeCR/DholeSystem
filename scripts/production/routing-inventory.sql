@@ -1,14 +1,15 @@
 BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
 
 WITH facts AS (
-    SELECT c.id, c.aperture_type, c.status, c.opening_data_json AS opening,
-           q.snapshot_json AS quote, r.plan_json AS plan, r.state AS routing_state,
+    SELECT c.id, c.aperture_type, c.status, c.modality_code,
+           c.opening_data_json || coalesce(c.opening_data_json->'originDetails', '{}'::jsonb) AS opening,
+           q.snapshot_json AS quote, q.commercial_revision, q.accepted_option_id, r.plan_json AS plan,
            EXISTS (SELECT FROM operations.operations_itinerary_legs i
                    WHERE i.case_id = c.id AND i.status <> 'CANCELLED') AS physical_route
     FROM operations.operations_cases c
     LEFT JOIN operations.operations_routing_executions r ON r.case_id = c.id
     LEFT JOIN LATERAL (
-        SELECT snapshot_json FROM operations.operations_accepted_quote_snapshots s
+        SELECT snapshot_json, commercial_revision, accepted_option_id FROM operations.operations_accepted_quote_snapshots s
         WHERE s.case_id = c.id AND s.quote_id = c.source_quote_id AND s.accepted_option_id = c.source_quote_option_id
         ORDER BY s.commercial_revision DESC LIMIT 1
     ) q ON true
@@ -17,6 +18,22 @@ SELECT jsonb_build_object(
     'total', count(*),
     'aperture_type', (SELECT jsonb_object_agg(key, total) FROM
         (SELECT coalesce(aperture_type, '(null)') AS key, count(*) AS total FROM facts GROUP BY 1) s),
+    'without_live_routing_stage', count(*) FILTER (WHERE NOT EXISTS (
+        SELECT FROM operations.operations_case_stages s WHERE s.case_id = facts.id
+            AND s.is_routing_stage AND s.status NOT IN ('SUPERSEDED', 'SKIPPED'))),
+    'automatic_basic_opening_gaps', count(*) FILTER (WHERE aperture_type = 'AUTOMATIC' AND EXISTS (
+        SELECT FROM unnest(ARRAY['pol', 'poe', 'incoterm', 'shipmentType']) field
+        WHERE nullif(btrim(opening->>field), '') IS NULL)),
+    'automatic_without_accepted_revision_link', count(*) FILTER (WHERE aperture_type = 'AUTOMATIC' AND NOT EXISTS (
+        SELECT FROM operations.operations_case_quote_links l WHERE l.case_id = facts.id
+            AND l.status = 'ACCEPTED' AND l.is_primary AND l.quote_option_id = facts.accepted_option_id
+            AND l.snapshot_version = facts.commercial_revision)),
+    'fcl_without_opening_equipment_evidence', count(*) FILTER (WHERE modality_code = 'FCL' AND
+        NOT (opening ?| array['equipmentUnits', 'containers', 'containerType', 'containerCount'])),
+    'commercial_pol_difference_with_audit', count(*) FILTER (WHERE nullif(btrim(quote#>>'{route,polName}'), '') IS NOT NULL
+        AND lower(btrim(quote#>>'{route,polName}')) IS DISTINCT FROM lower(btrim(opening->>'pol'))
+        AND EXISTS (SELECT FROM operations.operations_case_audit_entries a
+                    WHERE a.case_id = facts.id AND a.action_code = 'operations.origin.pol.corrected')),
     'status', (SELECT jsonb_object_agg(key, total) FROM
         (SELECT coalesce(status, '(null)') AS key, count(*) AS total FROM facts GROUP BY 1) s),
     'without_execution_plan', count(*) FILTER (WHERE plan IS NULL),
@@ -63,8 +80,10 @@ SELECT jsonb_build_object('idtra', c.idtra, 'status', c.status, 'case_version', 
         FROM operations.operations_case_stages s LEFT JOIN operations.operations_origin_progress o ON o.case_stage_id = s.id
         WHERE s.case_id = c.id AND s.status NOT IN ('SUPERSEDED', 'SKIPPED')),
     'audit_actions', (SELECT jsonb_agg(jsonb_build_object('action', a.action_code, 'at', a.occurred_at_utc,
-        'beforePol', coalesce(a.before_json#>>'{Opening,pol}', a.before_json->>'pol'),
-        'afterPol', coalesce(a.after_json#>>'{Opening,pol}', a.after_json->>'pol'))
+        'beforePol', coalesce(a.before_json#>>'{Opening,pol}', a.before_json->>'pol',
+            CASE WHEN a.action_code = 'operations.origin.pol.corrected' THEN a.before_json->>'label' END),
+        'afterPol', coalesce(a.after_json#>>'{Opening,pol}', a.after_json->>'pol',
+            CASE WHEN a.action_code = 'operations.origin.pol.corrected' THEN a.after_json->>'label' END))
         ORDER BY a.occurred_at_utc) FROM operations.operations_case_audit_entries a WHERE a.case_id = c.id),
     'routing_state', r.state, 'persisted_plan', r.plan_json)
 FROM operations.operations_cases c
@@ -75,10 +94,13 @@ LEFT JOIN LATERAL (
     ORDER BY (s.accepted_option_id = c.source_quote_option_id) DESC NULLS LAST, s.commercial_revision DESC LIMIT 1
 ) q ON true
 WHERE regexp_replace(upper(c.idtra), '[^A-Z0-9]', '', 'g') IN ('IDTRA13153', 'IDTRA99912877')
-   OR (upper(coalesce(q.snapshot_json->>'incoterm', c.opening_data_json->>'incoterm')) = 'CIF'
-       AND coalesce(q.snapshot_json#>>'{route,polName}', c.opening_data_json->>'pol') ILIKE '%ningbo%'
-       AND coalesce(q.snapshot_json#>>'{route,poeName}', c.opening_data_json->>'poe') ~* 'col[oó]n'
-       AND coalesce(q.snapshot_json#>>'{route,podName}', c.opening_data_json->>'pod') ~* 'san jos[eé]')
+   OR (c.modality_code = 'FCL'
+       AND concat_ws(' ', q.snapshot_json#>>'{route,polName}', c.opening_data_json->>'pol',
+           c.opening_data_json#>>'{originDetails,pol}') ILIKE '%ningbo%'
+       AND concat_ws(' ', q.snapshot_json#>>'{route,poeName}', c.opening_data_json->>'poe',
+           c.opening_data_json#>>'{originDetails,poe}') ~* 'col[oó]n'
+       AND concat_ws(' ', q.snapshot_json#>>'{route,podName}', c.opening_data_json->>'pod',
+           c.opening_data_json#>>'{originDetails,pod}') ~* 'san jos[eé]')
 ORDER BY c.idtra;
 
 COMMIT;
