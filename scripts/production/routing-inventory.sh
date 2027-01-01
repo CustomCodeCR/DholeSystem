@@ -2,12 +2,14 @@
 set -euo pipefail
 
 [[ "${GITHUB_REPOSITORY:-}" == CustomCodeCR/DholeSystem &&
-   "${GITHUB_REF:-}" =~ ^refs/heads/fix/operational-routing-(13153|by-mode)$ &&
    "${GITHUB_EVENT_NAME:-}" == workflow_dispatch ]]
+[[ "$GITHUB_REF" =~ ^refs/heads/fix/operational-routing-(13153|by-mode)$ ||
+   ( "$GITHUB_REF" == refs/heads/fix/universal-legacy-routing-20270101 && "$GITHUB_ACTOR" == MauLang18 ) ||
+   ( "$GITHUB_REF" == refs/heads/master && "$GITHUB_ACTOR" == MauLang18 ) ]]
 
 date -u +'%FT%TZ'
 git rev-parse HEAD
-for service in operations-api operations-workers pricing-api pricing-workers dhole-web; do
+for service in api-gateway operations-api operations-workers pricing-api pricing-workers dhole-web; do
     mapfile -t containers < <(docker ps -q --filter label=com.docker.compose.project=dhole --filter "label=com.docker.compose.service=$service")
     printf '%s containers=%s\n' "$service" "${#containers[@]}"
     for container in "${containers[@]}"; do
@@ -36,3 +38,14 @@ db="$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "${wor
 docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=60000' postgres \
     sh -ec 'exec psql -wXqAt -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1"' sh "$db" \
     < scripts/production/routing-inventory.sql
+
+# This deployed revision was checked to use read-only transactions for diagnose.
+if [[ "$GITHUB_REF" == refs/heads/master ]]; then
+    [[ "${OPERATIONS_RUNTIME_SHA:-}" =~ ^[0-9a-f]{40}$ ]]
+    [[ "$(docker inspect --format '{{.Image}}' "${workers[0]}")" == \
+       "$(docker image inspect --format '{{.Id}}' "dhole/operations-workers:latest-${OPERATIONS_RUNTIME_SHA::12}")" ]]
+    by_mode=0
+    if [[ "$(jq -r .releaseId version.json)" == DH-20261231-OPERATIONAL-ROUTING-MODE-748[567] ]]; then by_mode=1; fi
+    docker exec -i -e DHOLE_ROUTING_RECONCILIATION_PRODUCTION=1 -e "DHOLE_ROUTING_BY_MODE=$by_mode" "${workers[0]}" \
+        dotnet /app/Dhole.Operations.Workers.dll --reconcile-routing-production diagnose <<< '{}'
+fi
