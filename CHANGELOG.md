@@ -1,3 +1,12 @@
+## [7.48.3] - 2026-12-31
+
+- Coordina la activación del motor y la reconciliación productiva con comprobación de las imágenes y los servicios.
+
+- Verifica la restauración aislada y el diagnóstico productivo con la imagen del candidato.
+
+- Registra el candidato de rutas operativas de Operations y Web.
+- Incorpora inventario y diagnóstico de rutas de solo lectura en producción con evidencia cifrada.
+
 ## [7.48.2] - 2026-12-31
 
 - Inyecta las credenciales oficiales de Storage en DataExtraction y valida su correspondencia antes del despliegue.
