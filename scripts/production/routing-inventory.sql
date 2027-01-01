@@ -119,6 +119,15 @@ SELECT jsonb_build_object('idtra', c.idtra, 'status', c.status, 'case_version', 
     'opening_transport', coalesce(c.opening_data_json#>>'{originDetails,transportType}', c.opening_data_json->>'transportType'),
     'accepted_scope', q.snapshot_json->'commercialRoutingScope',
     'commercial_revision', q.commercial_revision,
+    'contracted_services', (SELECT jsonb_agg(jsonb_build_object(
+        'code', l.service_code, 'review', l.review_status, 'requires_review', l.requires_pricing_review)
+        ORDER BY l.service_code) FROM operations.operations_case_service_lines l WHERE l.case_id = c.id),
+    'quoted_services', (SELECT jsonb_agg(DISTINCT service->>'serviceCode')
+        FROM jsonb_array_elements(CASE WHEN jsonb_typeof(q.snapshot_json->'services') = 'array'
+            THEN q.snapshot_json->'services' ELSE '[]'::jsonb END) service),
+    'quoted_cost_types', (SELECT jsonb_agg(DISTINCT cost->>'costDetailType')
+        FROM jsonb_array_elements(CASE WHEN jsonb_typeof(q.snapshot_json->'costLines') = 'array'
+            THEN q.snapshot_json->'costLines' ELSE '[]'::jsonb END) cost),
     'physical_legs', (SELECT count(*) FROM operations.operations_itinerary_legs i
         WHERE i.case_id = c.id AND i.status <> 'CANCELLED'),
     'stages', (SELECT jsonb_agg(jsonb_build_object(
