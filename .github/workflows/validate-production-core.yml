@@ -287,16 +287,21 @@ jobs:
           [[ "$DHOLE_ROUTING_RUN" =~ ^[0-9]{8}-[0-9]{6}$ ]]
           root="${XDG_STATE_HOME:-$HOME/.local/state}/dhole-operations-routing/production/$DHOLE_ROUTING_WORKER_SHA-$DHOLE_ROUTING_RUN"
           export DHOLE_ROUTING_INPUTS_FILE="$work/itineraries.json"
+          worker="$(docker ps -q --filter label=com.docker.compose.project=dhole --filter label=com.docker.compose.service=operations-workers)"
+          database="$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$worker" |
+              awk -F';' '/^ConnectionStrings__Postgres=Host=postgres;/ {
+                for (i=2; i<=NF; i++) if ($i ~ /^Database=/) print substr($i,10)
+              }')"
+          [[ "$database" =~ ^[a-z][a-z0-9_]{0,62}$ ]]
+          read_production() {
+            docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=60000' postgres \
+              sh -ec 'exec psql -wXqAt -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1"' sh "$database" < "$1"
+          }
           if [[ -z "$RESUME_BATCH" ]]; then
-            docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on' postgres sh -ec \
-              'exec psql -wXqAt -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1"' sh \
-              "$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' \
-                "$(docker ps -q --filter label=com.docker.compose.project=dhole --filter label=com.docker.compose.service=operations-workers)" |
-                awk -F';' '/^ConnectionStrings__Postgres=Host=postgres;/ {
-                  for (i=2; i<=NF; i++) if ($i ~ /^Database=/) print substr($i,10)
-                }')" < scripts/production/routing-critical-itineraries.sql > "$DHOLE_ROUTING_INPUTS_FILE"
+            read_production scripts/production/routing-critical-itineraries.sql > "$DHOLE_ROUTING_INPUTS_FILE"
             (cd operations-release && bash scripts/reconcile_routing_batches.sh backup production &&
               bash scripts/reconcile_routing_batches.sh diagnose production)
+            read_production scripts/production/routing-outcomes.sql > "$root/outcomes-before.json"
           else
             (cd "$root" && sha256sum --status -c backup.sha256 && sha256sum --status -c diagnosis.sha256)
           fi
@@ -305,6 +310,7 @@ jobs:
           status=0
           (cd operations-release && bash scripts/reconcile_routing_batches.sh apply production) || status=$?
           if [[ -s "$root/summary.md" ]]; then cat "$root/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
+          read_production scripts/production/routing-outcomes.sql > "$root/outcomes-after.json"
           tar -C "$root" --exclude=operations.dump -czf "$work/report.tar.gz" .
           openssl cms -encrypt -binary -aes-256-gcm -outform DER \
             -in "$work/report.tar.gz" -out "$RUNNER_TEMP/routing-result-$GITHUB_RUN_ID.cms" \
