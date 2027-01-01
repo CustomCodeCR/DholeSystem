@@ -4,7 +4,7 @@ set -euo pipefail
 [[ "${GITHUB_REPOSITORY:-}" == CustomCodeCR/DholeSystem &&
    "${GITHUB_EVENT_NAME:-}" == workflow_dispatch ]]
 [[ "$GITHUB_REF" == refs/heads/fix/operational-routing-13153 ||
-   ( "$GITHUB_REF" == refs/heads/master && "$GITHUB_ACTOR" == MauLang18 ) ]]
+   ( "$GITHUB_REF" == refs/heads/release/operational-routing-7483-master && "$GITHUB_ACTOR" == MauLang18 ) ]]
 
 date -u +'%FT%TZ'
 git rev-parse HEAD
@@ -39,10 +39,22 @@ docker exec -i -e 'PGOPTIONS=-c default_transaction_read_only=on -c statement_ti
     < scripts/production/routing-inventory.sql
 
 # This deployed revision was checked to use read-only transactions for diagnose.
-if [[ "$GITHUB_REF" == refs/heads/master ]]; then
+if [[ "$GITHUB_REF" == refs/heads/release/operational-routing-7483-master ]]; then
     [[ "${OPERATIONS_RUNTIME_SHA:-}" =~ ^[0-9a-f]{40}$ ]]
     [[ "$(docker inspect --format '{{.Image}}' "${workers[0]}")" == \
        "$(docker image inspect --format '{{.Id}}' "dhole/operations-workers:latest-${OPERATIONS_RUNTIME_SHA::12}")" ]]
+    PYTHONDONTWRITEBYTECODE=1 python3 - "${workers[0]}" <<'PYTHON'
+import json, subprocess, sys
+
+sys.path.insert(0, "deploy/monitoring")
+import monitor
+
+worker = sys.argv[1]
+state = json.loads(subprocess.check_output(["docker", "inspect", "--format", "{{json .State}}", worker], text=True))
+check = monitor.read_worker_snapshot(worker, "operations-workers", state)
+print(json.dumps({"worker_readiness": check}))
+assert check and check["status"] == "online" and check["version"] == "1.45.50"
+PYTHON
     docker exec -i -e DHOLE_ROUTING_RECONCILIATION_PRODUCTION=1 "${workers[0]}" \
         dotnet /app/Dhole.Operations.Workers.dll --reconcile-routing-production diagnose <<< '{}'
 elif [[ "$(docker inspect --format '{{.Image}}' "${workers[0]}")" == \

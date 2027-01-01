@@ -184,7 +184,7 @@ jobs:
           if-no-files-found: error
 
   routing-inventory:
-    if: github.repository == 'CustomCodeCR/DholeSystem' && (github.ref == 'refs/heads/fix/operational-routing-13153' || (github.ref == 'refs/heads/master' && github.actor == 'MauLang18')) && github.event_name == 'workflow_dispatch' && inputs.evidence_recipient != '' && !inputs.diagnose_candidate && !inputs.apply_routing_release
+    if: github.repository == 'CustomCodeCR/DholeSystem' && github.ref == 'refs/heads/release/operational-routing-7483-master' && github.actor == 'MauLang18' && github.event_name == 'workflow_dispatch' && inputs.evidence_recipient != '' && inputs.operations_master_sha != '' && !inputs.diagnose_candidate && !inputs.apply_routing_release && !inputs.verify_critical_history && !inputs.repair_routing_checkpoint
     runs-on: dhole-production
     timeout-minutes: 15
     steps:
