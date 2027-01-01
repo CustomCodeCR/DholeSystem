@@ -7,7 +7,7 @@ SELECT jsonb_object_agg(c.idtra, jsonb_build_object(
         WHERE d.case_id = c.id), '[]'::jsonb),
     'auditEntries', coalesce((SELECT jsonb_agg(a.id ORDER BY a.id)
         FROM operations.operations_case_audit_entries a WHERE a.case_id = c.id), '[]'::jsonb),
-    'origin', coalesce((SELECT jsonb_agg(jsonb_build_array(s.id, s.status, o.actual_departure_at_utc, o.departure_event_id)
+    'origin', coalesce((SELECT jsonb_agg(jsonb_build_array(s.id, s.status, extract(epoch FROM o.actual_departure_at_utc), o.departure_event_id)
                                         ORDER BY s.id)
         FROM operations.operations_case_stages s
         JOIN operations.operations_origin_progress o ON o.case_stage_id = s.id
